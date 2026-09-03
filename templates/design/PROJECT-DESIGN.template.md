@@ -84,7 +84,7 @@ Identify 2–4 relevant reference interfaces from `DESIGN-REFERENCES.md` (or dom
 
 ## 5. Visual System
 
-*Note: All exact hex codes, font families, and pixel values are defined exclusively in the Canonical Token Registry (Section 11).*
+*Note: All exact hex codes, font families, font sizes, weights, and dimensional values are defined exclusively in the Canonical Token Registry (Section 11).*
 
 ### 5.1 Color Strategy
 - **Mood & canvas approach:** <FILL: light canvas baseline, deep dark workspace, or balanced dual-mode>
@@ -96,7 +96,7 @@ Identify 2–4 relevant reference interfaces from `DESIGN-REFERENCES.md` (or dom
 - **Pairing rationale:** <FILL: primary UI typeface chosen for domain legibility and distinct brand personality>
 - **Heading / Display role:** <FILL: display font if justified by brand character, or unified family>
 - **Monospace role:** <FILL: monospace application for code, timestamps, financial figures, or tabular data, or delete if not needed>
-- **Hierarchy rules:** <FILL: clear weight and size contrast between hero, page titles, section headers, body, and captions>
+- **Hierarchy rules:** <FILL: role relationships between display titles, page headers, section titles, body copy, and metadata captions>
 
 ### 5.3 Geometry & Radius Hierarchy
 - **Shape character:** <FILL: sharp / restrained / balanced / soft>
@@ -119,20 +119,18 @@ Identify 2–4 relevant reference interfaces from `DESIGN-REFERENCES.md` (or dom
 - **Density level:** <FILL: compact (data-heavy operations), balanced (standard SaaS), or spacious (editorial/marketing)>
 - **Rationale:** <FILL: why this density level matches user workflows and mental model>
 
-### 6.2 Structural Boundaries
-- **Container max-width:** <FILL: maximum container width for application workspaces and reading surfaces>
-- **Page gutters:** <FILL: horizontal margins across mobile, tablet, and desktop viewports>
-- **Vertical rhythm:** <FILL: vertical spacing intervals between major sections and components>
+### 6.2 Workspace Layout Principles
+<FILL: composition guidelines for workspace surfaces, view containment, grid logic, and vertical separation between major sections>
 
 ---
 
 ## 7. Surfaces and Key Components
 
 ### 7.1 Surfaces & Cards
-<FILL: card background, border definition, subtle elevation/shadow rules, and internal padding>
+<FILL: card background role, border definition, subtle elevation/shadow rules, and internal padding principles>
 
 ### 7.2 Tables & Data Lists (if applicable)
-<FILL: planar structure, row heights, divider lines, hover states, and numeric alignment>
+<FILL: planar structure, row density, divider lines, hover cues, and numeric data alignment>
 
 ### 7.3 Interactive Controls
 <FILL: primary button styling, secondary quiet buttons, input field borders, and high-visibility focus ring standards>
@@ -142,23 +140,23 @@ Identify 2–4 relevant reference interfaces from `DESIGN-REFERENCES.md` (or dom
 
 ---
 
-## 8. Responsive Rules
+## 8. Responsive Architecture
 
-### 8.1 Mobile (<768px)
-<FILL: single-column reflow, full-width cards, drawer/bottom navigation, minimum 44x44px touch targets>
+### 8.1 Mobile Workspace
+<FILL: single-column stacking, full-width content cards, bottom navigation or sheet reveals, touch-target ergonomics>
 
-### 8.2 Tablet (768px - 1023px)
-<FILL: 2-column card grid, collapsible navigation, optimized touch/mouse hybrid layout>
+### 8.2 Tablet Workspace
+<FILL: multi-column card reflow, collapsible navigation, hybrid touch/pointer layout adaptations>
 
-### 8.3 Desktop (>=1024px)
-<FILL: persistent navigation, multi-column workspaces, data-dense layouts, and side panel inspectors>
+### 8.3 Desktop Workspace
+<FILL: persistent navigation shell, side-by-side inspectors, high-density data tables, multi-pane workspaces>
 
 ---
 
 ## 9. Motion and Transitions
 
 ### 9.1 Motion Character
-<FILL: fast and functional (150-250ms) vs deliberate and smooth; reduced motion support>
+<FILL: functional, snappy, and orienting vs smooth and deliberate; reduced motion support>
 
 ### 9.2 Allowed Transitions
 - <FILL: dialog entry and backdrop fade>
@@ -213,25 +211,66 @@ This CSS block is the **single canonical registry** of tokens for this product. 
   --danger: <FILL: error state or destructive action>;
   --info: <FILL: informational status>;
 
-  /* Typography */
+  /* Typography - Families */
   --font-sans: <FILL: primary UI font stack>;
   --font-display: <FILL: heading/display font stack, or var(--font-sans)>;
   --font-mono: <FILL: monospace font stack if applicable, or delete>;
 
-  /* Geometry & Radius Hierarchy */
+  /* Typography - Type Scale */
+  --text-xs: <FILL: font size for metadata / badges>;
+  --text-sm: <FILL: font size for secondary UI / table cells>;
+  --text-base: <FILL: font size for standard body reading text>;
+  --text-lg: <FILL: font size for subheadings / prominent controls>;
+  --text-xl: <FILL: font size for section titles>;
+  --text-2xl: <FILL: font size for view headers>;
+  --text-3xl: <FILL: font size for hero / display numbers>;
+
+  /* Typography - Line Heights */
+  --leading-tight: <FILL: line-height for headings>;
+  --leading-normal: <FILL: line-height for body reading text>;
+  --leading-relaxed: <FILL: line-height for spacious editorial text>;
+
+  /* Typography - Font Weights */
+  --font-weight-normal: <FILL: regular weight, e.g. 400>;
+  --font-weight-medium: <FILL: medium emphasis, e.g. 500>;
+  --font-weight-semibold: <FILL: subheadings / bold labels, e.g. 600>;
+  --font-weight-bold: <FILL: prominent titles, e.g. 700>;
+
+  /* Spacing Scale */
+  --spacing-xs: <FILL: compact item gap>;
+  --spacing-sm: <FILL: control internal padding / row gap>;
+  --spacing-md: <FILL: standard component padding / container gap>;
+  --spacing-lg: <FILL: card padding / section gap>;
+  --spacing-xl: <FILL: large panel padding>;
+  --spacing-2xl: <FILL: major layout section separation>;
+
+  /* Geometry & Radii */
   --radius-sm: <FILL: controls, buttons, inputs>;
   --radius-md: <FILL: cards, panels, content containers>;
   --radius-lg: <FILL: modals, sheets, dialogs>;
-  --radius-pill: 9999px;
+  --radius-pill: <FILL: pill / badge radius, e.g. 9999px>;
 
-  /* Layout */
-  --max-width: <FILL: container max width, e.g. 1280px>;
-  --gutter-desktop: <FILL: desktop page margin, e.g. 32px>;
-  --gutter-mobile: <FILL: mobile page margin, e.g. 16px>;
+  /* Control Heights */
+  --control-height-sm: <FILL: compact inputs and buttons>;
+  --control-height-md: <FILL: standard inputs and buttons>;
+  --control-height-lg: <FILL: prominent / hero inputs and buttons>;
 
-  /* Motion Timing */
-  --motion-fast: 150ms ease-out;
-  --motion-normal: 250ms ease-out;
+  /* Layout Widths & Gutters */
+  --max-width: <FILL: container max width>;
+  --gutter-desktop: <FILL: desktop page horizontal margin>;
+  --gutter-tablet: <FILL: tablet page horizontal margin>;
+  --gutter-mobile: <FILL: mobile page horizontal margin>;
+
+  /* Breakpoints */
+  --breakpoint-sm: <FILL: mobile breakpoint boundary>;
+  --breakpoint-md: <FILL: tablet breakpoint boundary>;
+  --breakpoint-lg: <FILL: desktop breakpoint boundary>;
+  --breakpoint-xl: <FILL: wide desktop boundary>;
+
+  /* Motion Durations & Easing */
+  --motion-fast: <FILL: micro-interaction timing and easing>;
+  --motion-normal: <FILL: container / modal timing and easing>;
+  --motion-slow: <FILL: expanded view / drawer timing and easing>;
 }
 ```
 
@@ -240,7 +279,7 @@ This CSS block is the **single canonical registry** of tokens for this product. 
 ## 12. Design Audit Checklist
 
 - [ ] Product personality and brand intent are clearly expressed without generic SaaS tropes.
-- [ ] Section 11 contains the single complete token registry; no duplicated or conflicting values exist.
+- [ ] Section 11 contains the single complete token registry; no numerical or token decisions are duplicated in earlier sections.
 - [ ] Color contrast ratios strictly meet WCAG AA (minimum 4.5:1 text, 3:1 graphical elements).
 - [ ] Radius hierarchy respects element role (controls <= cards <= dialogs).
 - [ ] Typography scale has deliberate weight hierarchy and scannability.

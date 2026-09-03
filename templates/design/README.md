@@ -36,13 +36,16 @@ CAPA 3: Product Adaptation & Specification (Especificación Ejecutable)
 > `INFORME-MAESTRO-DIRECCION-VISUAL.md` is historical foundational research and calibration evidence. It is closed.
 > During daily feature implementation, screen development, and coding tasks, developers and AI agents must **ONLY consume Layer 3 (`PROJECT-DESIGN.md` and `UI-SPEC.md`)**, referring back to Layer 2 (`DESIGN-STANDARD.md`) only when auditing global quality rules. Loading Layer 1 during coding floods context and re-opens solved discovery debates.
 
-## Recommended naming
+## Recommended naming and distribution
 
 ```text
-DESIGN-STANDARD.template.md   -> DESIGN-STANDARD.md
-DESIGN-REFERENCES.template.md -> DESIGN-REFERENCES.md
-PROJECT-DESIGN.template.md    -> PROJECT-DESIGN.md
-UI-SPEC.template.md           -> UI-SPEC.md
+Playbook maintenance (Layer 2 — kept centralized in playbook):
+DESIGN-STANDARD.template.md   -> docs/DESIGN-STANDARD.md
+DESIGN-REFERENCES.template.md -> docs/DESIGN-REFERENCES.md
+
+Materialized per product (Layer 3 — copied into project repository):
+PROJECT-DESIGN.template.md    -> <project>/design/PROJECT-DESIGN.md
+UI-SPEC.template.md           -> <project>/design/UI-SPEC.md
 ```
 
 ## Authority and precedence: Decision Mode vs Evidence Mode
@@ -67,7 +70,7 @@ Mode: **decision** (Canonical contract: `USAGE.md`).
 
 Rules:
 1. Make concrete, confident design choices (colors, typography, geometry, spacing) tailored to product purpose.
-2. Provide production-ready design tokens and fully specified view states (default, loading, empty, error).
+2. Provide production-ready design tokens and specify every reachable and meaningful state for each view (loading, empty, error, permission, success, offline, etc. are required only when the product can actually enter those states).
 3. Update `PROJECT-DESIGN.md` or `UI-SPEC.md` directly in place when refining designs.
 4. **Never load `INFORME-MAESTRO-DIRECCION-VISUAL.md` into context for implementation tasks.**
 
@@ -89,7 +92,7 @@ Define shared quality expectations, typography hierarchy, geometry logic, spacin
 Adapt the standard to the specific product: brand identity, color tokens (hex/hsl), typography pairings, geometry, density, and CSS variables.
 
 ### 3. Interface specification (`UI-SPEC.md`)
-Specify every view in detail: routes, wireframe layout, responsive behavior, component inventory, interactions, and all four states (default, loading, empty, error).
+Specify every view in detail: routes, wireframe layout, responsive behavior, component inventory, interactions, and every reachable and meaningful state. Loading, empty, error, permission, success, offline, etc. are required only when the product can actually enter those states.
 
 ## Quality checklist
 
@@ -99,6 +102,6 @@ Before implementation:
 - [ ] Color tokens and typography roles finalized with exact values.
 - [ ] Layout grid, container max-width, and padding defined.
 - [ ] Major routes and views specified in `UI-SPEC.md`.
-- [ ] Default, loading, empty, and error states defined for every view.
+- [ ] Every reachable and meaningful state defined for each view; no impossible or artificial states invented.
 - [ ] Responsive rules specified for mobile, tablet, and desktop.
 - [ ] Accessibility standards (contrast, keyboard navigation, touch targets) verified.

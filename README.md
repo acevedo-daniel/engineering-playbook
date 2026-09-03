@@ -66,37 +66,39 @@ templates/
 3. **Copy if using AI agents:** `AGENTS.template.md` (canonical source of truth), plus `CLAUDE.template.md` and/or `GEMINI.template.md` as needed.
 4. **Copy if accepting external contributions:** `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue and PR templates.
 5. **Copy if public vulnerability disclosure is needed:** `SECURITY.md`.
-6. **Copy if designing UI:** Design templates (`DESIGN-STANDARD.template.md`, `PROJECT-DESIGN.template.md`, `UI-SPEC.template.md`).
-7. **Copy as needed:** other templates when project complexity justifies them (`ARCHITECTURE.template.md`, `DEVELOPMENT.template.md`, etc.).
+6. **Use from playbook when designing UI:** `docs/DESIGN-STANDARD.md` and relevant sections of `docs/DESIGN-REFERENCES.md` (Layer 2 global standards remain centralized in the playbook).
+7. **Materialize into the project for UI:** `PROJECT-DESIGN.template.md` and `UI-SPEC.template.md` (Layer 3 product specifications).
+8. **Copy as needed:** other documentation templates when project complexity justifies them (`ARCHITECTURE.template.md`, `DEVELOPMENT.template.md`, etc.).
 
 ### Destination map
 
-| Template (Source) | Destination (Target Project) |
-|---|---|
-| `README.template.md` | `/README.md` |
-| `PROJECT.template.md` | `/docs/PROJECT.md` |
-| `ARCHITECTURE.template.md` | `/docs/ARCHITECTURE.md` |
-| `DEVELOPMENT.template.md` | `/docs/DEVELOPMENT.md` |
-| `TESTING.template.md` | `/docs/TESTING.md` |
-| `DEPLOYMENT.template.md` | `/docs/DEPLOYMENT.md` |
-| `DEVELOPMENT-ROADMAP.template.md` | `/docs/DEVELOPMENT-ROADMAP.md` |
-| `.gitattributes` | `/.gitattributes` |
-| `.editorconfig` | `/.editorconfig` |
-| `LICENSE-MIT` | `/LICENSE` |
-| `SECURITY.md` | `/SECURITY.md` or `/.github/SECURITY.md` |
-| `CONTRIBUTING.md` | `/CONTRIBUTING.md` |
-| `CODE_OF_CONDUCT.md` | `/CODE_OF_CONDUCT.md` |
-| `CHANGELOG.md` | `/CHANGELOG.md` |
-| `bug_report.md` | `/.github/ISSUE_TEMPLATE/bug_report.md` |
-| `feature_request.md` | `/.github/ISSUE_TEMPLATE/feature_request.md` |
-| `PULL_REQUEST_TEMPLATE.md` | `/.github/PULL_REQUEST_TEMPLATE.md` |
-| `AGENTS.template.md` | `/AGENTS.md` |
-| `CLAUDE.template.md` | `/CLAUDE.md` |
-| `GEMINI.template.md` | `/GEMINI.md` |
-| `DESIGN-STANDARD.template.md` | `/design/DESIGN-STANDARD.md` |
-| `DESIGN-REFERENCES.template.md` | `/design/DESIGN-REFERENCES.md` |
-| `PROJECT-DESIGN.template.md` | `/design/PROJECT-DESIGN.md` |
-| `UI-SPEC.template.md` | `/design/UI-SPEC.md` |
+| Template (Source) | Destination (Target Project) | Purpose |
+|---|---|---|
+| `README.template.md` | `/README.md` | Project entry point |
+| `PROJECT.template.md` | `/docs/PROJECT.md` | Product domain and scope |
+| `ARCHITECTURE.template.md` | `/docs/ARCHITECTURE.md` | System topology and invariants |
+| `DEVELOPMENT.template.md` | `/docs/DEVELOPMENT.md` | Local setup and developer workflow |
+| `TESTING.template.md` | `/docs/TESTING.md` | Testing strategy and test layers |
+| `DEPLOYMENT.template.md` | `/docs/DEPLOYMENT.md` | Hosting topology and release pipeline |
+| `DEVELOPMENT-ROADMAP.template.md` | `/docs/DEVELOPMENT-ROADMAP.md` | Project phases and target milestones |
+| `.gitattributes` | `/.gitattributes` | Line endings and binary protection |
+| `.editorconfig` | `/.editorconfig` | Formatting and text hygiene |
+| `LICENSE-MIT` | `/LICENSE` | Public/open-source license |
+| `SECURITY.md` | `/SECURITY.md` or `/.github/SECURITY.md` | Vulnerability disclosure policy |
+| `CONTRIBUTING.md` | `/CONTRIBUTING.md` | Community contribution guidelines |
+| `CODE_OF_CONDUCT.md` | `/CODE_OF_CONDUCT.md` | Community standards |
+| `CHANGELOG.md` | `/CHANGELOG.md` | Public release history |
+| `bug_report.md` | `/.github/ISSUE_TEMPLATE/bug_report.md` | Issue template |
+| `feature_request.md` | `/.github/ISSUE_TEMPLATE/feature_request.md` | Feature template |
+| `PULL_REQUEST_TEMPLATE.md` | `/.github/PULL_REQUEST_TEMPLATE.md` | Streamlined PR description |
+| `AGENTS.template.md` | `/AGENTS.md` | Canonical agent instructions |
+| `CLAUDE.template.md` | `/CLAUDE.md` | Claude Code pointer |
+| `GEMINI.template.md` | `/GEMINI.md` | Gemini / Antigravity pointer |
+| `PROJECT-DESIGN.template.md` | `/design/PROJECT-DESIGN.md` | Product visual identity and tokens (Layer 3) |
+| `UI-SPEC.template.md` | `/design/UI-SPEC.md` | View wireframes and states (Layer 3) |
+
+> [!NOTE]
+> **Design standard centralization:** Layer 2 standards (`docs/DESIGN-STANDARD.md` and `docs/DESIGN-REFERENCES.md`) remain centralized in this playbook and are referenced during design, never copied into individual repositories. Only Layer 3 (`PROJECT-DESIGN.md` and `UI-SPEC.md`) is materialized per project.
 
 ### Fill the template
 

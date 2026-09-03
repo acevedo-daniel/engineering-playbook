@@ -271,20 +271,22 @@ Related workflow: <FILL: core workflow from PROJECT-DESIGN.md>
 
 **Props / inputs:** <FILL: list of key props>
 
-**States:** default, hover, focus, active, disabled, loading.
+**States:** <FILL: list only reachable component states (e.g. default, hover, focus, active, disabled, or N/A for static)>
 
-**Responsive behavior:** <FILL: desktop size vs touch-friendly mobile target (min 44px)>
+**Responsive behavior:** <FILL: desktop presentation vs touch-friendly mobile target>
 
 # 5. Global state matrix
 
-| View / Feature | Loading | Empty | Error | Disabled | Offline / Network |
-|---|:---:|:---:|:---:|:---:|:---:|
-| <FILL: View 1> | <FILL: pattern> | <FILL: pattern> | <FILL: pattern> | <FILL: pattern> | <FILL: pattern> |
-| <FILL: View 2> | <FILL: pattern> | <FILL: pattern> | <FILL: pattern> | <FILL: pattern> | <FILL: pattern> |
+<!-- Specify only reachable states for each view or feature. Delete rows or state treatments that cannot occur. -->
+
+| View / Feature | Applicable states | State treatment & Behavior |
+|---|---|---|
+| <FILL: View / Feature 1> | <FILL: e.g. default, loading, error> | <FILL: visual presentation, feedback cue, and recovery path> |
+| <FILL: View / Feature 2> | <FILL: e.g. default, empty> | <FILL: contextual message and direct primary next action> |
 
 # 6. Responsive matrix
 
-| View | Mobile (<768px) | Tablet (768-1023px) | Desktop (>=1024px) |
+| View | Mobile Workspace | Tablet Workspace | Desktop Workspace |
 |---|---|---|---|
 | <FILL: View 1> | <FILL: mobile layout adaptation> | <FILL: tablet layout adaptation> | <FILL: desktop layout adaptation> |
 | <FILL: View 2> | <FILL: mobile layout adaptation> | <FILL: tablet layout adaptation> | <FILL: desktop layout adaptation> |

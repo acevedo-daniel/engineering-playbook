@@ -32,10 +32,10 @@ Templates are starting structures, not checklists to fully materialize.
 | **CLAUDE.md** | The project specifically uses Claude Code |
 | **GEMINI.md** | The project specifically uses Gemini / Antigravity |
 | **INFORME-MAESTRO** | Foundational research & taste discovery (Layer 1; kept in playbook, never loaded during implementation) |
-| **DESIGN-STANDARD** | Shared operational design principles across multiple projects (Layer 2) |
-| **DESIGN-REFERENCES** | Visual references with structured evaluation and extraction (Layer 2) |
-| **PROJECT-DESIGN** | Project visual identity and tokens adapting global standards (Layer 3) |
-| **UI-SPEC** | View-level state, layout, and interaction specifications (Layer 3) |
+| **DESIGN-STANDARD** | Shared operational design principles across multiple projects (Layer 2; centralized in playbook, not copied to projects) |
+| **DESIGN-REFERENCES** | Visual references with structured evaluation and extraction (Layer 2; centralized in playbook, not copied to projects) |
+| **PROJECT-DESIGN** | Project visual identity and tokens adapting global standards (Layer 3; materialized in project repository) |
+| **UI-SPEC** | View-level state, layout, and interaction specifications (Layer 3; materialized in project repository) |
 
 ## Responsibility boundaries
 
@@ -189,7 +189,7 @@ When an AI agent updates or creates documentation for a project using these temp
 
 1. Read the target template from this playbook.
 2. Inspect the project's source code, manifests, tests, CI, and deployment config.
-3. Replace all `<FILL: ...>` markers with verified facts from the codebase.
+3. Fill the template according to its declared operating mode: in `mode: evidence`, use verified repository facts; in `mode: decision`, derive concrete approved specifications from the requirements, product context, existing constraints, and target state.
 4. Delete the template contract comment at the top.
 5. Delete every optional section that does not apply.
 6. Delete every placeholder line that was not filled.
