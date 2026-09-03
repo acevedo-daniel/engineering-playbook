@@ -1,6 +1,6 @@
 # Design Documentation System
 
-> Layered design documentation optimized for human decision-making and AI implementation.
+> Lean, decisive design documentation optimized for human craftsmanship and AI implementation.
 
 ## Documentation model
 
@@ -11,24 +11,21 @@ DESIGN-STANDARD.md
         │
         └── <PROJECT>/
               ├── DESIGN.md
-              ├── DESIGN-DECISIONS.md
               └── UI-SPEC.md
 ```
 
 | Document | Responsibility | Scope | Change frequency |
 |---|---|---|---|
-| `DESIGN-STANDARD.md` | Global design principles and quality bar | All projects | Low |
-| `DESIGN-REFERENCES.md` | Curated references and extracted lessons | All projects | Medium |
-| `DESIGN.md` | Product-specific visual and UX direction | One product | Medium |
-| `DESIGN-DECISIONS.md` | Concrete design decisions with rationale | One product | Medium-High |
-| `UI-SPEC.md` | Views, states, responsive behavior, interactions | One product | High |
+| `DESIGN-STANDARD.md` | Global design principles, quality bar, anti-patterns | All projects | Low |
+| `DESIGN-REFERENCES.md` | Curated references and extracted principles | All projects | Medium |
+| `DESIGN.md` | Product-specific visual direction, identity, design tokens | One product | Medium |
+| `UI-SPEC.md` | Views, layout, states, interactions, responsive behavior | One product | High |
 
 ## Recommended naming
 
 ```text
 DESIGN-STANDARD.template.md   -> DESIGN-STANDARD.md
 DESIGN-REFERENCES.template.md -> DESIGN-REFERENCES.md
-DESIGN-DECISIONS.template.md  -> DESIGN-DECISIONS.md
 PROJECT-DESIGN.template.md    -> DESIGN.md
 UI-SPEC.template.md           -> UI-SPEC.md
 ```
@@ -38,106 +35,61 @@ UI-SPEC.template.md           -> UI-SPEC.md
 When documents disagree, use this order:
 
 1. Explicit current product requirements
-2. `UI-SPEC.md`
-3. `DESIGN-DECISIONS.md`
-4. `DESIGN.md`
-5. `DESIGN-STANDARD.md`
-6. `DESIGN-REFERENCES.md`
-7. External inspiration
+2. `UI-SPEC.md` (authoritative for views, states, and interactions)
+3. `DESIGN.md` (authoritative for visual direction and tokens)
+4. `DESIGN-STANDARD.md` (global quality benchmark)
+5. `DESIGN-REFERENCES.md` (inspiration only)
 
-The global standard defines quality and principles, not a mandatory visual skin. `DESIGN.md` may adapt global preferences when the product context requires it. `UI-SPEC.md` is the implementation-level source of truth. References are inspiration only.
+The global standard defines quality and principles, not a mandatory visual skin. `DESIGN.md` adapts global standards to the specific product context. When a design decision needs to change, update `DESIGN.md` or `UI-SPEC.md` directly.
 
 ## AI operating contract
 
+Core principle:
+> **Generation IS decision and approval.** When generating design documentation from these templates, be fully decisive, cohesive, and complete. All choices are approved and actionable upon creation. Do not leave placeholder decisions or pending approval states.
+
 The AI must:
 
-- distinguish principles from product-specific decisions;
-- preserve decisions marked as approved;
-- treat unresolved placeholders as unresolved;
-- separate requirements, recommendations, and examples;
-- prefer product context over blind visual consistency;
-- explain proposed deviations from approved rules;
-- use references as inspiration rather than templates;
-- audit implementation against both `DESIGN.md` and `UI-SPEC.md`.
+- Make concrete, confident design choices (colors, typography, geometry, spacing, components) based on the product context.
+- Treat generated documents as approved and ready for immediate implementation.
+- Provide production-ready design tokens and fully specified view states (default, loading, empty, error).
+- Prefer usability, clarity, and product context over generic templates or unnecessary decorative trends.
+- Update `DESIGN.md` or `UI-SPEC.md` directly in place when refining designs.
 
 The AI must not:
 
-- infer a brand color from another project;
-- reuse component styling only because it exists elsewhere;
-- make every product visually identical;
-- silently replace unresolved fields with assumptions;
-- introduce decorative gradients, glassmorphism, heavy shadows, excessive motion, or trendy effects without authorization;
-- invent features, dashboard metrics, charts, or flows;
-- optimize for Dribbble screenshots over usability;
-- treat mobile as scaled-down desktop;
-- promote placeholder copy into final content.
+- Leave `<TBD>` or unresolved placeholders when generating documents.
+- Invent unneeded features, vanity metrics, or fake charts outside the product scope.
+- Introduce decorative complexity (excessive shadows, gratuitous gradients, unprompted glassmorphism) that hurts usability.
+- Treat mobile as a scaled-down desktop; specify deliberate responsive reflow.
 
 ## Placeholder convention
 
 ```text
-<FILL: required decision>
-<TBD: unresolved decision>
-<OPTIONAL: optional information>
-<NOT-APPLICABLE: explicitly irrelevant>
+<FILL: required information to provide>
+<OPTIONAL: optional information, delete if not applicable>
 ```
 
-Do not delete unresolved placeholders silently. Do not invent values for `<FILL>` or `<TBD>` fields.
-
-## Decision labels
-
-- **REQUIRED** — must be implemented.
-- **PREFERRED** — default unless context justifies another solution.
-- **ALLOWED** — acceptable.
-- **AVOID** — generally discouraged.
-- **FORBIDDEN** — must not be used.
-- **TBD** — unresolved.
+Replace every `<FILL>` placeholder with concrete, production-ready specifications.
 
 ## Recommended workflow
 
-### Phase A — Global standard
+### 1. Global standard (`DESIGN-STANDARD.md`)
+Define shared quality expectations, typography hierarchy, geometry logic, spacing scales, and accessibility rules across projects.
 
-Create `DESIGN-STANDARD.md`. Define philosophy, quality bar, hierarchy, typography, geometry, color, spacing, motion, accessibility, responsive principles, and anti-patterns. Do not define a specific product identity.
+### 2. Product direction (`DESIGN.md`)
+Adapt the standard to the specific product: brand identity, color tokens (hex/hsl), typography pairings, geometry, density, and CSS variables.
 
-### Phase B — Reference library
+### 3. Interface specification (`UI-SPEC.md`)
+Specify every view in detail: routes, wireframe layout, responsive behavior, component inventory, interactions, and all four states (default, loading, empty, error).
 
-Create `DESIGN-REFERENCES.md`. For each reference record: source, context, useful principles, what not to copy, relevant product types, and screenshots or notes.
-
-### Phase C — Product direction
-
-Create `DESIGN.md`. Start from product purpose, users, business context, workflows, emotional tone, information density, trust requirements, and device context. Then adapt the global standard.
-
-### Phase D — Decisions
-
-Create `DESIGN-DECISIONS.md`. Record concrete design decisions as they are made during Phases C and E. Each decision captures context, evaluated options, chosen solution, and rationale.
-
-### Phase E — Interface specification
-
-Create `UI-SPEC.md`. For each view define: purpose, user goal, hierarchy, layout, components, interactions, states (loading, empty, error), responsive behavior, accessibility, and acceptance criteria.
-
-## Review checkpoints
+## Quality checklist
 
 Before implementation:
 
-- [ ] Product context defined.
-- [ ] Visual direction defined.
-- [ ] Information density defined.
-- [ ] Typography roles defined.
-- [ ] Geometry logic defined.
-- [ ] Color roles defined.
-- [ ] Key design decisions recorded.
-- [ ] Major views specified.
-- [ ] Responsive behavior specified.
-- [ ] Accessibility requirements explicit.
-- [ ] References have rationale.
-
-Before release:
-
-- [ ] Implementation matches `DESIGN.md`.
-- [ ] Implementation matches `UI-SPEC.md`.
-- [ ] No unexplained visual drift.
-- [ ] No unnecessary decorative UI.
-- [ ] Empty/loading/error states complete.
-- [ ] Keyboard navigation works.
-- [ ] Responsive layouts preserve hierarchy.
-- [ ] Repeated components remain consistent.
-- [ ] Design decisions are up to date.
+- [ ] Product context and personality defined in `DESIGN.md`.
+- [ ] Color tokens and typography roles finalized with exact values.
+- [ ] Layout grid, container max-width, and padding defined.
+- [ ] Major routes and views specified in `UI-SPEC.md`.
+- [ ] Default, loading, empty, and error states defined for every view.
+- [ ] Responsive rules specified for mobile, tablet, and desktop.
+- [ ] Accessibility standards (contrast, keyboard navigation, touch targets) verified.

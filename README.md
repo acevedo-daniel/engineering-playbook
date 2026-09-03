@@ -6,35 +6,20 @@ A minimal, opinionated set of templates that give every new project a profession
 
 ## Quick start
 
-### Option A — Scaffold script (recommended)
-
-```powershell
-# Run from the playbook directory
-.\scaffold.ps1 -Target C:\projects\my-new-app
-```
-
-Four yes/no questions and you're done. It copies the right templates based on your answers:
-
-1. **AI agents?** → Copies `CLAUDE.md` + `GEMINI.md` + `AGENTS.md`
-2. **Public repo?** → Copies `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, issue/PR templates
-3. **Complex project?** → Copies `docs/` folder with all technical templates
-4. **Design docs?** → Copies `design/` folder with design system templates
-
-### Option B — Manual copy
+Copy what you need into your project:
 
 ```bash
-# Copy what you need
+# Core essentials
 cp templates/project/README.md   my-project/README.md
 cp templates/github/LICENSE-MIT   my-project/LICENSE
 cp templates/agents/CLAUDE.md     my-project/CLAUDE.md
 
-# Replace {{PLACEHOLDERS}} with your project's real information
+# Replace placeholders with your project's real information
 ```
 
 ## What's inside
 
 ```text
-scaffold.ps1                        Interactive project scaffolding
 templates/
 ├── project/                        Documentation
 │   ├── README.md                   Project entry point — the first thing anyone sees
@@ -45,8 +30,10 @@ templates/
 │   ├── DEPLOYMENT.md               Hosting topology, release flow, configuration
 │   └── DEVELOPMENT-ROADMAP.md      Phase sequencing, scope boundaries, exit criteria
 │
-├── github/                         GitHub presence
-│   ├── LICENSE-MIT                  MIT license
+├── github/                         GitHub presence & text hygiene
+│   ├── .gitattributes              LF line endings & binary protection
+│   ├── .editorconfig               UTF-8, whitespace, indentation standards
+│   ├── LICENSE-MIT                 MIT license
 │   ├── SECURITY.md                 Vulnerability disclosure policy
 │   ├── CONTRIBUTING.md             Contribution guidelines
 │   ├── CODE_OF_CONDUCT.md          Contributor Covenant v2.1
@@ -65,7 +52,6 @@ templates/
     ├── README.md                   System guide, precedence, workflow, AI contract
     ├── DESIGN-STANDARD.template.md Global design principles and quality bar
     ├── DESIGN-REFERENCES.template.md Curated visual reference library
-    ├── DESIGN-DECISIONS.template.md  Decision log with rationale (ADR-style)
     ├── PROJECT-DESIGN.template.md    Project-specific design direction
     └── UI-SPEC.template.md           View/component/state specification
 ```
@@ -74,7 +60,7 @@ templates/
 
 ### Start a new project
 
-1. **Always copy:** `README.md` and `LICENSE-MIT`.
+1. **Always copy:** `README.md`, `LICENSE-MIT`, `.gitattributes`, and `.editorconfig`.
 2. **Copy if public:** `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`.
 3. **Copy if using AI agents:** `CLAUDE.md`, `GEMINI.md`, and/or `AGENTS.md`.
 4. **Copy if designing UI:** Design templates (`DESIGN-STANDARD.md`, `DESIGN.md`, `UI-SPEC.md`, etc.).
@@ -91,6 +77,8 @@ templates/
 | `TESTING.md` | `/docs/TESTING.md` |
 | `DEPLOYMENT.md` | `/docs/DEPLOYMENT.md` |
 | `DEVELOPMENT-ROADMAP.md` | `/docs/DEVELOPMENT-ROADMAP.md` |
+| `.gitattributes` | `/.gitattributes` |
+| `.editorconfig` | `/.editorconfig` |
 | `LICENSE-MIT` | `/LICENSE` |
 | `SECURITY.md` | `/SECURITY.md` or `/.github/SECURITY.md` |
 | `CONTRIBUTING.md` | `/CONTRIBUTING.md` |
@@ -104,13 +92,12 @@ templates/
 | `GEMINI.md` | `/GEMINI.md` |
 | `DESIGN-STANDARD.md` | `/design/DESIGN-STANDARD.md` |
 | `DESIGN-REFERENCES.md` | `/design/DESIGN-REFERENCES.md` |
-| `DESIGN-DECISIONS.md` | `/design/DESIGN-DECISIONS.md` |
 | `DESIGN.md` | `/design/DESIGN.md` |
 | `UI-SPEC.md` | `/design/UI-SPEC.md` |
 
 ### Fill the template
 
-All project, GitHub, and agent templates use `{{PLACEHOLDER}}` syntax. Design and roadmap templates use `<FILL>`, `<TBD>`, `<OPTIONAL>`, and `<NOT-APPLICABLE>` to distinguish decision states. Replace every placeholder with real, verified information. Delete any optional section that doesn't apply.
+Project, GitHub, and agent templates use `{{PLACEHOLDER}}` syntax. Design and roadmap templates use `<FILL>` markers. When filling templates, be decisive and concrete—generated specifications are considered approved and authoritative upon creation. Delete any optional section that doesn't apply.
 
 ## Philosophy
 

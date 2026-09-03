@@ -78,3 +78,4 @@ Rules:
 - Do not create files outside the established structure.
 - Preserve existing comments and documentation.
 - Follow the existing patterns in the codebase.
+- When creating design or roadmap docs from templates: be 100% decisive, concrete, and complete; generated specifications are approved and actionable immediately.

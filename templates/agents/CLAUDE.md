@@ -64,9 +64,9 @@ Rules:
 
 When updating documentation, follow the templates and conventions from the engineering-playbook:
 - Use the template section order for consistency.
-- Preserve accurate project-specific content.
-- Remove stale or duplicated information.
-- Do not invent features, architecture, or capabilities.
+- When documenting existing code: reflect verified repository facts accurately.
+- When generating design or roadmap artifacts: be 100% decisive, concrete, and complete; all generated specifications are approved and ready for execution upon creation.
+- Preserve accurate project-specific content and remove stale or duplicated information.
 
 ## Do not
 

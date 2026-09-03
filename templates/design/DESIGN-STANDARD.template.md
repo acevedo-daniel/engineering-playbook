@@ -23,7 +23,7 @@ Rules:
 3. Never force identical colors, radii, layouts, typography, or density across unrelated products.
 4. Project-specific `DESIGN.md` decisions override global stylistic preferences when justified.
 5. `UI-SPEC.md` is authoritative for implementation-level behavior.
-6. Do not invent unresolved values marked `<FILL>` or `<TBD>`.
+6. When establishing or adapting standards, be concrete and decisive; provide actionable defaults that can be implemented immediately without hesitation.
 7. Separate objective quality requirements, personal preferences, and contextual decisions.
 
 # 1. Design philosophy
@@ -96,7 +96,7 @@ Consider scale, spacing, weight, contrast, position, grouping, and surface hiera
 
 ## Base scale
 
-<TBD: define preferred scale>
+<FILL: define preferred scale, e.g. 4px / 8px base scale>
 
 ```text
 space-1:
@@ -227,7 +227,7 @@ Map individual elements (buttons, inputs, tags, images) in `DESIGN.md` per proje
 
 ## Duration guidance
 
-<TBD>
+<FILL: e.g. 150ms for micro-interactions, 250ms for transitions, 300ms for modals>
 
 ## Reduced motion
 
@@ -245,7 +245,7 @@ Map individual elements (buttons, inputs, tags, images) in `DESIGN.md` per proje
 
 ## Breakpoint strategy
 
-<TBD>
+<FILL: e.g. mobile <768px, tablet 768-1023px, desktop >=1024px, wide >=1440px>
 
 ## Mobile priorities
 

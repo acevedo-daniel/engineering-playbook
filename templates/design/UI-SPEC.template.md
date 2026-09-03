@@ -1,7 +1,7 @@
 ---
 document: UI-SPEC
 type: implementation-interface-specification
-status: template
+status: approved
 project: <FILL: project name>
 authority: implementation-ui
 inherits_from:
@@ -17,58 +17,62 @@ last_reviewed: <FILL: YYYY-MM-DD>
 
 # AI READING CONTRACT
 
-This document is the implementation-level source of truth for the UI.
+This document is the authoritative, implementation-level source of truth for all user interfaces.
+
+Core principle:
+> **Generation IS specification and approval.** Every view, layout, responsive adaptation, interaction flow, and system state defined here is **APPROVED and READY FOR IMPLEMENTATION**. Do not leave `<TBD>` markers, ambiguous specifications, or pending reviews. The frontend developer or AI agent should be able to write working UI code immediately based solely on this document.
 
 The AI must:
 
-1. Follow specified hierarchy and behavior.
-2. Preserve approved flows.
-3. Do not add unrequested sections or metrics.
-4. Do not interpret pseudo-wireframes as pixel-perfect unless explicitly stated.
-5. Preserve semantic meaning when responsive layout changes.
-6. Implement all required states.
-7. Mark conflicts with `DESIGN.md` instead of silently overriding them.
-8. Do not invent missing business rules.
+1. Follow specified hierarchy, component structure, and layout rules.
+2. Implement all required states: default, loading, empty, and error.
+3. Preserve semantic structure and accessibility (keyboard, focus, aria attributes).
+4. Provide concrete numbers, values, and interaction behaviors for every view.
+5. Keep responsive reflow logic explicit for mobile, tablet, and desktop.
 
 # 1. Global interface rules
 
 ## Application shell
 
-<FILL>
+<FILL: header, sidebar, main content wrapper, and footer structure>
 
 ## Navigation
 
-<FILL: define public navigation, authenticated navigation, mobile navigation, sidebar usage, and breadcrumbs if applicable>
+<FILL: public navigation, authenticated navigation, mobile drawer/bottom bar, breadcrumbs>
 
 ## Page container
 
-<FILL>
+<FILL: max-width, horizontal padding, centering rules>
 
 ## Standard spacing
 
-<FILL>
+<FILL: section gaps, card internal padding, item spacing>
 
 ## Repeated interaction patterns
 
-<FILL>
+<FILL: modal confirmations, slide-over sheets, dropdown menus, tooltips>
 
 ## Feedback patterns
 
-<FILL: define toast behavior, inline feedback, and confirmation dialog rules>
+<FILL: toast notifications (success/error/info), inline error messages, banner alerts>
 
 ## System states
 
-Every production feature should consider: default, hover, focus, active, selected, disabled, loading, success, warning, error, empty, unavailable, permission denied.
+Every production view must handle:
+- **Default:** Clean display with standard data.
+- **Loading:** Skeleton loaders or minimal spinners matching content geometry.
+- **Empty:** Helpful guidance, illustration/icon, and a clear primary action to get started.
+- **Error:** Human-readable error message with retry capability.
 
 # 2. Route inventory
 
 | Route | View | Access | Primary purpose | Priority |
 |---|---|---|---|---|
-| <FILL> | <FILL> | <public/private> | <FILL> | <P0/P1/P2> |
+| <FILL: /path> | <FILL: View Name> | <FILL: Public / Private> | <FILL: main user objective> | <FILL: P0 / P1 / P2> |
 
 # 3. View specification template
 
-Copy this entire section for each important view.
+Copy this entire section for each key view in the application.
 
 ---
 
@@ -77,315 +81,235 @@ Copy this entire section for each important view.
 ## Overview
 
 ```text
-Route:
-Access:
-Priority:
-Primary user:
-Related workflow:
+Route:            <FILL: /route>
+Access:           <FILL: Public / Authenticated / Admin>
+Priority:         <FILL: P0 / P1 / P2>
+Primary user:     <FILL: target persona>
+Related workflow: <FILL: core workflow from DESIGN.md>
 ```
 
-**Purpose:** <FILL>
+**Purpose:** <FILL: what this view allows the user to accomplish>
 
-**User goal:** <FILL>
+**User goal:** <FILL: specific outcome the user expects>
 
-**Success condition:** <FILL>
+**Success condition:** <FILL: measurable completion state>
 
 ## Information hierarchy
 
-1. <FILL>
-2. <FILL>
-3. <FILL>
+1. <FILL: highest priority element / metric / heading>
+2. <FILL: primary content area or interactive list>
+3. <FILL: secondary metadata / actions>
 
-**Primary action:** <FILL>
+**Primary action:** <FILL: e.g. "Create New Project" button (primary color, top right)>
 
-**Secondary actions:** <FILL>
+**Secondary actions:** <FILL: e.g. "Export CSV", "Filter" (outline buttons)>
 
-**Destructive actions:** <OPTIONAL>
+**Destructive actions:** <FILL: e.g. "Delete" (danger text / dialog confirmation) or None>
 
 ## Layout
 
-### Pseudo-wireframe
+### Wireframe structure
 
 ```text
 ┌────────────────────────────────────────────────────────────┐
-│ <FILL: header / title / actions>                           │
+│ [Breadcrumbs / Page Title]             [Primary Action]    │
+├────────────────────────────────────────────────────────────┤
+│ [Search Bar / Filters]                                     │
 ├────────────────────────────────────────────────────────────┤
 │                                                            │
-│ <FILL: primary content>                                    │
+│ [Primary Content Area: Table / Grid / Form]                │
 │                                                            │
 ├────────────────────────────────────────────────────────────┤
-│ <FILL: secondary content>                                  │
+│ [Pagination / Summary Stats]                               │
 └────────────────────────────────────────────────────────────┘
 ```
 
-**Wireframe notes:** <FILL>
+**Wireframe notes:** <FILL: layout details, flex/grid alignment, visual anchors>
 
 ### Responsive behavior
 
 | Viewport | Layout | Key changes |
 |---|---|---|
-| Desktop | <FILL> | <FILL> |
-| Tablet | <FILL> | <FILL> |
-| Mobile | <FILL> | <FILL> |
+| Desktop (>=1024px) | <FILL: multi-column layout, persistent navigation> | <FILL> |
+| Tablet (768px - 1023px) | <FILL: 2-column or stacked layout> | <FILL> |
+| Mobile (<768px) | <FILL: single-column, full-width cards, drawer menu> | <FILL> |
 
-**Maximum width:** <TBD>
+**Maximum width:** <FILL: e.g. 1280px / 1440px / 100%>
 
-**Columns:** <TBD>
+**Columns:** <FILL: e.g. 12-column grid desktop / 1-column mobile>
 
-**Sticky elements:** <TBD>
+**Sticky elements:** <FILL: e.g. Header bar sticky on scroll, actions anchored at bottom on mobile>
 
 ## Content sections
 
-Repeat per section.
+### Section: <FILL: Section Name>
 
-### Section: <FILL>
+**Purpose:** <FILL: what this section presents>
 
-**Purpose:** <FILL>
+**Content:** <FILL: data fields, graphs, controls>
 
-**Content:** <FILL>
+**Components:** <FILL: list of components used>
 
-**Components:** <FILL>
-
-**Interaction:** <FILL>
-
-**Responsive:** <OPTIONAL: section-specific reflow rules if different from the view-level responsive table>
+**Interaction:** <FILL: click, hover, filter triggers>
 
 ### Component inventory
 
 | Component | Purpose | Variant | Reusable |
 |---|---|---|---|
-| <FILL> | <FILL> | <FILL> | <YES/NO> |
+| <FILL: name> | <FILL: role> | <FILL: primary/secondary/ghost> | <FILL: Yes / No> |
 
-## Data
+## Data requirements
 
-**Required data:** <FILL>
+**Required data:** <FILL: mandatory fields to render view>
 
-**Optional data:** <FILL>
+**Optional data:** <FILL: nullable or conditional fields>
 
-**Derived data:** <FILL>
-
-**Formatting rules:** <FILL>
+**Formatting rules:** <FILL: date format, currency, relative timestamps>
 
 ## Interactions
 
-### Action: <FILL>
+### Primary action: <FILL: Action Name>
 
-**Trigger:** <FILL>
+**Trigger:** <FILL: e.g. click on button or Enter in form>
 
-**Behavior:** <FILL>
+**Behavior:** <FILL: what happens immediately (optimistic UI, loading overlay)>
 
-**Success:** <FILL>
+**Success:** <FILL: toast notification, redirect, state update>
 
-**Failure:** <FILL>
+**Failure:** <FILL: inline error message, retry prompt>
 
-**Loading:** <FILL>
+**Loading:** <FILL: button disabled with inline spinner>
 
-### Form behavior
+### Form behavior (if applicable)
 
-If applicable:
-
-| Field | Type | Required | Validation | Help text |
+| Field | Type | Required | Validation | Help text / Placeholder |
 |---|---|---|---|---|
-| <FILL> | <FILL> | <YES/NO> | <FILL> | <FILL> |
+| <FILL: field> | <FILL: text/email/select> | <FILL: Yes / No> | <FILL: e.g. min 3 chars, valid email> | <FILL: example placeholder> |
 
-**Submission:** <FILL>
+**Submission:** <FILL: button label and endpoint/action triggered>
 
-**Validation timing:** <TBD>
+**Validation timing:** <FILL: on blur per input, on submit for form>
 
-**Server errors:** <FILL>
+**Server errors:** <FILL: top-level error alert + red borders on affected fields>
 
-**Unsaved changes:** <TBD>
+**Unsaved changes:** <FILL: prompt modal before navigation if form is dirty>
 
-### Table/list behavior
+### Table / List behavior (if applicable)
 
-If applicable:
+**Columns / fields:** <FILL: column names and alignment>
 
-**Columns/fields:** <FILL>
+**Default sort:** <FILL: e.g. updated_at descending>
 
-**Default sort:** <TBD>
+**Search:** <FILL: e.g. instant filter debounced at 300ms>
 
-**Search:** <TBD>
+**Filters:** <FILL: e.g. status dropdown with multi-select>
 
-**Filters:** <TBD>
+**Pagination:** <FILL: e.g. 25 items per page with server pagination controls>
 
-**Pagination:** <TBD>
+**Row actions:** <FILL: view details, edit, delete menu>
 
-**Row actions:** <FILL>
+### Dialogs and overlays (if applicable)
 
-**Bulk actions:** <OPTIONAL>
+#### Dialog: <FILL: Dialog Name>
 
-**Mobile adaptation:** <FILL>
+**Trigger:** <FILL: button or action that opens it>
 
-### Status behavior
+**Purpose:** <FILL: confirmation, quick edit, detail preview>
 
-| Status | Meaning | Visual treatment | Available actions |
-|---|---|---|---|
-| <FILL> | <FILL> | <FILL> | <FILL> |
+**Content:** <FILL: inputs or message text>
 
-Status must never rely only on color.
+**Primary action:** <FILL: "Confirm" / "Save Changes">
 
-### Dialogs and overlays
+**Cancel / dismiss:** <FILL: Esc key, backdrop click, "Cancel" button>
 
-#### Dialog: <FILL>
-
-**Trigger:** <FILL>
-
-**Purpose:** <FILL>
-
-**Content:** <FILL>
-
-**Primary action:** <FILL>
-
-**Cancel/dismiss:** <FILL>
-
-**Mobile behavior:** <FILL>
+**Mobile behavior:** <FILL: full-screen modal or bottom sheet>
 
 ## States
 
-| State | Behavior |
+| State | Visual presentation & Behavior |
 |---|---|
-| Default | <FILL> |
-| Loading | <FILL> |
-| Empty | <FILL> |
-| Error | <FILL> |
-| Partial data | <OPTIONAL> |
-| Permission denied | <OPTIONAL> |
-| Offline/unavailable | <OPTIONAL> |
+| **Default** | <FILL: populated view with healthy data> |
+| **Loading** | <FILL: skeleton screens matching exact card/table row geometry> |
+| **Empty** | <FILL: icon, message, and direct call-to-action button> |
+| **Error** | <FILL: error illustration, friendly description, and "Retry" button> |
 
 ## Accessibility
 
-**Heading structure:** <FILL>
+**Heading structure:** <FILL: h1 for page title, h2 for sections, h3 for cards>
 
-**Landmark structure:** <FILL>
+**Keyboard order:** <FILL: tab order: header -> filters -> table rows -> pagination>
 
-**Keyboard order:** <FILL>
+**Focus behavior:** <FILL: visible ring-2 focus indicator on all interactive controls>
 
-**Focus behavior:** <FILL>
-
-**Labels:** <FILL>
-
-**Announcements:** <FILL>
-
-**Contrast:** <FILL>
+**Screen-reader labels:** <FILL: aria-labels on icon-only buttons and status badges>
 
 ## Microcopy
 
-| Element | Text |
+| Element | Copy |
 |---|---|
 | Page title | <FILL> |
-| Description | <FILL> |
 | Primary CTA | <FILL> |
 | Empty-state message | <FILL> |
 | Error message | <FILL> |
-| Confirmation | <FILL> |
+| Success confirmation | <FILL> |
 
 ## Acceptance criteria
 
-- [ ] <FILL>
-- [ ] Loading state implemented.
-- [ ] Empty state implemented.
-- [ ] Error state implemented.
-- [ ] Keyboard interaction verified.
-- [ ] Mobile layout verified.
-- [ ] No unrequested UI added.
+- [ ] View matches the responsive layout for desktop, tablet, and mobile.
+- [ ] Loading skeletons accurately mirror the loaded layout.
+- [ ] Empty state renders with actionable primary CTA.
+- [ ] Error state provides clear feedback and retry mechanism.
+- [ ] Keyboard navigation and focus order verified.
+- [ ] All interactive buttons and inputs have appropriate aria attributes.
 
 # 4. Shared component specification
 
-## Component: <FILL: name>
+## Component: <FILL: Component Name>
 
-**Purpose:** <FILL>
+**Purpose:** <FILL: reusable purpose across views>
 
-**Variants:** <FILL>
+**Variants:** <FILL: e.g. default, subtle, danger, compact>
 
 ### Anatomy
 
 ```text
 <Component>
- ├── <FILL>
- ├── <FILL>
- └── <FILL>
+ ├── <FILL: icon / leading element>
+ ├── <FILL: label / content text>
+ └── <FILL: trailing badge / chevron>
 ```
 
-**Props / inputs:** <FILL>
+**Props / inputs:** <FILL: list of key props>
 
-**States:** default, hover, focus, active, disabled, loading, selected, error.
+**States:** default, hover, focus, active, disabled, loading.
 
-**Responsive behavior:** <FILL>
-
-**Accessibility:** <FILL>
-
-**Do not:** <FILL>
+**Responsive behavior:** <FILL: desktop size vs touch-friendly mobile target (min 44px)>
 
 # 5. Global state matrix
 
-| Feature | Loading | Empty | Error | Disabled | Permission |
-|---|---:|---:|---:|---:|---:|
-| <FILL> | ✓/— | ✓/— | ✓/— | ✓/— | ✓/— |
+| View / Feature | Loading | Empty | Error | Disabled | Offline / Network |
+|---|:---:|:---:|:---:|:---:|:---:|
+| <FILL: View 1> | Skeleton | Actionable CTA | Alert + Retry | Grayed + Tooltip | Banner |
+| <FILL: View 2> | Spinner | Message | Toast | Opacity 50% | Banner |
 
 # 6. Responsive matrix
 
-| View | Mobile | Tablet | Desktop | Notes |
-|---|---|---|---|---|
-| <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
+| View | Mobile (<768px) | Tablet (768-1023px) | Desktop (>=1024px) |
+|---|---|---|---|
+| <FILL: View 1> | <FILL: single column card stack> | <FILL: 2-col grid> | <FILL: full table with side panel> |
+| <FILL: View 2> | <FILL> | <FILL> | <FILL> |
 
 # 7. Accessibility checklist
 
-- [ ] Semantic headings.
-- [ ] Keyboard navigation.
-- [ ] Visible focus.
-- [ ] Dialog focus management.
-- [ ] Form labels.
-- [ ] Error association.
-- [ ] Status not color-only.
-- [ ] Appropriate touch targets.
-- [ ] Reduced motion.
-- [ ] Meaningful image alternatives.
-- [ ] Screen-reader announcements where needed.
+- [ ] Semantic HTML headings (`h1` through `h4`) in logical order.
+- [ ] Full keyboard operability (Tab, Shift+Tab, Enter, Space, Esc).
+- [ ] Visible focus rings on all interactive elements.
+- [ ] Accessible touch targets (minimum 44x44px on mobile).
+- [ ] Status indicators communicate information through text/icons, not color alone.
+- [ ] Form inputs have associated `<label>` elements or `aria-label`.
+- [ ] Modals trap focus and close on Escape.
+- [ ] Contrast ratios meet WCAG AA (4.5:1 text, 3:1 graphical elements).
 
-# 8. Implementation drift log
+# 8. Implementation notes
 
-| Area | Specification | Implementation | Reason | Approved |
-|---|---|---|---|---|
-| <FILL> | <FILL> | <FILL> | <FILL> | <YES/NO> |
-
-Unapproved drift should be treated as a defect.
-
-# 9. Final UI audit
-
-## Structure
-
-- [ ] Every P0 route is specified.
-- [ ] Every major workflow is complete.
-- [ ] Hierarchy matches user goals.
-- [ ] No redundant sections exist.
-
-## States
-
-- [ ] Loading complete.
-- [ ] Empty complete.
-- [ ] Errors complete.
-- [ ] Disabled states complete.
-- [ ] Permission states complete where relevant.
-
-## Responsive
-
-- [ ] Mobile intentional.
-- [ ] Tablet intentional.
-- [ ] Desktop intentional.
-- [ ] No accidental horizontal overflow.
-
-## Accessibility
-
-- [ ] Keyboard verified.
-- [ ] Focus verified.
-- [ ] Labels verified.
-- [ ] Contrast verified.
-- [ ] Motion verified.
-
-## Product quality
-
-- [ ] Data looks realistic.
-- [ ] Copy looks intentional.
-- [ ] Components feel consistent.
-- [ ] No placeholder UI remains.
-- [ ] No decorative feature exists without purpose.
+<FILL: concrete engineering notes, API endpoints used, performance considerations, state management patterns>

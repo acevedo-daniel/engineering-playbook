@@ -19,6 +19,8 @@ Templates are starting structures, not checklists to fully materialize.
 | **TESTING** | Testing has multiple layers, special data, or release gates |
 | **DEPLOYMENT** | Real deployment with non-trivial configuration or sequencing |
 | **DEVELOPMENT-ROADMAP** | The project needs phase sequencing, scope boundaries, and exit criteria |
+| **.gitattributes** | Always — normalizes LF line endings and protects binary files across OSs |
+| **.editorconfig** | Always — enforces consistent UTF-8, indentation, and whitespace rules across editors |
 | **LICENSE** | Always for public/open-source repositories |
 | **SECURITY** | The project needs a vulnerability disclosure policy |
 | **CONTRIBUTING** | The repository accepts external contributions |
@@ -31,7 +33,6 @@ Templates are starting structures, not checklists to fully materialize.
 | **GEMINI.md** | The project specifically uses Gemini / Antigravity |
 | **DESIGN-STANDARD** | The team needs shared design principles across multiple projects |
 | **DESIGN-REFERENCES** | Visual references need structured evaluation and extraction |
-| **DESIGN-DECISIONS** | Design decisions need explicit rationale and traceability |
 | **DESIGN.md** | The project has a visual identity that adapts global standards |
 | **UI-SPEC** | The project has views that need detailed state, layout, and interaction specs |
 
@@ -46,9 +47,10 @@ Templates are starting structures, not checklists to fully materialize.
 | **TESTING** | Strategy, layers, data/dependencies, commands | Product scope, testing theory |
 | **DEPLOYMENT** | Topology, configuration, release flow, migrations | Generic cloud advice, hypothetical hosting |
 | **DEVELOPMENT-ROADMAP** | Direction, phase sequencing, scope boundaries, exit criteria | Implementation details, issue tracking, changelog |
+| **.gitattributes** | Git line-ending normalization, diff filters, binary protections | Editor-level formatting |
+| **.editorconfig** | Editor indentation, UTF-8 charset, whitespace trimming | Git commit policies, git hooks |
 | **DESIGN-STANDARD** | Global design principles, quality bar, anti-patterns | Product-specific visual identity, component specs |
 | **DESIGN.md** | Product visual direction, color/type/geometry tokens | View-level specs, component implementation |
-| **DESIGN-DECISIONS** | Decision rationale, evaluated options, approval status | Implementation details, view specs |
 | **UI-SPEC** | View specs, states, responsive rules, component behavior | Visual direction, global principles |
 
 ## Source of truth
@@ -116,7 +118,7 @@ Classify each existing document:
 
 ### 4. Materialize
 
-Replace `{{PLACEHOLDERS}}` (project/GitHub/agent templates) and `<FILL>/<TBD>` markers (design templates) with verified project facts. Delete template comments, optional sections that don't apply, and placeholder text.
+Replace `{{PLACEHOLDERS}}` and `<FILL>` markers with concrete, verified project facts or decisive design specifications. Delete template comments, optional sections that don't apply, and placeholder text.
 
 ### 5. Verify
 
@@ -166,14 +168,18 @@ When running a documentation pass across multiple projects, use the template sec
 
 When an AI or coding agent uses these templates:
 
-- Do not invent features, architecture, or capabilities.
-- Do not create documents because a template exists.
-- Do not replace project-specific terminology with generic language.
+### 1. Documenting existing code (README, ARCHITECTURE, DEVELOPMENT, TESTING, DEPLOYMENT)
+- Strictly document what exists: verify against code, manifests, tests, and runtime config.
+- Do not invent features, architecture, endpoints, or capabilities.
 - Do not add badges, metrics, or compliance claims without verification.
-- Do not silently delete unique project knowledge.
-- Do not strengthen claims without evidence.
-- Do not add generic best practices the project does not use.
-- Follow the existing patterns in the codebase.
+- Do not replace project-specific terminology with generic language.
+- Follow existing codebase patterns.
+
+### 2. Generating design and planning artifacts (DESIGN.md, UI-SPEC.md, DEVELOPMENT-ROADMAP.md)
+- **Generation IS decision and approval:** be 100% decisive, concrete, and complete.
+- Never output `<TBD>`, pending statuses, or approval blockers. Every specification is approved and actionable upon creation.
+- Define exact values (hex/hsl colors, typography scales, container widths, responsive reflow, exit criteria).
+- If the user desires adjustments, they will edit or audit the document directly in place.
 
 ## Documentation presentation
 
@@ -184,3 +190,16 @@ When an AI or coding agent uses these templates:
 - Use relative links between documents.
 - List only related docs that actually exist.
 - Keep public documentation in clear professional English.
+
+## Text quality and hygiene standards
+
+Every document and source file in the repository must adhere to strict text hygiene:
+
+- **Encoding:** Always UTF-8 without BOM.
+- **Line endings:** Strictly LF (`\n`). Windows environments must rely on `.gitattributes` (`* text=auto eol=lf`) to prevent CRLF pollution.
+- **Trailing whitespace:** Prohibited. Stripped automatically via `.editorconfig`. Do not rely on invisible trailing spaces for markdown line breaks; use explicit blank lines or `<br>`.
+- **Final newline:** Every text file must terminate with a single trailing newline (`\n`).
+- **Markdown hierarchy:** Maintain a strict heading sequence (`#` title, `##` section, `###` subsection). Never skip levels (e.g. jumping from `#` directly to `###`).
+- **Code fences:** Always specify a language identifier for syntax highlighting (e.g. ````bash`, ````json`, ````css`, ````text`).
+- **Typography & punctuation:** Use clean standard ASCII quotes and punctuation in code, config, and technical documentation (avoid smart/curly quotes `“”` or unexpected unicode characters).
+- **Table formatting:** Keep markdown table pipes aligned and clean for easy human inspection in raw diffs.
