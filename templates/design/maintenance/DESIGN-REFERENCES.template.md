@@ -3,22 +3,23 @@ document: DESIGN-REFERENCES
 mode: evidence
 type: global-reference-library
 status: template
-scope: all-projects
+scope: playbook-maintenance
 authority: inspiration-only
 ---
 
 # Design References
 
 > Curated reference library for extracting principles, not copying interfaces.
+> Maintenance template: used exclusively to maintain or evolve the centralized Layer 2 reference library (docs/DESIGN-REFERENCES.md). Never copied to individual project repositories.
 
 # AI READING CONTRACT
 
 Mode: **evidence** (Canonical contract: `USAGE.md`). Reference library for principle extraction, not direct copying.
 
 Rules:
-1. Extract design principles rather than cloning layouts or presentation mockups.
-2. Respect `LIKE`, `DO NOT COPY`, `USE WHEN`, and `AVOID WHEN` annotations.
-3. Never import external colors, typography, or component structures without product justification.
+1. This template is exclusively for playbook maintenance. Do not copy into project repositories (use `docs/DESIGN-REFERENCES.md` directly as a centralized reference).
+2. Extract design principles rather than cloning layouts or presentation mockups.
+3. Respect `LIKE`, `DO NOT COPY`, `USE WHEN`, and `AVOID WHEN` annotations.
 
 # 1. Reference evaluation criteria
 

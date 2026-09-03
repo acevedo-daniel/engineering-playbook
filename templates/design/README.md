@@ -39,9 +39,9 @@ CAPA 3: Product Adaptation & Specification (Especificación Ejecutable)
 ## Recommended naming and distribution
 
 ```text
-Playbook maintenance (Layer 2 — kept centralized in playbook):
-DESIGN-STANDARD.template.md   -> docs/DESIGN-STANDARD.md
-DESIGN-REFERENCES.template.md -> docs/DESIGN-REFERENCES.md
+Playbook maintenance (Layer 2 — isolated in templates/design/maintenance/):
+maintenance/DESIGN-STANDARD.template.md   -> docs/DESIGN-STANDARD.md
+maintenance/DESIGN-REFERENCES.template.md -> docs/DESIGN-REFERENCES.md
 
 Materialized per product (Layer 3 — copied into project repository):
 PROJECT-DESIGN.template.md    -> <project>/design/PROJECT-DESIGN.md
@@ -54,13 +54,16 @@ To prevent hesitation during reworks or redesigns:
 - **Evidence Mode (Current State):** When describing existing technical architecture (`README`, `ARCHITECTURE`), source code and runtime config are the supreme authority.
 - **Decision Mode (Target State):** When executing redesigns or new features, **the approved target specification (`PROJECT-DESIGN.md`, `UI-SPEC.md`) commands the change**. The existing codebase is what must be transformed to match the specification, never a justification to preserve legacy patterns or doubt the spec.
 
-When design documents disagree, use this order:
+When design documents disagree, use this strict precedence order:
 
 1. Explicit current product requirements
-2. `UI-SPEC.md` (authoritative for views, states, and interactions)
-3. `PROJECT-DESIGN.md` (authoritative for visual direction and tokens)
-4. `DESIGN-STANDARD.md` (global quality benchmark)
-5. `DESIGN-REFERENCES.md` (inspiration only)
+2. `UI-SPEC.md` (authoritative for views, layout, states, and interactions)
+3. `PROJECT-DESIGN.md` (authoritative for visual direction, brand identity, and tokens)
+4. `DESIGN-STANDARD.md` (global quality benchmark and operational principles)
+5. `DESIGN-REFERENCES.md` (inspiration and extracted patterns only)
+6. External inspiration
+
+*(Note: Layer 1 research `INFORME-MAESTRO-DIRECCION-VISUAL.md` is closed historical evidence and never participates directly in implementation).*
 
 The global standard defines quality and principles, not a mandatory visual skin. `PROJECT-DESIGN.md` adapts global standards to the specific product context. When a design decision needs to change, update `PROJECT-DESIGN.md` or `UI-SPEC.md` directly.
 

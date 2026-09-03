@@ -3,22 +3,23 @@ document: DESIGN-STANDARD
 mode: decision
 type: global-design-standard
 status: template
-scope: all-projects
+scope: playbook-maintenance
 authority: global-principles
 ---
 
 # Design Standard
 
 > Global design principles, quality expectations, and decision framework.
+> Maintenance template: used exclusively to maintain or evolve the centralized Layer 2 standard (docs/DESIGN-STANDARD.md). Never copied to individual project repositories.
 
 # AI READING CONTRACT
 
-Mode: **decision** (Canonical contract: `USAGE.md`). Represents Layer 2 (Global Operational Standard).
+Mode: **decision** (Canonical contract: `USAGE.md`). Represents Layer 2 (Global Operational Standard Maintenance).
 
 Rules:
-1. Apply principles and element hierarchies, not a fixed visual skin; adapt decisions to product context.
-2. Project-specific `PROJECT-DESIGN.md` defines exact tokens and overrides global defaults when justified.
-3. When establishing or adapting standards, provide actionable defaults without hesitation.
+1. This template is exclusively for playbook maintenance. Do not copy into project repositories (use `docs/DESIGN-STANDARD.md` directly as a centralized reference).
+2. Apply principles and element hierarchies, not a fixed visual skin; adapt decisions to product context.
+3. Project-specific `PROJECT-DESIGN.md` defines exact tokens and overrides global defaults when justified.
 
 # 1. Design philosophy
 
@@ -90,7 +91,7 @@ Consider scale, spacing, weight, contrast, position, grouping, and surface hiera
 
 ## Base scale
 
-<FILL: define preferred scale, e.g. 4px / 8px base scale>
+<FILL: define preferred default foundation / global fallback scale, e.g. 8px grid with 4px half-steps>
 
 ```text
 space-1:
@@ -138,9 +139,7 @@ space-16:
 
 ## Rules
 
-<FILL>
-
-Cover line length, line height, tracking, weight, uppercase usage, numerical data, and monospace usage.
+<FILL: cover scale hierarchy (data < body < section < title < hero) as candidate defaults, line length, line height, tracking, weight, uppercase usage, numerical data, and monospace usage>
 
 ## Anti-patterns
 
@@ -201,9 +200,9 @@ Cover line length, line height, tracking, weight, uppercase usage, numerical dat
 
 Map individual elements (buttons, inputs, tags, images) in `PROJECT-DESIGN.md` per project.
 
-## Shape consistency
+## Shape consistency and radius hierarchy
 
-<FILL>
+<FILL: structural hierarchy (tables / dense surfaces < controls <= cards < dialogs / large surfaces) with candidate default ranges>
 
 ## When sharp geometry is appropriate
 
@@ -219,9 +218,9 @@ Map individual elements (buttons, inputs, tags, images) in `PROJECT-DESIGN.md` p
 
 <FILL>
 
-## Duration guidance
+## Duration and timing fallbacks
 
-<FILL: e.g. 150ms for micro-interactions, 250ms for transitions, 300ms for modals>
+<FILL: default technical fallback durations, e.g. 150ms micro-interactions, 200-250ms surfaces, 250-300ms modals>
 
 ## Reduced motion
 
@@ -315,16 +314,26 @@ Evaluate:
 - duplicated navigation;
 - unnecessary modal usage.
 
-# 13. Contextual adaptation matrix
+# 13. Contextual adaptation framework
 
-| Product context | Density | Geometry | Imagery | Motion | Visual tone |
-|---|---|---|---|---|---|
-| Marketing | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
-| SaaS workspace | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
-| Operational tool | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
-| Editorial | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
-| E-commerce | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
-| Healthcare | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
+## Expression levels (E0–E3)
+
+<FILL: define project expression level from E0 (Neutral Workspace), E1 (Branded Product), E2 (Product Marketing), or E3 (Brand World)>
+
+## Density levels (D0–D4)
+
+<FILL: define project density level from D0 (Marketing), D1 (Light SaaS), D2 (Standard Workspace), D3 (Operational), or D4 (Expert Dense)>
+
+## Contextual adaptation matrix
+
+| Product context | Expression | Density | Geometry | Imagery | Motion | Visual tone |
+|---|:---:|:---:|---|---|---|---|
+| Marketing | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
+| SaaS workspace | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
+| Operational tool | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
+| Editorial | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
+| E-commerce | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
+| Healthcare | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
 
 # 14. Review checklist
 

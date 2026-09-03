@@ -51,10 +51,11 @@ templates/
 │
 └── design/                         Design documentation
     ├── README.md                   System guide, precedence, workflow, AI contract
-    ├── DESIGN-STANDARD.template.md Global design principles and quality bar
-    ├── DESIGN-REFERENCES.template.md Curated visual reference library
-    ├── PROJECT-DESIGN.template.md    Project-specific design direction
-    └── UI-SPEC.template.md           View/component/state specification
+    ├── PROJECT-DESIGN.template.md  Product-specific design direction (Layer 3)
+    ├── UI-SPEC.template.md         View/component/state specification (Layer 3)
+    └── maintenance/                Layer 2 playbook maintenance templates (not copied to projects)
+        ├── DESIGN-STANDARD.template.md
+        └── DESIGN-REFERENCES.template.md
 ```
 
 ## How to use

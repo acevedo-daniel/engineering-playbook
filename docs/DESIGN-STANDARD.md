@@ -28,7 +28,10 @@ Design professional, friendly, refined products through **neutral-first composit
 
 For administrative and operational software, the preferred baseline is a light canvas, white or near-white surfaces, dark charcoal typography, confident semibold/bold hierarchy, subtle borders, low shadow, and controlled accent color.
 
-This baseline is not a mandatory monochrome skin. Brand expression, imagery, color, editorial typography, and richer composition may increase when the product context justifies them.
+This baseline is not a mandatory monochrome skin. Brand expression, imagery, color, editorial typography, and richer composition may increase when the product context justifies them:
+- **Jordan Hughes / Untitled UI-like:** Represents administrative discipline and structural rigor, not a mandatory visual skin.
+- **Apple:** Represents premium restraint and clarity, avoiding decorative excess.
+- **Wise:** Demonstrates that an expressive, colorful brand identity is entirely valid when executed with system coherence.
 
 ## Design goals
 
@@ -395,7 +398,7 @@ Use a consistent scale, but do not force identical spacing across marketing and 
 
 ## Base spacing scale
 
-The approved universal spacing scale is an 8px grid with 4px half-steps for micro-alignment:
+The preferred default foundation is an 8px grid with 4px half-steps for micro-alignment. This scale serves as a global fallback and starting point for initial generation, adaptable by `PROJECT-DESIGN.md` when the product justifies another density or layout scale:
 
 ```text
 space-1:   4px  /* micro-alignment, icon padding, inline gaps */
@@ -408,7 +411,7 @@ space-12: 48px  /* generous whitespace, desktop page section headers */
 space-16: 64px  /* marketing hero vertical rhythm */
 ```
 
-This scale is the approved universal foundation. `PROJECT-DESIGN.md` defines which density stops are emphasized based on the product workflow (e.g. compact operational density vs. spacious marketing rhythm).
+This scale provides a proven starting baseline, not a rigid aesthetic skin. `PROJECT-DESIGN.md` adapts and defines the definitive spacing scale and density stops based on the specific product workflow (e.g. compact operational density vs. spacious marketing rhythm).
 
 ## Layout boundaries and gutters
 
@@ -457,13 +460,13 @@ The preferred character is modern, legible, confident, and slightly friendly rat
 
 - Use clear weight contrast: important headings may be bold, while body and metadata remain calmer.
 - Do not use bold everywhere.
-- **Scale hierarchy:** The standard establishes the structural size hierarchy across roles: `data/labels < body < section headings < page titles < display/hero`.
-  - **Data / labels / captions:** 12–13px (compact operational data) to 14px (standard form labels).
-  - **Body text:** 14px (dense operational interfaces) or 15–16px (standard reading and SaaS workspaces).
-  - **Section titles / card headers:** 18–20px with semibold weight.
-  - **Application page titles:** 24–32px with strong semibold/bold weight.
-  - **Marketing hero / display:** 36–56px scaled deliberately to the surface.
-- `PROJECT-DESIGN.md` selects the exact font families (sans, display, mono) and specifies the precise pixel/rem scale values for the product.
+- **Scale hierarchy:** The structural relationship between typographic roles is global (`data/labels < body < section headings < page titles < display/hero`), while exact pixel or rem values are project-specific. The ranges below represent candidate defaults and starting points for first-pass generation, not a rigid universal identity:
+  - **Data / labels / captions:** 12–13px (compact operational data) to 14px (standard form labels) [candidate default].
+  - **Body text:** 14px (dense operational interfaces) or 15–16px (standard reading and SaaS workspaces) [candidate default].
+  - **Section titles / card headers:** 18–20px with semibold weight [candidate default].
+  - **Application page titles:** 24–32px with strong semibold/bold weight [candidate default].
+  - **Marketing hero / display:** 36–56px scaled deliberately to the surface [candidate default].
+- `PROJECT-DESIGN.md` selects the exact font families (sans, display, mono) and specifies the definitive type scale tokens for the product.
 - Marketing hero typography may scale substantially larger when the composition supports it.
 - Keep body line length readable on long-form content.
 - Keep operational data compact and scannable.
@@ -564,15 +567,21 @@ Map individual elements (buttons, inputs, tags, images) in `PROJECT-DESIGN.md` p
 
 ## Shape consistency and radius hierarchy
 
-There is no universal border-radius across all products. `PROJECT-DESIGN.md` defines the exact token values (`radius-xs` through `radius-pill`).
+There is no universal border-radius across all products. Exact token values are project-specific and defined exclusively in `PROJECT-DESIGN.md`.
 
-This standard establishes the mandatory hierarchical relationship across elements:
-- **Tables and dense data grids:** Planar (0px) or minimal radius (2–4px). Never rounded into bubbly cards.
-- **Interactive controls (inputs, buttons):** Small to moderate radius (`radius-sm` to `radius-md`, typically 6–10px). Must feel like a precise tool, avoiding universal pill treatment.
-- **Content cards and panels:** Moderate radius (`radius-md` to `radius-lg`, typically 8–14px). Must be visually equal to or greater than the controls inside them.
-- **Floating dialogs and modals:** Larger radius (`radius-lg` to `radius-xl`, typically 12–18px) matching their elevated presence.
+This standard defines the structural hierarchical relationship across surfaces:
+
+```text
+tables / dense surfaces < controls <= cards < dialogs / large surfaces
+```
+
+Recommended fallback ranges and candidate defaults for first-pass generation:
+- **Tables and dense data grids:** Planar (0px) or minimal radius (candidate default: 2–4px). Never rounded into bubbly cards.
+- **Interactive controls (inputs, buttons):** Small to moderate radius (preferred fallback range: 6–10px). Must feel like a precise tool, avoiding universal pill treatment.
+- **Content cards and panels:** Moderate radius (preferred fallback range: 8–14px). Must be visually equal to or greater than the controls inside them (`controls <= cards`).
+- **Floating dialogs and modals:** Larger radius (preferred fallback range: 12–18px) matching their elevated presence (`cards < dialogs`).
 - **Badges and status indicators:** Pills (`radius-pill`) are reserved for discrete status pills, filters, or tags to communicate state.
-- **Large marketing surfaces:** Soft rounded geometry (16–28px) when brand expression calls for it.
+- **Large marketing surfaces:** Soft rounded geometry (candidate default: 16–28px) when brand expression calls for it.
 
 ## When sharp geometry is appropriate
 
@@ -603,12 +612,13 @@ Default motion should be restrained.
 
 ## Duration and timing standards
 
-Approved standard duration tiers:
-- **Micro-interactions (buttons, hover, focus, toggle):** 150ms with `ease-out`. Must feel instant and responsive without perceptible lag.
-- **Surfaces and overlays (dropdowns, tooltips, tabs):** 200–250ms with standard cubic-bezier.
-- **Major structural panels (drawers, modal entrance, page transitions):** 250–300ms with `ease-out`. Never exceed 350ms in operational software.
+Motion was not calibrated in research as a personal aesthetic signature. The tiers below serve strictly as a **default technical fallback**—functional, short, discreet, and accessible—until `PROJECT-DESIGN.md` defines product-specific motion tokens:
 
-`PROJECT-DESIGN.md` encodes these durations into project CSS tokens (`--motion-fast`, `--motion-normal`, etc.) or disables animations if the product is strictly utilitarian.
+- **Micro-interactions (buttons, hover, focus, toggle):** 150ms with `ease-out` [default technical fallback]. Must feel instant and responsive without perceptible lag.
+- **Surfaces and overlays (dropdowns, tooltips, tabs):** 200–250ms with standard easing [default technical fallback].
+- **Major structural panels (drawers, modal entrance, page transitions):** 250–300ms with `ease-out` [default technical fallback]. Never exceed 350ms in operational software.
+
+`PROJECT-DESIGN.md` defines product-specific motion character and tokens (`--motion-fast`, `--motion-normal`, etc.) or disables animation entirely if the product is strictly utilitarian.
 
 ## Reduced motion
 
@@ -781,16 +791,39 @@ Requirements:
 - Dribbble/Behance presentation framing copied into actual product UI.
 - Invented AI assistants, activity feeds, avatars, customers, integrations, social proof, or modules.
 
-# 13. Contextual adaptation matrix
+# 13. Contextual adaptation framework
 
-| Product context | Density | Geometry | Imagery | Motion | Visual tone |
-|---|---|---|---|---|---|
-| Marketing | Low | Large soft surfaces allowed | Strong product/media role | Moderate, brand-aware | Premium, confident, expressive |
-| SaaS workspace | Medium | Soft, restrained | Product imagery limited; screenshots/contextual media | Subtle, functional | Clear, friendly, refined |
-| Operational tool | Medium-high | Restrained, efficient | Minimal unless operationally relevant | Minimal, functional | Precise, calm, trustworthy |
-| Editorial | Low-medium | May be sharper or more art-directed | Strong imagery | Contextual | Editorial, distinctive, composed |
-| E-commerce / marketplace | Medium | Soft cards and filters | Strong product/location imagery | Subtle-functional | Friendly, discoverable, visual |
-| Healthcare | Medium | Soft, calm, restrained | Minimal/contextual | Minimal | Trustworthy, approachable, professional |
+The standard adapts to different product domains through two orthogonal dimensions: **Expression Level** (brand volume) and **Density Level** (information compactness).
+
+## Expression levels (E0–E3)
+
+Expression controls the visual volume, brand presence, and stylistic individuality of the interface:
+
+- **E0 — Neutral Workspace:** For administrative, financial, and backoffice operational software (e.g. DMS, ERP, internal consoles). Dominant neutrals, white/near-white canvas, low shadow, strong typographic hierarchy, restrained accent. Functionality and workflow clarity are paramount.
+- **E1 — Branded Product:** For standard B2B SaaS products and client portals. Features a visible brand accent, branded focus/selection states, subtle surface personality, and distinctive UI typography while maintaining functional discipline.
+- **E2 — Product Marketing:** For public product landing pages, portfolios, and promotional surfaces. Features large display typography, generous product imagery and media, soft large-radius containers, and expressive editorial or asymmetric layouts.
+- **E3 — Brand World:** For consumer applications, food, lifestyle, entertainment, and rich editorial products. Features richer multi-color palettes, bespoke expressive typography, atmospheric visuals, and immersion while strictly preserving usability and accessibility.
+
+## Density levels (D0–D4)
+
+Density follows user workflow, task frequency, and information needs—it is never an arbitrary aesthetic skin:
+
+- **D0 — Marketing:** Very spacious, large vertical rhythm, strong reading breath, generous margins. Maximizes emotional impact and scannability.
+- **D1 — Light SaaS:** Open, relaxed padding, spacious readability without data congestion. Best for onboarding, settings, and low-frequency consumer SaaS.
+- **D2 — Standard Workspace:** The default administrative baseline. Balanced padding, structured scannability, clear card and section rhythm.
+- **D3 — Operational:** Tables, schedules, inventory, logistics, and analytics. Tight vertical rhythm, high simultaneous data visibility, compact planar layout without decorative containers.
+- **D4 — Expert Dense:** Specialized expert workflows (e.g. trading terminals, flight dispatch, complex audio/code editors). Maximum information density and compact grids; used only when high data density directly accelerates expert decision-making.
+
+## Contextual adaptation matrix
+
+| Product context | Expression | Density | Geometry | Imagery | Motion | Visual tone |
+|---|:---:|:---:|---|---|---|---|
+| Marketing | E2 | D0 | Soft large surfaces allowed | Strong product/media role | Default technical fallback | Premium, confident, expressive |
+| SaaS workspace | E1 | D2 | Soft, restrained | Limited to contextual screenshots/media | Default technical fallback | Clear, friendly, refined |
+| Operational tool | E0 | D3 | Restrained, planar | Minimal unless operationally relevant | Minimal / off | Precise, calm, trustworthy |
+| Editorial | E2–E3 | D1–D2 | May be sharper or art-directed | Strong editorial imagery | Contextual | Distinctive, composed |
+| E-commerce / marketplace | E1–E2 | D2 | Soft cards and filters | Strong product/location imagery | Default technical fallback | Friendly, discoverable |
+| Healthcare / clinical | E0–E1 | D2–D3 | Soft, calm, restrained | Minimal/clinical context | Minimal / off | Trustworthy, approachable |
 
 # 14. Review checklist
 

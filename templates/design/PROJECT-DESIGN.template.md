@@ -18,7 +18,7 @@ Mode: **decision** (Canonical contract: `USAGE.md`). Authoritative source of tru
 
 Rules:
 1. Establish concrete visual identity and design tokens tailored to product purpose.
-2. Section 11 is the single canonical token registry; never duplicate token values across multiple sections.
+2. Section 13 is the single canonical token registry; never duplicate token values across multiple sections.
 3. Update this document directly in place when refining product direction.
 
 ---
@@ -41,18 +41,35 @@ Rules:
 
 ---
 
-## 2. Visual Direction
+## 2. Visual Direction & Expression
 
 ### 2.1 Aesthetic Statement
 > <FILL: concise, definitive visual direction statement capturing the personality, atmosphere, and visual character of the product>
 
-### 2.2 Brand Personality Traits
+### 2.2 Visual Expression & Density
+Select exactly one expression tier and one density tier (do not leave multiple candidates):
+- **Expression level:** <FILL: select one — E0 (Neutral Workspace) | E1 (Branded Product) | E2 (Product Marketing) | E3 (Brand World)>
+- **Density level:** <FILL: select one — D0 (Marketing) | D1 (Light SaaS) | D2 (Standard Workspace) | D3 (Operational) | D4 (Expert Dense)>
+- **Rationale:** <FILL: 1–2 sentences justifying why this operational volume and density match the user's daily workflow>
+
+### 2.3 Visual Tension & Spectrum Positioning
+Position the product across core design tensions and state the direct consequence on the interface:
+- **Anchors:**
+  - `clean ↔ expressive`
+  - `soft ↔ precise`
+  - `friendly ↔ technical`
+  - `editorial ↔ operational`
+  - `spacious ↔ dense`
+- **Positioning statement:** <FILL: concise positioning summary, e.g. "Strongly friendly and operational, moderately soft, restrained expression, medium-high density">
+- **Design consequence:** <FILL: 1–2 sentences stating what this positioning forces the interface to do and what it forbids>
+
+### 2.4 Brand Personality Traits
 Choose 3–5 defining traits:
 - <FILL: trait 1, e.g. Utilitarian, precise, engineered>
 - <FILL: trait 2, e.g. Focused, calm, uncluttered>
 - <FILL: trait 3, e.g. Approachable, trustworthy, humane>
 
-### 2.3 Tone, Voice & Terminology
+### 2.5 Tone, Voice & Terminology
 <FILL: guidelines for interface copy, action labels, empty/error messaging, and domain-specific terminology conventions>
 
 ---
@@ -71,7 +88,28 @@ Choose 3–5 defining traits:
 
 ---
 
-## 4. Selected References & Principles
+## 4. Relationship to Global Standard
+
+Defines how this product inherits, customizes, or intentionally breaks from `DESIGN-STANDARD.md`.
+
+### 4.1 Adopted Directly
+- <FILL: list global principles adopted without modification, e.g. Hierarchy before decoration, Border-first shadow-second, Reserve emphasis, Accessibility precedence>
+
+### 4.2 Adapted Principles
+| Global Principle | Product Adaptation | Rationale |
+|---|---|---|
+| <FILL: e.g. Soft, not bubbly> | <FILL: how adapted, e.g. crisp 4px control radius for dense tabular work> | <FILL: why this fits our specific operational efficiency> |
+| <FILL: e.g. Neutral-first, not colorless> | <FILL: how adapted, e.g. warm sand tint on secondary panels> | <FILL: why this supports product brand feel> |
+
+### 4.3 Intentional Deviations
+<!-- Leave table empty with "None" only if no deviations exist -->
+| Global Principle | Deviation | Rationale |
+|---|---|---|
+| <FILL: e.g. Light canvas baseline> | <FILL: e.g. deep dark workspace canvas> | <FILL: why this product domain requires breaking the global baseline> |
+
+---
+
+## 5. Selected References & Principles
 
 Identify 2–4 relevant reference interfaces from `DESIGN-REFERENCES.md` (or domain benchmarks):
 
@@ -82,23 +120,39 @@ Identify 2–4 relevant reference interfaces from `DESIGN-REFERENCES.md` (or dom
 
 ---
 
-## 5. Visual System
+## 6. Brand & Media Direction
 
-*Note: All exact hex codes, font families, font sizes, weights, and dimensional values are defined exclusively in the Canonical Token Registry (Section 11).*
+<!-- <OPTIONAL: delete or mark N/A elements not applicable to this product> -->
 
-### 5.1 Color Strategy
+### 6.1 Product Identity & Wordmark
+- **Wordmark / logotype treatment:** <FILL: typography, weight, capitalization, and layout position in navigation shell>
+- **Logo usage:** <FILL: icon mark, favicon, or application logo rules; or "N/A — pure wordmark">
+
+### 6.2 Imagery & Media Strategy
+- **Imagery role:** <FILL: select one — dominant (marketing/editorial) | supporting (consumer/marketplace) | minimal (SaaS) | none (pure utility)>
+- **Media character:** <FILL: guidelines for product screenshots, real photography, or technical illustrations; no generic stock filler>
+- **Screenshot presentation rules:** <FILL: presentation frame, browser chrome treatment, or raw border rules when showcasing product UI; or "N/A">
+- **Forbidden media treatments:** <FILL: banned media styles, e.g. decorative isometric mockups, fake 3D clay illustrations, generic stock photos>
+
+---
+
+## 7. Visual System
+
+*Note: All exact hex codes, font families, font sizes, weights, and dimensional values are defined exclusively in the Canonical Token Registry (Section 13).*
+
+### 7.1 Color Strategy
 - **Mood & canvas approach:** <FILL: light canvas baseline, deep dark workspace, or balanced dual-mode>
 - **Surface & contrast strategy:** <FILL: subtle surface tiers, layered cards, and border-driven structural separation>
 - **Brand vs semantic colors:** <FILL: primary brand action role vs strict status colors (success, warning, danger, info)>
 - **Forbidden color combinations:** <FILL: low-contrast pairings or competing accent colors prohibited in this product>
 
-### 5.2 Typography Strategy
+### 7.2 Typography Strategy
 - **Pairing rationale:** <FILL: primary UI typeface chosen for domain legibility and distinct brand personality>
 - **Heading / Display role:** <FILL: display font if justified by brand character, or unified family>
 - **Monospace role:** <FILL: monospace application for code, timestamps, financial figures, or tabular data, or delete if not needed>
 - **Hierarchy rules:** <FILL: role relationships between display titles, page headers, section titles, body copy, and metadata captions>
 
-### 5.3 Geometry & Radius Hierarchy
+### 7.3 Geometry & Radius Hierarchy
 - **Shape character:** <FILL: sharp / restrained / balanced / soft>
 - **Structural relationship:**
   - Compact controls (inputs, buttons): `radius-sm` (crisp, tool-like precision)
@@ -106,69 +160,69 @@ Identify 2–4 relevant reference interfaces from `DESIGN-REFERENCES.md` (or dom
   - Elevated overlays (modals, sheets): `radius-lg` (prominent surface)
   - Discrete status elements (tags, badges): `radius-pill` (reserved for state identification)
 
-### 5.4 Iconography
+### 7.4 Iconography
 - **Icon family:** <FILL: chosen icon library or custom SVG icon set matching product aesthetic>
 - **Stroke & fill style:** <FILL: outline vs solid, consistent stroke weight, bounding box rules>
 - **Accessibility:** <FILL: icons accompanying text labels or explicit aria-label/tooltip requirements>
 
 ---
 
-## 6. Layout and Density
+## 8. Layout and Density
 
-### 6.1 Information Density
+### 8.1 Information Density
 - **Density level:** <FILL: compact (data-heavy operations), balanced (standard SaaS), or spacious (editorial/marketing)>
 - **Rationale:** <FILL: why this density level matches user workflows and mental model>
 
-### 6.2 Workspace Layout Principles
+### 8.2 Workspace Layout Principles
 <FILL: composition guidelines for workspace surfaces, view containment, grid logic, and vertical separation between major sections>
 
 ---
 
-## 7. Surfaces and Key Components
+## 9. Surfaces and Key Components
 
-### 7.1 Surfaces & Cards
+### 9.1 Surfaces & Cards
 <FILL: card background role, border definition, subtle elevation/shadow rules, and internal padding principles>
 
-### 7.2 Tables & Data Lists (if applicable)
+### 9.2 Tables & Data Lists (if applicable)
 <FILL: planar structure, row density, divider lines, hover cues, and numeric data alignment>
 
-### 7.3 Interactive Controls
+### 9.3 Interactive Controls
 <FILL: primary button styling, secondary quiet buttons, input field borders, and high-visibility focus ring standards>
 
-### 7.4 Overlays & Popovers
+### 9.4 Overlays & Popovers
 <FILL: modal dialog backdrops, slide-over panels, and dropdown menu styling>
 
 ---
 
-## 8. Responsive Architecture
+## 10. Responsive Architecture
 
-### 8.1 Mobile Workspace
+### 10.1 Mobile Workspace
 <FILL: single-column stacking, full-width content cards, bottom navigation or sheet reveals, touch-target ergonomics>
 
-### 8.2 Tablet Workspace
+### 10.2 Tablet Workspace
 <FILL: multi-column card reflow, collapsible navigation, hybrid touch/pointer layout adaptations>
 
-### 8.3 Desktop Workspace
+### 10.3 Desktop Workspace
 <FILL: persistent navigation shell, side-by-side inspectors, high-density data tables, multi-pane workspaces>
 
 ---
 
-## 9. Motion and Transitions
+## 11. Motion and Transitions
 
-### 9.1 Motion Character
+### 11.1 Motion Character
 <FILL: functional, snappy, and orienting vs smooth and deliberate; reduced motion support>
 
-### 9.2 Allowed Transitions
+### 11.2 Allowed Transitions
 - <FILL: dialog entry and backdrop fade>
 - <FILL: dropdown and popover reveal>
 - <FILL: tab and view state transitions>
 
-### 9.3 Forbidden Motion
+### 11.3 Forbidden Motion
 - <FILL: bouncy springs, slow parallax, gratuitous loading loops, or layout-shifting transitions>
 
 ---
 
-## 10. Explicit Anti-Patterns
+## 12. Explicit Anti-Patterns
 
 - <FILL: banned UI trend 1, e.g. gratuitous glassmorphism or unprompted dark neon glows>
 - <FILL: banned UI trend 2, e.g. low-contrast gray text on dark gray backgrounds>
@@ -177,9 +231,11 @@ Identify 2–4 relevant reference interfaces from `DESIGN-REFERENCES.md` (or dom
 
 ---
 
-## 11. Canonical Token Registry
+## 13. Canonical Token Registry
 
-This CSS block is the **single canonical registry** of tokens for this product. All values here are definitive and ready for code consumption.
+This section is the **single canonical registry** of design decisions for this product. All values here are definitive and ready for code consumption.
+
+### 13.1 CSS Custom Properties (Runtime Tokens)
 
 ```css
 :root {
@@ -261,12 +317,6 @@ This CSS block is the **single canonical registry** of tokens for this product. 
   --gutter-tablet: <FILL: tablet page horizontal margin>;
   --gutter-mobile: <FILL: mobile page horizontal margin>;
 
-  /* Breakpoints */
-  --breakpoint-sm: <FILL: mobile breakpoint boundary>;
-  --breakpoint-md: <FILL: tablet breakpoint boundary>;
-  --breakpoint-lg: <FILL: desktop breakpoint boundary>;
-  --breakpoint-xl: <FILL: wide desktop boundary>;
-
   /* Motion Durations & Easing */
   --motion-fast: <FILL: micro-interaction timing and easing>;
   --motion-normal: <FILL: container / modal timing and easing>;
@@ -274,14 +324,26 @@ This CSS block is the **single canonical registry** of tokens for this product. 
 }
 ```
 
+### 13.2 Breakpoint Constants (Build / Media Query Constants)
+
+*Note: In CSS, media queries cannot evaluate CSS custom properties (`var(--...)`). Breakpoints are defined as static constants for build tools (Tailwind, PostCSS) or direct media query statements:*
+
+| Token | Min-Width Boundary | Target Workspace | Primary Layout Adaptation |
+|---|---|---|---|
+| `sm` | `<FILL: e.g. 640px>` | Mobile Workspace | Reflow to single column, full-width cards, drawer/bottom navigation |
+| `md` | `<FILL: e.g. 768px>` | Tablet Workspace | 2-column card reflow, collapsible sidebar navigation |
+| `lg` | `<FILL: e.g. 1024px>` | Desktop Workspace | Persistent navigation shell, multi-pane inspector, planar tables |
+| `xl` | `<FILL: e.g. 1280px or 1440px>` | Wide Workspace | Centered max-width container, expanded workspace gutters |
+
 ---
 
-## 12. Design Audit Checklist
+## 14. Design Audit Checklist
 
 - [ ] Product personality and brand intent are clearly expressed without generic SaaS tropes.
-- [ ] Section 11 contains the single complete token registry; no numerical or token decisions are duplicated in earlier sections.
+- [ ] Visual expression (E0–E3) and density (D0–D4) are decisively chosen with clear rationale.
+- [ ] Section 13 contains the single complete token registry; no numerical or token decisions are duplicated in earlier sections.
 - [ ] Color contrast ratios strictly meet WCAG AA (minimum 4.5:1 text, 3:1 graphical elements).
-- [ ] Radius hierarchy respects element role (controls <= cards <= dialogs).
+- [ ] Radius hierarchy respects element role (controls <= cards < dialogs).
 - [ ] Typography scale has deliberate weight hierarchy and scannability.
 - [ ] Responsive reflow is defined for mobile, tablet, and desktop viewports.
 - [ ] No placeholder decisions or unresolved `<TBD>` markers remain.

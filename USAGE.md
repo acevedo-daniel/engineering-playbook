@@ -222,11 +222,19 @@ When an AI or coding agent operates in the repository:
 ### 2. Decision Mode — Generating & executing design/planning specs (PROJECT-DESIGN.md, UI-SPEC.md, DEVELOPMENT-ROADMAP.md)
 - **Specification is king:** The target specification defines what must be built or changed.
 - **Generation IS decision and approval:** be 100% decisive, concrete, and complete. Never output `<TBD>`, pending statuses, or approval blockers.
+- **Target state, not fantasy:** Generating target-state specifications does not authorize inventing fictional business requirements or unprompted modules outside the approved product scope.
 - **Transform the code:** When implementing specs, the existing code is *the target of transformation*, not a justification to doubt the specification. If `PROJECT-DESIGN.md` or `UI-SPEC.md` requires removing or redesigning a component, do so boldly according to the spec.
 
-### 3. Execution Scope — Implementing UI in code
-- **Never load `INFORME-MAESTRO-DIRECCION-VISUAL.md` into context during coding.** It is Layer 1 foundational research and closed calibration evidence, not an active development input.
-- For all UI coding tasks, consume ONLY Layer 3 (`PROJECT-DESIGN.md` for tokens/styling and `UI-SPEC.md` for wireframes/states/interactions). Refer back to Layer 2 (`DESIGN-STANDARD.md`) only when auditing shared quality rules.
+### 3. Execution Scope and Design Precedence
+- **Strict design precedence order:** When design decisions disagree, apply this hierarchy:
+  1. Explicit current product requirements
+  2. `UI-SPEC.md` (authoritative for views, layout, states, and interactions)
+  3. `PROJECT-DESIGN.md` (authoritative for visual direction, brand identity, and tokens)
+  4. `DESIGN-STANDARD.md` (global quality benchmark and operational principles)
+  5. `DESIGN-REFERENCES.md` (inspiration and extracted patterns only)
+  6. External inspiration
+- **Layer 1 is NEVER loaded during coding:** Never load `INFORME-MAESTRO-DIRECCION-VISUAL.md` into context during implementation tasks. It is Layer 1 foundational research and closed calibration evidence, not an active development input.
+- **Consume ONLY Layer 3 for UI coding:** For all UI coding tasks, consume ONLY Layer 3 (`PROJECT-DESIGN.md` for tokens/styling and `UI-SPEC.md` for wireframes/states/interactions). Refer back to Layer 2 (`DESIGN-STANDARD.md`) only when auditing shared quality rules.
 
 ## Documentation presentation
 
