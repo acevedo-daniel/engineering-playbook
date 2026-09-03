@@ -1,14 +1,13 @@
 ---
 document: UI-SPEC
+mode: decision
 type: implementation-interface-specification
-status: approved
+status: template
 project: <FILL: project name>
 authority: implementation-ui
 inherits_from:
   - DESIGN-STANDARD.md
-  - DESIGN.md
-version: 1.0
-last_reviewed: <FILL: YYYY-MM-DD>
+  - PROJECT-DESIGN.md
 ---
 
 # <FILL: Project Name> — UI Specification
@@ -17,18 +16,12 @@ last_reviewed: <FILL: YYYY-MM-DD>
 
 # AI READING CONTRACT
 
-This document is the authoritative, implementation-level source of truth for all user interfaces.
+Mode: **decision** (Canonical contract: `USAGE.md`). Authoritative specification for interface views, states, and components. Implemented alongside existing codebase patterns, architecture, and real data contracts without inventing visual or interaction decisions.
 
-Core principle:
-> **Generation IS specification and approval.** Every view, layout, responsive adaptation, interaction flow, and system state defined here is **APPROVED and READY FOR IMPLEMENTATION**. Do not leave `<TBD>` markers, ambiguous specifications, or pending reviews. The frontend developer or AI agent should be able to write working UI code immediately based solely on this document.
-
-The AI must:
-
-1. Follow specified hierarchy, component structure, and layout rules.
-2. Implement all required states: default, loading, empty, and error.
-3. Preserve semantic structure and accessibility (keyboard, focus, aria attributes).
-4. Provide concrete numbers, values, and interaction behaviors for every view.
-5. Keep responsive reflow logic explicit for mobile, tablet, and desktop.
+Rules:
+1. Specify concrete layout, wireframe structure, component hierarchy, and responsive reflow for every view.
+2. Specify every reachable and meaningful state (e.g. default, loading, empty, error). Never invent states that the product cannot enter.
+3. Preserve semantic structure, accessibility (contrast, keyboard focus), and user workflows.
 
 # 1. Global interface rules
 
@@ -38,31 +31,31 @@ The AI must:
 
 ## Navigation
 
-<FILL: public navigation, authenticated navigation, mobile drawer/bottom bar, breadcrumbs>
+<FILL: navigation pattern suited to the product structure (e.g. sidebar, top navigation, bottom tabs, command palette, or minimal header)>
 
 ## Page container
 
-<FILL: max-width, horizontal padding, centering rules>
+<FILL: max-width constraints, horizontal padding, centering rules>
 
 ## Standard spacing
 
-<FILL: section gaps, card internal padding, item spacing>
+<FILL: section gaps, container internal padding, item spacing>
 
 ## Repeated interaction patterns
 
-<FILL: modal confirmations, slide-over sheets, dropdown menus, tooltips>
+<FILL: confirmation dialogs, contextual sheets, dropdowns, tooltips, popovers>
 
 ## Feedback patterns
 
-<FILL: toast notifications (success/error/info), inline error messages, banner alerts>
+<FILL: system notifications, inline validation cues, banner alerts>
 
 ## System states
 
-Every production view must handle:
-- **Default:** Clean display with standard data.
-- **Loading:** Skeleton loaders or minimal spinners matching content geometry.
-- **Empty:** Helpful guidance, illustration/icon, and a clear primary action to get started.
-- **Error:** Human-readable error message with retry capability.
+Specify every reachable and meaningful state. Never invent states that the product cannot enter:
+- **Default / Populated:** Standard view presentation with expected data.
+- **Asynchronous / Loading:** Required when data arrives over a network boundary (e.g. progressive rendering, skeleton structure, inline indicators). Omit if view is static or immediately synchronous.
+- **Zero-data / Empty:** Required when collections or search results can be empty, providing contextual guidance and next action. Omit if view always has fixed content (e.g. settings forms, static information).
+- **Failure / Error:** Required when operations or data requests can fail, providing clear recovery actions.
 
 # 2. Route inventory
 
@@ -85,7 +78,7 @@ Route:            <FILL: /route>
 Access:           <FILL: Public / Authenticated / Admin>
 Priority:         <FILL: P0 / P1 / P2>
 Primary user:     <FILL: target persona>
-Related workflow: <FILL: core workflow from DESIGN.md>
+Related workflow: <FILL: core workflow from PROJECT-DESIGN.md>
 ```
 
 **Purpose:** <FILL: what this view allows the user to accomplish>
@@ -100,11 +93,11 @@ Related workflow: <FILL: core workflow from DESIGN.md>
 2. <FILL: primary content area or interactive list>
 3. <FILL: secondary metadata / actions>
 
-**Primary action:** <FILL: e.g. "Create New Project" button (primary color, top right)>
+**Primary action:** <FILL: dominant call-to-action for this view, visual emphasis, and position, or None>
 
-**Secondary actions:** <FILL: e.g. "Export CSV", "Filter" (outline buttons)>
+**Secondary actions:** <FILL: secondary or contextual actions relevant to this view's user goal, or None>
 
-**Destructive actions:** <FILL: e.g. "Delete" (danger text / dialog confirmation) or None>
+**Destructive actions:** <FILL: destructive or irreversible actions and their confirmation flow, or None>
 
 ## Layout
 
@@ -112,15 +105,14 @@ Related workflow: <FILL: core workflow from DESIGN.md>
 
 ```text
 ┌────────────────────────────────────────────────────────────┐
-│ [Breadcrumbs / Page Title]             [Primary Action]    │
-├────────────────────────────────────────────────────────────┤
-│ [Search Bar / Filters]                                     │
+│ [Header Area: View context, title, primary action]         │
 ├────────────────────────────────────────────────────────────┤
 │                                                            │
-│ [Primary Content Area: Table / Grid / Form]                │
+│ [Main Content Area: visual structure tailored to user goal │
+│  e.g. master-detail, grid, feed, form, editor, dashboard]  │
 │                                                            │
 ├────────────────────────────────────────────────────────────┤
-│ [Pagination / Summary Stats]                               │
+│ [Footer / Status / Auxiliary Actions (if applicable)]      │
 └────────────────────────────────────────────────────────────┘
 ```
 
@@ -130,9 +122,9 @@ Related workflow: <FILL: core workflow from DESIGN.md>
 
 | Viewport | Layout | Key changes |
 |---|---|---|
-| Desktop (>=1024px) | <FILL: multi-column layout, persistent navigation> | <FILL> |
-| Tablet (768px - 1023px) | <FILL: 2-column or stacked layout> | <FILL> |
-| Mobile (<768px) | <FILL: single-column, full-width cards, drawer menu> | <FILL> |
+| Desktop (>=1024px) | <FILL: layout structure for wide viewports> | <FILL> |
+| Tablet (768px - 1023px) | <FILL: reflow and column adaptation for medium viewports> | <FILL> |
+| Mobile (<768px) | <FILL: layout and interaction adaptation for compact viewports> | <FILL> |
 
 **Maximum width:** <FILL: e.g. 1280px / 1440px / 100%>
 
@@ -194,19 +186,17 @@ Related workflow: <FILL: core workflow from DESIGN.md>
 
 **Unsaved changes:** <FILL: prompt modal before navigation if form is dirty>
 
-### Table / List behavior (if applicable)
+### Information display & collection behavior (if applicable)
 
-**Columns / fields:** <FILL: column names and alignment>
+**Organization:** <FILL: how items are grouped and displayed (e.g. list, table, cards, timeline, board, canvas)>
 
-**Default sort:** <FILL: e.g. updated_at descending>
+**Ordering & sorting:** <FILL: default sort order and user sorting controls, or None>
 
-**Search:** <FILL: e.g. instant filter debounced at 300ms>
+**Search & filtering:** <FILL: retrieval mechanism suited to dataset size (e.g. live filter, structured query bar, facets, or none)>
 
-**Filters:** <FILL: e.g. status dropdown with multi-select>
+**Volume handling:** <FILL: pagination, continuous scroll, virtualized list, or batching>
 
-**Pagination:** <FILL: e.g. 25 items per page with server pagination controls>
-
-**Row actions:** <FILL: view details, edit, delete menu>
+**Item actions:** <FILL: primary action per item and contextual menu actions>
 
 ### Dialogs and overlays (if applicable)
 
@@ -226,18 +216,20 @@ Related workflow: <FILL: core workflow from DESIGN.md>
 
 ## States
 
+<!-- Specify every reachable and meaningful state for this view. Delete rows that this view cannot enter (e.g. static views, local forms). -->
+
 | State | Visual presentation & Behavior |
 |---|---|
-| **Default** | <FILL: populated view with healthy data> |
-| **Loading** | <FILL: skeleton screens matching exact card/table row geometry> |
-| **Empty** | <FILL: icon, message, and direct call-to-action button> |
-| **Error** | <FILL: error illustration, friendly description, and "Retry" button> |
+| **Default** | <FILL: standard view presentation with expected data or form fields> |
+| **Loading** | <FILL: visual presentation while data or state is arriving, or delete if synchronous> |
+| **Empty** | <FILL: helpful guidance, context-aware explanation, and next action, or delete if not applicable> |
+| **Error** | <FILL: failure description, visual indicator, and actionable recovery, or delete if not applicable> |
 
 ## Accessibility
 
-**Heading structure:** <FILL: h1 for page title, h2 for sections, h3 for cards>
+**Heading structure:** <FILL: logical heading hierarchy for this view>
 
-**Keyboard order:** <FILL: tab order: header -> filters -> table rows -> pagination>
+**Keyboard order:** <FILL: logical tab and focus sequence through interactive controls>
 
 **Focus behavior:** <FILL: visible ring-2 focus indicator on all interactive controls>
 
@@ -249,16 +241,14 @@ Related workflow: <FILL: core workflow from DESIGN.md>
 |---|---|
 | Page title | <FILL> |
 | Primary CTA | <FILL> |
-| Empty-state message | <FILL> |
-| Error message | <FILL> |
-| Success confirmation | <FILL> |
+| Empty-state message | <FILL: or delete if not applicable> |
+| Error message | <FILL: or delete if not applicable> |
+| Success confirmation | <FILL: or delete if not applicable> |
 
 ## Acceptance criteria
 
 - [ ] View matches the responsive layout for desktop, tablet, and mobile.
-- [ ] Loading skeletons accurately mirror the loaded layout.
-- [ ] Empty state renders with actionable primary CTA.
-- [ ] Error state provides clear feedback and retry mechanism.
+- [ ] Every reachable state specified above is verified in runtime; no impossible states are implemented.
 - [ ] Keyboard navigation and focus order verified.
 - [ ] All interactive buttons and inputs have appropriate aria attributes.
 
@@ -289,15 +279,15 @@ Related workflow: <FILL: core workflow from DESIGN.md>
 
 | View / Feature | Loading | Empty | Error | Disabled | Offline / Network |
 |---|:---:|:---:|:---:|:---:|:---:|
-| <FILL: View 1> | Skeleton | Actionable CTA | Alert + Retry | Grayed + Tooltip | Banner |
-| <FILL: View 2> | Spinner | Message | Toast | Opacity 50% | Banner |
+| <FILL: View 1> | <FILL: pattern> | <FILL: pattern> | <FILL: pattern> | <FILL: pattern> | <FILL: pattern> |
+| <FILL: View 2> | <FILL: pattern> | <FILL: pattern> | <FILL: pattern> | <FILL: pattern> | <FILL: pattern> |
 
 # 6. Responsive matrix
 
 | View | Mobile (<768px) | Tablet (768-1023px) | Desktop (>=1024px) |
 |---|---|---|---|
-| <FILL: View 1> | <FILL: single column card stack> | <FILL: 2-col grid> | <FILL: full table with side panel> |
-| <FILL: View 2> | <FILL> | <FILL> | <FILL> |
+| <FILL: View 1> | <FILL: mobile layout adaptation> | <FILL: tablet layout adaptation> | <FILL: desktop layout adaptation> |
+| <FILL: View 2> | <FILL: mobile layout adaptation> | <FILL: tablet layout adaptation> | <FILL: desktop layout adaptation> |
 
 # 7. Accessibility checklist
 

@@ -1,23 +1,17 @@
 ## Summary
 
-Brief description of what this PR does and why.
+<FILL: concise 1-2 sentence description of what this PR does and why>
 
 ## Changes
 
-- {{Change 1}}
-- {{Change 2}}
+- <FILL: primary functional or structural change>
+- <FILL: secondary change or cleanup>
 
-## Testing
+## Verification
 
-Describe how you tested these changes.
+<FILL: how these changes were tested and proven (automated test suite, manual steps, logs, or screenshots)>
 
-- [ ] All existing tests pass
-- [ ] New tests added (if applicable)
-- [ ] Manual verification performed
+<!-- <OPTIONAL: Risk or notes — include when changes involve migrations, breaking behavior, or operational risk> -->
+## Risk or notes
 
-## Checklist
-
-- [ ] Code follows project conventions
-- [ ] Documentation updated (if applicable)
-- [ ] No unrelated changes included
-- [ ] Self-review completed
+<FILL: rollback considerations, operational precautions, or external dependencies>

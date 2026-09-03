@@ -20,26 +20,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com), and this 
 
 ### Added
 
-- {{NEW_FEATURE_OR_CAPABILITY}}
+- <FILL: new capability or feature>
 
-## [{{VERSION}}] — {{YYYY-MM-DD}}
+## [<FILL: 1.0.0>] — <FILL: YYYY-MM-DD>
 
 ### Added
 
-- {{FEATURE}}
+- <FILL: initial feature or capability>
 
 ### Changed
 
-- {{CHANGE}}
+- <FILL: modification to existing behavior>
 
 ### Fixed
 
-- {{FIX}}
+- <FILL: bug fix description>
 
 ### Removed
 
-- {{REMOVAL}}
+- <FILL: deprecated feature removal>
 
 <!-- Link definitions -->
-[Unreleased]: https://github.com/{{OWNER}}/{{REPO}}/compare/v{{VERSION}}...HEAD
-[{{VERSION}}]: https://github.com/{{OWNER}}/{{REPO}}/releases/tag/v{{VERSION}}
+[Unreleased]: https://github.com/<FILL: owner>/<FILL: repo>/compare/v<FILL: 1.0.0>...HEAD
+[<FILL: 1.0.0>]: https://github.com/<FILL: owner>/<FILL: repo>/releases/tag/v<FILL: 1.0.0>

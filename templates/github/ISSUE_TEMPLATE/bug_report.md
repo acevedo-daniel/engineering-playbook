@@ -1,5 +1,5 @@
 ---
-name: 🐛 Bug report
+name: Bug report
 about: Report a bug to help improve the project
 labels: bug
 ---
@@ -25,9 +25,9 @@ What actually happened.
 
 ## Environment
 
-- **OS:** {{e.g., macOS 15, Windows 11, Ubuntu 24.04}}
-- **Node.js:** {{e.g., 24.x}}
-- **Browser:** {{e.g., Chrome 130}} (if applicable)
+- **OS:** <FILL: e.g. macOS 15, Windows 11, Ubuntu 24.04>
+- **Runtime:** <FILL: runtime and version, e.g. Python 3.13, Node 24, .NET 9>
+- **Browser / Client:** <FILL: e.g. Chrome 130, curl, or N/A>
 
 ## Screenshots
 

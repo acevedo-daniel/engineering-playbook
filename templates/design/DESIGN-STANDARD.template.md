@@ -1,11 +1,10 @@
 ---
 document: DESIGN-STANDARD
+mode: decision
 type: global-design-standard
 status: template
 scope: all-projects
 authority: global-principles
-version: 1.0
-last_reviewed: <FILL: YYYY-MM-DD>
 ---
 
 # Design Standard
@@ -14,17 +13,12 @@ last_reviewed: <FILL: YYYY-MM-DD>
 
 # AI READING CONTRACT
 
-This document defines global design standards. It does not define the final visual identity of an individual product.
+Mode: **decision** (Canonical contract: `USAGE.md`). Represents Layer 2 (Global Operational Standard).
 
 Rules:
-
-1. Apply principles, not a fixed visual skin.
-2. Adapt visual decisions to product context.
-3. Never force identical colors, radii, layouts, typography, or density across unrelated products.
-4. Project-specific `DESIGN.md` decisions override global stylistic preferences when justified.
-5. `UI-SPEC.md` is authoritative for implementation-level behavior.
-6. When establishing or adapting standards, be concrete and decisive; provide actionable defaults that can be implemented immediately without hesitation.
-7. Separate objective quality requirements, personal preferences, and contextual decisions.
+1. Apply principles and element hierarchies, not a fixed visual skin; adapt decisions to product context.
+2. Project-specific `PROJECT-DESIGN.md` defines exact tokens and overrides global defaults when justified.
+3. When establishing or adapting standards, provide actionable defaults without hesitation.
 
 # 1. Design philosophy
 
@@ -205,7 +199,7 @@ Cover line length, line height, tracking, weight, uppercase usage, numerical dat
 | Overlays and dialogs | <FILL> |
 | Status indicators | <FILL> |
 
-Map individual elements (buttons, inputs, tags, images) in `DESIGN.md` per project.
+Map individual elements (buttons, inputs, tags, images) in `PROJECT-DESIGN.md` per project.
 
 ## Shape consistency
 

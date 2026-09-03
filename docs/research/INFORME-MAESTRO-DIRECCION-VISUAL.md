@@ -1,11 +1,16 @@
 # INFORME MAESTRO — DIRECCIÓN VISUAL 2026
 ## Versión final consolidada y auditada v6
 
+> [!IMPORTANT]
+> **CAPA 1 — RESEARCH & EVIDENCE (EVIDENCIA FUNDACIONAL):**  
+> Este documento captura el descubrimiento estético, la calibración de gusto y el análisis exhaustivo de benchmarks. Su fase está **cerrada**.  
+> **NO DEBE CARGARSE DURANTE LA IMPLEMENTACIÓN DE PRODUCTOS.** Para construir vistas, componentes o interfaces de un proyecto, consultar exclusivamente la Capa 3 (`PROJECT-DESIGN.md` y `UI-SPEC.md`) o la Capa 2 (`DESIGN-STANDARD.md`). No es un input diario para codificación.
+
 **Estado:** FINAL — fase de descubrimiento visual cerrada.  
 **Propósito:** capturar el criterio visual completo antes de derivarlo a estándares y especificaciones operativas.  
 **Alcance:** referencias web iniciales, todas las rondas de screenshots compartidas durante la calibración y los 51 recursos de la tanda final.  
 **Idioma:** español como base; se conservan términos técnicos de UI cuando son más precisos en inglés.  
-**Importante:** este documento define criterio. No congela todavía una librería, tipografía, paleta ni tokens universales.
+**Rol:** Evidencia fundacional. Captura qué gusta, por qué, qué se rechaza y cuál es el criterio estético global. No define tokens universales de código ni contratos de implementación.
 
 ---
 
@@ -130,7 +135,7 @@ Tienen prioridad sobre la imitación visual:
 
 ### 3 — Diseño específico del proyecto
 
-`DESIGN.md` / `PROJECT-DESIGN.md` puede adaptar el estándar por razones de:
+`PROJECT-DESIGN.md` puede adaptar el estándar por razones de:
 - marca;
 - dominio;
 - audiencia;
@@ -171,10 +176,6 @@ Solución válida según contexto.
 
 No utilizar como default.
 
-### PROVISIONAL
-
-Valor candidato pendiente de validación.
-
 ---
 
 ## 5. Nivel de confianza
@@ -191,9 +192,9 @@ Ejemplos:
 - restrained color;
 - friendly > tech.
 
-### C2 — Preferencia fuerte
+### C2 — Preferencia contextual
 
-Muy compatible, pero contextual.
+Muy compatible, pero depende del contexto del producto.
 
 Ejemplos:
 - black CTA neutral;
@@ -201,23 +202,14 @@ Ejemplos:
 - split auth;
 - light muted event color.
 
-### C3 — Técnica
+### C3 — Estándar técnico
 
-Necesaria para calidad aunque no derive de gusto visual.
+Requisito objetivo de calidad, usabilidad y accesibilidad.
 
 Ejemplos:
 - accessible focus;
 - keyboard navigation;
 - reduced motion.
-
-### C4 — Candidata
-
-Número/token por validar.
-
-Ejemplos:
-- 8 px rhythm;
-- 12–16 px card radius;
-- 24–32 px desktop gutter.
 
 ---
 
@@ -653,11 +645,9 @@ No usar un único radius exagerado en toda la app.
 
 ### Ritmo
 
-Usar escala consistente.
-
-Candidato:
-- 4 px micro;
-- 8 px base.
+Usar escala consistente basada en múltiplos de 8 px con pasos de 4 px para micro-alineación:
+- 4 px micro-alineación;
+- 8 px ritmo base.
 
 ### Jerarquía espacial
 
@@ -2260,48 +2250,38 @@ References:
 
 ---
 
-# PARTE XII — CANDIDATE VALUES
+# PARTE XII — RANGOS DE REFERENCIA OBSERVADOS
 
-**These are first-pass ranges, not final tokens.**
+Proporciones y dimensiones extraídas del análisis de referencias, que reflejan la escala y densidad preferida en interfaces administrativas:
 
-| Property | Candidate | Confidence |
+| Propiedad | Rango de referencia observado | Aplicación en criterio |
 |---|---:|---|
-| Micro spacing | 4 px | medium |
-| Base rhythm | 8 px | medium |
-| Desktop gutter | 24–32 px | medium |
-| Large desktop gutter | 32–48 px | medium-low |
-| Mobile gutter | 16–20 px | medium-high |
-| Compact control | 36–40 px | medium |
-| Standard control | 40–44 px | medium-high |
-| Comfortable/touch control | 44–48 px | medium |
-| Input radius | 8–12 px | medium |
-| App button radius | 8–12 px | medium |
-| Standard card radius | 12–16 px | medium |
-| Large card/dialog radius | 16–20 px | medium |
-| Marketing surface radius | 20–32 px | medium |
-| Standard table row | 44–52 px | medium |
-| Dense table row | 40–44 px | medium-low |
-| Full sidebar | 220–280 px | medium |
-| Compact rail | 56–72 px | medium |
-| Compact drawer | 320–400 px | medium |
-| Standard drawer | 400–520 px | medium |
-| Wide drawer | 520–720 px | medium |
-| UI body | 14–16 px | medium-high |
-| UI label | 12–14 px | medium |
-| Section heading | 16–20 px | medium |
-| UI page title | 24–32 px | medium |
-| Marketing hero | 48–80+ px | contextual |
+| Micro espaciado | 4 px | Micro-alineación e iconos |
+| Ritmo base | 8 px | Espaciado estándar entre elementos |
+| Gutter escritorio estándar | 24–32 px | Espaciado lateral en workspaces |
+| Gutter escritorio amplio | 32–48 px | Superficies de marketing / landing |
+| Gutter móvil | 16–20 px | Adaptación compacta |
+| Altura control compacto | 36–40 px | Herramientas operativas densas |
+| Altura control estándar | 40–44 px | Botones e inputs de aplicación |
+| Altura control táctil | 44–48 px | Dispositivos móviles y acciones primarias |
+| Radio controles (inputs/botones) | 8–12 px | Suave sin llegar a ser pill |
+| Radio cards estándar | 12–16 px | Contención moderada |
+| Radio cards grandes / diálogos | 16–20 px | Superficies flotantes |
+| Radio superficies marketing | 20–32 px | Hero y destacados |
+| Fila tabla estándar | 44–52 px | Lectura cómoda |
+| Fila tabla densa | 40–44 px | Escaneo operativo |
+| Sidebar completo | 220–280 px | Navegación persistente |
+| Rail lateral compacto | 56–72 px | Navegación por iconos |
+| Drawer compacto | 320–400 px | Edición rápida |
+| Drawer estándar | 400–520 px | Formularios y detalle |
+| Drawer amplio | 520–720 px | Vistas complejas |
+| Tipografía body UI | 14–16 px | Texto estándar de lectura |
+| Tipografía labels/captions | 12–14 px | Metadatos y etiquetas |
+| Títulos de sección | 18–20 px | Cabeceras de panel |
+| Títulos de página UI | 24–32 px | Títulos principales de vista |
+| Marketing hero | 48–80+ px | Gran impacto visual |
 
-Do not freeze yet:
-- font family;
-- exact hex colors;
-- exact shadows;
-- breakpoints;
-- radius tokens;
-- chart palette;
-- motion timings.
-
-Validate against real projects first.
+*Nota de gobernanza:* Estos rangos constituyen las referencias empíricas de diseño que alimentan el estándar. `DESIGN-STANDARD.md` formaliza la jerarquía universal de estas proporciones, y cada `PROJECT-DESIGN.md` fija los tokens y valores exactos para su producto.
 
 ---
 

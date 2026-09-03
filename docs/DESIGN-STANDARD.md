@@ -1,11 +1,10 @@
 ---
 document: DESIGN-STANDARD
+mode: decision
 type: global-design-standard
 status: active
 scope: all-projects
 authority: global-principles
-version: 1.0
-last_reviewed: 2026-09-02
 ---
 
 # Design Standard
@@ -14,25 +13,12 @@ last_reviewed: 2026-09-02
 
 # AI READING CONTRACT
 
-This document defines global design standards. It does not define the final visual identity of an individual product.
-
-Core principle:
-> **Generation IS decision and approval.** When adapting these global standards into a product's `DESIGN.md` and `UI-SPEC.md`, be fully decisive, cohesive, and complete. Establish concrete choices (colors, typography, geometry, spacing, tokens). All derived specifications are **APPROVED and AUTHORITATIVE** upon creation. Do not leave placeholder decisions or pending approval states.
+Mode: **decision** (Canonical contract: `USAGE.md`). Represents Layer 2 (Global Operational Standard).
 
 Rules:
-
-1. Apply principles, not a fixed visual skin.
-2. Adapt visual decisions to product context.
-3. Never force identical colors, radii, layouts, typography, or density across unrelated products.
-4. Project-specific `DESIGN.md` decisions override global stylistic preferences when justified.
-5. `UI-SPEC.md` is authoritative for implementation-level behavior.
-6. Do not invent unverified business features or fake domain modules merely to fill space.
-7. Be concrete and decisive when deriving project specifications; never output `<TBD>` or pending approval states.
-8. Separate objective quality requirements, personal preferences, and contextual decisions.
-9. Product requirements and accessibility override aesthetic preferences.
-10. References are evidence and inspiration, not implementation specifications.
-11. When no project-specific visual direction exists, use the neutral-first fallback defined by this standard rather than inventing a generic SaaS aesthetic.
-12. The precedence order is: explicit product requirements > `UI-SPEC.md` > `DESIGN.md` > this standard > `DESIGN-REFERENCES.md` > external inspiration.
+1. Apply principles and element hierarchies, not a fixed visual skin; adapt decisions to product context.
+2. Project-specific `PROJECT-DESIGN.md` defines exact tokens and overrides global defaults when justified.
+3. Never load Layer 1 (`docs/research/INFORME-MAESTRO-DIRECCION-VISUAL.md`) during code implementation.
 
 # 1. Design philosophy
 
@@ -407,36 +393,34 @@ Spacing should create rhythm, grouping, and hierarchy before borders or containe
 
 Use a consistent scale, but do not force identical spacing across marketing and operational contexts.
 
-## Base scale
+## Base spacing scale
 
-**Candidate** global rhythm:
+The approved universal spacing scale is an 8px grid with 4px half-steps for micro-alignment:
 
 ```text
-space-1:   4px
-space-2:   8px
-space-3:  12px
-space-4:  16px
-space-6:  24px
-space-8:  32px
-space-12: 48px
-space-16: 64px
+space-1:   4px  /* micro-alignment, icon padding, inline gaps */
+space-2:   8px  /* compact element spacing, dense item gaps */
+space-3:  12px  /* form field internal padding, card item gaps */
+space-4:  16px  /* standard container padding, default card padding */
+space-6:  24px  /* standard section separation, grid gutters */
+space-8:  32px  /* major section division, modal padding */
+space-12: 48px  /* generous whitespace, desktop page section headers */
+space-16: 64px  /* marketing hero vertical rhythm */
 ```
 
-This is a candidate system for first-pass generation, not a permanently frozen token contract. Project-level design may refine it.
+This scale is the approved universal foundation. `PROJECT-DESIGN.md` defines which density stops are emphasized based on the product workflow (e.g. compact operational density vs. spacious marketing rhythm).
 
-> **Label: CANDIDATE** — an initial estimate suitable for first-pass generation. Candidate values must be validated and may be refined per project in `DESIGN.md`. They are not global tokens until explicitly promoted to REQUIRED or PREFERRED.
+## Layout boundaries and gutters
 
-## Rules
+Page gutters and maximum container widths are explicitly defined per project in `PROJECT-DESIGN.md`.
 
-- Prefer 4px for micro-alignment and 8px multiples for common rhythm.
-- Internal group spacing should be smaller than spacing between groups.
-- Major page sections should have clearly greater separation than elements inside those sections.
+Standard defaults:
+- **Application workspace:** 24–32px desktop gutters; 16px mobile gutters.
+- **Spacious marketing surface:** 32–48px desktop gutters; 20px mobile gutters.
+- **Card padding:** Contextual to density. Dense operational panels use 12–16px; marketing feature cards use 24–32px.
 - Align repeated content to shared edges and columns.
 - Avoid arbitrary spacing values without a layout reason.
 - Do not use large whitespace merely to imitate premium marketing inside operational views.
-- Candidate desktop gutters: 24–32px in standard application UI; 32–48px when the layout is deliberately spacious.
-- Candidate mobile gutters: 16–20px.
-- Card padding should adapt to density: compact operational cards require less padding than marketing feature surfaces.
 
 # 5. Typography
 
@@ -473,10 +457,13 @@ The preferred character is modern, legible, confident, and slightly friendly rat
 
 - Use clear weight contrast: important headings may be bold, while body and metadata remain calmer.
 - Do not use bold everywhere.
-- Candidate UI body range: 14–16px.
-- Candidate labels/captions: 12–14px when legible.
-- Candidate section headings: 16–20px.
-- Candidate application page titles: 24–32px.
+- **Scale hierarchy:** The standard establishes the structural size hierarchy across roles: `data/labels < body < section headings < page titles < display/hero`.
+  - **Data / labels / captions:** 12–13px (compact operational data) to 14px (standard form labels).
+  - **Body text:** 14px (dense operational interfaces) or 15–16px (standard reading and SaaS workspaces).
+  - **Section titles / card headers:** 18–20px with semibold weight.
+  - **Application page titles:** 24–32px with strong semibold/bold weight.
+  - **Marketing hero / display:** 36–56px scaled deliberately to the surface.
+- `PROJECT-DESIGN.md` selects the exact font families (sans, display, mono) and specifies the precise pixel/rem scale values for the product.
 - Marketing hero typography may scale substantially larger when the composition supports it.
 - Keep body line length readable on long-form content.
 - Keep operational data compact and scannable.
@@ -573,24 +560,19 @@ Geometry should reflect hierarchy and product tone.
 | Overlays and dialogs | Moderate-to-large radius appropriate to floating containment. |
 | Status indicators | Pills or compact rounded labels are appropriate. |
 
-Map individual elements (buttons, inputs, tags, images) in `DESIGN.md` per project.
+Map individual elements (buttons, inputs, tags, images) in `PROJECT-DESIGN.md` per project.
 
-## Shape consistency
+## Shape consistency and radius hierarchy
 
-- Use a small family of related radii within each product.
-- Larger surfaces may use larger radii than controls.
-- Image geometry should relate to surrounding containers.
-- Tables should remain mostly planar.
-- Pill geometry should communicate a specific control or status role rather than become the default shape.
+There is no universal border-radius across all products. `PROJECT-DESIGN.md` defines the exact token values (`radius-xs` through `radius-pill`).
 
-Candidate first-pass ranges:
-
-- controls: 8–12px;
-- standard cards: 12–16px;
-- large cards/dialogs: 16–20px;
-- marketing surfaces: 20–32px.
-
-These ranges are not global tokens until validated in real products.
+This standard establishes the mandatory hierarchical relationship across elements:
+- **Tables and dense data grids:** Planar (0px) or minimal radius (2–4px). Never rounded into bubbly cards.
+- **Interactive controls (inputs, buttons):** Small to moderate radius (`radius-sm` to `radius-md`, typically 6–10px). Must feel like a precise tool, avoiding universal pill treatment.
+- **Content cards and panels:** Moderate radius (`radius-md` to `radius-lg`, typically 8–14px). Must be visually equal to or greater than the controls inside them.
+- **Floating dialogs and modals:** Larger radius (`radius-lg` to `radius-xl`, typically 12–18px) matching their elevated presence.
+- **Badges and status indicators:** Pills (`radius-pill`) are reserved for discrete status pills, filters, or tags to communicate state.
+- **Large marketing surfaces:** Soft rounded geometry (16–28px) when brand expression calls for it.
 
 ## When sharp geometry is appropriate
 
@@ -619,13 +601,14 @@ Default motion should be restrained.
 - Subtle loading/skeleton animation.
 - Purposeful marketing transitions when brand context supports them.
 
-## Duration guidance
+## Duration and timing standards
 
-Do not freeze a universal duration scale yet.
+Approved standard duration tiers:
+- **Micro-interactions (buttons, hover, focus, toggle):** 150ms with `ease-out`. Must feel instant and responsive without perceptible lag.
+- **Surfaces and overlays (dropdowns, tooltips, tabs):** 200–250ms with standard cubic-bezier.
+- **Major structural panels (drawers, modal entrance, page transitions):** 250–300ms with `ease-out`. Never exceed 350ms in operational software.
 
-Use short, responsive transitions for controls and slightly longer transitions for large overlays or page-level movement.
-
-Motion timing must be defined in project tokens once actual interactions are implemented.
+`PROJECT-DESIGN.md` encodes these durations into project CSS tokens (`--motion-fast`, `--motion-normal`, etc.) or disables animations if the product is strictly utilitarian.
 
 ## Reduced motion
 

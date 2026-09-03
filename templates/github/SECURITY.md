@@ -15,8 +15,8 @@ Rules:
 
 Instead, please use one of these private channels:
 
-- **GitHub:** [Report via Private Vulnerability Reporting](https://github.com/{{OWNER}}/{{REPO}}/security/advisories/new)
-- **Email:** {{SECURITY_EMAIL}}
+- **GitHub:** [Report via Private Vulnerability Reporting](https://github.com/<FILL: owner>/<FILL: repo>/security/advisories/new)
+- **Email:** <FILL: security contact email>
 
 ### What to include
 
@@ -37,7 +37,7 @@ Instead, please use one of these private channels:
 
 | Version | Status |
 | --- | :---: |
-| `{{VERSION}}` | ✅ Supported |
+| `<FILL: active major version, e.g. 1.x>` | Supported |
 
 ## Scope
 

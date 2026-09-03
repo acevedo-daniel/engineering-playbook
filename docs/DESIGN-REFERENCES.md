@@ -1,11 +1,10 @@
 ---
 document: DESIGN-REFERENCES
+mode: evidence
 type: global-reference-library
 status: active
 scope: all-projects
 authority: inspiration-only
-version: 1.0
-last_reviewed: 2026-09-02
 ---
 
 # Design References
@@ -14,20 +13,12 @@ last_reviewed: 2026-09-02
 
 # AI READING CONTRACT
 
-References are not requirements.
+Mode: **evidence** (Canonical contract: `USAGE.md`). Reference library for principle extraction, not direct copying.
 
-The AI must:
-
-- extract principles instead of cloning layouts;
-- distinguish aesthetic inspiration from product-fit inspiration;
-- distinguish actual product UI from Dribbble/Behance presentation framing;
-- respect `LIKE`, `DO NOT COPY`, `USE WHEN`, and `AVOID WHEN`;
-- prefer product requirements over external references;
-- never infer that a reference applies to every project;
-- avoid mixing unrelated styles without a rationale;
-- never import a reference's colors, typography, navigation, radius, components, or density automatically;
-- treat screenshot concepts without a reliable source URL as visual evidence only, not as authoritative products;
-- apply accessibility and usability corrections even when a reference itself is visually attractive.
+Rules:
+1. Extract design principles rather than cloning layouts or presentation mockups.
+2. Respect `LIKE`, `DO NOT COPY`, `USE WHEN`, and `AVOID WHEN` annotations.
+3. Never import external colors, typography, or component structures without product justification.
 
 # 1. Reference evaluation criteria
 

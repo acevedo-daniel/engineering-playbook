@@ -31,10 +31,11 @@ Templates are starting structures, not checklists to fully materialize.
 | **AGENTS.md** | The project uses AI coding agents |
 | **CLAUDE.md** | The project specifically uses Claude Code |
 | **GEMINI.md** | The project specifically uses Gemini / Antigravity |
-| **DESIGN-STANDARD** | The team needs shared design principles across multiple projects |
-| **DESIGN-REFERENCES** | Visual references need structured evaluation and extraction |
-| **DESIGN.md** | The project has a visual identity that adapts global standards |
-| **UI-SPEC** | The project has views that need detailed state, layout, and interaction specs |
+| **INFORME-MAESTRO** | Foundational research & taste discovery (Layer 1; kept in playbook, never loaded during implementation) |
+| **DESIGN-STANDARD** | Shared operational design principles across multiple projects (Layer 2) |
+| **DESIGN-REFERENCES** | Visual references with structured evaluation and extraction (Layer 2) |
+| **PROJECT-DESIGN** | Project visual identity and tokens adapting global standards (Layer 3) |
+| **UI-SPEC** | View-level state, layout, and interaction specifications (Layer 3) |
 
 ## Responsibility boundaries
 
@@ -50,19 +51,24 @@ Templates are starting structures, not checklists to fully materialize.
 | **.gitattributes** | Git line-ending normalization, diff filters, binary protections | Editor-level formatting |
 | **.editorconfig** | Editor indentation, UTF-8 charset, whitespace trimming | Git commit policies, git hooks |
 | **DESIGN-STANDARD** | Global design principles, quality bar, anti-patterns | Product-specific visual identity, component specs |
-| **DESIGN.md** | Product visual direction, color/type/geometry tokens | View-level specs, component implementation |
+| **PROJECT-DESIGN** | Product visual direction, color/type/geometry tokens | View-level specs, component implementation |
 | **UI-SPEC** | View specs, states, responsive rules, component behavior | Visual direction, global principles |
 
-## Source of truth
+## Canonical Operating Contract: Evidence Mode vs Decision Mode
 
-When documentation and implementation disagree, verify the implementation before writing. Evidence order:
+All repository documents, templates, and agent interactions operate under one of two canonical modes:
 
-1. Current source code and runtime configuration
-2. Manifests, lockfiles, schema, environment examples
-3. Tests and CI workflows
-4. Verified deployed behavior
-5. Current documentation
-6. Template defaults
+| Mode | Authority | Target Artifacts | Core Principle |
+|---|---|---|---|
+| `mode: evidence` | **Code is King** | `README`, `ARCHITECTURE`, `DEVELOPMENT`, `TESTING`, `DEPLOYMENT` | **Current State.** Reflects actual repository facts. Never document speculative features or non-existent architecture. Verified against code, runtime, and tests. |
+| `mode: decision` | **Specification is King** | `DEVELOPMENT-ROADMAP`, `PROJECT-DESIGN`, `UI-SPEC` | **Target State.** **Generation IS decision and approval.** Defines the approved target reality. The specification commands the change; existing code is transformed to match it. Never output `<TBD>`, pending statuses, or candidate lists. |
+
+### Decision Mode Core Rules:
+1. **Generation IS decision and approval:** When generating artifacts in `mode: decision`, the AI must be 100% concrete, decisive, and complete. All choices (colors, typography, geometry, wireframes, states, roadmap phases) are approved upon creation.
+2. **Existing code is the transformation target:** During reworks or feature development, existing code is *what must be transformed*, not a justification to preserve deprecated patterns or doubt the specification. If `PROJECT-DESIGN.md` eliminates a sidebar, the code must be updated to remove it.
+3. **Lean local contracts:** Individual templates and documents do not repeat this full contract. They simply declare `mode: decision` (or `mode: evidence`) in frontmatter and list 2–3 artifact-specific rules.
+4. **Metadata truthfulness & Git history:** In template files (`templates/`), frontmatter declares `status: template`. When materialized for a project, specifications (`PROJECT-DESIGN.md`, `UI-SPEC.md`) become `status: approved`, and execution roadmaps (`DEVELOPMENT-ROADMAP.md`) become `status: active`. Never include manual `version:` or `last_reviewed:` metadata in project documents; Git commit history is the single source of truth for all revisions and timelines.
+5. **Template source naming convention:** Template source files in this playbook use `.template.md` (e.g. `PROJECT.template.md`, `DEVELOPMENT.template.md`, `AGENTS.template.md`). When materialized into a target project, they drop `.template` (e.g. `PROJECT.md`, `AGENTS.md`). Files whose names represent native GitHub conventions (`SECURITY.md`, `LICENSE-MIT`, etc.) retain their canonical names.
 
 ## README standard for portfolio projects
 
@@ -118,7 +124,7 @@ Classify each existing document:
 
 ### 4. Materialize
 
-Replace `{{PLACEHOLDERS}}` and `<FILL>` markers with concrete, verified project facts or decisive design specifications. Delete template comments, optional sections that don't apply, and placeholder text.
+Replace all `<FILL: instruction>` markers with concrete, verified project facts or decisive design specifications. Delete template comments, `<OPTIONAL: condition>` sections that don't apply, and placeholder text.
 
 ### 5. Verify
 
@@ -128,6 +134,7 @@ Replace `{{PLACEHOLDERS}}` and `<FILL>` markers with concrete, verified project 
 - [ ] Versions and environment keys are accurate
 - [ ] No invented features, badges, or metrics
 - [ ] No duplicate source of truth
+- [ ] No unfilled `<FILL:` markers remain
 
 ### 6. Polish
 
@@ -135,6 +142,44 @@ Replace `{{PLACEHOLDERS}}` and `<FILL>` markers with concrete, verified project 
 - [ ] Consistent titles (`Project Name — Document`)
 - [ ] Factual, concise prose
 - [ ] No temporary plans or internal notes in the final set
+
+## Git workflow and delivery standard
+
+Keep delivery linear, verifiable, and free of bureaucratic ceremony:
+
+### 1. Delivery lifecycle
+
+```text
+branch → implement → verify → PR → squash merge → delete branch
+```
+
+1. **Branch:** Create a focused short-lived branch from latest `main`.
+2. **Implement:** Make atomic, cohesive changes focused on one task or feature.
+3. **Verify:** Run automated checks locally (lint, format, test, typecheck) and perform manual verification. Never push unverified code.
+4. **Pull request:** Open a concise PR using the simplified PR template (`Summary`, `Changes`, `Verification`, `Risk or notes`).
+5. **Squash merge:** Rebase and squash merge into `main` to preserve a clean, linear, bisectable commit history.
+6. **Delete branch:** Immediately delete feature branch post-merge to prevent remote branch clutter.
+
+### 2. Branch naming conventions
+
+Use lowercase kebab-case with descriptive prefixes:
+
+| Prefix | Purpose | Example |
+|---|---|---|
+| `feat/` | New user capability or feature | `feat/auth-session-recovery` |
+| `fix/` | Bug fix or regression repair | `fix/dark-mode-table-contrast` |
+| `refactor/` | Code or structural reorganization without changing behavior | `refactor/split-dashboard-shell` |
+| `docs/` | Documentation additions or revisions | `docs/sync-git-workflow-spec` |
+| `chore/` | Tooling, dependencies, or repository maintenance | `chore/update-typescript-config` |
+
+### 3. Commit messages and PR titles
+
+- **Imperative mood:** Use imperative verbs (`Add feature`, `Fix layout bug`, `Refactor state store`), never past tense (`Added`, `Fixed`).
+- **Conventional format:** `<type>: <concise description in 72 characters or less>`
+- **No punctuation at end:** Omit trailing period.
+- **Good:** `feat: add collapsible navigation sidebar`
+- **Good:** `fix: resolve mobile gutter overflow in table views`
+- **Avoid:** `WIP`, `fixed stuff`, `changes as discussed`, `updates`.
 
 ## AI documentation workflow
 
@@ -144,7 +189,7 @@ When an AI agent updates or creates documentation for a project using these temp
 
 1. Read the target template from this playbook.
 2. Inspect the project's source code, manifests, tests, CI, and deployment config.
-3. Replace `{{PLACEHOLDERS}}` with verified facts from the codebase.
+3. Replace all `<FILL: ...>` markers with verified facts from the codebase.
 4. Delete the template contract comment at the top.
 5. Delete every optional section that does not apply.
 6. Delete every placeholder line that was not filled.
@@ -164,22 +209,24 @@ When an AI agent updates or creates documentation for a project using these temp
 
 When running a documentation pass across multiple projects, use the template section order and heading conventions to maintain visual consistency, but let each project's unique content and scope determine which sections appear.
 
-## AI agent guardrails
+## AI agent operating modes and guardrails
 
-When an AI or coding agent uses these templates:
+When an AI or coding agent operates in the repository:
 
-### 1. Documenting existing code (README, ARCHITECTURE, DEVELOPMENT, TESTING, DEPLOYMENT)
-- Strictly document what exists: verify against code, manifests, tests, and runtime config.
-- Do not invent features, architecture, endpoints, or capabilities.
+### 1. Evidence Mode — Documenting existing code (README, ARCHITECTURE, DEVELOPMENT, TESTING, DEPLOYMENT)
+- **Code is king:** Strictly document what actually exists in the repository right now. Verify against code, manifests, tests, and runtime config.
+- Do not invent features, architecture, endpoints, or speculative capabilities.
 - Do not add badges, metrics, or compliance claims without verification.
-- Do not replace project-specific terminology with generic language.
 - Follow existing codebase patterns.
 
-### 2. Generating design and planning artifacts (DESIGN.md, UI-SPEC.md, DEVELOPMENT-ROADMAP.md)
-- **Generation IS decision and approval:** be 100% decisive, concrete, and complete.
-- Never output `<TBD>`, pending statuses, or approval blockers. Every specification is approved and actionable upon creation.
-- Define exact values (hex/hsl colors, typography scales, container widths, responsive reflow, exit criteria).
-- If the user desires adjustments, they will edit or audit the document directly in place.
+### 2. Decision Mode — Generating & executing design/planning specs (PROJECT-DESIGN.md, UI-SPEC.md, DEVELOPMENT-ROADMAP.md)
+- **Specification is king:** The target specification defines what must be built or changed.
+- **Generation IS decision and approval:** be 100% decisive, concrete, and complete. Never output `<TBD>`, pending statuses, or approval blockers.
+- **Transform the code:** When implementing specs, the existing code is *the target of transformation*, not a justification to doubt the specification. If `PROJECT-DESIGN.md` or `UI-SPEC.md` requires removing or redesigning a component, do so boldly according to the spec.
+
+### 3. Execution Scope — Implementing UI in code
+- **Never load `INFORME-MAESTRO-DIRECCION-VISUAL.md` into context during coding.** It is Layer 1 foundational research and closed calibration evidence, not an active development input.
+- For all UI coding tasks, consume ONLY Layer 3 (`PROJECT-DESIGN.md` for tokens/styling and `UI-SPEC.md` for wireframes/states/interactions). Refer back to Layer 2 (`DESIGN-STANDARD.md`) only when auditing shared quality rules.
 
 ## Documentation presentation
 

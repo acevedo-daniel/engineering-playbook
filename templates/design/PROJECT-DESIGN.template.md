@@ -1,12 +1,11 @@
 ---
-document: DESIGN
+document: PROJECT-DESIGN
+mode: decision
 type: project-design-direction
-status: approved
+status: template
 project: <FILL: project name>
 authority: product-visual-direction
 inherits_from: DESIGN-STANDARD.md
-version: 1.0
-last_reviewed: <FILL: YYYY-MM-DD>
 ---
 
 # <FILL: Project Name> — Design Direction
@@ -15,414 +14,235 @@ last_reviewed: <FILL: YYYY-MM-DD>
 
 # AI READING CONTRACT
 
-This document defines the product-specific design direction and visual identity.
+Mode: **decision** (Canonical contract: `USAGE.md`). Authoritative source of truth for product visual identity and design tokens.
 
-Core principle:
-> **Generation IS decision and approval.** When generating this document, be fully decisive, cohesive, and complete. Every specification in this document is **APPROVED and AUTHORITATIVE** upon creation. Do not leave placeholder decisions, `<TBD>` markers, or pending approval states. If adjustments are needed, they will be edited directly in this file.
+Rules:
+1. Establish concrete visual identity and design tokens tailored to product purpose.
+2. Section 11 is the single canonical token registry; never duplicate token values across multiple sections.
+3. Update this document directly in place when refining product direction.
 
-The AI must:
+---
 
-1. Make concrete, confident design choices (colors, typography, geometry, spacing, tokens) tailored to the product purpose.
-2. Never output `<TBD>`, pending statuses, or approval gates. Every choice must be finalized and actionable.
-3. Treat this document as the definitive visual source of truth for `UI-SPEC.md` and frontend implementation.
-4. Provide production-ready design tokens ready to be consumed immediately in CSS or code.
-5. Prioritize product context, information hierarchy, and usability over generic templates or decorative trends.
-6. Use `DESIGN-STANDARD.md` as a global quality benchmark.
+## 1. Product Context
 
-# 1. Product context
+### 1.1 Product Summary
+<FILL: 1-2 sentences explaining what the product does, its core value, and target user outcome>
 
-## Product summary
+### 1.2 Target Users & Environment
+<FILL: primary user personas, their mental model, physical workspace, lighting context, device constraints, and usage frequency>
 
-<FILL: 1-2 sentences explaining what the product does and its core value>
+### 1.3 Core Workflows
+1. <FILL: primary end-to-end user workflow>
+2. <FILL: secondary frequent workflow>
+3. <FILL: critical operational or recovery task>
 
-## Primary users
+### 1.4 Primary Product Value & Trust
+<FILL: the single most critical capability the UI must make obvious, and how the interface establishes credibility, data integrity, and security>
 
-<FILL: target users and their primary mental model>
+---
 
-## User environment
+## 2. Visual Direction
 
-<FILL: device types, lighting/workplace conditions, frequency of use, pressure level>
+### 2.1 Aesthetic Statement
+> <FILL: concise, definitive visual direction statement capturing the personality, atmosphere, and visual character of the product>
 
-## Core workflows
+### 2.2 Brand Personality Traits
+Choose 3–5 defining traits:
+- <FILL: trait 1, e.g. Utilitarian, precise, engineered>
+- <FILL: trait 2, e.g. Focused, calm, uncluttered>
+- <FILL: trait 3, e.g. Approachable, trustworthy, humane>
 
-1. <FILL: primary workflow>
-2. <FILL: secondary workflow>
-3. <FILL: key operational task>
+### 2.3 Tone, Voice & Terminology
+<FILL: guidelines for interface copy, action labels, empty/error messaging, and domain-specific terminology conventions>
 
-## Primary product value
+---
 
-<FILL: the single most critical outcome the UI must deliver>
+## 3. Must / Must-Not
 
-## Trust requirements
+### 3.1 Must Feel
+- <FILL: positive experiential qualities users should immediately perceive>
+- <FILL: structural clarity and ease of navigation>
+- <FILL: responsive feedback and operational confidence>
 
-<FILL: how the interface establishes credibility, data integrity, and security>
+### 3.2 Must Not Feel
+- <FILL: negative impression 1 to prevent (e.g. generic SaaS template, bloated enterprise software)>
+- <FILL: negative impression 2 to prevent (e.g. cluttered dashboard, over-decorated landing page)>
+- <FILL: negative impression 3 to prevent (e.g. cold developer tool, confusing terminology)>
 
-## Information density
+---
 
-Choose and explain: `low`, `medium-low`, `medium`, `medium-high`, `high`.
+## 4. Selected References & Principles
 
-Decision: <FILL: chosen density level>
+Identify 2–4 relevant reference interfaces from `DESIGN-REFERENCES.md` (or domain benchmarks):
 
-Rationale: <FILL: why this density fits the user environment and workflows>
+| Reference Product | Like (What to adopt) | Avoid (What to reject) | Product Application Rationale |
+|---|---|---|---|
+| <FILL: Product name> | <FILL: specific layout, typography, or interaction principle> | <FILL: presentation chrome or pattern that doesn't fit our domain> | <FILL: why this principle serves our core workflow> |
+| <FILL: Product name> | <FILL: specific principle> | <FILL: specific pattern to reject> | <FILL: why this principle fits our product> |
 
-# 2. Product personality
+---
 
-Choose 3–6 primary traits.
+## 5. Visual System
 
-- <FILL: e.g. Utilitarian, reliable, precise>
-- <FILL: e.g. Calm, focused, uncluttered>
-- <FILL: e.g. Modern, engineered, efficient>
+*Note: All exact hex codes, font families, and pixel values are defined exclusively in the Canonical Token Registry (Section 11).*
 
-## Must feel
+### 5.1 Color Strategy
+- **Mood & canvas approach:** <FILL: light canvas baseline, deep dark workspace, or balanced dual-mode>
+- **Surface & contrast strategy:** <FILL: subtle surface tiers, layered cards, and border-driven structural separation>
+- **Brand vs semantic colors:** <FILL: primary brand action role vs strict status colors (success, warning, danger, info)>
+- **Forbidden color combinations:** <FILL: low-contrast pairings or competing accent colors prohibited in this product>
 
-- <FILL: positive qualities the user experiences>
+### 5.2 Typography Strategy
+- **Pairing rationale:** <FILL: primary UI typeface chosen for domain legibility and distinct brand personality>
+- **Heading / Display role:** <FILL: display font if justified by brand character, or unified family>
+- **Monospace role:** <FILL: monospace application for code, timestamps, financial figures, or tabular data, or delete if not needed>
+- **Hierarchy rules:** <FILL: clear weight and size contrast between hero, page titles, section headers, body, and captions>
 
-## Must not feel
+### 5.3 Geometry & Radius Hierarchy
+- **Shape character:** <FILL: sharp / restrained / balanced / soft>
+- **Structural relationship:**
+  - Compact controls (inputs, buttons): `radius-sm` (crisp, tool-like precision)
+  - Content containers (cards, panels): `radius-md` (balanced containment)
+  - Elevated overlays (modals, sheets): `radius-lg` (prominent surface)
+  - Discrete status elements (tags, badges): `radius-pill` (reserved for state identification)
 
-- <FILL: negative qualities or anti-patterns to actively prevent>
+### 5.4 Iconography
+- **Icon family:** <FILL: chosen icon library or custom SVG icon set matching product aesthetic>
+- **Stroke & fill style:** <FILL: outline vs solid, consistent stroke weight, bounding box rules>
+- **Accessibility:** <FILL: icons accompanying text labels or explicit aria-label/tooltip requirements>
 
-## Voice and terminology
+---
 
-<FILL: define product tone, action labels, system messages, and terminology conventions>
+## 6. Layout and Density
 
-# 3. Visual direction
+### 6.1 Information Density
+- **Density level:** <FILL: compact (data-heavy operations), balanced (standard SaaS), or spacious (editorial/marketing)>
+- **Rationale:** <FILL: why this density level matches user workflows and mental model>
 
-## Direction statement
+### 6.2 Structural Boundaries
+- **Container max-width:** <FILL: maximum container width for application workspaces and reading surfaces>
+- **Page gutters:** <FILL: horizontal margins across mobile, tablet, and desktop viewports>
+- **Vertical rhythm:** <FILL: vertical spacing intervals between major sections and components>
 
-> <FILL: concise, definitive visual direction statement>
+---
 
-## Visual keywords
+## 7. Surfaces and Key Components
 
-- <FILL: keyword 1>
-- <FILL: keyword 2>
-- <FILL: keyword 3>
+### 7.1 Surfaces & Cards
+<FILL: card background, border definition, subtle elevation/shadow rules, and internal padding>
 
-## Visual tension
+### 7.2 Tables & Data Lists (if applicable)
+<FILL: planar structure, row heights, divider lines, hover states, and numeric alignment>
 
-```text
-clean          ↔ expressive
-soft           ↔ technical
-friendly       ↔ precise
-editorial      ↔ operational
-spacious       ↔ dense
-```
+### 7.3 Interactive Controls
+<FILL: primary button styling, secondary quiet buttons, input field borders, and high-visibility focus ring standards>
 
-Decision: <FILL: position on these spectrums with concrete rationale>
+### 7.4 Overlays & Popovers
+<FILL: modal dialog backdrops, slide-over panels, and dropdown menu styling>
 
-# 4. Relationship to global standard
+---
 
-## Standards adopted directly
+## 8. Responsive Rules
 
-- <FILL: global rules from DESIGN-STANDARD.md applied verbatim>
+### 8.1 Mobile (<768px)
+<FILL: single-column reflow, full-width cards, drawer/bottom navigation, minimum 44x44px touch targets>
 
-## Standards adapted
+### 8.2 Tablet (768px - 1023px)
+<FILL: 2-column card grid, collapsible navigation, optimized touch/mouse hybrid layout>
 
-| Global principle | Product adaptation | Reason |
-|---|---|---|
-| <FILL> | <FILL> | <FILL> |
+### 8.3 Desktop (>=1024px)
+<FILL: persistent navigation, multi-column workspaces, data-dense layouts, and side panel inspectors>
 
-## Intentional deviations
+---
 
-| Standard | Deviation | Reason |
-|---|---|---|
-| <FILL> | <FILL> | <FILL> |
+## 9. Motion and Transitions
 
-# 5. Brand and identity
+### 9.1 Motion Character
+<FILL: fast and functional (150-250ms) vs deliberate and smooth; reduced motion support>
 
-## Product name treatment
+### 9.2 Allowed Transitions
+- <FILL: dialog entry and backdrop fade>
+- <FILL: dropdown and popover reveal>
+- <FILL: tab and view state transitions>
 
-<FILL: capitalization, tracking, font weight, and lockup rules>
+### 9.3 Forbidden Motion
+- <FILL: bouncy springs, slow parallax, gratuitous loading loops, or layout-shifting transitions>
 
-## Logo
+---
 
-<FILL: logo mark description, SVG reference, or icon glyph>
+## 10. Explicit Anti-Patterns
 
-## Wordmark
+- <FILL: banned UI trend 1, e.g. gratuitous glassmorphism or unprompted dark neon glows>
+- <FILL: banned UI trend 2, e.g. low-contrast gray text on dark gray backgrounds>
+- <FILL: banned UI trend 3, e.g. burying primary actions inside hidden overflow menus>
+- <FILL: banned UI trend 4, e.g. fake dashboard metrics or unneeded chart widgets merely to fill space>
 
-<FILL: typography, case, and visual weight for the wordmark>
+---
 
-## Tagline
+## 11. Canonical Token Registry
 
-<FILL or delete if not applicable>
-
-# 6. Color system
-
-## Palette strategy
-
-<FILL: dominant mood, contrast strategy, light/dark mode approach, accent color purpose>
-
-## Core tokens
-
-```text
-canvas:               <FILL: hex/hsl, e.g. #090a0f>
-surface:              <FILL: hex/hsl, e.g. #12141c>
-surface-raised:       <FILL: hex/hsl, e.g. #1b1e2b>
-
-foreground:           <FILL: hex/hsl, e.g. #f3f4f6>
-foreground-secondary: <FILL: hex/hsl, e.g. #9ca3af>
-foreground-muted:     <FILL: hex/hsl, e.g. #6b7280>
-
-border:               <FILL: hex/hsl, e.g. #1f2438>
-border-strong:        <FILL: hex/hsl, e.g. #374151>
-
-primary:              <FILL: hex/hsl, e.g. #2563eb>
-primary-foreground:   <FILL: hex/hsl, e.g. #ffffff>
-
-secondary:            <FILL: hex/hsl, e.g. #374151>
-secondary-foreground: <FILL: hex/hsl, e.g. #f9fafb>
-
-accent:               <FILL: hex/hsl, e.g. #3b82f6>
-accent-foreground:    <FILL: hex/hsl, e.g. #ffffff>
-
-success:              <FILL: hex/hsl, e.g. #10b981>
-warning:              <FILL: hex/hsl, e.g. #f59e0b>
-danger:               <FILL: hex/hsl, e.g. #ef4444>
-info:                 <FILL: hex/hsl, e.g. #06b6d4>
-```
-
-## Usage rules
-
-<FILL: guidelines on when to use primary vs secondary vs neutral surfaces>
-
-## Brand vs semantic colors
-
-<FILL: strict rules separating brand accent from status/functional indicators>
-
-## Forbidden combinations
-
-<FILL: color pairs that must never be combined (e.g. low-contrast pairings, competing accents)>
-
-# 7. Typography
-
-## Type strategy
-
-<FILL: pairing rationale, legibility requirements, scale approach>
-
-## Families
-
-```text
-primary: <FILL: e.g. Inter, system-ui, sans-serif>
-display: <FILL: e.g. Outfit, sans-serif / same as primary>
-mono:    <FILL: e.g. JetBrains Mono, monospace>
-```
-
-## Roles
-
-| Role | Typeface | Size / Line Height | Weight | Usage |
-|---|---|---|---|---|
-| Hero | <FILL: family> | <FILL: e.g. 40px / 48px> | <FILL: e.g. 700> | <FILL: landing / key screen headers> |
-| Page title | <FILL: family> | <FILL: e.g. 28px / 36px> | <FILL: e.g. 600> | <FILL: view titles> |
-| Section title | <FILL: family> | <FILL: e.g. 20px / 28px> | <FILL: e.g. 600> | <FILL: card & panel headings> |
-| Body | <FILL: family> | <FILL: e.g. 15px / 24px> | <FILL: e.g. 400> | <FILL: standard reading content> |
-| Label | <FILL: family> | <FILL: e.g. 13px / 18px> | <FILL: e.g. 500> | <FILL: form labels, table headers> |
-| Data | <FILL: family> | <FILL: e.g. 14px / 20px> | <FILL: e.g. 400> | <FILL: tabular and numerical figures> |
-
-# 8. Geometry
-
-## Direction
-
-Choose: `sharp`, `restrained`, `balanced`, `soft`, `highly rounded`, `mixed/contextual`.
-
-Decision: <FILL: chosen direction>
-
-Rationale: <FILL: why this fits the product personality>
-
-## Radius roles
-
-```text
-radius-xs:   <FILL: e.g. 2px>
-radius-sm:   <FILL: e.g. 4px>
-radius-md:   <FILL: e.g. 8px>
-radius-lg:   <FILL: e.g. 12px>
-radius-xl:   <FILL: e.g. 16px>
-radius-pill: <FILL: e.g. 9999px>
-```
-
-## Application
-
-| Element | Radius role | Rationale |
-|---|---|---|
-| Buttons | <FILL: e.g. radius-md> | <FILL> |
-| Inputs | <FILL: e.g. radius-md> | <FILL> |
-| Cards | <FILL: e.g. radius-lg> | <FILL> |
-| Dialogs | <FILL: e.g. radius-xl> | <FILL> |
-| Images | <FILL: e.g. radius-md> | <FILL> |
-| Tags / Badges | <FILL: e.g. radius-pill> | <FILL> |
-
-# 9. Spacing and layout
-
-## Content width
-
-<FILL: e.g. 1280px max-width container for dashboards, 768px for reading surfaces>
-
-## Page gutter
-
-<FILL: e.g. 16px on mobile, 32px on tablet, 48px on desktop>
-
-## Vertical rhythm
-
-<FILL: spacing between sections, e.g. 48px desktop / 32px mobile>
-
-## Grid
-
-<FILL: e.g. 12-column fluid grid with 24px gutter>
-
-## Density rules
-
-<FILL: compact table padding vs spacious content areas>
-
-# 10. Surface language
-
-## Cards
-
-<FILL: background, border treatment, padding rules>
-
-## Borders
-
-<FILL: 1px solid subtle borders vs strong dividers>
-
-## Shadows
-
-<FILL: subtle elevation or flat border-driven depth>
-
-## Section separation
-
-<FILL: borders, background alternation, or whitespace rhythm>
-
-## Backgrounds
-
-<FILL: canvas color, gradient accents (if any), pattern usage>
-
-# 11. Imagery
-
-## Role
-
-Choose: `dominant`, `supporting`, `minimal`, `none`.
-
-Decision: <FILL: chosen role>
-
-## Image style
-
-<FILL: photographic tone, illustrations, diagrams, or UI mockups>
-
-## Product screenshots
-
-<FILL: desktop resolution, shadow treatment, bezel/chrome rules>
-
-## Cropping & Overlays
-
-<FILL: aspect ratios and overlay gradients for legibility>
-
-# 12. Iconography
-
-## Library
-
-<FILL: e.g. Lucide Icons / Heroicons / Tabler Icons>
-
-## Stroke / fill style
-
-<FILL: e.g. 1.75px stroke, outline style, consistent 24px bounding box>
-
-## Standard sizes
-
-<FILL: e.g. 14px (badge), 16px (inline button), 20px (action bar), 24px (nav)>
-
-## Rules
-
-<FILL: icons must accompany text labels or have explicit tooltips and aria-labels>
-
-# 13. Motion
-
-## Product motion character
-
-<FILL: snappy and functional vs smooth and cinematic>
-
-## Allowed motion
-
-<FILL: dropdown entry, modal backdrop fade, tab transitions>
-
-## Avoid
-
-<FILL: bouncy springs, slow parallax, distracting decorative loops>
-
-## Duration
-
-<FILL: e.g. 150ms for micro-actions, 250ms for modals/drawers>
-
-# 14. Responsive behavior
-
-## Mobile philosophy
-
-<FILL: mobile-first vs desktop-first with clean adaptation>
-
-## Tablet
-
-<FILL: collapsible sidebars, 2-column card reflow>
-
-## Desktop
-
-<FILL: persistent navigation, multi-column density, optimized workspace>
-
-## Dense view adaptation
-
-<FILL: horizontal table scroll, card view fallback, hidden secondary columns>
-
-# 15. Explicit anti-patterns
-
-- <FILL: anti-pattern 1 to avoid in this project>
-- <FILL: anti-pattern 2 to avoid in this project>
-- <FILL: anti-pattern 3 to avoid in this project>
-
-# 16. Design tokens
-
-Production-ready tokens ready for implementation in CSS variables or Tailwind config.
+This CSS block is the **single canonical registry** of tokens for this product. All values here are definitive and ready for code consumption.
 
 ```css
 :root {
-  /* Colors */
-  --canvas: <FILL>;
-  --surface: <FILL>;
-  --surface-raised: <FILL>;
-  --foreground: <FILL>;
-  --foreground-secondary: <FILL>;
-  --foreground-muted: <FILL>;
-  --border: <FILL>;
-  --border-strong: <FILL>;
-  --primary: <FILL>;
-  --primary-foreground: <FILL>;
-  --secondary: <FILL>;
-  --secondary-foreground: <FILL>;
-  --accent: <FILL>;
-  --accent-foreground: <FILL>;
-  --success: <FILL>;
-  --warning: <FILL>;
-  --danger: <FILL>;
+  /* Colors - Base Canvas & Surfaces */
+  --canvas: <FILL: background color for root view>;
+  --surface: <FILL: container and card background>;
+  --surface-raised: <FILL: elevated dialog, sheet, and popover background>;
+
+  /* Colors - Typography & Foreground */
+  --foreground: <FILL: primary text / high-contrast elements (WCAG AA)>;
+  --foreground-secondary: <FILL: supporting text and secondary metadata>;
+  --foreground-muted: <FILL: tertiary, disabled, and placeholder text>;
+
+  /* Colors - Borders */
+  --border: <FILL: default structural dividing lines>;
+  --border-strong: <FILL: emphasized, active, or focused borders>;
+
+  /* Colors - Brand Actions */
+  --primary: <FILL: primary brand action color>;
+  --primary-foreground: <FILL: text/icon color on primary background>;
+  --secondary: <FILL: quiet action or secondary button background>;
+  --secondary-foreground: <FILL: text/icon color on secondary background>;
+  --accent: <FILL: distinctive orientation or highlight accent>;
+  --accent-foreground: <FILL: text/icon color on accent background>;
+
+  /* Colors - Feedback & Semantics */
+  --success: <FILL: positive confirmation or valid state>;
+  --warning: <FILL: caution or pending state>;
+  --danger: <FILL: error state or destructive action>;
+  --info: <FILL: informational status>;
 
   /* Typography */
-  --font-sans: <FILL>;
-  --font-display: <FILL>;
-  --font-mono: <FILL>;
+  --font-sans: <FILL: primary UI font stack>;
+  --font-display: <FILL: heading/display font stack, or var(--font-sans)>;
+  --font-mono: <FILL: monospace font stack if applicable, or delete>;
 
-  /* Geometry */
-  --radius-xs: <FILL>;
-  --radius-sm: <FILL>;
-  --radius-md: <FILL>;
-  --radius-lg: <FILL>;
-  --radius-xl: <FILL>;
+  /* Geometry & Radius Hierarchy */
+  --radius-sm: <FILL: controls, buttons, inputs>;
+  --radius-md: <FILL: cards, panels, content containers>;
+  --radius-lg: <FILL: modals, sheets, dialogs>;
+  --radius-pill: 9999px;
 
   /* Layout */
-  --max-width: <FILL>;
-  --gutter: <FILL>;
+  --max-width: <FILL: container max width, e.g. 1280px>;
+  --gutter-desktop: <FILL: desktop page margin, e.g. 32px>;
+  --gutter-mobile: <FILL: mobile page margin, e.g. 16px>;
+
+  /* Motion Timing */
+  --motion-fast: 150ms ease-out;
+  --motion-normal: 250ms ease-out;
 }
 ```
 
-# 17. Design audit checklist
+---
 
-- [ ] Product personality and brand intent are clearly expressed.
-- [ ] Global standard was intentionally adapted, not copied generically.
-- [ ] Color roles and contrast ratios meet accessibility standards (WCAG AA).
-- [ ] Geometry matches the intended information density.
-- [ ] Typography scale has clear hierarchy and purpose.
-- [ ] Responsive behavior is fully specified for mobile, tablet, and desktop.
-- [ ] Design tokens are concrete, complete, and ready for code consumption.
-- [ ] No placeholder decisions or `<TBD>` markers remain.
+## 12. Design Audit Checklist
+
+- [ ] Product personality and brand intent are clearly expressed without generic SaaS tropes.
+- [ ] Section 11 contains the single complete token registry; no duplicated or conflicting values exist.
+- [ ] Color contrast ratios strictly meet WCAG AA (minimum 4.5:1 text, 3:1 graphical elements).
+- [ ] Radius hierarchy respects element role (controls <= cards <= dialogs).
+- [ ] Typography scale has deliberate weight hierarchy and scannability.
+- [ ] Responsive reflow is defined for mobile, tablet, and desktop viewports.
+- [ ] No placeholder decisions or unresolved `<TBD>` markers remain.

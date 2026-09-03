@@ -2,65 +2,74 @@
 
 > Lean, decisive design documentation optimized for human craftsmanship and AI implementation.
 
-## Documentation model
+## Architectural Layers
+
+The design system is structured into three distinct layers with clear authority, scope, and lifecycles:
 
 ```text
-DESIGN-STANDARD.md
+CAPA 1: Research & Evidence (Fundacional / Descubrimiento)
+INFORME-MAESTRO-DIRECCION-VISUAL.md  [docs/research/]
         │
-        ├── DESIGN-REFERENCES.md
+        │ (destilado en)
+        ▼
+CAPA 2: Global Operational Standard (Estándar Operativo Global)
+DESIGN-STANDARD.md  ◄─── apoyado por ───►  DESIGN-REFERENCES.md
         │
-        └── <PROJECT>/
-              ├── DESIGN.md
-              └── UI-SPEC.md
+        │ (adaptado por producto)
+        ▼
+CAPA 3: Product Adaptation & Specification (Especificación Ejecutable)
+<PROJECT>/
+      ├── PROJECT-DESIGN.md  (dirección visual, tokens, identidad)
+      └── UI-SPEC.md         (especificación de vistas, wireframes, estados)
 ```
 
-| Document | Responsibility | Scope | Change frequency |
-|---|---|---|---|
-| `DESIGN-STANDARD.md` | Global design principles, quality bar, anti-patterns | All projects | Low |
-| `DESIGN-REFERENCES.md` | Curated references and extracted principles | All projects | Medium |
-| `DESIGN.md` | Product-specific visual direction, identity, design tokens | One product | Medium |
-| `UI-SPEC.md` | Views, layout, states, interactions, responsive behavior | One product | High |
+| Layer | Document | Responsibility | Scope | Implementation input? |
+|---|---|---|---|:---:|
+| **Layer 1: Research / Evidence** | `INFORME-MAESTRO-DIRECCION-VISUAL.md` | Benchmark analysis, aesthetic taste discovery, design rationale | Global / Foundation | **Never** (closed evidence) |
+| **Layer 2: Operational Standard** | `DESIGN-STANDARD.md` | Universal design principles, quality bar, hierarchy rules | All projects | Reference only |
+| **Layer 2: Reference Library** | `DESIGN-REFERENCES.md` | Curated reference library, extracted patterns (`LIKE`/`AVOID`) | All projects | Reference only |
+| **Layer 3: Product Adaptation** | `PROJECT-DESIGN.md` | Product visual identity, color tokens, typography scales, geometry | One product | **Primary** |
+| **Layer 3: Interface Spec** | `UI-SPEC.md` | View wireframes, component hierarchy, reachable states, responsive reflow | One product | **Primary** |
+
+> [!IMPORTANT]
+> **CRITICAL OPERATING RULE: Layer 1 is NEVER loaded during implementation.**
+> `INFORME-MAESTRO-DIRECCION-VISUAL.md` is historical foundational research and calibration evidence. It is closed.
+> During daily feature implementation, screen development, and coding tasks, developers and AI agents must **ONLY consume Layer 3 (`PROJECT-DESIGN.md` and `UI-SPEC.md`)**, referring back to Layer 2 (`DESIGN-STANDARD.md`) only when auditing global quality rules. Loading Layer 1 during coding floods context and re-opens solved discovery debates.
 
 ## Recommended naming
 
 ```text
 DESIGN-STANDARD.template.md   -> DESIGN-STANDARD.md
 DESIGN-REFERENCES.template.md -> DESIGN-REFERENCES.md
-PROJECT-DESIGN.template.md    -> DESIGN.md
+PROJECT-DESIGN.template.md    -> PROJECT-DESIGN.md
 UI-SPEC.template.md           -> UI-SPEC.md
 ```
 
-## Authority and precedence
+## Authority and precedence: Decision Mode vs Evidence Mode
 
-When documents disagree, use this order:
+To prevent hesitation during reworks or redesigns:
+- **Evidence Mode (Current State):** When describing existing technical architecture (`README`, `ARCHITECTURE`), source code and runtime config are the supreme authority.
+- **Decision Mode (Target State):** When executing redesigns or new features, **the approved target specification (`PROJECT-DESIGN.md`, `UI-SPEC.md`) commands the change**. The existing codebase is what must be transformed to match the specification, never a justification to preserve legacy patterns or doubt the spec.
+
+When design documents disagree, use this order:
 
 1. Explicit current product requirements
 2. `UI-SPEC.md` (authoritative for views, states, and interactions)
-3. `DESIGN.md` (authoritative for visual direction and tokens)
+3. `PROJECT-DESIGN.md` (authoritative for visual direction and tokens)
 4. `DESIGN-STANDARD.md` (global quality benchmark)
 5. `DESIGN-REFERENCES.md` (inspiration only)
 
-The global standard defines quality and principles, not a mandatory visual skin. `DESIGN.md` adapts global standards to the specific product context. When a design decision needs to change, update `DESIGN.md` or `UI-SPEC.md` directly.
+The global standard defines quality and principles, not a mandatory visual skin. `PROJECT-DESIGN.md` adapts global standards to the specific product context. When a design decision needs to change, update `PROJECT-DESIGN.md` or `UI-SPEC.md` directly.
 
 ## AI operating contract
 
-Core principle:
-> **Generation IS decision and approval.** When generating design documentation from these templates, be fully decisive, cohesive, and complete. All choices are approved and actionable upon creation. Do not leave placeholder decisions or pending approval states.
+Mode: **decision** (Canonical contract: `USAGE.md`).
 
-The AI must:
-
-- Make concrete, confident design choices (colors, typography, geometry, spacing, components) based on the product context.
-- Treat generated documents as approved and ready for immediate implementation.
-- Provide production-ready design tokens and fully specified view states (default, loading, empty, error).
-- Prefer usability, clarity, and product context over generic templates or unnecessary decorative trends.
-- Update `DESIGN.md` or `UI-SPEC.md` directly in place when refining designs.
-
-The AI must not:
-
-- Leave `<TBD>` or unresolved placeholders when generating documents.
-- Invent unneeded features, vanity metrics, or fake charts outside the product scope.
-- Introduce decorative complexity (excessive shadows, gratuitous gradients, unprompted glassmorphism) that hurts usability.
-- Treat mobile as a scaled-down desktop; specify deliberate responsive reflow.
+Rules:
+1. Make concrete, confident design choices (colors, typography, geometry, spacing) tailored to product purpose.
+2. Provide production-ready design tokens and fully specified view states (default, loading, empty, error).
+3. Update `PROJECT-DESIGN.md` or `UI-SPEC.md` directly in place when refining designs.
+4. **Never load `INFORME-MAESTRO-DIRECCION-VISUAL.md` into context for implementation tasks.**
 
 ## Placeholder convention
 
@@ -76,7 +85,7 @@ Replace every `<FILL>` placeholder with concrete, production-ready specification
 ### 1. Global standard (`DESIGN-STANDARD.md`)
 Define shared quality expectations, typography hierarchy, geometry logic, spacing scales, and accessibility rules across projects.
 
-### 2. Product direction (`DESIGN.md`)
+### 2. Product direction (`PROJECT-DESIGN.md`)
 Adapt the standard to the specific product: brand identity, color tokens (hex/hsl), typography pairings, geometry, density, and CSS variables.
 
 ### 3. Interface specification (`UI-SPEC.md`)
@@ -86,7 +95,7 @@ Specify every view in detail: routes, wireframe layout, responsive behavior, com
 
 Before implementation:
 
-- [ ] Product context and personality defined in `DESIGN.md`.
+- [ ] Product context and personality defined in `PROJECT-DESIGN.md`.
 - [ ] Color tokens and typography roles finalized with exact values.
 - [ ] Layout grid, container max-width, and padding defined.
 - [ ] Major routes and views specified in `UI-SPEC.md`.

@@ -8,7 +8,7 @@ Rules:
 - Remove this comment before use.
 -->
 
-# Contributing to {{PROJECT_NAME}}
+# Contributing to <FILL: Project Name>
 
 Thank you for considering a contribution. This guide helps you get started.
 
@@ -22,13 +22,13 @@ Thank you for considering a contribution. This guide helps you get started.
 
 ```bash
 # Install dependencies
-{{INSTALL_COMMAND}}
+<FILL: install command>
 
 # Run the development server
-{{DEV_COMMAND}}
+<FILL: dev server command>
 
 # Run checks before committing
-{{CHECK_COMMANDS}}
+<FILL: test / lint check commands>
 ```
 
 ## Pull request guidelines

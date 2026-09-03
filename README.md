@@ -1,4 +1,4 @@
-# 📋 Engineering Playbook
+# Engineering Playbook
 
 > Curated project templates for solo developers and small teams — optimized for 2026.
 
@@ -10,9 +10,10 @@ Copy what you need into your project:
 
 ```bash
 # Core essentials
-cp templates/project/README.md   my-project/README.md
-cp templates/github/LICENSE-MIT   my-project/LICENSE
-cp templates/agents/CLAUDE.md     my-project/CLAUDE.md
+cp templates/project/README.template.md   my-project/README.md
+cp templates/github/.gitattributes        my-project/.gitattributes
+cp templates/github/.editorconfig         my-project/.editorconfig
+cp templates/agents/AGENTS.template.md    my-project/AGENTS.md
 
 # Replace placeholders with your project's real information
 ```
@@ -22,15 +23,15 @@ cp templates/agents/CLAUDE.md     my-project/CLAUDE.md
 ```text
 templates/
 ├── project/                        Documentation
-│   ├── README.md                   Project entry point — the first thing anyone sees
-│   ├── PROJECT.md                  Product scope, domain rules, business constraints
-│   ├── ARCHITECTURE.md             Components, boundaries, invariants, trade-offs
-│   ├── DEVELOPMENT.md              Local setup, commands, database workflow
-│   ├── TESTING.md                  Test strategy, layers, CI
-│   ├── DEPLOYMENT.md               Hosting topology, release flow, configuration
-│   └── DEVELOPMENT-ROADMAP.md      Phase sequencing, scope boundaries, exit criteria
+│   ├── README.template.md          Project entry point — the first thing anyone sees
+│   ├── PROJECT.template.md         Product scope, domain rules, business constraints
+│   ├── ARCHITECTURE.template.md    Components, boundaries, invariants, trade-offs
+│   ├── DEVELOPMENT.template.md     Local setup, commands, database workflow
+│   ├── TESTING.template.md         Test strategy, layers, CI
+│   ├── DEPLOYMENT.template.md      Hosting topology, release flow, configuration
+│   └── DEVELOPMENT-ROADMAP.template.md Phase sequencing, scope boundaries, exit criteria
 │
-├── github/                         GitHub presence & text hygiene
+├── github/                         GitHub presence & text hygiene (standard conventions)
 │   ├── .gitattributes              LF line endings & binary protection
 │   ├── .editorconfig               UTF-8, whitespace, indentation standards
 │   ├── LICENSE-MIT                 MIT license
@@ -44,9 +45,9 @@ templates/
 │   └── PULL_REQUEST_TEMPLATE.md    PR template
 │
 ├── agents/                         AI coding agents
-│   ├── AGENTS.md                   Generic agent instructions (Copilot, Cursor, etc.)
-│   ├── CLAUDE.md                   Claude Code project memory
-│   └── GEMINI.md                   Gemini / Antigravity project memory
+│   ├── AGENTS.template.md          Canonical agent instructions (architecture, commands, rules)
+│   ├── CLAUDE.template.md          Claude Code pointer & tool-specific config
+│   └── GEMINI.template.md          Gemini / Antigravity pointer & tool-specific config
 │
 └── design/                         Design documentation
     ├── README.md                   System guide, precedence, workflow, AI contract
@@ -60,23 +61,25 @@ templates/
 
 ### Start a new project
 
-1. **Always copy:** `README.md`, `LICENSE-MIT`, `.gitattributes`, and `.editorconfig`.
-2. **Copy if public:** `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`.
-3. **Copy if using AI agents:** `CLAUDE.md`, `GEMINI.md`, and/or `AGENTS.md`.
-4. **Copy if designing UI:** Design templates (`DESIGN-STANDARD.md`, `DESIGN.md`, `UI-SPEC.md`, etc.).
-5. **Copy as needed:** other templates when the project's complexity justifies them.
+1. **Always copy:** `README.template.md`, `.gitattributes`, and `.editorconfig`.
+2. **Copy if public / open-source:** `LICENSE-MIT`.
+3. **Copy if using AI agents:** `AGENTS.template.md` (canonical source of truth), plus `CLAUDE.template.md` and/or `GEMINI.template.md` as needed.
+4. **Copy if accepting external contributions:** `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue and PR templates.
+5. **Copy if public vulnerability disclosure is needed:** `SECURITY.md`.
+6. **Copy if designing UI:** Design templates (`DESIGN-STANDARD.template.md`, `PROJECT-DESIGN.template.md`, `UI-SPEC.template.md`).
+7. **Copy as needed:** other templates when project complexity justifies them (`ARCHITECTURE.template.md`, `DEVELOPMENT.template.md`, etc.).
 
-### Placement guide
+### Destination map
 
-| Template | Place in your project |
-| --- | --- |
-| `README.md` | `/README.md` |
-| `PROJECT.md` | `/docs/PROJECT.md` |
-| `ARCHITECTURE.md` | `/docs/ARCHITECTURE.md` |
-| `DEVELOPMENT.md` | `/docs/DEVELOPMENT.md` |
-| `TESTING.md` | `/docs/TESTING.md` |
-| `DEPLOYMENT.md` | `/docs/DEPLOYMENT.md` |
-| `DEVELOPMENT-ROADMAP.md` | `/docs/DEVELOPMENT-ROADMAP.md` |
+| Template (Source) | Destination (Target Project) |
+|---|---|
+| `README.template.md` | `/README.md` |
+| `PROJECT.template.md` | `/docs/PROJECT.md` |
+| `ARCHITECTURE.template.md` | `/docs/ARCHITECTURE.md` |
+| `DEVELOPMENT.template.md` | `/docs/DEVELOPMENT.md` |
+| `TESTING.template.md` | `/docs/TESTING.md` |
+| `DEPLOYMENT.template.md` | `/docs/DEPLOYMENT.md` |
+| `DEVELOPMENT-ROADMAP.template.md` | `/docs/DEVELOPMENT-ROADMAP.md` |
 | `.gitattributes` | `/.gitattributes` |
 | `.editorconfig` | `/.editorconfig` |
 | `LICENSE-MIT` | `/LICENSE` |
@@ -87,17 +90,17 @@ templates/
 | `bug_report.md` | `/.github/ISSUE_TEMPLATE/bug_report.md` |
 | `feature_request.md` | `/.github/ISSUE_TEMPLATE/feature_request.md` |
 | `PULL_REQUEST_TEMPLATE.md` | `/.github/PULL_REQUEST_TEMPLATE.md` |
-| `AGENTS.md` | `/AGENTS.md` |
-| `CLAUDE.md` | `/CLAUDE.md` |
-| `GEMINI.md` | `/GEMINI.md` |
-| `DESIGN-STANDARD.md` | `/design/DESIGN-STANDARD.md` |
-| `DESIGN-REFERENCES.md` | `/design/DESIGN-REFERENCES.md` |
-| `DESIGN.md` | `/design/DESIGN.md` |
-| `UI-SPEC.md` | `/design/UI-SPEC.md` |
+| `AGENTS.template.md` | `/AGENTS.md` |
+| `CLAUDE.template.md` | `/CLAUDE.md` |
+| `GEMINI.template.md` | `/GEMINI.md` |
+| `DESIGN-STANDARD.template.md` | `/design/DESIGN-STANDARD.md` |
+| `DESIGN-REFERENCES.template.md` | `/design/DESIGN-REFERENCES.md` |
+| `PROJECT-DESIGN.template.md` | `/design/PROJECT-DESIGN.md` |
+| `UI-SPEC.template.md` | `/design/UI-SPEC.md` |
 
 ### Fill the template
 
-Project, GitHub, and agent templates use `{{PLACEHOLDER}}` syntax. Design and roadmap templates use `<FILL>` markers. When filling templates, be decisive and concrete—generated specifications are considered approved and authoritative upon creation. Delete any optional section that doesn't apply.
+All templates use a single unified syntax: `<FILL: instruction>` for required content and `<OPTIONAL: condition>` for optional sections. When filling templates, be decisive and concrete—generated specifications are considered approved and authoritative upon creation. Delete any optional section that doesn't apply.
 
 ## Philosophy
 
@@ -111,4 +114,4 @@ See [USAGE.md](USAGE.md) for the complete standard, decision criteria, and AI ag
 
 ## License
 
-[MIT](templates/github/LICENSE-MIT)
+[MIT](LICENSE)

@@ -1,0 +1,88 @@
+<!--
+TEMPLATE — AGENTS.md
+Place: /AGENTS.md (root)
+When: the project uses AI coding agents (Claude Code, Gemini, Antigravity, Copilot, Cursor, etc.)
+Purpose: canonical source of truth for agent instructions — project context, architecture, commands, conventions, invariants, and documentation rules.
+Rules:
+- Canonical source of truth for all AI agents. Tool-specific files (CLAUDE.md, GEMINI.md) point here.
+- Language- and stack-agnostic. Fill placeholders with this project's specific conventions.
+- Keep it factual and verifiable against the codebase.
+- Delete sections that do not apply.
+- Remove this comment before use.
+-->
+
+# <FILL: Project Name> — Agent Instructions
+
+## Project overview
+
+<FILL: 1-2 sentences explaining what the project is, its core purpose, and target outcome>
+
+## Technology stack
+
+- **Language / Runtime:** <FILL: primary language and runtime version>
+- **Framework:** <FILL: core framework or libraries>
+- **Data persistence:** <FILL: database or storage layer, or delete if not applicable>
+- **Build / Package manager:** <FILL: build tool or package manager>
+
+## Architecture
+
+```text
+<FILL: high-level component and data flow topology>
+```
+
+<FILL: 1-2 sentences clarifying boundaries and subsystem interactions>
+
+## Key paths
+
+- Source: `<FILL: src/ or app/ path>`
+- Tests: `<FILL: tests/ path>`
+- Config: `<FILL: configuration file paths>`
+
+## Code conventions
+
+- <FILL: organizational or module conventions>
+- <FILL: naming and code style conventions>
+- <FILL: error handling and validation standards>
+- <FILL: type safety or linting rules>
+
+## File structure
+
+| Path | Contains |
+| --- | --- |
+| `<FILL: path/>` | <FILL: description of contents> |
+
+## Commands
+
+| Task | Command |
+| --- | --- |
+| Dev server | `<FILL: dev server command>` |
+| Lint | `<FILL: lint command>` |
+| Format | `<FILL: format command>` |
+| Type check | `<FILL: typecheck command>` |
+| Test | `<FILL: test command>` |
+| Build | `<FILL: build command>` |
+
+<!-- <OPTIONAL: Data storage & migrations — include only when project uses persistent storage> -->
+## Data storage & migrations
+
+- **Engine:** <FILL: database or storage engine>
+- **Migrations:** `<FILL: migration execution command>`
+- **Seed:** `<FILL: seed command>`
+- **Schema location:** `<FILL: path to schema definition>`
+
+## Testing expectations
+
+- <FILL: unit test expectations and runner>
+- <FILL: integration or end-to-end expectations>
+- <FILL: verification criteria required before committing>
+
+## Rules and invariants
+
+- Do not modify generated files in `<FILL: generated files path>`.
+- Do not add dependencies without justification.
+- Prefer the established structure. Change it when the approved task or architecture materially benefits from the change.
+- Preserve accurate knowledge; update or remove stale comments and documentation.
+- Follow the existing idiomatic patterns in the codebase.
+- **Evidence Mode (Current State):** `README`, `ARCHITECTURE`, `DEVELOPMENT`, `TESTING`, `DEPLOYMENT` describe actual repository reality; source code and runtime config are the supreme authority.
+- **Decision Mode (Target State):** `DEVELOPMENT-ROADMAP`, `PROJECT-DESIGN`, `UI-SPEC` describe approved future reality; specifications are the supreme authority and command the transformation of existing code during reworks/features.
+- **UI implementation scope:** consume ONLY Layer 3 (`PROJECT-DESIGN.md` and `UI-SPEC.md`). Never load or read `INFORME-MAESTRO-DIRECCION-VISUAL.md` during coding.
