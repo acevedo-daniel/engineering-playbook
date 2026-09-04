@@ -250,6 +250,7 @@ This section is the **single canonical registry** of design decisions for this p
   --foreground-muted: <FILL: tertiary, disabled, and placeholder text>;
 
   /* Colors - Borders */
+  --border-subtle: <FILL: internal grid lines, row dividers, quiet separation>;
   --border: <FILL: default structural dividing lines>;
   --border-strong: <FILL: emphasized, active, or focused borders>;
 
@@ -321,6 +322,13 @@ This section is the **single canonical registry** of design decisions for this p
   --motion-fast: <FILL: micro-interaction timing and easing>;
   --motion-normal: <FILL: container / modal timing and easing>;
   --motion-slow: <FILL: expanded view / drawer timing and easing>;
+
+  /* Elevation & Shadows */
+  --shadow-xs: <FILL: subtle micro-shadow for tactile controls and inputs>;
+  --shadow-sm: <FILL: compact card and panel resting elevation>;
+  --shadow-hover: <FILL: interactive hover lift elevation>;
+  --shadow-raised: <FILL: floating dropdowns, popovers, and drawers>;
+  --shadow-dialog: <FILL: modal dialog elevation>;
 }
 ```
 
@@ -342,8 +350,10 @@ This section is the **single canonical registry** of design decisions for this p
 - [ ] Product personality and brand intent are clearly expressed without generic SaaS tropes.
 - [ ] Visual expression (E0–E3) and density (D0–D4) are decisively chosen with clear rationale.
 - [ ] Section 13 contains the single complete token registry; no numerical or token decisions are duplicated in earlier sections.
+- [ ] Interactive controls exhibit physical tactile affordance (compound depth, micro-shadows, responsive hover lift).
 - [ ] Color contrast ratios strictly meet WCAG AA (minimum 4.5:1 text, 3:1 graphical elements).
 - [ ] Radius hierarchy respects element role (controls <= cards < dialogs).
 - [ ] Typography scale has deliberate weight hierarchy and scannability.
 - [ ] Responsive reflow is defined for mobile, tablet, and desktop viewports.
+- [ ] The product includes a memorable Signature Move distinguishing it from generic corporate templates.
 - [ ] No placeholder decisions or unresolved `<TBD>` markers remain.

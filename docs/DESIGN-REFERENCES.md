@@ -51,8 +51,8 @@ Before adding a reference, answer:
 - White / near-white application composition.
 - Strong black or charcoal headings and semibold navigation.
 - Clear distinction between primary text, body text, and metadata.
-- Subtle neutral borders.
-- Low-shadow static surfaces.
+- Subtle neutral borders with compound micro-shadows (crisp 1px border combined with 1px–2px micro-shadows on interactive controls).
+- Low-shadow static containers, reserving visible floating elevation for menus and dialogs.
 - Outline iconography.
 - Clean forms, file-management views, command palettes, notifications, settings, onboarding, and empty states.
 - Interfaces that remain coherent without strong brand color.
@@ -235,8 +235,10 @@ Healthcare software can be visually contemporary and approachable while remainin
 - High-confidence typography.
 - Clear hierarchy.
 - Generous but deliberate whitespace.
-- Product imagery as proof.
-- Few competing actions.
+- Cinematic photographic art direction: volumetric studio lighting, macro physical textures, and crisp contact drop-shadows.
+- Physics-driven fluid micro-motion: natural spring curves, in-out inertia, and tactile scale press (`active:scale-[0.98]`).
+- Subtle physical affordance through micro-depth: segmented controls with elevated active state, buttons with tactile presence, and soft ambient occlusion.
+- Dual lighting mastery: pristine daytime light mode paired with Obsidian Pro dark mode for power workflows.
 - Premium perceived quality without decorative clutter.
 
 ### DO NOT COPY
@@ -258,11 +260,11 @@ Healthcare software can be visually contemporary and approachable while remainin
 
 ### Design lessons
 
-Premium perception comes from discipline and proportion more than visual effects.
+Premium perception comes from discipline, photographic lighting, and physics-driven motion more than visual effects.
 
 ### Transferable principle
 
-> Premium is calm, precise, product-focused, and deliberately restrained.
+> Premium is calm, precise, tactile, product-focused, and deliberately restrained.
 
 ---
 
@@ -279,7 +281,8 @@ Premium perception comes from discipline and proportion more than visual effects
 
 - Confident large typography.
 - Friendly visual personality.
-- Strong, intentional color.
+- Strong, courageous color temperature: full-bleed brand color backgrounds in key moments (onboarding, heroes) combined with high-contrast black typography.
+- A memorable Signature Move: bespoke angular typography and distinctive scale that makes the product unforgettable.
 - Large soft surfaces.
 - Good spacing.
 - Brand confidence without technological coldness.
@@ -317,13 +320,14 @@ The preferred design philosophy is not anti-color. Strong color works when the w
 
 **Relevant contexts:** consumer products, marketplaces, friendly typography, product discovery.
 
-**Why this reference matters:** It was specifically highlighted for its rounded, friendly typographic character and accessible consumer feel.
+**Why this reference matters:** It was specifically highlighted for its rounded, friendly typographic character, accessible consumer feel, and appetizing emotional warmth.
 
 ### LIKE
 
 - Friendly typography.
-- Soft geometry.
-- Clear consumer interaction.
+- Soft organic geometry.
+- Emotional warmth and appetite appeal: warm color palettes (warm reds/oranges) and mouth-watering photography that connect human desire directly to interaction.
+- Clear consumer interaction and tactile card affordance with subtle ambient shadows and responsive hover lift.
 - Strong visual confidence without a cold technical tone.
 
 ### DO NOT COPY
@@ -334,8 +338,8 @@ The preferred design philosophy is not anti-color. Strong color works when the w
 
 ### USE WHEN
 
-- A product should feel approachable and non-technical.
-- Evaluating typography personality.
+- A product should feel approachable, warm, and non-technical.
+- Evaluating typography personality and emotional temperature.
 
 ### AVOID WHEN
 
@@ -343,11 +347,54 @@ The preferred design philosophy is not anti-color. Strong color works when the w
 
 ### Design lessons
 
-A professional product can feel friendly without becoming childish.
+A professional product can feel friendly, warm, and human without becoming childish.
 
 ### Transferable principle
 
-> Friendly typography can soften a serious product without reducing clarity.
+> Friendly typography and warm color temperature can soften a serious product without reducing clarity.
+
+---
+
+## Linear
+
+**URL:** https://linear.app/  
+**Type:** real product / operational tool / issue management
+
+**Relevant contexts:** high-velocity workspaces, keyboard-first operations, micro-motion, Obsidian Pro dark mode, tactile precision.
+
+**Why this reference matters:** Linear defines the modern standard for operational velocity and tactile software feedback. It proves that an administrative and operational tool can feel addictive, fast, and physically satisfying to use.
+
+### LIKE
+
+- Keyboard-first operational velocity: every primary workflow and navigation step can be executed via intuitive keybindings without lifting hands from the keyboard.
+- Physics-based micro-motion: snappy, elastic micro-interactions (100–150ms) that make panel transitions, selection states, and dropdowns feel immediate yet fluid.
+- Obsidian Pro dark mode mastery: deep, rich dark canvas (`#0a0a0a`) paired with subtle 1px border illumination, high-contrast typography, and zero muddy grays.
+- Tactile compound depth: crisp 1px borders paired with ultra-subtle 1px micro-shadows on buttons and active pills.
+- Clean planar density: maximum data visibility without feeling congested or relying on bulky cards.
+
+### DO NOT COPY
+
+- Issue-tracking specific information architecture.
+- Dark-only constraint for daytime clinical or healthcare workspaces.
+- Monochromatic severity when domain context calls for warm consumer friendliness.
+
+### USE WHEN
+
+- Building operational workflows where expert users spend hours daily and value speed above all.
+- Implementing keyboard navigation, command palettes, and fast state changes.
+- Designing high-contrast Obsidian Pro dark modes.
+
+### AVOID WHEN
+
+- The product is consumer discovery or food marketplace where warm imagery and soft emotional temperature are required.
+
+### Design lessons
+
+Speed, physical tactile feedback, and keyboard ergonomics transform a utilitarian tool into an addictive daily instrument.
+
+### Transferable principle
+
+> Operational software feels premium when it responds with the tactile precision, speed, and physics of a finely crafted instrument.
 
 ---
 
@@ -962,9 +1009,10 @@ Reusable patterns observed across multiple references. Patterns often correspond
 | P0 | Logip | Balanced workspace density and spacing | Dashboards/workspaces |
 | P0 | Europe Sector | Typography-led tables/lists; sections before cards | Operations/data |
 | P0 | NexHealth | Friendly, modern, restrained healthcare UI | Healthcare/DMS |
-| P0 | Apple | Premium restraint and product focus | Marketing/portfolio |
-| P0 | Wise | Controlled brand expression and confident typography | Marketing/branded product |
-| P1 | PedidosYa | Friendly typography and soft consumer geometry | Consumer/friendly tone |
+| P0 | Apple | Premium restraint, cinematic art direction, physics-based motion | Marketing/portfolio/tactile |
+| P0 | Linear | Operational velocity, keyboard ergonomics, tactile physics | Operations/high-speed tools |
+| P0 | Wise | Controlled brand expression, courageous color, confident scale | Marketing/branded product |
+| P1 | PedidosYa | Friendly typography, soft geometry, emotional warmth | Consumer/friendly/food |
 | P1 | Tripadvisor | Organized dense discovery with imagery | Marketplace/discovery |
 | P1 | Airbnb | Media-first cards and filtering | Marketplace/discovery |
 | P1 | Financial Tracking | Serious professional marketing hero | SaaS/portfolio |

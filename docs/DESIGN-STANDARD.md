@@ -24,23 +24,26 @@ Rules:
 
 ## Core statement
 
-Design professional, friendly, refined products through **neutral-first composition, strong typographic hierarchy, soft contextual geometry, restrained depth, deliberate color, and product-specific information structure**.
+Design professional, friendly, refined products through **neutral-first composition, strong typographic hierarchy, soft contextual geometry, layered tactile micro-depth, atmospheric color temperature, physics-based motion, and product-specific information structure**.
 
-For administrative and operational software, the preferred baseline is a light canvas, white or near-white surfaces, dark charcoal typography, confident semibold/bold hierarchy, subtle borders, low shadow, and controlled accent color.
+For administrative and operational software, the preferred baseline is a light canvas, white or near-white surfaces, dark charcoal typography, confident semibold/bold hierarchy, subtle borders, tactile micro-shadows, and controlled accent color.
 
-This baseline is not a mandatory monochrome skin. Brand expression, imagery, color, editorial typography, and richer composition may increase when the product context justifies them:
-- **Jordan Hughes / Untitled UI-like:** Represents administrative discipline and structural rigor, not a mandatory visual skin.
-- **Apple:** Represents premium restraint and clarity, avoiding decorative excess.
-- **Wise:** Demonstrates that an expressive, colorful brand identity is entirely valid when executed with system coherence.
+This baseline is not a mandatory monochrome skin, nor an excuse for sterile, lifeless software. Brand expression, imagery, color, editorial typography, and richer composition must elevate the product when the domain justifies it:
+- **Jordan Hughes / Untitled UI-like:** Represents administrative discipline, component consistency, and structural rigor, not a mandatory visual skin.
+- **Apple:** Represents the pinnacle of tactile restraint, cinematic product proof, volumetric lighting, and physics-driven micro-motion.
+- **Wise:** Demonstrates bold brand confidence, courageous color temperature, and expressive scale that commands attention without compromising usability.
+- **PedidosYa:** Demonstrates warm consumer intimacy, organic geometry, and tactile affordance that turns transactions into delightful, human interactions.
+- **Linear:** Demonstrates keyboard-first operational velocity, instant tactile feedback, and fluid spring physics.
 
 ## Design goals
 
 - Make purpose, hierarchy, and primary actions understandable immediately.
-- Produce interfaces that feel complete, trustworthy, and production-ready rather than template-generated.
+- Produce interfaces that feel complete, trustworthy, tactile, and production-ready rather than template-generated or flatly clinical.
 - Use typography, spacing, alignment, and information structure before decorative styling.
 - Adapt density to the real workflow instead of applying marketing-level whitespace to operational software.
 - Preserve a friendly, human tone rather than defaulting to cold developer-tool or futuristic aesthetics.
-- Use brand expression deliberately without allowing it to replace usability or hierarchy.
+- Use brand expression and color temperature deliberately to evoke authentic emotional resonance without sacrificing usability.
+- Employ physics-based micro-motion so interactions feel responsive, elastic, and tangible.
 - Complete all meaningful interaction, responsive, loading, empty, error, permission, and success states.
 - Maintain accessibility, consistency, and realistic content throughout the product.
 - Keep systems maintainable by using clear roles and repeatable principles instead of arbitrary one-off styling.
@@ -50,15 +53,18 @@ This baseline is not a mandatory monochrome skin. Brand expression, imagery, col
 An interface is professionally finished only when all of the following are true:
 
 - The page purpose and primary action are obvious.
-- Information hierarchy remains clear without relying on decorative color.
+- Information hierarchy remains clear without relying on decorative color, yet brand temperature evokes authentic emotional trust.
 - Spacing, typography, geometry, borders, states, and repeated components are consistent.
-- The visual treatment fits the product domain and does not look like a generic dashboard template.
+- Interactive elements possess physical tactile affordance (compound depth, crisp 1px borders, subtle 1–2px micro-shadows, and responsive hover lift).
+- Motion behaves according to physics (natural spring curves, fluid in-out inertia) rather than stiff linear timers or distracting gratuitous animation.
+- Imagery and product visual assets exhibit photographic art direction (volumetric lighting, contact shadows, macro depth) rather than flat placeholder boxes.
+- The visual treatment fits the product domain and does not look like a generic dashboard template or a sterile 2013 flat wireframe.
 - Main workflows are complete, not merely visually represented.
 - Hover, focus, active, disabled, loading, empty, error, success, and permission states exist where relevant.
 - Responsive behavior is intentionally designed rather than obtained by simply shrinking desktop geometry.
 - Keyboard, focus, contrast, touch targets, semantic structure, and reduced-motion behavior meet accessibility expectations.
 - Data, names, dates, statuses, metrics, charts, and examples are coherent and believable.
-- No lorem ipsum, fake vanity metrics, placeholder modules, fake clients, or arbitrary charts remain in showcase-quality work.
+- The product possesses a memorable **Signature Move**—a deliberate, distinctive feature of composition, interaction, or brand finish that makes it unforgettable.
 - Decorative depth, color, motion, imagery, or illustration never compensate for weak structure.
 - The product can be maintained and extended without introducing visual drift.
 
@@ -86,26 +92,27 @@ The interface should communicate structure through type, spacing, position, grou
 
 - Marketing and brand-world surfaces may use expressive composition after information hierarchy is already clear.
 
-## Principle: Neutral-first, not colorless
+## Principle: Neutral baseline, atmospheric brand expression
 
 **Intent**
 
-Administrative and operational interfaces should be visually strong before brand color is applied.
+Administrative and operational interfaces should be structurally clear and legible in neutrals, while brand color creates emotional temperature and authentic atmosphere.
 
 **Required behavior**
 
-- Start application UI from a white or near-white canvas, neutral surfaces, and dark foreground.
-- Add brand color for identity, focus, selection, orientation, or meaningful emphasis.
+- Start core operational UI from a white or near-white canvas, neutral surfaces, and high-contrast dark foreground.
+- Use brand color not merely as a 1px marker, but to define emotional temperature: vibrant energy in fintech (Wise), warm inviting appetite in food/marketplace (PedidosYa), or reassuring clinical precision in healthcare (NexHealth).
+- Allow immersive brand moments: heroes, onboarding screens, and key milestone surfaces may use full-bleed brand color backgrounds and bold tonal contrast when the brand narrative calls for it.
 - Keep semantic colors independent from brand color.
 
 **Avoid**
 
-- Arbitrary color added only to make the screen feel more lively.
-- Treating neutral-first as a requirement to make every product black and white.
+- Treating neutral-first as a mandate for sterile, lifeless, or clinical grayscale interfaces.
+- Arbitrary multi-colored clutter that dilutes brand recognition.
 
 **Contextual exceptions**
 
-- Consumer, marketplace, editorial, food, lifestyle, and marketing experiences may use broader brand palettes when the palette forms a coherent system.
+- Consumer, marketplace, editorial, food, lifestyle, and marketing experiences should actively embrace richer brand palettes that evoke genuine emotional connection.
 
 ## Principle: Reserve emphasis
 
@@ -171,47 +178,52 @@ Rounded geometry should make products feel friendly and contemporary without bec
 
 - Highly branded consumer products may intentionally adopt softer, more playful geometry.
 
-## Principle: Border-first, shadow-second
+## Principle: Border-first, layered micro-depth
 
 **Intent**
 
-Depth should communicate interaction layers rather than decorate static content.
+Depth should communicate interaction layers and physical affordance rather than decorate static content with noisy blur.
 
 **Required behavior**
 
-- Structure static surfaces primarily with spacing, subtle tonal differences, and borders.
-- Use shadow for floating layers such as popovers, menus, command palettes, tooltips, and dialogs.
+- Structure static layout containers and sections primarily with spacing, subtle tonal differences, and crisp borders.
+- Use layered micro-shadows (1px–3px ambient depth) on interactive controls (buttons, inputs in rest/focus, segmented pills, clickable cards) to provide tactile affordance and pressable physical presence without visual clutter.
+- Provide subtle elevation lift (`translateY(-1px)` and expanded micro-shadow) on hover for interactive cards and clickable objects to signal interactivity.
+- Reserve visible floating elevation (`shadow-raised`, `shadow-dialog`) for layers that physically float above the canvas: popovers, dropdowns, menus, command palettes, drawers, tooltips, and dialogs.
 
 **Avoid**
 
-- Large decorative shadows on every card.
-- Multiple unnecessary elevation levels.
+- Large, saturated, colorful or blurry decorative shadows on every static card or layout section (Dribbble-style shadows).
+- Deeply nested elevation levels where containers float on top of other floating containers.
+- Flat, lifeless controls where buttons and inputs blend indistinguishably into the background plane without tactile affordance.
 
 **Contextual exceptions**
 
-- Marketing mockups may use stronger presentation shadows when framing product screenshots outside the actual application UI.
+- Marketing mockups and product-proof frames may use stronger presentation framing shadows when highlighting software outside the application canvas.
+- Dense data tables and planar grids remain strictly planar (0px shadow) to maximize scanning speed.
 
-## Principle: Color must have a reason
+## Principle: Color conveys meaning and emotional temperature
 
 **Intent**
 
-Color should carry meaning, identity, orientation, comparison, or hierarchy.
+Color should carry functional meaning, identity, orientation, comparison, and domain emotion.
 
 **Required behavior**
 
-- Distinguish brand and semantic color roles.
+- Distinguish brand, functional orientation, and semantic color roles.
+- Use color to set the authentic emotional temperature: warm human connection in food/hospitality, energetic confidence in fintech, calm precision in healthcare.
 - Use success, warning, danger, and information consistently.
-- Use chart color to encode real data relationships.
+- Use chart color to encode real data relationships with controlled, harmonious palettes.
 
 **Avoid**
 
-- Rainbow status systems.
-- Random colors assigned to unrelated cards or modules.
-- Using color as the only status signal.
+- Rainbow status systems where colors have no hierarchical relationship.
+- Random accent colors assigned arbitrarily to modules.
+- Using color as the only status signal without text or shape support.
 
 **Contextual exceptions**
 
-- A coherent brand-world may intentionally use many colors while preserving functional meaning.
+- A coherent brand-world may intentionally use a rich, multi-hue palette when every color serves an intentional atmospheric system (Wise, Swirlzy, PedidosYa).
 
 ## Principle: Density follows workflow
 
@@ -254,25 +266,27 @@ Professional software should feel approachable and trustworthy rather than visua
 
 - Developer products or technical consoles may adopt a more technical tone when it is authentic to the audience.
 
-## Principle: Imagery must earn its space
+## Principle: Photographic art direction & product proof
 
 **Intent**
 
-Media should communicate product value or domain meaning.
+Visual assets must carry genuine product proof, emotional resonance, and cinematic art direction rather than generic layout filler.
 
 **Required behavior**
 
-- Use imagery for product proof, places, properties, people, editorial subjects, lifestyle context, or brand storytelling.
-- Use high-quality, coherent product screenshots.
+- Treat imagery as the visual hero in marketing, consumer, and portfolio surfaces: invest in studio lighting, volumetric depth, crisp contact shadows, and macro physical textures (Apple, PedidosYa).
+- In application UI, use high-resolution, pixel-perfect product captures of real, meaningful states with coherent domain data.
+- Integrate imagery seamlessly with typography: let the visual carry emotional desire while confident typography anchors functionality and structure.
 
 **Avoid**
 
-- Generic stock photography used only to balance a layout.
-- Decorative browser chrome copied from design showcases into actual product UI.
+- Generic, sterile corporate stock photography (handshakes, smiling models in call centers).
+- Decorative browser mockups or abstract 3D floating shapes copied from design showcases that obscure real product UI.
+- Flat placeholder boxes that signal an incomplete or unconsidered visual narrative.
 
 **Contextual exceptions**
 
-- Brand campaigns may use atmosphere or illustration as part of a deliberate visual world.
+- Consumer lifestyle, food, and hospitality experiences should put appetizing, human-centric photography at the absolute center of the layout.
 
 ## Principle: Do not invent product to fill layout
 
@@ -525,14 +539,15 @@ Status should not depend on color alone; pair it with text, icon, shape, or labe
 
 A broader multi-color palette is acceptable when a consumer or editorial brand intentionally forms a coherent visual world.
 
-## Contrast
+## Contrast & Dual Lighting Mastery
 
-- Primary content should remain high-contrast.
-- Muted content must remain readable.
-- Focus and selected states must be visible.
+- Primary content should remain high-contrast (WCAG AA compliant).
+- Muted content must remain readable and purposeful.
+- Focus and selected states must be visible immediately.
 - Charts should maintain distinguishable series without excessive saturation.
-- Light mode is the preferred default.
-- Dark mode is optional and contextual; if implemented, redesign hierarchy rather than mechanically inverting colors.
+- **Light mode:** The primary baseline for clinical, administrative, operational, and daytime consumer workspaces. Prioritizes pure brightness, hygienic clarity, and black/charcoal high contrast.
+- **Obsidian Pro dark mode:** A deliberate cinematic tool for power software, creative suites, developer platforms, and high-impact showcases (Apple Pro, Linear). Built on a deep obsidian canvas (`#0a0a0a` to `#121212`), layered charcoal surfaces (`#18181b`), subtle 1px border luminosity, and glowing micro-accents that maximize focus and eliminate eye strain during prolonged sessions.
+- If dark mode is implemented, completely re-engineer the surface hierarchy, border luminosity, and shadow ambient occlusion rather than mechanically inverting hex codes.
 
 ## Anti-patterns
 
@@ -594,35 +609,34 @@ Sharper geometry may be appropriate for:
 
 Project-level design should define the exception explicitly.
 
-# 8. Motion
+# 8. Motion & Physics-Based Interaction
 
 ## Philosophy
 
-Motion is a functional communication tool, not a discovered core aesthetic preference.
+Motion is not decorative eye-candy; it is the physical tangible response of the software (Apple, Linear). Motion communicates mass, layer relationships, and state transitions.
 
-Default motion should be restrained.
+Static interfaces feel like dead documents; physics-driven interfaces feel like responsive, high-precision tools.
 
-## Allowed motion
+## Core interaction dynamics
 
-- Hover/focus/selection feedback.
-- Menu, popover, drawer, and dialog entrance/exit.
-- State changes and progressive disclosure.
-- Subtle loading/skeleton animation.
-- Purposeful marketing transitions when brand context supports them.
+- **Tactile press compression:** Interactive buttons and cards should compress subtly on active click (`active:scale-[0.98]` or 1px press) to signal physical contact.
+- **Hover lift & tactile affordance:** Clickable cards and appointments elevate with `translateY(-1px)` and expand their micro-shadow on pointer hover.
+- **Coordinated entrance:** Drawers, dialogs, and popovers combine smooth opacity with a subtle scale entrance (`scale: 0.98 → 1.0`) to avoid harsh popping.
+- **Natural easing:** Prefer spring physics or rapid-deceleration curves (`cubic-bezier(0.16, 1, 0.3, 1)`) over mechanical linear or symmetrical ease-in-out timers.
 
 ## Duration and timing standards
 
-Motion was not calibrated in research as a personal aesthetic signature. The tiers below serve strictly as a **default technical fallback**—functional, short, discreet, and accessible—until `PROJECT-DESIGN.md` defines product-specific motion tokens:
+- **Micro-interactions (buttons, toggles, hover, focus):** 120–180ms with rapid deceleration. Must feel instant, crisp, and elastic without perceptible lag.
+- **Contextual surfaces & overlays (dropdowns, tooltips, segmented tabs):** 180–240ms with smooth spring curves.
+- **Major structural panels (drawers, modal entrances, full-screen transitions):** 240–320ms with fluid easing. Never exceed 350ms in operational software.
 
-- **Micro-interactions (buttons, hover, focus, toggle):** 150ms with `ease-out` [default technical fallback]. Must feel instant and responsive without perceptible lag.
-- **Surfaces and overlays (dropdowns, tooltips, tabs):** 200–250ms with standard easing [default technical fallback].
-- **Major structural panels (drawers, modal entrance, page transitions):** 250–300ms with `ease-out` [default technical fallback]. Never exceed 350ms in operational software.
-
-`PROJECT-DESIGN.md` defines product-specific motion character and tokens (`--motion-fast`, `--motion-normal`, etc.) or disables animation entirely if the product is strictly utilitarian.
+`PROJECT-DESIGN.md` defines product-specific motion tokens (`--motion-fast`, `--motion-base`, `--motion-slow`) or simplifies transitions when the domain is strictly planar.
 
 ## Reduced motion
 
-- Respect `prefers-reduced-motion`.
+- Respect `prefers-reduced-motion` strictly across all platforms.
+- Substitute positional translations with instantaneous or gentle cross-fades.
+- Ensure that state comprehension and data access are never dependent on animation.
 - Remove or simplify non-essential transformations.
 - Ensure meaning and state remain understandable without animation.
 
@@ -788,6 +802,8 @@ Requirements:
 - Bold typography applied to everything.
 - Generic stock imagery used to fill space.
 - Dark developer-tool aesthetics applied to non-technical products.
+- Lifeless 2013-style flat interfaces lacking tactile physical affordance.
+- Sterile clinical grayscale design that eliminates brand warmth and emotional temperature.
 - Dribbble/Behance presentation framing copied into actual product UI.
 - Invented AI assistants, activity feeds, avatars, customers, integrations, social proof, or modules.
 
@@ -799,7 +815,7 @@ The standard adapts to different product domains through two orthogonal dimensio
 
 Expression controls the visual volume, brand presence, and stylistic individuality of the interface:
 
-- **E0 — Neutral Workspace:** For administrative, financial, and backoffice operational software (e.g. DMS, ERP, internal consoles). Dominant neutrals, white/near-white canvas, low shadow, strong typographic hierarchy, restrained accent. Functionality and workflow clarity are paramount.
+- **E0 — Neutral Workspace:** For administrative, financial, and backoffice operational software (e.g. DMS, ERP, internal consoles). Dominant neutrals, white/near-white canvas, tactile micro-depth, strong typographic hierarchy, restrained accent. Functionality and workflow clarity are paramount.
 - **E1 — Branded Product:** For standard B2B SaaS products and client portals. Features a visible brand accent, branded focus/selection states, subtle surface personality, and distinctive UI typography while maintaining functional discipline.
 - **E2 — Product Marketing:** For public product landing pages, portfolios, and promotional surfaces. Features large display typography, generous product imagery and media, soft large-radius containers, and expressive editorial or asymmetric layouts.
 - **E3 — Brand World:** For consumer applications, food, lifestyle, entertainment, and rich editorial products. Features richer multi-color palettes, bespoke expressive typography, atmospheric visuals, and immersion while strictly preserving usability and accessibility.
@@ -818,12 +834,12 @@ Density follows user workflow, task frequency, and information needs—it is nev
 
 | Product context | Expression | Density | Geometry | Imagery | Motion | Visual tone |
 |---|:---:|:---:|---|---|---|---|
-| Marketing | E2 | D0 | Soft large surfaces allowed | Strong product/media role | Default technical fallback | Premium, confident, expressive |
-| SaaS workspace | E1 | D2 | Soft, restrained | Limited to contextual screenshots/media | Default technical fallback | Clear, friendly, refined |
-| Operational tool | E0 | D3 | Restrained, planar | Minimal unless operationally relevant | Minimal / off | Precise, calm, trustworthy |
-| Editorial | E2–E3 | D1–D2 | May be sharper or art-directed | Strong editorial imagery | Contextual | Distinctive, composed |
-| E-commerce / marketplace | E1–E2 | D2 | Soft cards and filters | Strong product/location imagery | Default technical fallback | Friendly, discoverable |
-| Healthcare / clinical | E0–E1 | D2–D3 | Soft, calm, restrained | Minimal/clinical context | Minimal / off | Trustworthy, approachable |
+| Marketing | E2 | D0 | Soft large surfaces allowed | Photographic hero art direction | Fluid spring curves & cinematic reveal | Premium, confident, expressive |
+| SaaS workspace | E1 | D2 | Soft, restrained | Contextual screenshots & real states | Physics-based micro-motion & spring feedback | Clear, friendly, refined |
+| Operational tool | E0 | D3 | Restrained, planar | Minimal unless operationally relevant | Instant elastic feedback (100–150ms), keyboard-first | Precise, calm, trustworthy |
+| Editorial | E2–E3 | D1–D2 | May be sharper or art-directed | Strong editorial imagery | Contextual reading choreography | Distinctive, composed |
+| E-commerce / marketplace | E1–E2 | D2 | Soft cards and filters | Appetizing, human product photography | Tactile hover lift & fluid cart interaction | Friendly, discoverable |
+| Healthcare / clinical | E0–E1 | D2–D3 | Soft, calm, restrained | Minimal/clinical context | Calm, subtle spring transitions | Trustworthy, approachable |
 
 # 14. Review checklist
 
@@ -837,14 +853,16 @@ Density follows user workflow, task frequency, and information needs—it is nev
 - [ ] Typography roles are clear.
 - [ ] Supporting text does not compete with primary information.
 - [ ] Geometry is contextual.
-- [ ] Accent color is controlled.
-- [ ] Semantic colors are meaningful.
-- [ ] Surfaces do not rely on decorative depth.
+- [ ] Interactive controls exhibit physical tactile affordance (compound depth, crisp 1px border, 1–2px micro-shadow, responsive hover lift).
+- [ ] Accent color is controlled and establishes appropriate emotional temperature.
+- [ ] Semantic colors are meaningful and independent of brand accent.
+- [ ] Surfaces do not rely on flat 2013-style dead planes or blurry decorative Dribbble shadows.
 - [ ] Density matches the workflow context.
 - [ ] Visual tone is friendly and professional, not cold or technological.
-- [ ] Imagery serves product value, not layout balance.
+- [ ] Imagery serves product value with photographic art direction, not layout balance.
 - [ ] Repeated components are consistent.
 - [ ] Containers are semantically justified rather than decorative.
+- [ ] The product includes a memorable **Signature Move** elevating it above generic corporate competence.
 - [ ] Product UI is not confused with presentation/mockup framing.
 
 ## UX
@@ -852,6 +870,8 @@ Density follows user workflow, task frequency, and information needs—it is nev
 - [ ] Primary actions are obvious.
 - [ ] Secondary actions do not compete.
 - [ ] Progressive disclosure is appropriate.
+- [ ] Motion obeys physics (rapid spring deceleration, tactile click compression `active:scale-[0.98]`) rather than mechanical linear timers.
+- [ ] Keyboard shortcuts accelerate high-frequency actions where appropriate.
 - [ ] Empty states exist where relevant.
 - [ ] No-results states are distinct from empty states.
 - [ ] Errors are recoverable.
