@@ -1,0 +1,187 @@
+# TEMPLATE — ci.yml
+# Place: /.github/workflows/ci.yml
+# When: the project protects main and validates changes through automated CI.
+# Canonical Standard: docs/CI-TESTING-STANDARD.md
+# Rules:
+# - Standardize the contract, not the technology.
+# - The final branch protection required check MUST be `CI Gate`.
+# - Keep job names conceptual: Quality, Tests, E2E, Production, CI Gate.
+# - Fill commands with the project's real tools; comment or remove unused gates.
+# - Remove this header comment before committing to a project.
+
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up runtime environment
+        # Replace with project-specific setup action (e.g. actions/setup-node, actions/setup-python, actions/setup-dotnet)
+        # uses: actions/setup-node@v4
+        # with:
+        #   node-version-file: '.nvmrc'
+        #   cache: 'pnpm'
+        run: echo "Configured runtime environment"
+
+      - name: Install dependencies (locked)
+        # Use locked dependency command: npm ci / pnpm install --frozen-lockfile / uv sync --locked
+        run: echo "<FILL: locked dependency install command>"
+
+      - name: Verify code formatting
+        run: echo "<FILL: format check command, e.g. pnpm format:check / prettier --check .>"
+
+      - name: Run linter
+        run: echo "<FILL: lint command, e.g. pnpm lint / ruff check . / dotnet format --verify-no-changes>"
+
+      - name: Run static type check
+        run: echo "<FILL: typecheck command, e.g. pnpm typecheck / mypy .>"
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    # If integration tests require real infrastructure (e.g. PostgreSQL, Redis), declare service containers here:
+    # services:
+    #   postgres:
+    #     image: postgres:17-alpine
+    #     env:
+    #       POSTGRES_DB: app_test
+    #       POSTGRES_PASSWORD: testpassword
+    #     ports:
+    #       - 5432:5432
+    #     options: >-
+    #       --health-cmd pg_isready
+    #       --health-interval 10s
+    #       --health-timeout 5s
+    #       --health-retries 5
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up runtime environment
+        run: echo "Configured runtime environment"
+
+      - name: Install dependencies (locked)
+        run: echo "<FILL: locked dependency install command>"
+
+      - name: Run unit tests
+        run: echo "<FILL: unit test command, e.g. pnpm test:unit / pytest tests/unit>"
+
+      - name: Run integration tests
+        # Delete or omit if project does not separate unit and integration commands
+        run: echo "<FILL: integration test command, e.g. pnpm test:integration / pytest tests/integration>"
+
+  # OPTIONAL GATE: Uncomment when project includes critical browser or full-system E2E workflows
+  # e2e:
+  #   name: E2E
+  #   runs-on: ubuntu-latest
+  #   timeout-minutes: 15
+  #
+  #   steps:
+  #     - name: Check out repository
+  #       uses: actions/checkout@v4
+  #
+  #     - name: Set up runtime environment
+  #       run: echo "Configured runtime environment"
+  #
+  #     - name: Install dependencies (locked)
+  #       run: echo "<FILL: locked dependency install command>"
+  #
+  #     - name: Install browser binaries
+  #       run: echo "<FILL: e.g. npx playwright install --with-deps chromium>"
+  #
+  #     - name: Run E2E test suite
+  #       run: echo "<FILL: e2e test command, e.g. pnpm test:e2e>"
+  #
+  #     - name: Upload test artifacts on failure
+  #       if: failure()
+  #       uses: actions/upload-artifact@v4
+  #       with:
+  #         name: e2e-failure-artifacts
+  #         path: |
+  #           playwright-report/
+  #           test-results/
+  #         retention-days: 7
+
+  production:
+    name: Production
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up runtime environment
+        run: echo "Configured runtime environment"
+
+      - name: Install dependencies (locked)
+        run: echo "<FILL: locked dependency install command>"
+
+      - name: Verify production build
+        # e.g. pnpm build / dotnet publish -c Release / docker build .
+        run: echo "<FILL: production build or container verification command>"
+
+  ci-gate:
+    name: CI Gate
+    if: always()
+    needs:
+      - quality
+      - tests
+      # - e2e # Uncomment if E2E gate is active
+      - production
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verify required upstream jobs
+        run: |
+          echo "Evaluating CI Gate upstream results..."
+          echo "Quality:    ${{ needs.quality.result }}"
+          echo "Tests:      ${{ needs.tests.result }}"
+          echo "Production: ${{ needs.production.result }}"
+          # echo "E2E:        ${{ needs.e2e.result }}"
+
+          if [ "${{ needs.quality.result }}" != "success" ]; then
+            echo "::error::Job 'Quality' failed or was cancelled."
+            exit 1
+          fi
+
+          if [ "${{ needs.tests.result }}" != "success" ]; then
+            echo "::error::Job 'Tests' failed or was cancelled."
+            exit 1
+          fi
+
+          # if [ "${{ needs.e2e.result }}" != "success" ]; then
+          #   echo "::error::Job 'E2E' failed or was cancelled."
+          #   exit 1
+          # fi
+
+          if [ "${{ needs.production.result }}" != "success" ]; then
+            echo "::error::Job 'Production' failed or was cancelled."
+            exit 1
+          fi
+
+          echo "All required CI gates completed successfully. Safe to merge."

@@ -21,39 +21,46 @@ cp templates/agents/AGENTS.template.md    my-project/AGENTS.md
 ## What's inside
 
 ```text
+docs/                                   Global standards (Layer 2 — centralized in playbook)
+├── CI-TESTING-STANDARD.md              Continuous integration, test boundaries, and CI Gate contract
+├── DESIGN-STANDARD.md                  Global design principles and quality expectations
+└── DESIGN-REFERENCES.md                Curated visual references and extracted design patterns
+
 templates/
-├── project/                        Documentation
-│   ├── README.template.md          Project entry point — the first thing anyone sees
-│   ├── PROJECT.template.md         Product scope, domain rules, business constraints
-│   ├── ARCHITECTURE.template.md    Components, boundaries, invariants, trade-offs
-│   ├── DEVELOPMENT.template.md     Local setup, commands, database workflow
-│   ├── TESTING.template.md         Test strategy, layers, CI
-│   ├── DEPLOYMENT.template.md      Hosting topology, release flow, configuration
+├── project/                            Documentation
+│   ├── README.template.md              Project entry point — the first thing anyone sees
+│   ├── PROJECT.template.md             Product scope, domain rules, business constraints
+│   ├── ARCHITECTURE.template.md        Components, boundaries, invariants, trade-offs
+│   ├── DEVELOPMENT.template.md         Local setup, commands, database workflow
+│   ├── TESTING.template.md             Test strategy, layers, CI gates
+│   ├── DEPLOYMENT.template.md          Hosting topology, release flow, configuration
 │   └── DEVELOPMENT-ROADMAP.template.md Phase sequencing, scope boundaries, exit criteria
 │
-├── github/                         GitHub presence & text hygiene (standard conventions)
-│   ├── .gitattributes              LF line endings & binary protection
-│   ├── .editorconfig               UTF-8, whitespace, indentation standards
-│   ├── LICENSE-MIT                 MIT license
-│   ├── SECURITY.md                 Vulnerability disclosure policy
-│   ├── CONTRIBUTING.md             Contribution guidelines
-│   ├── CODE_OF_CONDUCT.md          Contributor Covenant v2.1
-│   ├── CHANGELOG.md                Release history (Keep a Changelog)
+├── github/                             GitHub presence & text hygiene (standard conventions)
+│   ├── .gitattributes                  LF line endings & binary protection
+│   ├── .editorconfig                   UTF-8, whitespace, indentation standards
+│   ├── LICENSE-MIT                     MIT license
+│   ├── SECURITY.md                     Vulnerability disclosure policy
+│   ├── CONTRIBUTING.md                 Contribution guidelines
+│   ├── CODE_OF_CONDUCT.md              Contributor Covenant v2.1
+│   ├── CHANGELOG.md                    Release history (Keep a Changelog)
 │   ├── ISSUE_TEMPLATE/
-│   │   ├── bug_report.md           Bug report template
-│   │   └── feature_request.md      Feature request template
-│   └── PULL_REQUEST_TEMPLATE.md    PR template
+│   │   ├── bug_report.md               Bug report template
+│   │   └── feature_request.md          Feature request template
+│   ├── PULL_REQUEST_TEMPLATE.md        PR template with pre-merge checklist
+│   └── workflows/
+│       └── ci.template.yml             Standard CI workflow (Quality, Tests, Production, CI Gate)
 │
-├── agents/                         AI coding agents
-│   ├── AGENTS.template.md          Canonical agent instructions (architecture, commands, rules)
-│   ├── CLAUDE.template.md          Claude Code pointer & tool-specific config
-│   └── GEMINI.template.md          Gemini / Antigravity pointer & tool-specific config
+├── agents/                             AI coding agents
+│   ├── AGENTS.template.md              Canonical agent instructions (architecture, commands, rules)
+│   ├── CLAUDE.template.md              Claude Code pointer & tool-specific config
+│   └── GEMINI.template.md              Gemini / Antigravity pointer & tool-specific config
 │
-└── design/                         Design documentation
-    ├── README.md                   System guide, precedence, workflow, AI contract
-    ├── PROJECT-DESIGN.template.md  Product-specific design direction (Layer 3)
-    ├── UI-SPEC.template.md         View/component/state specification (Layer 3)
-    └── maintenance/                Layer 2 playbook maintenance templates (not copied to projects)
+└── design/                             Design documentation
+    ├── README.md                       System guide, precedence, workflow, AI contract
+    ├── PROJECT-DESIGN.template.md      Product-specific design direction (Layer 3)
+    ├── UI-SPEC.template.md             View/component/state specification (Layer 3)
+    └── maintenance/                    Layer 2 playbook maintenance templates (not copied to projects)
         ├── DESIGN-STANDARD.template.md
         └── DESIGN-REFERENCES.template.md
 ```
@@ -67,9 +74,11 @@ templates/
 3. **Copy if using AI agents:** `AGENTS.template.md` (canonical source of truth), plus `CLAUDE.template.md` and/or `GEMINI.template.md` as needed.
 4. **Copy if accepting external contributions:** `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue and PR templates.
 5. **Copy if public vulnerability disclosure is needed:** `SECURITY.md`.
-6. **Use from playbook when designing UI:** `docs/DESIGN-STANDARD.md` and relevant sections of `docs/DESIGN-REFERENCES.md` (Layer 2 global standards remain centralized in the playbook).
-7. **Materialize into the project for UI:** `PROJECT-DESIGN.template.md` and `UI-SPEC.template.md` (Layer 3 product specifications).
-8. **Copy as needed:** other documentation templates when project complexity justifies them (`ARCHITECTURE.template.md`, `DEVELOPMENT.template.md`, etc.).
+6. **Copy if automating CI & protecting main:** `templates/github/workflows/ci.template.yml` into `.github/workflows/ci.yml`.
+7. **Use from playbook when verifying CI and tests:** `docs/CI-TESTING-STANDARD.md` (Layer 2 global engineering standard remains centralized in the playbook).
+8. **Use from playbook when designing UI:** `docs/DESIGN-STANDARD.md` and relevant sections of `docs/DESIGN-REFERENCES.md` (Layer 2 global standards remain centralized in the playbook).
+9. **Materialize into the project for UI:** `PROJECT-DESIGN.template.md` and `UI-SPEC.template.md` (Layer 3 product specifications).
+10. **Copy as needed:** other documentation templates when project complexity justifies them (`ARCHITECTURE.template.md`, `DEVELOPMENT.template.md`, `TESTING.template.md`, etc.).
 
 ### Destination map
 
@@ -91,7 +100,8 @@ templates/
 | `CHANGELOG.md` | `/CHANGELOG.md` | Public release history |
 | `bug_report.md` | `/.github/ISSUE_TEMPLATE/bug_report.md` | Issue template |
 | `feature_request.md` | `/.github/ISSUE_TEMPLATE/feature_request.md` | Feature template |
-| `PULL_REQUEST_TEMPLATE.md` | `/.github/PULL_REQUEST_TEMPLATE.md` | Streamlined PR description |
+| `PULL_REQUEST_TEMPLATE.md` | `/.github/PULL_REQUEST_TEMPLATE.md` | Streamlined PR description with checklist |
+| `ci.template.yml` | `/.github/workflows/ci.yml` | Standard GitHub Actions CI pipeline with `CI Gate` contract |
 | `AGENTS.template.md` | `/AGENTS.md` | Canonical agent instructions |
 | `CLAUDE.template.md` | `/CLAUDE.md` | Claude Code pointer |
 | `GEMINI.template.md` | `/GEMINI.md` | Gemini / Antigravity pointer |
@@ -99,7 +109,7 @@ templates/
 | `UI-SPEC.template.md` | `/design/UI-SPEC.md` | View wireframes and states (Layer 3) |
 
 > [!NOTE]
-> **Design standard centralization:** Layer 2 standards (`docs/DESIGN-STANDARD.md` and `docs/DESIGN-REFERENCES.md`) remain centralized in this playbook and are referenced during design, never copied into individual repositories. Only Layer 3 (`PROJECT-DESIGN.md` and `UI-SPEC.md`) is materialized per project.
+> **Global standards centralization:** Layer 2 standards (`docs/CI-TESTING-STANDARD.md`, `docs/DESIGN-STANDARD.md`, and `docs/DESIGN-REFERENCES.md`) remain centralized in this playbook and are referenced during development and CI setup, never copied into individual repositories. Only Layer 3 (`PROJECT-DESIGN.md` and `UI-SPEC.md`) and project docs are materialized per project.
 
 ### Fill the template
 

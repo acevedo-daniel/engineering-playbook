@@ -32,10 +32,12 @@ Templates are starting structures, not checklists to fully materialize.
 | **CLAUDE.md** | The project specifically uses Claude Code |
 | **GEMINI.md** | The project specifically uses Gemini / Antigravity |
 | **INFORME-MAESTRO** | Foundational research & taste discovery (Layer 1; kept in playbook, never loaded during implementation) |
+| **CI-TESTING-STANDARD** | Minimum CI and automated testing structure, verification layers, and CI Gate contract (Layer 2; centralized in playbook, not copied to projects) |
 | **DESIGN-STANDARD** | Shared operational design principles across multiple projects (Layer 2; centralized in playbook, not copied to projects) |
 | **DESIGN-REFERENCES** | Visual references with structured evaluation and extraction (Layer 2; centralized in playbook, not copied to projects) |
 | **PROJECT-DESIGN** | Project visual identity and tokens adapting global standards (Layer 3; materialized in project repository) |
 | **UI-SPEC** | View-level state, layout, and interaction specifications (Layer 3; materialized in project repository) |
+| **ci.yml (workflow)** | The project protects main, runs automated verification gates, or uses GitHub Actions |
 
 ## Responsibility boundaries
 
@@ -50,6 +52,7 @@ Templates are starting structures, not checklists to fully materialize.
 | **DEVELOPMENT-ROADMAP** | Direction, phase sequencing, scope boundaries, exit criteria | Implementation details, issue tracking, changelog |
 | **.gitattributes** | Git line-ending normalization, diff filters, binary protections | Editor-level formatting |
 | **.editorconfig** | Editor indentation, UTF-8 charset, whitespace trimming | Git commit policies, git hooks |
+| **CI-TESTING-STANDARD** | Global CI architecture, verification layers (Quality, Tests, E2E, Production), single CI Gate contract, branch protection rules | Stack-specific command implementations, product-level test assertions |
 | **DESIGN-STANDARD** | Global design principles, quality bar, anti-patterns | Product-specific visual identity, component specs |
 | **PROJECT-DESIGN** | Product visual direction, color/type/geometry tokens | View-level specs, component implementation |
 | **UI-SPEC** | View specs, states, responsive rules, component behavior | Visual direction, global principles |
@@ -155,8 +158,8 @@ branch → implement → verify → PR → squash merge → delete branch
 
 1. **Branch:** Create a focused short-lived branch from latest `main`.
 2. **Implement:** Make atomic, cohesive changes focused on one task or feature.
-3. **Verify:** Run automated checks locally (lint, format, test, typecheck) and perform manual verification. Never push unverified code.
-4. **Pull request:** Open a concise PR using the simplified PR template (`Summary`, `Changes`, `Verification`, `Risk or notes`).
+3. **Verify:** Run automated checks locally (lint, format, test, typecheck, build) matching the CI gates defined in `docs/CI-TESTING-STANDARD.md`. Never push unverified code.
+4. **Pull request:** Open a concise PR using the PR template (`Summary`, `Changes`, `Verification`, `Risk or notes`, `Checklist`). All required CI checks must pass and converge on the single `CI Gate` check before merge.
 5. **Squash merge:** Rebase and squash merge into `main` to preserve a clean, linear, bisectable commit history.
 6. **Delete branch:** Immediately delete feature branch post-merge to prevent remote branch clutter.
 
@@ -235,6 +238,12 @@ When an AI or coding agent operates in the repository:
   6. External inspiration
 - **Layer 1 is NEVER loaded during coding:** Never load `INFORME-MAESTRO-DIRECCION-VISUAL.md` into context during implementation tasks. It is Layer 1 foundational research and closed calibration evidence, not an active development input.
 - **Consume ONLY Layer 3 for UI coding:** For all UI coding tasks, consume ONLY Layer 3 (`PROJECT-DESIGN.md` for tokens/styling and `UI-SPEC.md` for wireframes/states/interactions). Refer back to Layer 2 (`DESIGN-STANDARD.md`) only when auditing shared quality rules.
+
+### 4. CI & Automated Testing Guardrails
+- **Standardize the contract, not the technology:** Configure and maintain conceptual gates (`Quality`, `Tests`, `E2E`, `Production`, `CI Gate`) per `docs/CI-TESTING-STANDARD.md`.
+- **Test at the lowest viable boundary:** Prefer `Unit → Integration → E2E`. Do not write slow, brittle E2E tests when unit or integration tests verify the logic reliably.
+- **Local reproducibility & isolated data:** Never write tests connecting to production databases or external production APIs. Keep test data deterministic; use locked dependencies (`--frozen-lockfile`, `npm ci`, `uv sync --locked`).
+- **Single branch protection check:** Repositories protecting `main` must require the stable `CI Gate` check, never version-specific job names (e.g. `Node 24` or `Python 3.14`).
 
 ## Documentation presentation
 

@@ -15,3 +15,10 @@
 ## Risk or notes
 
 <FILL: rollback considerations, operational precautions, or external dependencies>
+
+## Checklist
+
+- [ ] Local validation passed (format, lint, typecheck, tests)
+- [ ] Automated tests cover new or modified behavior
+- [ ] Required CI Gate passed
+- [ ] PR conversations and review feedback resolved

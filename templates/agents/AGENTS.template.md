@@ -75,14 +75,18 @@ Rules:
 - <FILL: unit test expectations and runner>
 - <FILL: integration or end-to-end expectations>
 - <FILL: verification criteria required before committing>
+- Test the correct boundary: `Unit → Integration → E2E`. Do not use E2E when a unit or integration test verifies the behavior more simply.
+- Local validation commands must match CI checks (`format`, `lint`, `typecheck`, `test`, `build`). Never push unverified code.
 
 ## Rules and invariants
 
 - Do not modify generated files in `<FILL: generated files path>`.
-- Do not add dependencies without justification.
+- Do not add dependencies without justification; maintain locked dependencies in lockfiles.
+- Never write tests that connect to production databases, external production APIs, or rely on non-deterministic data.
 - Prefer the established structure. Change it when the approved task or architecture materially benefits from the change.
 - Preserve accurate knowledge; update or remove stale comments and documentation.
 - Follow the existing idiomatic patterns in the codebase.
 - **Evidence Mode (Current State):** `README`, `ARCHITECTURE`, `DEVELOPMENT`, `TESTING`, `DEPLOYMENT` describe actual repository reality; source code and runtime config are the supreme authority.
 - **Decision Mode (Target State):** `DEVELOPMENT-ROADMAP`, `PROJECT-DESIGN`, `UI-SPEC` describe approved future reality; specifications are the supreme authority and command the transformation of existing code during reworks/features.
 - **UI implementation scope:** consume ONLY Layer 3 (`PROJECT-DESIGN.md` and `UI-SPEC.md`). Never load or read `INFORME-MAESTRO-DIRECCION-VISUAL.md` during coding.
+- **CI Gate contract:** every repository protecting `main` exposes a single required `CI Gate` check that gates pull requests.
