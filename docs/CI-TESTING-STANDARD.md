@@ -17,7 +17,7 @@ Mode: **decision** (Canonical contract: `USAGE.md`). Represents Layer 2 (Global 
 
 Rules:
 1. Standardize the contract and quality gates, not the specific technology stack.
-2. Every repository protecting `main` MUST expose a single, stable `CI Gate` check for branch protection rules.
+2. Every repository protecting `main` MUST expose a single, stable `CI Gate` check for the repository Ruleset.
 3. Tests MUST be placed at the lowest layer that verifies behavior reliably (`Unit → Integration → E2E`).
 4. CI checks MUST be reproducible locally; dependency installations MUST be locked; external production services or credentials are strictly prohibited.
 
@@ -32,7 +32,7 @@ The goal is to provide:
 - predictable pull request validation;
 - consistent quality gates across different technology stacks;
 - fast identification of failures;
-- reliable protection of `main`;
+- reliable technical evidence before a change enters `main`;
 - enough verification for production confidence without unnecessary enterprise complexity.
 
 The implementation may change by project.
@@ -329,7 +329,7 @@ E2E ─────────┼──> CI Gate
 Production ──┘
 ```
 
-The branch rules MUST require:
+The repository Ruleset MUST require:
 
 ```text
 CI Gate
@@ -483,6 +483,23 @@ Changes to declared dependencies MUST include the corresponding lockfile changes
 
 A dependency installation failure is a valid CI failure.
 
+## 11.1 Supply-chain hygiene
+
+Projects MUST keep dependency resolution reproducible with lockfiles and locked installation commands wherever the ecosystem supports them.
+
+Workflows MUST use official GitHub Actions or well-maintained, trusted third-party actions with clear provenance. Workflows that handle secrets, publish packages, deploy, or request write access SHOULD prefer pinning each action to a full commit SHA, while retaining a human-readable version comment for maintenance.
+
+Use Dependabot to maintain GitHub Actions and keep action references current. [`templates/github/dependabot.yml`](../templates/github/dependabot.yml) provides a monthly, low-noise baseline and must be adapted to the project's actual package ecosystems.
+
+Workflow and job permissions MUST follow least privilege. Keep the baseline at:
+
+```yaml
+permissions:
+  contents: read
+```
+
+Add permissions only when a specific step requires them. SLSA provenance, SBOMs, and artifact attestations are optional controls for projects that publish packages, binaries, or container images; they are not general requirements in this standard.
+
 ---
 
 # 12. CI permissions
@@ -577,15 +594,15 @@ Retries MAY help diagnose transient browser behavior, but MUST NOT hide consiste
 
 ---
 
-# 18. Pull request rule
+# 18. Pull request verification rule
 
-A pull request is merge-ready only when:
+A pull request is technically merge-ready only when:
 
 ```text
 required CI passed
-+ required review state passed
-+ conversations are resolved
 ```
+
+Review approvals, conversation resolution, merge method, bypass policy, and branch safety are governed by [`GITHUB-RULESET-STANDARD.md`](GITHUB-RULESET-STANDARD.md), not by this document.
 
 Manual statements such as:
 
@@ -744,7 +761,7 @@ A project's CI configuration is considered complete when:
 - [ ] Workflow permissions are minimal.
 - [ ] No production credentials are required.
 - [ ] A stable `CI Gate` exists.
-- [ ] Branch protection requires `CI Gate`.
+- [ ] The repository Ruleset can require the stable `CI Gate` check.
 - [ ] Required checks and workflow job names are synchronized.
 
 ---

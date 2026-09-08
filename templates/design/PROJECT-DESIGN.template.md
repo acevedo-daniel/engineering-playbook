@@ -165,6 +165,18 @@ Identify 2–4 relevant reference interfaces from `DESIGN-REFERENCES.md` (or dom
 - **Stroke & fill style:** <FILL: outline vs solid, consistent stroke weight, bounding box rules>
 - **Accessibility:** <FILL: icons accompanying text labels or explicit aria-label/tooltip requirements>
 
+### 7.5 Accessibility baseline
+
+Use **WCAG 2.2 AA** as the product UI baseline. Define product-specific presentation and interaction decisions here without copying the full WCAG specification.
+
+- **Contrast:** <FILL: token pairs and verification notes>; normal text must meet 4.5:1, large text 3:1, and meaningful graphics and UI components 3:1.
+- **Keyboard and focus:** <FILL: focus ring, focus order, skip links, and keyboard interaction conventions>; focus must be visible and not entirely obscured by sticky or floating content.
+- **Semantic HTML and labels:** <FILL: heading, landmark, native control, accessible-name, and icon-only control conventions>; use native semantics before ARIA.
+- **Status and feedback:** <FILL: text, icon, shape, pattern, or label treatments for status, selection, and errors>; meaning must not depend on color alone.
+- **Forms and dialogs:** <FILL: labels, instructions, validation/error treatment, dialog naming, focus entry, focus containment, Escape, and focus return>
+- **Motion:** <FILL: non-essential transition behavior and the `prefers-reduced-motion` fallback>
+- **Touch and pointer targets:** <FILL: preferred compact control size and spacing>; target approximately 44–48 CSS pixels for touch when practical and at least 24 × 24 CSS pixels for pointer input unless a WCAG exception applies.
+
 ---
 
 ## 8. Layout and Density
@@ -245,7 +257,7 @@ This section is the **single canonical registry** of design decisions for this p
   --surface-raised: <FILL: elevated dialog, sheet, and popover background>;
 
   /* Colors - Typography & Foreground */
-  --foreground: <FILL: primary text / high-contrast elements (WCAG AA)>;
+  --foreground: <FILL: primary text / high-contrast elements (WCAG 2.2 AA)>;
   --foreground-secondary: <FILL: supporting text and secondary metadata>;
   --foreground-muted: <FILL: tertiary, disabled, and placeholder text>;
 
@@ -351,7 +363,14 @@ This section is the **single canonical registry** of design decisions for this p
 - [ ] Visual expression (E0–E3) and density (D0–D4) are decisively chosen with clear rationale.
 - [ ] Section 13 contains the single complete token registry; no numerical or token decisions are duplicated in earlier sections.
 - [ ] Interactive controls exhibit physical tactile affordance (compound depth, micro-shadows, responsive hover lift).
-- [ ] Color contrast ratios strictly meet WCAG AA (minimum 4.5:1 text, 3:1 graphical elements).
+- [ ] Color contrast meets WCAG 2.2 AA: 4.5:1 normal text, 3:1 large text, and 3:1 meaningful graphics and UI components.
+- [ ] Keyboard interaction and logical focus order are defined.
+- [ ] Focus is visible and not entirely obscured by author-created content.
+- [ ] Semantic HTML, labels, and accessible names are defined for interactive elements.
+- [ ] Status and feedback do not rely on color alone.
+- [ ] Forms and dialogs define labels, errors, accessible names, and focus behavior.
+- [ ] Reduced-motion behavior is defined.
+- [ ] Touch and pointer target sizing and spacing are usable.
 - [ ] Radius hierarchy respects element role (controls <= cards < dialogs).
 - [ ] Typography scale has deliberate weight hierarchy and scannability.
 - [ ] Responsive reflow is defined for mobile, tablet, and desktop viewports.

@@ -84,18 +84,20 @@ Rules:
 <OPTIONAL: optional information, delete if not applicable>
 ```
 
-Replace every `<FILL>` placeholder with concrete, production-ready specifications.
+Replace every `<FILL: instruction>` placeholder with concrete, production-ready specifications.
 
 ## Recommended workflow
 
 ### 1. Global standard (`DESIGN-STANDARD.md`)
-Define shared quality expectations, typography hierarchy, geometry logic, spacing scales, and accessibility rules across projects.
+Define shared quality expectations, typography hierarchy, geometry logic, spacing scales, and the WCAG 2.2 AA accessibility baseline across projects.
 
 ### 2. Product direction (`PROJECT-DESIGN.md`)
 Adapt the standard to the specific product: brand identity, color tokens (hex/hsl), typography pairings, geometry, density, and CSS variables.
 
 ### 3. Interface specification (`UI-SPEC.md`)
 Specify every view in detail: routes, wireframe layout, responsive behavior, component inventory, interactions, and every reachable and meaningful state. Loading, empty, error, permission, success, offline, etc. are required only when the product can actually enter those states.
+
+Keep accessibility in `UI-SPEC.md` practical and view-specific. It should describe how the product meets the baseline, not reproduce the full WCAG specification.
 
 ## Quality checklist
 
@@ -107,4 +109,4 @@ Before implementation:
 - [ ] Major routes and views specified in `UI-SPEC.md`.
 - [ ] Every reachable and meaningful state defined for each view; no impossible or artificial states invented.
 - [ ] Responsive rules specified for mobile, tablet, and desktop.
-- [ ] Accessibility standards (contrast, keyboard navigation, touch targets) verified.
+- [ ] WCAG 2.2 AA baseline verified: contrast, keyboard navigation, visible and non-obscured focus, semantic HTML, labels, forms, dialogs, touch/pointer targets, status beyond color, and reduced motion.

@@ -21,10 +21,13 @@ cp templates/agents/AGENTS.template.md    my-project/AGENTS.md
 ## What's inside
 
 ```text
-docs/                                   Global standards (Layer 2 — centralized in playbook)
+docs/                                   Global standards and separated research (centralized in playbook)
 ├── CI-TESTING-STANDARD.md              Continuous integration, test boundaries, and CI Gate contract
+├── GITHUB-RULESET-STANDARD.md          Main branch protection and merge governance
 ├── DESIGN-STANDARD.md                  Global design principles and quality expectations
-└── DESIGN-REFERENCES.md                Curated visual references and extracted design patterns
+├── DESIGN-REFERENCES.md                Curated visual references and extracted design patterns
+└── research/                            Closed research; never an implementation input
+    └── INFORME-MAESTRO-DIRECCION-VISUAL.md  Foundational design research and calibration evidence
 
 templates/
 ├── project/                            Documentation
@@ -42,12 +45,13 @@ templates/
 │   ├── LICENSE-MIT                     MIT license
 │   ├── SECURITY.md                     Vulnerability disclosure policy
 │   ├── CONTRIBUTING.md                 Contribution guidelines
-│   ├── CODE_OF_CONDUCT.md              Contributor Covenant v2.1
+│   ├── CODE_OF_CONDUCT.md              Contributor Covenant v3.0
 │   ├── CHANGELOG.md                    Release history (Keep a Changelog)
 │   ├── ISSUE_TEMPLATE/
 │   │   ├── bug_report.md               Bug report template
 │   │   └── feature_request.md          Feature request template
 │   ├── PULL_REQUEST_TEMPLATE.md        PR template with pre-merge checklist
+│   ├── dependabot.yml                  Low-noise monthly dependency update template
 │   └── workflows/
 │       └── ci.template.yml             Standard CI workflow (Quality, Tests, Production, CI Gate)
 │
@@ -74,11 +78,14 @@ templates/
 3. **Copy if using AI agents:** `AGENTS.template.md` (canonical source of truth), plus `CLAUDE.template.md` and/or `GEMINI.template.md` as needed.
 4. **Copy if accepting external contributions:** `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue and PR templates.
 5. **Copy if public vulnerability disclosure is needed:** `SECURITY.md`.
-6. **Copy if automating CI & protecting main:** `templates/github/workflows/ci.template.yml` into `.github/workflows/ci.yml`.
-7. **Use from playbook when verifying CI and tests:** `docs/CI-TESTING-STANDARD.md` (Layer 2 global engineering standard remains centralized in the playbook).
-8. **Use from playbook when designing UI:** `docs/DESIGN-STANDARD.md` and relevant sections of `docs/DESIGN-REFERENCES.md` (Layer 2 global standards remain centralized in the playbook).
-9. **Materialize into the project for UI:** `PROJECT-DESIGN.template.md` and `UI-SPEC.template.md` (Layer 3 product specifications).
-10. **Copy as needed:** other documentation templates when project complexity justifies them (`ARCHITECTURE.template.md`, `DEVELOPMENT.template.md`, `TESTING.template.md`, etc.).
+6. **If automating CI:** `templates/github/workflows/ci.template.yml` into `.github/workflows/ci.yml`.
+7. **If maintaining dependencies automatically:** `templates/github/dependabot.yml` into `.github/dependabot.yml`, then keep the Actions entry and adapt the package ecosystem entries to the real stack.
+8. **When protecting `main`:** configure an active Ruleset using `docs/GITHUB-RULESET-STANDARD.md`.
+9. **Use from playbook when verifying CI and tests:** `docs/CI-TESTING-STANDARD.md` (Layer 2 global engineering standard remains centralized in the playbook).
+10. **Use from playbook when configuring merge governance:** `docs/GITHUB-RULESET-STANDARD.md` (Layer 2 global engineering standard remains centralized in the playbook).
+11. **Use from playbook when designing UI:** `docs/DESIGN-STANDARD.md` and relevant sections of `docs/DESIGN-REFERENCES.md` (Layer 2 global standards remain centralized in the playbook).
+12. **Materialize into the project for UI:** `PROJECT-DESIGN.template.md` and `UI-SPEC.template.md` (Layer 3 product specifications).
+13. **Copy as needed:** other documentation templates when project complexity justifies them (`ARCHITECTURE.template.md`, `DEVELOPMENT.template.md`, `TESTING.template.md`, etc.).
 
 ### Destination map
 
@@ -101,6 +108,7 @@ templates/
 | `bug_report.md` | `/.github/ISSUE_TEMPLATE/bug_report.md` | Issue template |
 | `feature_request.md` | `/.github/ISSUE_TEMPLATE/feature_request.md` | Feature template |
 | `PULL_REQUEST_TEMPLATE.md` | `/.github/PULL_REQUEST_TEMPLATE.md` | Streamlined PR description with checklist |
+| `dependabot.yml` | `/.github/dependabot.yml` | Monthly, grouped dependency and GitHub Actions updates |
 | `ci.template.yml` | `/.github/workflows/ci.yml` | Standard GitHub Actions CI pipeline with `CI Gate` contract |
 | `AGENTS.template.md` | `/AGENTS.md` | Canonical agent instructions |
 | `CLAUDE.template.md` | `/CLAUDE.md` | Claude Code pointer |
@@ -109,7 +117,7 @@ templates/
 | `UI-SPEC.template.md` | `/design/UI-SPEC.md` | View wireframes and states (Layer 3) |
 
 > [!NOTE]
-> **Global standards centralization:** Layer 2 standards (`docs/CI-TESTING-STANDARD.md`, `docs/DESIGN-STANDARD.md`, and `docs/DESIGN-REFERENCES.md`) remain centralized in this playbook and are referenced during development and CI setup, never copied into individual repositories. Only Layer 3 (`PROJECT-DESIGN.md` and `UI-SPEC.md`) and project docs are materialized per project.
+> **Global standards centralization:** Layer 2 standards (`docs/CI-TESTING-STANDARD.md`, `docs/GITHUB-RULESET-STANDARD.md`, `docs/DESIGN-STANDARD.md`, and `docs/DESIGN-REFERENCES.md`) remain centralized in this playbook and are referenced during development, CI setup, and repository configuration, never copied into individual repositories. Only Layer 3 (`PROJECT-DESIGN.md` and `UI-SPEC.md`) and project docs are materialized per project.
 
 ### Fill the template
 

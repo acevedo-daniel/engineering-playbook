@@ -7,6 +7,7 @@ Rules:
 - Canonical source of truth for all AI agents. Tool-specific files (CLAUDE.md, GEMINI.md) point here.
 - Language- and stack-agnostic. Fill placeholders with this project's specific conventions.
 - Keep it factual and verifiable against the codebase.
+- For large repositories or monorepos only, nested AGENTS.md files MAY define local scope; the file closest to the target code takes precedence for local instructions. Small repositories SHOULD keep one root AGENTS.md.
 - Delete sections that do not apply.
 - Remove this comment before use.
 -->
@@ -16,6 +17,14 @@ Rules:
 ## Project overview
 
 <FILL: 1-2 sentences explaining what the project is, its core purpose, and target outcome>
+
+## Instruction scope
+
+Keep the root `AGENTS.md` as the canonical source for project-wide knowledge and rules.
+
+For large repositories or monorepos, nested `AGENTS.md` files MAY be added near specific components when local context genuinely differs. The file with the narrowest scope takes precedence for local instructions affecting its directory and descendants. Nested files SHOULD add only local rules and MUST NOT duplicate the root document.
+
+Small repositories SHOULD keep a single root `AGENTS.md`; do not introduce nested instruction files unless the repository has a real scope boundary that needs them.
 
 ## Technology stack
 
@@ -86,7 +95,7 @@ Rules:
 - Prefer the established structure. Change it when the approved task or architecture materially benefits from the change.
 - Preserve accurate knowledge; update or remove stale comments and documentation.
 - Follow the existing idiomatic patterns in the codebase.
-- **Evidence Mode (Current State):** `README`, `ARCHITECTURE`, `DEVELOPMENT`, `TESTING`, `DEPLOYMENT` describe actual repository reality; source code and runtime config are the supreme authority.
-- **Decision Mode (Target State):** `DEVELOPMENT-ROADMAP`, `PROJECT-DESIGN`, `UI-SPEC` describe approved future reality; specifications are the supreme authority and command the transformation of existing code during reworks/features.
+- **Evidence Mode (Current State):** `README`, `PROJECT`, `ARCHITECTURE`, `DEVELOPMENT`, `TESTING`, `DEPLOYMENT` describe actual repository reality; source code and runtime config are the supreme authority.
+- **Decision Mode (Target State):** `DEVELOPMENT-ROADMAP`, `PROJECT-DESIGN`, `UI-SPEC`, `GITHUB-RULESET-STANDARD` describe approved future reality; specifications are the supreme authority and command the transformation of existing code during reworks/features.
 - **UI implementation scope:** consume ONLY Layer 3 (`PROJECT-DESIGN.md` and `UI-SPEC.md`). Never load or read `INFORME-MAESTRO-DIRECCION-VISUAL.md` during coding.
 - **CI Gate contract:** every repository protecting `main` exposes a single required `CI Gate` check that gates pull requests.

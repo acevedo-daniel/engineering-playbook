@@ -4,9 +4,10 @@ Place: /docs/TESTING.md
 When: testing has multiple meaningful layers, special data, or release gates.
 Canonical Standard: docs/CI-TESTING-STANDARD.md (Layer 2 playbook standard)
 Rules:
-- Test the correct boundary: Unit → Integration → E2E.
+- Prefer the lowest reliable testing boundary: Unit → Integration → E2E.
 - Include only test layers the repository actually has.
 - Do not invent target percentages or describe mocks as real-stack tests.
+- Describe confidence distribution and isolation guarantees rather than requiring a fixed shape or target percentages.
 - Local test commands must reproduce CI validation checks.
 - Delete sections that do not apply.
 - Remove this comment before use.
@@ -18,7 +19,9 @@ Rules:
 
 ## Strategy
 
-<FILL: what the project verifies and why test layers are partitioned this way (test pyramid, boundaries, and isolation guarantees)>
+<FILL: what the project verifies, how confidence is distributed across test boundaries, and what isolation guarantees each layer provides. Prefer the lowest reliable testing boundary for each behavior.>
+
+Use **Unit → Integration → E2E** as the preferred boundary order, not as a required percentage distribution or fixed shape.
 
 ## Test layers
 

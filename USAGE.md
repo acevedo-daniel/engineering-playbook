@@ -24,15 +24,17 @@ Templates are starting structures, not checklists to fully materialize.
 | **LICENSE** | Always for public/open-source repositories |
 | **SECURITY** | The project needs a vulnerability disclosure policy |
 | **CONTRIBUTING** | The repository accepts external contributions |
-| **CODE_OF_CONDUCT** | The project is public or community-driven |
+| **CODE_OF_CONDUCT** | The project is public or community-driven; the template is based on Contributor Covenant 3.0 |
 | **CHANGELOG** | The project tracks public versions or releases |
 | **Issue templates** | The project accepts external bug reports or feature requests |
 | **PR template** | The project has a PR-based workflow |
+| **dependabot.yml** | The project uses GitHub Actions or package dependencies and benefits from scheduled, grouped update PRs |
 | **AGENTS.md** | The project uses AI coding agents |
 | **CLAUDE.md** | The project specifically uses Claude Code |
 | **GEMINI.md** | The project specifically uses Gemini / Antigravity |
 | **INFORME-MAESTRO** | Foundational research & taste discovery (Layer 1; kept in playbook, never loaded during implementation) |
 | **CI-TESTING-STANDARD** | Minimum CI and automated testing structure, verification layers, and CI Gate contract (Layer 2; centralized in playbook, not copied to projects) |
+| **GITHUB-RULESET-STANDARD** | Main branch Ruleset, pull request governance, merge policy, and recovery controls (Layer 2; centralized in playbook, not copied to projects) |
 | **DESIGN-STANDARD** | Shared operational design principles across multiple projects (Layer 2; centralized in playbook, not copied to projects) |
 | **DESIGN-REFERENCES** | Visual references with structured evaluation and extraction (Layer 2; centralized in playbook, not copied to projects) |
 | **PROJECT-DESIGN** | Project visual identity and tokens adapting global standards (Layer 3; materialized in project repository) |
@@ -52,26 +54,44 @@ Templates are starting structures, not checklists to fully materialize.
 | **DEVELOPMENT-ROADMAP** | Direction, phase sequencing, scope boundaries, exit criteria | Implementation details, issue tracking, changelog |
 | **.gitattributes** | Git line-ending normalization, diff filters, binary protections | Editor-level formatting |
 | **.editorconfig** | Editor indentation, UTF-8 charset, whitespace trimming | Git commit policies, git hooks |
-| **CI-TESTING-STANDARD** | Global CI architecture, verification layers (Quality, Tests, E2E, Production), single CI Gate contract, branch protection rules | Stack-specific command implementations, product-level test assertions |
+| **CI-TESTING-STANDARD** | Global CI architecture, verification layers (Quality, Tests, E2E, Production), reproducible technical checks, and the single `CI Gate` contract | Approval counts, merge methods, bypass policy, branch deletion, or other GitHub governance settings |
+| **GITHUB-RULESET-STANDARD** | Active Ruleset for `main`, pull request and review requirements, merge history, required `CI Gate`, branch safety, bypass policy, and post-merge branch cleanup | Test commands, test coverage, CI job implementation, or deployment correctness |
+| **dependabot.yml** | Scheduled version updates, ecosystem locations, update grouping, and pull-request limits | CI verification, dependency lock policy, or security incident response |
 | **DESIGN-STANDARD** | Global design principles, quality bar, anti-patterns | Product-specific visual identity, component specs |
 | **PROJECT-DESIGN** | Product visual direction, color/type/geometry tokens | View-level specs, component implementation |
 | **UI-SPEC** | View specs, states, responsive rules, component behavior | Visual direction, global principles |
 
 ## Canonical Operating Contract: Evidence Mode vs Decision Mode
 
-All repository documents, templates, and agent interactions operate under one of two canonical modes:
+All repository documents, templates, and agent interactions operate under one of two canonical modes. The mode may be explicit metadata or may be inferred from the artifact's responsibility.
 
 | Mode | Authority | Target Artifacts | Core Principle |
 |---|---|---|---|
-| `mode: evidence` | **Code is King** | `README`, `ARCHITECTURE`, `DEVELOPMENT`, `TESTING`, `DEPLOYMENT` | **Current State.** Reflects actual repository facts. Never document speculative features or non-existent architecture. Verified against code, runtime, and tests. |
-| `mode: decision` | **Specification is King** | `DEVELOPMENT-ROADMAP`, `PROJECT-DESIGN`, `UI-SPEC` | **Target State.** **Generation IS decision and approval.** Defines the approved target reality. The specification commands the change; existing code is transformed to match it. Never output `<TBD>`, pending statuses, or candidate lists. |
+| Evidence Mode (mode metadata optional) | **Code is King** | `README`, `PROJECT`, `ARCHITECTURE`, `DEVELOPMENT`, `TESTING`, `DEPLOYMENT` | **Current State.** Reflects actual repository facts. Never document speculative features or non-existent architecture. Verified against code, runtime, and tests. |
+| Decision Mode (`mode: decision` when useful for AI execution) | **Specification is King** | `DEVELOPMENT-ROADMAP`, `PROJECT-DESIGN`, `UI-SPEC`, `GITHUB-RULESET-STANDARD` | **Target State.** **Generation IS decision and approval.** Defines the approved target reality. The specification commands the change; existing code is transformed to match it. Never output `<TBD>`, pending statuses, or candidate lists. |
+
+Evidence Mode is governed by `AGENTS.md`, this guide, and the responsibility of the document. Public and operational Evidence documents do not need artificial YAML frontmatter when that responsibility already makes their mode clear.
+
+Decision Mode artifacts MUST declare `mode: decision` explicitly whenever that metadata is useful for AI execution. Decision specifications and operational standards that benefit from machine-readable routing retain the explicit declaration.
+
+The artifact lists above describe the default project-facing responsibilities. Centralized playbook standards MAY also declare an explicit mode when metadata is useful for tooling; this does not require project documents to copy that metadata.
+
+```text
+Evidence Mode = current verified reality
+Decision Mode = approved target state
+```
 
 ### Decision Mode Core Rules:
 1. **Generation IS decision and approval:** When generating artifacts in `mode: decision`, the AI must be 100% concrete, decisive, and complete. All choices (colors, typography, geometry, wireframes, states, roadmap phases) are approved upon creation.
 2. **Existing code is the transformation target:** During reworks or feature development, existing code is *what must be transformed*, not a justification to preserve deprecated patterns or doubt the specification. If `PROJECT-DESIGN.md` eliminates a sidebar, the code must be updated to remove it.
-3. **Lean local contracts:** Individual templates and documents do not repeat this full contract. They simply declare `mode: decision` (or `mode: evidence`) in frontmatter and list 2–3 artifact-specific rules.
-4. **Metadata truthfulness & Git history:** In template files (`templates/`), frontmatter declares `status: template`. When materialized for a project, specifications (`PROJECT-DESIGN.md`, `UI-SPEC.md`) become `status: approved`, and execution roadmaps (`DEVELOPMENT-ROADMAP.md`) become `status: active`. Never include manual `version:` or `last_reviewed:` metadata in project documents; Git commit history is the single source of truth for all revisions and timelines.
+3. **Lean local contracts:** Individual templates and documents do not repeat this full contract. Decision artifacts declare `mode: decision` when that metadata is useful for AI execution. Evidence documents rely on their responsibility and governing files; do not add `mode: evidence` only to make metadata look uniform.
+4. **Metadata truthfulness & Git history:** In templates that use frontmatter, declare `status: template`. When materialized for a project, specifications (`PROJECT-DESIGN.md`, `UI-SPEC.md`) become `status: approved`, and execution roadmaps (`DEVELOPMENT-ROADMAP.md`) become `status: active`. Never add YAML metadata to public or operational Evidence documents solely to label their mode. Never include manual `version:` or `last_reviewed:` metadata in project documents; Git commit history is the single source of truth for all revisions and timelines.
 5. **Template source naming convention:** Template source files in this playbook use `.template.md` (e.g. `PROJECT.template.md`, `DEVELOPMENT.template.md`, `AGENTS.template.md`). When materialized into a target project, they drop `.template` (e.g. `PROJECT.md`, `AGENTS.md`). Files whose names represent native GitHub conventions (`SECURITY.md`, `LICENSE-MIT`, etc.) retain their canonical names.
+
+### Evidence Mode Core Rules:
+1. **Current verified reality:** Evidence documents describe what exists now, verified against source code, runtime configuration, tests, and other authoritative repository facts.
+2. **Responsibility defines the mode:** `README`, `PROJECT`, `ARCHITECTURE`, `DEVELOPMENT`, `TESTING`, and `DEPLOYMENT` do not need `mode: evidence` frontmatter when their document responsibility is unambiguous.
+3. **Canonical governance:** Evidence Mode remains governed by `AGENTS.md`, `USAGE.md`, and the responsibility of the document. Do not contaminate public documentation with unnecessary YAML.
 
 ## README standard for portfolio projects
 
@@ -159,9 +179,9 @@ branch → implement → verify → PR → squash merge → delete branch
 1. **Branch:** Create a focused short-lived branch from latest `main`.
 2. **Implement:** Make atomic, cohesive changes focused on one task or feature.
 3. **Verify:** Run automated checks locally (lint, format, test, typecheck, build) matching the CI gates defined in `docs/CI-TESTING-STANDARD.md`. Never push unverified code.
-4. **Pull request:** Open a concise PR using the PR template (`Summary`, `Changes`, `Verification`, `Risk or notes`, `Checklist`). All required CI checks must pass and converge on the single `CI Gate` check before merge.
+4. **Pull request:** Open a concise PR using the PR template (`Summary`, `Changes`, `Verification`, `Risk or notes`, `Checklist`). The repository Ruleset must require a PR, and all technical checks must converge on the single `CI Gate` check before merge.
 5. **Squash merge:** Rebase and squash merge into `main` to preserve a clean, linear, bisectable commit history.
-6. **Delete branch:** Immediately delete feature branch post-merge to prevent remote branch clutter.
+6. **Delete branch:** Delete the feature branch immediately after merge; enable GitHub's automatic head-branch deletion for the normal path.
 
 ### 2. Branch naming conventions
 
@@ -192,7 +212,7 @@ When an AI agent updates or creates documentation for a project using these temp
 
 1. Read the target template from this playbook.
 2. Inspect the project's source code, manifests, tests, CI, and deployment config.
-3. Fill the template according to its declared operating mode: in `mode: evidence`, use verified repository facts; in `mode: decision`, derive concrete approved specifications from the requirements, product context, existing constraints, and target state.
+3. Fill the template according to its operating mode: for Evidence documents, use verified repository facts; for Decision documents, derive concrete approved specifications from the requirements, product context, existing constraints, and target state. Do not add mode metadata to Evidence documents unless it is useful for execution.
 4. Delete the template contract comment at the top.
 5. Delete every optional section that does not apply.
 6. Delete every placeholder line that was not filled.
@@ -216,13 +236,13 @@ When running a documentation pass across multiple projects, use the template sec
 
 When an AI or coding agent operates in the repository:
 
-### 1. Evidence Mode — Documenting existing code (README, ARCHITECTURE, DEVELOPMENT, TESTING, DEPLOYMENT)
+### 1. Evidence Mode — Documenting existing code (README, PROJECT, ARCHITECTURE, DEVELOPMENT, TESTING, DEPLOYMENT)
 - **Code is king:** Strictly document what actually exists in the repository right now. Verify against code, manifests, tests, and runtime config.
 - Do not invent features, architecture, endpoints, or speculative capabilities.
 - Do not add badges, metrics, or compliance claims without verification.
 - Follow existing codebase patterns.
 
-### 2. Decision Mode — Generating & executing design/planning specs (PROJECT-DESIGN.md, UI-SPEC.md, DEVELOPMENT-ROADMAP.md)
+### 2. Decision Mode — Generating & executing design/planning specs (PROJECT-DESIGN.md, UI-SPEC.md, DEVELOPMENT-ROADMAP.md, GITHUB-RULESET-STANDARD.md)
 - **Specification is king:** The target specification defines what must be built or changed.
 - **Generation IS decision and approval:** be 100% decisive, concrete, and complete. Never output `<TBD>`, pending statuses, or approval blockers.
 - **Target state, not fantasy:** Generating target-state specifications does not authorize inventing fictional business requirements or unprompted modules outside the approved product scope.
@@ -243,7 +263,7 @@ When an AI or coding agent operates in the repository:
 - **Standardize the contract, not the technology:** Configure and maintain conceptual gates (`Quality`, `Tests`, `E2E`, `Production`, `CI Gate`) per `docs/CI-TESTING-STANDARD.md`.
 - **Test at the lowest viable boundary:** Prefer `Unit → Integration → E2E`. Do not write slow, brittle E2E tests when unit or integration tests verify the logic reliably.
 - **Local reproducibility & isolated data:** Never write tests connecting to production databases or external production APIs. Keep test data deterministic; use locked dependencies (`--frozen-lockfile`, `npm ci`, `uv sync --locked`).
-- **Single branch protection check:** Repositories protecting `main` must require the stable `CI Gate` check, never version-specific job names (e.g. `Node 24` or `Python 3.14`).
+- **Single Ruleset check:** Repositories protecting `main` must require exactly the stable `CI Gate` check, never version-specific job names (e.g. `Node 24` or `Python 3.14`). Configure the surrounding merge governance with `docs/GITHUB-RULESET-STANDARD.md`.
 
 ## Documentation presentation
 

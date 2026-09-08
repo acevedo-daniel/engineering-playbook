@@ -62,7 +62,7 @@ An interface is professionally finished only when all of the following are true:
 - Main workflows are complete, not merely visually represented.
 - Hover, focus, active, disabled, loading, empty, error, success, and permission states exist where relevant.
 - Responsive behavior is intentionally designed rather than obtained by simply shrinking desktop geometry.
-- Keyboard, focus, contrast, touch targets, semantic structure, and reduced-motion behavior meet accessibility expectations.
+- Keyboard, focus, contrast, touch targets, semantic structure, and reduced-motion behavior meet the WCAG 2.2 AA baseline.
 - Data, names, dates, statuses, metrics, charts, and examples are coherent and believable.
 - The product possesses a memorable **Signature Move**—a deliberate, distinctive feature of composition, interaction, or brand finish that makes it unforgettable.
 - Decorative depth, color, motion, imagery, or illustration never compensate for weak structure.
@@ -320,9 +320,12 @@ Reference fidelity never outranks usability.
 **Required behavior**
 
 - Maintain readable contrast.
-- Provide visible focus.
+- Use WCAG 2.2 AA as the accessibility baseline for product UI; this is a practical baseline, not a restatement of the full specification.
+- Provide visible focus and keep focused controls from being obscured by author-created content.
 - Support keyboard interaction where relevant.
-- Maintain logical semantic structure and state communication.
+- Maintain logical semantic structure, labels, and state communication.
+- Support accessible forms and dialogs.
+- Provide usable touch and pointer targets.
 - Support reduced motion.
 
 **Avoid**
@@ -541,7 +544,8 @@ A broader multi-color palette is acceptable when a consumer or editorial brand i
 
 ## Contrast & Dual Lighting Mastery
 
-- Primary content should remain high-contrast (WCAG AA compliant).
+- Primary content should meet the WCAG 2.2 AA contrast baseline.
+- Use 4.5:1 for normal text, 3:1 for large text, and 3:1 for meaningful graphics and UI components.
 - Muted content must remain readable and purposeful.
 - Focus and selected states must be visible immediately.
 - Charts should maintain distinguishable series without excessive saturation.
@@ -714,16 +718,19 @@ Do not reduce important product imagery to a tiny thumbnail.
 
 Accessibility overrides aesthetic reference fidelity.
 
+The product UI baseline is **WCAG 2.2 AA**. This standard translates that baseline into practical design decisions; it does not reproduce every WCAG success criterion.
+
 Interfaces must maintain:
 
-- readable text;
-- sufficient contrast;
-- visible focus;
-- understandable states;
-- semantic markup;
-- keyboard support where relevant;
-- reasonable touch targets;
-- reduced-motion support.
+- readable text and AA contrast: 4.5:1 for normal text, 3:1 for large text, and 3:1 for meaningful graphics and UI components;
+- keyboard operability and a logical focus order;
+- a visible focus indicator that is not entirely obscured by sticky headers, footers, dialogs, or other author-created content;
+- semantic HTML and accessible names for controls;
+- status, errors, and selection states that do not depend on color alone;
+- form labels, instructions, validation messages, and recovery paths;
+- accessible dialogs with a name, predictable focus entry, focus containment where modal, Escape or an equivalent dismiss action, and focus return;
+- touch-friendly targets around 44–48 CSS pixels when practical, and pointer targets of at least 24 × 24 CSS pixels unless a WCAG exception applies;
+- reduced-motion behavior that respects `prefers-reduced-motion`.
 
 ## Keyboard
 
@@ -736,6 +743,7 @@ Interfaces must maintain:
 - Focus must be clearly visible.
 - Do not remove focus outlines without an accessible replacement.
 - Focus treatment may use brand accent or strong neutral contrast.
+- Focused controls must not be entirely hidden by sticky, fixed, floating, or overlay content.
 
 ## Color
 
@@ -745,9 +753,9 @@ Interfaces must maintain:
 
 ## Touch targets
 
-Touch interfaces should generally provide approximately 44–48px comfortable interactive targets when practical.
+Touch interfaces should generally provide approximately 44–48 CSS pixels of comfortable interactive target size when practical.
 
-Dense desktop controls may be smaller when the interaction context supports pointer/keyboard use.
+All pointer targets should meet the WCAG 2.2 AA minimum of 24 × 24 CSS pixels, or use a documented WCAG exception. Dense desktop controls may be smaller than the preferred touch size when spacing and the pointer context support accurate use.
 
 ## Motion
 
@@ -760,6 +768,13 @@ Dense desktop controls may be smaller when the interaction context supports poin
 - Keep labels associated with controls.
 - Use ARIA only where native semantics are insufficient.
 - Maintain logical reading order after responsive reflow.
+
+## Forms and dialogs
+
+- Associate every form control with a visible label or an accessible name; provide instructions when format, required state, or constraints are not obvious.
+- Identify validation errors in text, associate them with the affected control, and provide a recovery path.
+- Give dialogs an accessible name and appropriate native semantics where available.
+- Move focus into modal dialogs, keep it within the modal while open, return it to the trigger on close, and provide Escape or an equivalent visible dismiss action.
 
 # 11. Product realism
 
@@ -885,12 +900,14 @@ Density follows user workflow, task frequency, and information needs—it is nev
 ## Accessibility
 
 - [ ] Keyboard works.
-- [ ] Focus is visible.
-- [ ] Contrast is acceptable.
+- [ ] Focus is visible and not entirely obscured.
+- [ ] Contrast meets WCAG 2.2 AA.
 - [ ] Status is not color-only.
 - [ ] Targets are usable.
 - [ ] Reduced motion is respected.
 - [ ] Semantic structure is correct.
+- [ ] Forms expose labels, instructions, errors, and recovery paths.
+- [ ] Dialogs expose an accessible name and predictable focus behavior.
 - [ ] Responsive reflow preserves logical reading and focus order.
 
 ## Product realism

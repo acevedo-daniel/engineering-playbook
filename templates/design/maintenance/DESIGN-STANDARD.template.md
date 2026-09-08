@@ -29,9 +29,9 @@ Rules:
 
 ## Design goals
 
-- <FILL>
-- <FILL>
-- <FILL>
+- <FILL: instruction>
+- <FILL: instruction>
+- <FILL: instruction>
 
 Consider: clarity, usability, refinement, hierarchy, trust, accessibility, responsiveness, consistency, perceived quality, maintainability.
 
@@ -49,35 +49,35 @@ Repeat this structure for each principle.
 
 **Intent**
 
-<FILL>
+<FILL: instruction>
 
 **Required behavior**
 
-- <FILL>
+- <FILL: instruction>
 
 **Avoid**
 
-- <FILL>
+- <FILL: instruction>
 
 **Contextual exceptions**
 
-- <FILL>
+- <FILL: instruction>
 
 # 3. Visual hierarchy
 
 ## Hierarchy model
 
-<FILL>
+<FILL: instruction>
 
 Consider scale, spacing, weight, contrast, position, grouping, and surface hierarchy.
 
 ## Primary vs secondary information
 
-<FILL>
+<FILL: instruction>
 
 ## Progressive disclosure
 
-<FILL>
+<FILL: instruction>
 
 ## Density
 
@@ -87,7 +87,7 @@ Consider scale, spacing, weight, contrast, position, grouping, and surface hiera
 
 ## Philosophy
 
-<FILL>
+<FILL: instruction>
 
 ## Base scale
 
@@ -106,21 +106,21 @@ space-16:
 
 ## Rules
 
-<FILL>
+<FILL: instruction>
 
 # 5. Typography
 
 ## Philosophy
 
-<FILL>
+<FILL: instruction>
 
 ## Font roles
 
 | Role | Requirement | Notes |
 |---|---|---|
-| Primary sans | <FILL> | <FILL> |
-| Display | <OPTIONAL> | <FILL> |
-| Mono | <OPTIONAL> | <FILL> |
+| Primary sans | <FILL: instruction> | <FILL: instruction> |
+| Display | <OPTIONAL: condition> | <FILL: instruction> |
+| Mono | <OPTIONAL: condition> | <FILL: instruction> |
 
 ## Type roles
 
@@ -143,60 +143,60 @@ space-16:
 
 ## Anti-patterns
 
-<FILL>
+<FILL: instruction>
 
 # 6. Color
 
 ## Philosophy
 
-<FILL>
+<FILL: instruction>
 
 ## Conceptual roles
 
 | Role | Purpose |
 |---|---|
-| Canvas | <FILL> |
-| Surface | <FILL> |
-| Raised surface | <FILL> |
-| Primary foreground | <FILL> |
-| Secondary foreground | <FILL> |
-| Muted foreground | <FILL> |
-| Border | <FILL> |
-| Strong border | <FILL> |
-| Brand/accent | <FILL> |
-| Success | <FILL> |
-| Warning | <FILL> |
-| Danger | <FILL> |
-| Information | <OPTIONAL> |
+| Canvas | <FILL: instruction> |
+| Surface | <FILL: instruction> |
+| Raised surface | <FILL: instruction> |
+| Primary foreground | <FILL: instruction> |
+| Secondary foreground | <FILL: instruction> |
+| Muted foreground | <FILL: instruction> |
+| Border | <FILL: instruction> |
+| Strong border | <FILL: instruction> |
+| Brand/accent | <FILL: instruction> |
+| Success | <FILL: instruction> |
+| Warning | <FILL: instruction> |
+| Danger | <FILL: instruction> |
+| Information | <OPTIONAL: condition> |
 
 ## Brand vs semantic color
 
-<FILL>
+<FILL: instruction>
 
 ## Contrast
 
-<FILL>
+<FILL: instruction>
 
 ## Anti-patterns
 
-<FILL>
+<FILL: instruction>
 
 # 7. Geometry
 
 ## Philosophy
 
-<FILL>
+<FILL: instruction>
 
 ## Radius logic
 
 | Surface category | Preferred geometry |
 |---|---|
-| Marketing / hero surfaces | <FILL> |
-| Content cards | <FILL> |
-| Dense operational panels | <FILL> |
-| Interactive controls | <FILL> |
-| Overlays and dialogs | <FILL> |
-| Status indicators | <FILL> |
+| Marketing / hero surfaces | <FILL: instruction> |
+| Content cards | <FILL: instruction> |
+| Dense operational panels | <FILL: instruction> |
+| Interactive controls | <FILL: instruction> |
+| Overlays and dialogs | <FILL: instruction> |
+| Status indicators | <FILL: instruction> |
 
 Map individual elements (buttons, inputs, tags, images) in `PROJECT-DESIGN.md` per project.
 
@@ -206,17 +206,17 @@ Map individual elements (buttons, inputs, tags, images) in `PROJECT-DESIGN.md` p
 
 ## When sharp geometry is appropriate
 
-<FILL>
+<FILL: instruction>
 
 # 8. Motion
 
 ## Philosophy
 
-<FILL>
+<FILL: instruction>
 
 ## Allowed motion
 
-<FILL>
+<FILL: instruction>
 
 ## Duration and timing fallbacks
 
@@ -224,17 +224,17 @@ Map individual elements (buttons, inputs, tags, images) in `PROJECT-DESIGN.md` p
 
 ## Reduced motion
 
-<FILL>
+<FILL: instruction>
 
 ## Discouraged motion
 
-<FILL>
+<FILL: instruction>
 
 # 9. Responsive design
 
 ## Philosophy
 
-<FILL>
+<FILL: instruction>
 
 ## Breakpoint strategy
 
@@ -242,59 +242,59 @@ Map individual elements (buttons, inputs, tags, images) in `PROJECT-DESIGN.md` p
 
 ## Mobile priorities
 
-<FILL>
+<FILL: instruction>
 
 ## Desktop priorities
 
-<FILL>
+<FILL: instruction>
 
 ## Reflow rules
 
-<FILL>
+<FILL: instruction>
 
 # 10. Accessibility
 
 ## Minimum standard
 
-<FILL>
+<FILL: instruction>
 
 ## Keyboard
 
-<FILL>
+<FILL: instruction>
 
 ## Focus
 
-<FILL>
+<FILL: instruction>
 
 ## Color
 
-<FILL>
+<FILL: instruction>
 
 ## Touch targets
 
-<FILL>
+<FILL: instruction>
 
 ## Motion
 
-<FILL>
+<FILL: instruction>
 
 ## Semantic structure
 
-<FILL>
+<FILL: instruction>
 
 # 11. Product realism
 
 A portfolio-quality application should feel like a real product.
 
-<FILL>
+<FILL: instruction>
 
 Consider realistic data, plausible dates, coherent names, believable statuses, no lorem ipsum, no fake vanity metrics, and consistent demo scenarios.
 
 # 12. Global anti-patterns
 
-- <FILL>
-- <FILL>
-- <FILL>
+- <FILL: instruction>
+- <FILL: instruction>
+- <FILL: instruction>
 
 Evaluate:
 
@@ -328,12 +328,12 @@ Evaluate:
 
 | Product context | Expression | Density | Geometry | Imagery | Motion | Visual tone |
 |---|:---:|:---:|---|---|---|---|
-| Marketing | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
-| SaaS workspace | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
-| Operational tool | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
-| Editorial | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
-| E-commerce | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
-| Healthcare | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> | <FILL> |
+| Marketing | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> |
+| SaaS workspace | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> |
+| Operational tool | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> |
+| Editorial | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> |
+| E-commerce | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> |
+| Healthcare | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> |
 
 # 14. Review checklist
 

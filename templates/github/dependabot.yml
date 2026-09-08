@@ -1,0 +1,95 @@
+# TEMPLATE - dependabot.yml
+# Place: /.github/dependabot.yml
+# When: the project uses GitHub Actions or package dependencies and wants low-noise updates.
+# Rules:
+# - Keep the github-actions entry so workflow actions are maintained automatically.
+# - Uncomment and adapt one package-ecosystem entry for each ecosystem the project actually uses.
+# - Keep monthly updates and low pull-request limits unless the project needs a faster cadence.
+# - Keep development dependency grouping only when the ecosystem supports dependency scopes.
+# - Remove this header comment after adapting the file.
+
+version: 2
+
+updates:
+  # GitHub Actions are available in every repository that uses workflows.
+  - package-ecosystem: "github-actions"
+    # Dependabot checks .github/workflows from directory "/".
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    # Keep routine action updates consolidated and bounded.
+    open-pull-requests-limit: 2
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Add one entry per package ecosystem used by the project.
+  # Do not enable an ecosystem just because it appears in this example.
+  # Common values include: npm, pnpm, yarn, pip, poetry, nuget, maven,
+  # gradle, gomod, cargo, composer, bundler, and docker.
+  # Use directory: "/" when manifests are at the repository root.
+  # For manifests in multiple locations, use directories: instead.
+
+  # Generic package ecosystem example - uncomment and adapt:
+  # - package-ecosystem: "<FILL: npm, pip, poetry, nuget, maven, gradle, or another supported ecosystem>"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "monthly"
+  #   open-pull-requests-limit: 3
+  #   # Keep this group when the ecosystem can distinguish development dependencies.
+  #   groups:
+  #     development-dependencies:
+  #       dependency-type: "development"
+  #       update-types:
+  #         - "minor"
+  #         - "patch"
+
+  # JavaScript example:
+  # - package-ecosystem: "npm" # Or "pnpm" / "yarn" when that is the real manager.
+  #   directory: "/"
+  #   schedule:
+  #     interval: "monthly"
+  #   open-pull-requests-limit: 3
+  #   groups:
+  #     development-dependencies:
+  #       dependency-type: "development"
+  #       update-types:
+  #         - "minor"
+  #         - "patch"
+
+  # Python example:
+  # - package-ecosystem: "pip" # Or "poetry" when the project uses Poetry.
+  #   directory: "/"
+  #   schedule:
+  #     interval: "monthly"
+  #   open-pull-requests-limit: 3
+  #   groups:
+  #     development-dependencies:
+  #       dependency-type: "development"
+  #       update-types:
+  #         - "minor"
+  #         - "patch"
+
+  # .NET example:
+  # - package-ecosystem: "nuget"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "monthly"
+  #   open-pull-requests-limit: 3
+
+  # Java example:
+  # - package-ecosystem: "maven" # Or "gradle" when the project uses Gradle.
+  #   directory: "/"
+  #   schedule:
+  #     interval: "monthly"
+  #   open-pull-requests-limit: 3
+  #   groups:
+  #     development-dependencies:
+  #       dependency-type: "development"
+  #       update-types:
+  #         - "minor"
+  #         - "patch"

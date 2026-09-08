@@ -13,10 +13,10 @@ Rules:
 
 **Do not** open a public issue for security vulnerabilities.
 
-Instead, please use one of these private channels:
+Instead, please use a private channel. When enabled for this repository, GitHub Private Vulnerability Reporting is the preferred channel:
 
-- **GitHub:** [Report via Private Vulnerability Reporting](https://github.com/<FILL: owner>/<FILL: repo>/security/advisories/new)
-- **Email:** <FILL: security contact email>
+- **GitHub:** [Report via GitHub Private Vulnerability Reporting](https://github.com/<FILL: owner>/<FILL: repo>/security/advisories/new)
+- **Email (optional):** <FILL: security contact email, if maintained>
 
 ### What to include
 
@@ -25,6 +25,14 @@ Instead, please use one of these private channels:
 - Steps to reproduce or minimal proof of concept
 - Known mitigations, if any
 
+## Response expectations
+
+Reports are reviewed on a best-effort basis.
+
+<!--
+OPTIONAL — include the response timeline below only when maintainers can reliably
+commit to explicit targets. Adapt or remove these targets before publishing.
+
 ### Response timeline
 
 | Step | Target |
@@ -32,6 +40,7 @@ Instead, please use one of these private channels:
 | Acknowledgment | 48 hours |
 | Initial assessment | 5 business days |
 | Fix or mitigation | Best effort, communicated in the advisory |
+-->
 
 ## Supported versions
 
@@ -45,4 +54,4 @@ This policy covers the source code in this repository. Third-party dependencies 
 
 ## Recognition
 
-Contributors who responsibly disclose valid vulnerabilities will be acknowledged in the release notes unless they prefer to remain anonymous.
+Contributors who responsibly disclose valid vulnerabilities may be acknowledged in the release notes unless they prefer to remain anonymous.

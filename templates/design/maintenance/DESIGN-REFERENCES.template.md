@@ -39,30 +39,30 @@ Copy this block once per reference.
 
 ## <FILL: Reference name>
 
-**URL:** <FILL>
+**URL:** <FILL: instruction>
 
 **Type:** <FILL: real product / design system / marketing site / editorial / mobile app / dashboard / e-commerce / portfolio / concept / other>
 
-**Relevant contexts:** <FILL>
+**Relevant contexts:** <FILL: instruction>
 
-**Why this reference matters:** <FILL>
+**Why this reference matters:** <FILL: instruction>
 
 ### LIKE
 
-- <FILL>
-- <FILL>
+- <FILL: instruction>
+- <FILL: instruction>
 
 ### DO NOT COPY
 
-- <FILL>
+- <FILL: instruction>
 
 ### USE WHEN
 
-- <FILL>
+- <FILL: instruction>
 
 ### AVOID WHEN
 
-- <FILL>
+- <FILL: instruction>
 
 ### Design lessons
 
@@ -74,23 +74,23 @@ Copy this block once per reference.
 
 ### Screenshots / notes
 
-<OPTIONAL>
+<OPTIONAL: condition>
 
 # 3. Pattern library
 
 Reusable patterns observed across multiple references.
 
-## Pattern: <FILL>
+## Pattern: <FILL: instruction>
 
-**Observed in:** <FILL>
+**Observed in:** <FILL: instruction>
 
-**Problem solved:** <FILL>
+**Problem solved:** <FILL: instruction>
 
-**Principle:** <FILL>
+**Principle:** <FILL: instruction>
 
-**Appropriate for:** <FILL>
+**Appropriate for:** <FILL: instruction>
 
-**Not appropriate for:** <FILL>
+**Not appropriate for:** <FILL: instruction>
 
 # 4. Rejected patterns
 
@@ -98,16 +98,16 @@ Patterns that appear attractive but should be avoided or restricted.
 
 ## <FILL: Pattern>
 
-**Why it looks attractive:** <FILL>
+**Why it looks attractive:** <FILL: instruction>
 
-**Why it is rejected or restricted:** <FILL>
+**Why it is rejected or restricted:** <FILL: instruction>
 
-**Allowed exceptions:** <FILL>
+**Allowed exceptions:** <FILL: instruction>
 
 # 5. Current reference priorities
 
 | Priority | Reference | Main lesson | Relevant context |
 |---|---|---|---|
-| P0 | <FILL> | <FILL> | <FILL> |
-| P1 | <FILL> | <FILL> | <FILL> |
-| P2 | <FILL> | <FILL> | <FILL> |
+| P0 | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> |
+| P1 | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> |
+| P2 | <FILL: instruction> | <FILL: instruction> | <FILL: instruction> |

@@ -22,7 +22,7 @@ Rules:
 1. **Visual inheritance:** UI-SPEC strictly inherits visual treatments, tokens, colors, typography, geometry, focus indicators, semantic states, and motion from `PROJECT-DESIGN.md`. UI-SPEC specifies layout structure, interaction behavior, reachable states, and content; it may only specify a visual override if explicitly justified as a view-specific necessity.
 2. Specify concrete layout, wireframe structure, component hierarchy, and responsive reflow for every view.
 3. Specify every reachable and meaningful state (e.g. Default, Loading, Empty, Error, and situational states like Success, Permission denied, Required action, Unavailable, Offline, or Degraded data). Never invent states that the product cannot enter.
-4. Preserve semantic HTML structure, accessibility (contrast, keyboard focus order, touch targets), and user workflows.
+4. Preserve the WCAG 2.2 AA baseline: semantic HTML, contrast, keyboard operation, visible and non-obscured focus, labels, accessible forms and dialogs, usable touch/pointer targets, status communication beyond color, and reduced motion.
 
 # 1. Global interface rules
 
@@ -246,20 +246,30 @@ Define the structural layout across workspace tiers. For each tier, declare the 
 
 ## Accessibility
 
+**Baseline:** WCAG 2.2 AA. Specify only view-specific accessibility behavior here; do not copy the full WCAG specification into `UI-SPEC.md`.
+
 **Heading structure:** <FILL: logical heading hierarchy for this view>
 
 **Keyboard order:** <FILL: logical tab and focus sequence through interactive controls>
 
-**Focus behavior:** <FILL: describe focus sequence, trapped focus in modals, or skip links. Visual indicator inherits canonical visible focus treatment from PROJECT-DESIGN.>
+**Focus behavior:** <FILL: describe focus sequence, skip links, and modal focus containment/return. Visual indicator inherits canonical visible focus treatment from PROJECT-DESIGN and must not be entirely obscured by sticky or floating content.>
 
-**Screen-reader labels:** <FILL: aria-labels on icon-only buttons and status badges>
+**Screen-reader labels and status:** <FILL: accessible names for controls, labels for icon-only buttons, and text/icon/shape treatment for status badges so meaning is not color-only>
+
+**Forms:** <FILL: associated labels, instructions, required state, validation/error association, and recovery messaging if this view contains forms>
+
+**Dialogs:** <FILL: accessible name and semantics, focus entry, focus containment while modal, Escape or visible dismiss action, focus return, and background behavior if this view opens dialogs>
+
+**Motion:** <FILL: non-essential motion and the reduced-motion behavior for this view>
+
+**Touch and pointer targets:** <FILL: compact target sizing and spacing; use approximately 44x44 CSS pixels for touch when practical and at least 24x24 CSS pixels for pointer input unless a WCAG exception applies>
 
 ## Microcopy
 
 | Element | Copy |
 |---|---|
-| Page title | <FILL> |
-| Primary CTA | <FILL> |
+| Page title | <FILL: page title> |
+| Primary CTA | <FILL: primary CTA label> |
 | Empty-state message | <FILL: or delete if not applicable> |
 | Error message | <FILL: or delete if not applicable> |
 | Success confirmation | <FILL: or delete if not applicable> |
@@ -269,7 +279,11 @@ Define the structural layout across workspace tiers. For each tier, declare the 
 - [ ] View matches the responsive layout for Wide, Medium, and Compact workspace tiers.
 - [ ] Every reachable state specified above is verified in runtime; no impossible states are implemented.
 - [ ] Keyboard navigation, focus order, and canonical focus styling verified.
-- [ ] All interactive buttons and inputs have appropriate aria attributes.
+- [ ] Focused controls remain visible and are not entirely obscured by author-created content.
+- [ ] All interactive controls have native semantics, accessible names, and only necessary ARIA attributes.
+- [ ] Status and feedback remain understandable without color alone.
+- [ ] Forms and dialogs have the specified accessible labels, errors, names, and focus behavior.
+- [ ] Reduced-motion behavior is verified where motion exists.
 
 # 4. Shared component specification
 
@@ -313,14 +327,17 @@ Define the structural layout across workspace tiers. For each tier, declare the 
 
 # 7. Accessibility checklist
 
+<!-- Keep this practical checklist short; do not copy the full WCAG specification here. -->
+
 - [ ] Semantic HTML headings (`h1` through `h4`) in logical order.
 - [ ] Full keyboard operability (Tab, Shift+Tab, Enter, Space, Esc).
-- [ ] Canonical visible focus treatment from `PROJECT-DESIGN.md` verified on all interactive elements.
-- [ ] Accessible touch targets on compact viewports (minimum 44x44px or per project standard).
+- [ ] Canonical visible focus treatment from `PROJECT-DESIGN.md` verified on all interactive elements and not entirely obscured.
+- [ ] Touch-friendly targets are approximately 44x44 CSS pixels when practical; pointer targets meet 24x24 CSS pixels minimum or a documented WCAG exception.
 - [ ] Status indicators communicate information through text/icons, not color alone.
-- [ ] Form inputs have associated `<label>` elements or `aria-label`.
-- [ ] Modals trap focus and close on Escape.
-- [ ] Contrast ratios meet WCAG AA (4.5:1 text, 3:1 graphical elements).
+- [ ] Form inputs have associated `<label>` elements or another appropriate accessible name, plus actionable error messaging where relevant.
+- [ ] Dialogs have an accessible name, appropriate semantics, predictable focus entry/return, and modal focus containment where applicable.
+- [ ] Reduced-motion behavior is respected where motion exists.
+- [ ] Contrast meets WCAG 2.2 AA: 4.5:1 normal text, 3:1 large text, and 3:1 meaningful graphics and UI components.
 
 # 8. Implementation notes
 
