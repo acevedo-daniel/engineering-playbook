@@ -491,14 +491,9 @@ Workflows MUST use official GitHub Actions or well-maintained, trusted third-par
 
 Use Dependabot to maintain GitHub Actions and keep action references current. [`templates/github/dependabot.yml`](../templates/github/dependabot.yml) provides a monthly, low-noise baseline and must be adapted to the project's actual package ecosystems.
 
-Workflow and job permissions MUST follow least privilege. Keep the baseline at:
+Workflow permissions MUST follow least privilege. See §12 CI permissions.
 
-```yaml
-permissions:
-  contents: read
-```
-
-Add permissions only when a specific step requires them. SLSA provenance, SBOMs, and artifact attestations are optional controls for projects that publish packages, binaries, or container images; they are not general requirements in this standard.
+SLSA provenance, SBOMs, and artifact attestations are optional controls for projects that publish packages, binaries, or container images; they are not general requirements in this standard.
 
 ---
 

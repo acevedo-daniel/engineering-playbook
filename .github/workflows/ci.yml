@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Validate playbook structure and links
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          root = Path.cwd()
+          template_files = [path for path in (root / "templates").rglob("*") if path.is_file()]
+          for path in template_files:
+              text = path.read_text(encoding="utf-8")
+              if re.search(r"<(?:FILL|OPTIONAL)>", text):
+                  raise SystemExit(f"non-canonical placeholder in {path}")
+
+          evidence_files = [root / "README.md", root / "USAGE.md"]
+          evidence_files.extend((root / "docs").rglob("*.md"))
+          link_pattern = re.compile(r"\[[^\]]+\]\((?P<target><[^>]+>|[^)\s]+)")
+          for source in evidence_files:
+              text = source.read_text(encoding="utf-8")
+              for match in link_pattern.finditer(text):
+                  target = match.group("target").strip("<>")
+                  if target.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  if "<FILL" in target or "<OPTIONAL" in target:
+                      continue
+                  path = target.split("#", 1)[0]
+                  if not path:
+                      continue
+                  resolved = root / path.lstrip("/") if path.startswith("/") else source.parent / path
+                  if not resolved.exists():
+                      raise SystemExit(f"broken internal link in {source}: {target}")
+
+          for required in (
+              "docs/CI-TESTING-STANDARD.md",
+              "docs/GITHUB-RULESET-STANDARD.md",
+              "templates/github/dependabot.yml",
+              "templates/github/workflows/ci.template.yml",
+          ):
+              if not (root / required).exists():
+                  raise SystemExit(f"missing required playbook file: {required}")
+          PY
+
+      - name: Validate YAML
+        shell: bash
+        run: |
+          set -euo pipefail
+          ruby -e 'require "yaml"; ARGV.each { |path| YAML.load_file(path); puts "valid: #{path}" }' \
+            .github/workflows/ci.yml \
+            templates/github/dependabot.yml
+
+  ci-gate:
+    name: CI Gate
+    if: ${{ always() }}
+    needs:
+      - quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify required jobs
+        run: test "${{ needs.quality.result }}" = "success"

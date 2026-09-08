@@ -29,13 +29,20 @@ updates:
 
   # Add one entry per package ecosystem used by the project.
   # Do not enable an ecosystem just because it appears in this example.
-  # Common values include: npm, pnpm, yarn, pip, poetry, nuget, maven,
-  # gradle, gomod, cargo, composer, bundler, and docker.
+  # Map the project's package manager to a valid Dependabot ecosystem value:
+  # npm / pnpm / yarn -> "npm"
+  # pip / pipenv / poetry -> "pip"
+  # uv -> "uv"
+  # nuget -> "nuget"
+  # maven -> "maven"
+  # gradle -> "gradle"
+  # Do not use pnpm, yarn, or poetry as direct package-ecosystem values.
+  # Other valid ecosystems include gomod, cargo, composer, bundler, and docker.
   # Use directory: "/" when manifests are at the repository root.
   # For manifests in multiple locations, use directories: instead.
 
   # Generic package ecosystem example - uncomment and adapt:
-  # - package-ecosystem: "<FILL: npm, pip, poetry, nuget, maven, gradle, or another supported ecosystem>"
+  # - package-ecosystem: "<FILL: valid Dependabot ecosystem, e.g. npm, pip, uv, nuget, maven, or gradle>"
   #   directory: "/"
   #   schedule:
   #     interval: "monthly"
@@ -49,7 +56,7 @@ updates:
   #         - "patch"
 
   # JavaScript example:
-  # - package-ecosystem: "npm" # Or "pnpm" / "yarn" when that is the real manager.
+  # - package-ecosystem: "npm" # Use "npm" for npm, pnpm, or yarn projects.
   #   directory: "/"
   #   schedule:
   #     interval: "monthly"
@@ -62,7 +69,14 @@ updates:
   #         - "patch"
 
   # Python example:
-  # - package-ecosystem: "pip" # Or "poetry" when the project uses Poetry.
+  # - package-ecosystem: "pip" # Use "pip" for pip, pipenv, or poetry projects.
+  #   directory: "/"
+  #   schedule:
+  #     interval: "monthly"
+  #   open-pull-requests-limit: 3
+
+  # Python example using uv:
+  # - package-ecosystem: "uv"
   #   directory: "/"
   #   schedule:
   #     interval: "monthly"
