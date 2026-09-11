@@ -54,7 +54,7 @@ Templates are starting structures, not checklists to fully materialize.
 | **DEVELOPMENT-ROADMAP** | Direction, phase sequencing, scope boundaries, exit criteria | Implementation details, issue tracking, changelog |
 | **.gitattributes** | Git line-ending normalization, diff filters, binary protections | Editor-level formatting |
 | **.editorconfig** | Editor indentation, UTF-8 charset, whitespace trimming | Git commit policies, git hooks |
-| **CI-TESTING-STANDARD** | Global CI architecture, verification layers (Quality, Tests, E2E, Production), reproducible technical checks, and the single `CI Gate` contract | Approval counts, merge methods, bypass policy, branch deletion, or other GitHub governance settings |
+| **CI-TESTING-STANDARD** | Global CI architecture, canonical gates (Quality, Tests, Integration, Contract, E2E, Production, Docker, CI Gate), scoped gates grammar (`<Gate> / <Scope>`), reproducible technical checks, and the single `CI Gate` contract | Approval counts, merge methods, bypass policy, branch deletion, or other GitHub governance settings |
 | **GITHUB-RULESET-STANDARD** | Active Ruleset for `main`, pull request and review requirements, merge history, required `CI Gate`, branch safety, bypass policy, and post-merge branch cleanup | Test commands, test coverage, CI job implementation, or deployment correctness |
 | **dependabot.yml** | Scheduled version updates, ecosystem locations, update grouping, and pull-request limits | CI verification, dependency lock policy, or security incident response |
 | **DESIGN-STANDARD** | Global design principles, quality bar, anti-patterns | Product-specific visual identity, component specs |
@@ -260,7 +260,7 @@ When an AI or coding agent operates in the repository:
 - **Consume ONLY Layer 3 for UI coding:** For all UI coding tasks, consume ONLY Layer 3 (`PROJECT-DESIGN.md` for tokens/styling and `UI-SPEC.md` for wireframes/states/interactions). Refer back to Layer 2 (`DESIGN-STANDARD.md`) only when auditing shared quality rules.
 
 ### 4. CI & Automated Testing Guardrails
-- **Standardize the contract, not the technology:** Configure and maintain conceptual gates (`Quality`, `Tests`, `E2E`, `Production`, `CI Gate`) per `docs/CI-TESTING-STANDARD.md`.
+- **Standardize the contract, not the technology:** Configure and maintain conceptual gates (`Quality`, `Tests`, `Integration`, `Contract`, `E2E`, `Production`, `Docker`, `CI Gate`, using `<Gate> / <Scope>` for scoped boundaries) per `docs/CI-TESTING-STANDARD.md`.
 - **Test at the lowest viable boundary:** Prefer `Unit → Integration → E2E`. Do not write slow, brittle E2E tests when unit or integration tests verify the logic reliably.
 - **Local reproducibility & isolated data:** Never write tests connecting to production databases or external production APIs. Keep test data deterministic; use locked dependencies (`--frozen-lockfile`, `npm ci`, `uv sync --locked`).
 - **Single Ruleset check:** Repositories protecting `main` must require exactly the stable `CI Gate` check, never version-specific job names (e.g. `Node 24` or `Python 3.14`). Configure the surrounding merge governance with `docs/GITHUB-RULESET-STANDARD.md`.

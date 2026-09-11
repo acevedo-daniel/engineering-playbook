@@ -5,7 +5,7 @@
 # Rules:
 # - Standardize the contract, not the technology.
 # - The final branch protection required check MUST be `CI Gate`.
-# - Keep job names conceptual: Quality, Tests, E2E, Production, CI Gate.
+# - Keep job names conceptual and standardized: Quality, Tests, Integration, Contract, E2E, Production, Docker, CI Gate (scoped as <Gate> / <Scope> when needed).
 # - Fill commands with the project's real tools; comment or remove unused gates.
 # - Remove this header comment before committing to a project.
 

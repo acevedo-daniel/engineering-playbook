@@ -105,17 +105,20 @@ Projects may use:
 - Docker;
 - different testing frameworks.
 
-The workflow structure SHOULD still map to the same conceptual gates:
+The workflow structure SHOULD still map to the canonical conceptual gates:
 
 ```text
 Quality
 Tests
+Integration
+Contract
 E2E
 Production
+Docker
 CI Gate
 ```
 
-Not every project needs every gate.
+Not every project needs every gate. When a category must be divided across stable architectural boundaries, use the scoped grammar `<Gate> / <Scope>` (see §7).
 
 ---
 
@@ -385,32 +388,188 @@ Adapt the dependency list to the project.
 
 ---
 
-# 7. Workflow naming
+# 7. Workflow and gate naming
 
-Use conceptual and stable job names.
+CI check names in GitHub are a public contract: they communicate health and progress to contributors and provide stable hooks for branch protection.
 
-Preferred:
+A consistent naming grammar ensures that workflows across different technology stacks present a predictable, recognizable interface.
+
+## 7.1 Workflow name
+
+The primary CI workflow file (`.github/workflows/ci.yml`) MUST define its top-level conceptual name as:
+
+```yaml
+name: CI
+```
+
+GitHub formats check results by combining the workflow name with the job name:
+
+```text
+CI / Quality
+CI / Tests
+CI / Tests / API
+CI / E2E
+CI / Production
+CI / CI Gate
+```
+
+The execution event suffixes displayed by GitHub (such as `(pull_request)` or `(push)`) belong to GitHub's runtime event tracking and are not part of the authored naming convention.
+
+## 7.2 Canonical gate vocabulary
+
+Workflows SHOULD compose verification from this canonical vocabulary:
+
+| Gate | Purpose |
+| --- | --- |
+| `Quality` | Static repository health: formatting, linting, type checks, authored text, static schemas. |
+| `Tests` | Behavior verification: unit, domain, route, or combined workspace test suites. |
+| `Integration` | Boundary verification requiring external services, real databases, or multi-component interaction when separated from standard tests. |
+| `Contract` | Interface drift detection: OpenAPI validation, generated API clients, schema compatibility, or consumer/provider contracts. |
+| `E2E` | Critical end-to-end user workflows through running applications. |
+| `Production` | Deployable artifact verification: production builds, package assembly, or deployment smoke checks. |
+| `Docker` | Container build and container runtime smoke validation when Docker is part of the delivery architecture. |
+| `CI Gate` | Stable aggregate result required by branch protection and repository Rulesets. |
+
+Not every project requires every gate. Only configure gates that provide meaningful confidence for the repository.
+
+## 7.3 Scoped gates
+
+When a single conceptual gate must be subdivided across stable architectural boundaries (such as a monorepo with multiple independent workspaces or services), use the standard scoped grammar:
+
+```text
+<Gate> / <Scope>
+```
+
+Valid examples:
+
+```text
+Tests / API
+Tests / Web
+Integration / API
+E2E / Web
+```
+
+Scope rules:
+
+- The scope MUST represent a stable architectural or product boundary (e.g. `API`, `Web`, `Admin`, `Worker`).
+- The scope MUST NOT represent tools, test frameworks, versions, or transient execution strategies (do not use `Tests / Vitest`, `Tests / Jest`, or `E2E / Playwright`).
+
+When a project does not require subdivision within a category, use the unscoped canonical gate name directly (e.g. `Tests`, not `Tests / All`).
+
+## 7.4 Semantic correctness over uniform job counts
+
+Do not combine multiple distinct conceptual layers into a single mixed name.
+
+Avoid mixed names such as:
+
+```text
+API Tests and Integration
+Web Lint and Unit Tests
+Build and Smoke Test
+```
+
+If two distinct responsibilities exist:
+
+- model them as distinct jobs when separating them provides engineering value (such as `Tests / API` and `Integration`); or
+- if they remain combined in one job, name the job by its predominant responsibility (e.g. `Tests / API`).
+
+Do not split jobs purely for visual aesthetics. Real CI workflows may group verifications when grouping is faster, cheaper, or easier to maintain. The guiding principle is:
+
+> Semantic correctness > forcing every project into identical job counts.
+
+Standardize the vocabulary and grammar across repositories without forcing every repository into an identical job topology.
+
+## 7.5 Avoid implementation-specific check names
+
+Public gate and check names MUST remain neutral to implementation tools, runtime versions, databases, browser engines, and internal execution strategies.
+
+Avoid check names such as:
+
+```text
+Real stack E2E
+Local E2E
+Playwright E2E
+PostgreSQL Integration
+Node 24 Tests
+Chromium E2E
+Python 3.14
+```
+
+Technologies, runtime versions, browser binaries, and service containers belong inside workflow configuration, documentation, or step names, never in public check names.
+
+Example:
+
+- **Canonical public check:** `E2E`
+- **Internal implementation:** Playwright Chromium executing against a local production preview, API service, and disposable PostgreSQL instance.
+
+Execution details (such as whether an E2E suite runs against mocked routes or a real local stack) may be documented in project docs or workflow step names, but MUST NOT alter the canonical check name.
+
+## 7.6 Contract gate
+
+Use `Contract` when the repository verifies interface compatibility or schema synchronization:
+
+- OpenAPI schema drift against committed specifications;
+- generated API client synchronization;
+- database schema compatibility or migration contract checks;
+- consumer/provider contract verification (e.g. Pact).
+
+Do not expand the gate name into redundant phrases like `API Contract Check` or `OpenAPI Drift Validation` when `Contract` is already unambiguous within the CI workflow.
+
+## 7.7 CI Gate stability and Ruleset decoupling
+
+`CI Gate` is the single global check name that MUST remain stable across all repositories.
+
+The repository Ruleset on `main` MUST require:
+
+```text
+CI Gate
+```
+
+The Ruleset MUST NOT require upstream job names. Upstream jobs (such as `Quality`, `Tests / API`, `Tests / Web`, `Contract`, `E2E`, or `Production`) may evolve, split, merge, or be renamed without changing branch protection governance.
+
+`CI Gate` evaluates all required upstream jobs and fails if any required job fails, is cancelled, or is skipped.
+
+## 7.8 Display names vs implementation IDs
+
+GitHub Actions distinguishes between the internal YAML job ID and the visible `name:` property.
+
+- **Job IDs (`job_id`):** Internal YAML identifiers used for dependencies (`needs:`) and workflow graph construction (e.g. `quality`, `tests_api`, `tests_web`, `contract`, `e2e`, `production`, `ci_gate`). Job IDs should remain simple, lowercase, and compliant with YAML syntax.
+- **Display names (`name:`):** The public, human-facing contract displayed in GitHub pull requests, commit checks, and UI interfaces (e.g. `name: Tests / API`, `name: CI Gate`).
+
+The naming standard defined here governs the visible `name:` properties. YAML job IDs may use snake_case or kebab-case as appropriate for the repository.
+
+## 7.9 Topology examples
+
+### Unscoped simple model (e.g. single-service project or utility)
+
+Repositories with a single primary application or shared library do not need scoped gates:
 
 ```text
 Quality
 Tests
-Integration
 E2E
 Production
 Docker
 CI Gate
 ```
 
-Avoid protected-check names tied to versions:
+Example: A backend service with unit/integration tests grouped in `Tests`, container verification in `Docker`, and final validation in `CI Gate`.
+
+### Scoped multi-boundary model (e.g. full-stack monorepo)
+
+Repositories with multiple distinct boundaries divide gates by scope while preserving canonical naming:
 
 ```text
-Python 3.14
-Node 24
-PostgreSQL 18
-Chromium 140
+Quality
+Tests / API
+Tests / Web
+Contract
+E2E
+Production
+CI Gate
 ```
 
-Versions belong inside workflow configuration, not governance.
+Example: A full-stack application separating API and web test suites, validating OpenAPI client drift under `Contract`, running real-stack browser journeys under `E2E`, and verifying deployable builds under `Production`.
 
 ---
 

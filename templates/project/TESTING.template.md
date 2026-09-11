@@ -58,7 +58,7 @@ Use **Unit → Integration → E2E** as the preferred boundary order, not as a r
 <!-- <OPTIONAL: CI & Quality Gates — include when CI has meaningful pipeline job stages> -->
 ## CI and quality gates
 
-<FILL: pipeline jobs (Quality, Tests, E2E, Production) and the required CI Gate merge contract protecting main>
+<FILL: pipeline jobs (Quality, Tests, Integration, Contract, E2E, Production, Docker; or scoped <Gate> / <Scope>) and the required CI Gate merge contract protecting main>
 
 ## Related documentation
 
