@@ -1,6 +1,6 @@
 ---
 name: implement-task
-description: Use when the user asks to implement a concrete engineering task, task packet, approved plan item, feature slice, fix, refactor, or UI delivery. Reconcile the requested outcome with current repository reality, implement only the agreed scope, verify the smallest correct boundaries, and synchronize documentation that became true.
+description: Use when the user asks to implement a concrete engineering task, task packet, approved plan item, feature slice, fix, refactor, or UI delivery. Reconcile the requested outcome with current repository reality, implement only the agreed scope, verify the smallest correct boundaries, and synchronize documentation that became true. Also handles queued task execution when the user explicitly asks to commit each completed task or open a PR after the final task.
 ---
 
 # Implement Task
@@ -18,13 +18,62 @@ Use this skill for decision-complete implementation work.
 - Never invent product rules or silently change an approved invariant.
 - Do not create repository delivery artifacts unless explicitly requested; use `$git-delivery` when they are requested.
 
+## Plan addressing
+
+The user may identify work with planning coordinates such as `Phase 1 - Task 2`, `Task 4`, or a milestone label. These coordinates are valid for locating the requested plan item.
+
+They are navigation metadata only:
+
+1. resolve the referenced plan item;
+2. extract its durable outcome, scope, acceptance criteria, dependencies, and verification;
+3. implement that outcome;
+4. do not copy the planning coordinates into code identifiers, filenames, commit subjects, PR text, or other repository-facing delivery artifacts.
+
+## Queued execution contract
+
+Support sequential prompts such as:
+
+```text
+Implement Phase 1 - Task 1. Commit the changes.
+Implement Phase 1 - Task 2. Commit the changes.
+Implement Phase 1 - Task 3. Commit the changes and open a PR.
+```
+
+Treat each requested task as an atomic execution unit.
+
+Before starting each queued task:
+
+- inspect the current branch and working tree;
+- confirm the referenced task has not already been completed;
+- confirm required predecessor tasks are present in the current branch history or repository state;
+- do not mix unexplained leftover changes from a previous task into the new task;
+- if the working tree contains unresolved changes from a failed or incomplete prior task, do not silently absorb them into the next task.
+
+When the user explicitly requests `commit the changes`:
+
+1. complete the requested task;
+2. run the task's required verification;
+3. review the diff for task scope;
+4. synchronize documentation that became true;
+5. use `$git-delivery` to create one cohesive commit for the task's durable outcome;
+6. do not commit a known-broken or incomplete task merely because a commit was requested.
+
+When the user explicitly requests `open a PR` after the task:
+
+1. finish and commit the current task first;
+2. confirm the working tree is clean apart from intentionally ignored/local planning material;
+3. inspect the full branch diff against the normal base branch, not only the final task diff;
+4. use `$git-delivery` to derive and open the PR from the complete branch outcome;
+5. keep planning labels out of the PR title and body.
+
 ## Load only useful context
 
 Start with:
 
 1. the user's requested outcome or implementation packet;
 2. root `AGENTS.md`;
-3. directly relevant code and tests.
+3. the referenced execution plan when one exists;
+4. directly relevant code and tests.
 
 Then read only the authoritative documents required by the affected boundary.
 
@@ -75,7 +124,7 @@ When a check cannot run because of the environment, report the exact limitation 
 
 ## Diff review
 
-Before completion, inspect the resulting change for:
+Before completion or commit, inspect the resulting change for:
 
 - scope creep;
 - duplicated abstractions;
@@ -102,6 +151,8 @@ Return a concise completion report containing:
 
 - what changed;
 - verification actually performed and its status;
+- commit created when explicitly requested;
+- PR opened when explicitly requested;
 - any genuine blocker or follow-up.
 
-Do not add PR, squash, or branch text unless requested.
+Do not add unrequested branch, PR, squash, or merge text.
