@@ -20,9 +20,10 @@ Mode: **decision** (Canonical contract: `USAGE.md`). Authoritative specification
 
 Rules:
 1. **Visual inheritance:** UI-SPEC strictly inherits visual treatments, tokens, colors, typography, geometry, focus indicators, semantic states, and motion from `PROJECT-DESIGN.md`. UI-SPEC specifies layout structure, interaction behavior, reachable states, and content; it may only specify a visual override if explicitly justified as a view-specific necessity.
-2. Specify concrete layout, wireframe structure, component hierarchy, and responsive reflow for every view.
-3. Specify every reachable and meaningful state (e.g. Default, Loading, Empty, Error, and situational states like Success, Permission denied, Required action, Unavailable, Offline, or Degraded data). Never invent states that the product cannot enter.
-4. Preserve the WCAG 2.2 AA baseline: semantic HTML, contrast, keyboard operation, visible and non-obscured focus, labels, accessible forms and dialogs, usable touch/pointer targets, status communication beyond color, and reduced motion.
+2. **Microcopy inheritance:** Product microcopy follows the product language, locale, writing register, regional voice, and terminology decisions in `PROJECT-DESIGN.md`. UI-SPEC specifies concrete view-level copy without redefining that voice policy.
+3. Specify concrete layout, wireframe structure, component hierarchy, and responsive reflow for every view.
+4. Specify every reachable and meaningful state (e.g. Default, Loading, Empty, Error, and situational states like Success, Permission denied, Required action, Unavailable, Offline, or Degraded data). Never invent states that the product cannot enter.
+5. Preserve the WCAG 2.2 AA baseline: semantic HTML, contrast, keyboard operation, visible and non-obscured focus, labels, accessible forms and dialogs, usable touch/pointer targets, status communication beyond color, and reduced motion.
 
 # 1. Global interface rules
 

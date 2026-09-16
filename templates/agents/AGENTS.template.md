@@ -45,6 +45,8 @@ Engineering artifacts are always written in English, including:
 
 User-facing product copy may use the product's configured language. Product language does not change engineering language.
 
+Product language, product locale, and writing register are separate concerns. Product language determines the language of user-facing copy. Locale controls regional behavior and formatting, including dates, numbers, currencies, and related localization behavior. Writing register controls voice, tone, grammatical choices, pronouns, regionalisms, and conversational style. Never infer writing register, pronouns, slang, or regional conversational style from a locale identifier. When an approved project design or copy specification exists, user-facing copy must follow it.
+
 ## Planning and delivery boundary
 
 Roadmap labels, phase numbers, task packet numbers, milestone labels, and similar planning metadata are planning-only context.

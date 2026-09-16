@@ -70,7 +70,15 @@ Choose 3–5 defining traits:
 - <FILL: trait 3, e.g. Approachable, trustworthy, humane>
 
 ### 2.5 Tone, Voice & Terminology
-<FILL: guidelines for interface copy, action labels, empty/error messaging, and domain-specific terminology conventions>
+- **Product language:** <FILL: language used in user-facing copy>
+- **Product locale:** <FILL: BCP 47 locale used for formatting and localization behavior>
+- **Writing register:** <FILL: neutral professional, institutional, conversational, friendly, technical, etc.>
+- **Regional voice:** <FILL: neutral / allowed regionalisms / explicit dialect or pronoun policy>
+- **Terminology conventions:** <FILL: domain terms, action labels, and user-facing vocabulary>
+
+Locale defines formatting and regional behavior. It does not automatically define writing voice. Writing register and regional voice must be explicit product decisions.
+
+<FILL: action-label, error, confirmation, and microcopy rules>
 
 ---
 
