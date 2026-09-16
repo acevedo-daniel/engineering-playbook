@@ -49,7 +49,7 @@ User-facing product copy may use the product's configured language. Product lang
 
 Roadmap labels, phase numbers, task packet numbers, milestone labels, and similar planning metadata are planning-only context.
 
-Do not copy planning metadata into repository-facing delivery artifacts. In particular, never generate the word `phase` in branch names, commit subjects, PR titles or bodies, squash messages, tags, filenames, directories, identifiers, or labels unless the user explicitly requests literal roadmap documentation.
+They may be used to locate work inside planning documents, but do not copy them into repository-facing delivery artifacts. In particular, never generate the word `phase` in branch names, commit subjects, PR titles or bodies, squash messages, tags, filenames, directories, identifiers, or labels unless the user explicitly requests literal roadmap documentation.
 
 Translate planning context into the durable implementation outcome.
 
@@ -57,8 +57,20 @@ Translate planning context into the durable implementation outcome.
 
 Use repository skills for repeated workflows when available:
 
-- `$git-delivery` for branches, commits, PRs, and squash merge messages;
-- `$plan-implementation` for turning roadmap or feature intent into an implementation-ready plan.
+- `$plan-implementation` for turning roadmap, phase, milestone, or feature intent into an implementation-ready plan;
+- `$implement-task` for implementing one concrete task from an approved plan, including sequential queued task execution;
+- `$git-delivery` for branches, commits, PRs, and squash merge messages.
+
+Typical workflow:
+
+```text
+plan intent
+→ $plan-implementation
+→ create outcome branch with $git-delivery when requested
+→ $implement-task for each task
+→ commit each completed task with $git-delivery when requested
+→ open the PR with $git-delivery after the final task when requested
+```
 
 A skill owns the procedure and exact output shape for its workflow. Do not recreate a competing format in project documentation.
 
