@@ -16,7 +16,7 @@ Use this skill to turn approved roadmap or product intent into an implementation
 - Preserve approved product, architecture, design, and testing decisions.
 - Do not invent business rules, APIs, data models, or runtime capabilities.
 - Do not create branches, commits, PRs, or merge text unless the user explicitly asks. When delivery artifacts are requested, use `$git-delivery`.
-- Roadmap labels and numbers may be referenced while reading the plan, but generated implementation filenames and delivery artifacts should use the durable outcome rather than planning labels.
+- Roadmap labels and numbers may be referenced while reading or addressing the plan, but generated implementation filenames and delivery artifacts should use the durable outcome rather than planning labels.
 
 ## Read order
 
@@ -121,6 +121,32 @@ Use this structure and delete sections that do not apply:
 ## Completion criteria
 ```
 
+Task numbers are local addressing coordinates for execution prompts. They may be used to identify work such as `Task 2`, but they are not delivery names and must not be copied into branches, commits, PRs, squash messages, filenames, or identifiers.
+
+## Queue-ready task design
+
+Plans should support sequential execution prompts without requiring the agent to reinterpret scope each time.
+
+Each task must be sufficiently self-contained that a later prompt can say:
+
+```text
+Implement Task 2. Commit the changes.
+```
+
+and the agent can determine exactly what belongs to that task from the plan and current repository state.
+
+For each task:
+
+- state concrete changes rather than vague intentions;
+- state predecessor dependencies when they exist;
+- state observable acceptance criteria;
+- state task-specific verification;
+- state any documentation sync caused by the task;
+- avoid overlapping ownership with later tasks unless the dependency is explicit;
+- size the task so it can reasonably form one cohesive commit when the user requests task-by-task commits.
+
+The final task does not need special plan content merely because the user may later request `open a PR`; PR creation is a delivery action owned by `$git-delivery` after the branch is complete.
+
 ## Task sizing
 
 Each task should:
@@ -175,6 +201,8 @@ Before finalizing the plan, verify:
 - it reflects current code reality;
 - tasks are ordered by real dependencies;
 - every task has a concrete outcome and acceptance criteria;
+- every task is executable from a later queued prompt without re-planning;
+- task boundaries can map cleanly to cohesive commits when requested;
 - no unrelated scope was added;
 - planning identifiers did not leak into generated delivery names;
 - the plan does not duplicate an existing source of truth.
