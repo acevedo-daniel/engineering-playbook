@@ -1,101 +1,144 @@
 <!--
 TEMPLATE — AGENTS.md
-Place: /AGENTS.md (root)
-When: the project uses AI coding agents (Claude Code, Gemini, Antigravity, Copilot, Cursor, etc.)
-Purpose: canonical source of truth for agent instructions — project context, architecture, commands, conventions, invariants, and documentation rules.
-Rules:
-- Canonical source of truth for all AI agents. Tool-specific files (CLAUDE.md, GEMINI.md) point here.
-- Language- and stack-agnostic. Fill placeholders with this project's specific conventions.
-- Keep it factual and verifiable against the codebase.
-- For large repositories or monorepos only, nested AGENTS.md files MAY define local scope; the file closest to the target code takes precedence for local instructions. Small repositories SHOULD keep one root AGENTS.md.
-- Delete sections that do not apply.
-- Remove this comment before use.
+Place: /AGENTS.md
+Purpose: canonical project-wide instructions for AI coding agents.
+
+Keep this file short. It defines stable repository rules and points agents to the
+right sources of truth. Repeated task procedures belong in repo skills under
+`.agents/skills/`, not in AGENTS.md.
+
+For large monorepos, nested AGENTS.md files MAY add truly local rules. Do not
+repeat the root instructions in nested files.
+
+Remove this comment before use.
 -->
 
 # <FILL: Project Name> — Agent Instructions
 
-## Project overview
+## Project
 
-<FILL: 1-2 sentences explaining what the project is, its core purpose, and target outcome>
+<FILL: 1-2 sentences describing the product, repository purpose, and current runtime maturity.>
 
-## Instruction scope
+## Instruction hierarchy
 
-Keep the root `AGENTS.md` as the canonical source for project-wide knowledge and rules.
+Use this order when instructions overlap:
 
-For large repositories or monorepos, nested `AGENTS.md` files MAY be added near specific components when local context genuinely differs. The file with the narrowest scope takes precedence for local instructions affecting its directory and descendants. Nested files SHOULD add only local rules and MUST NOT duplicate the root document.
+1. explicit user request;
+2. nearest applicable `AGENTS.md`;
+3. invoked repo skill under `.agents/skills/`;
+4. approved project decision documents;
+5. current source, tests, manifests, runtime configuration, and CI for evidence of what exists now.
 
-Small repositories SHOULD keep a single root `AGENTS.md`; do not introduce nested instruction files unless the repository has a real scope boundary that needs them.
+Do not infer repository workflow from task wording when an explicit rule or skill exists.
 
-## Technology stack
+## Language boundary
 
-- **Language / Runtime:** <FILL: primary language and runtime version>
-- **Framework:** <FILL: core framework or libraries>
-- **Data persistence:** <FILL: database or storage layer, or delete if not applicable>
-- **Build / Package manager:** <FILL: build tool or package manager>
+Engineering artifacts are always written in English, including:
 
-## Architecture
+- code identifiers and technical comments;
+- repository documentation;
+- branch names;
+- commit messages;
+- pull request titles and descriptions;
+- squash merge titles and descriptions;
+- test names and technical fixtures unless the fixture intentionally represents localized product copy.
+
+User-facing product copy may use the product's configured language. Product language does not change engineering language.
+
+## Planning and delivery boundary
+
+Roadmap labels, phase numbers, task packet numbers, milestone labels, and similar planning metadata are planning-only context.
+
+Do not copy planning metadata into repository-facing delivery artifacts. In particular, never generate the word `phase` in branch names, commit subjects, PR titles or bodies, squash messages, tags, filenames, directories, identifiers, or labels unless the user explicitly requests literal roadmap documentation.
+
+Translate planning context into the durable implementation outcome.
+
+## Skills
+
+Use repository skills for repeated workflows when available:
+
+- `$git-delivery` for branches, commits, PRs, and squash merge messages;
+- `$plan-implementation` for turning roadmap or feature intent into an implementation-ready plan.
+
+A skill owns the procedure and exact output shape for its workflow. Do not recreate a competing format in project documentation.
+
+## Sources of truth
+
+### Current state / evidence
+
+Current source code, tests, manifests, runtime configuration, and CI are the strongest evidence for what is implemented now.
+
+Public current-state documentation such as `README.md`, `PROJECT.md`, `ARCHITECTURE.md`, `DEVELOPMENT.md`, `TESTING.md`, and `DEPLOYMENT.md` must describe repository reality, not planned capabilities.
+
+### Target state / decisions
+
+Approved target-state documents such as `DEVELOPMENT-ROADMAP.md`, `PROJECT-DESIGN.md`, and `UI-SPEC.md` define intended future outcomes where applicable.
+
+Existing code is the baseline to transform, not proof that the target is already implemented.
+
+Do not create a second source of truth when an existing document already owns the decision.
+
+## Technology and architecture
+
+- **Language / Runtime:** <FILL>
+- **Framework:** <FILL>
+- **Persistence:** <FILL or delete>
+- **Package / Build tooling:** <FILL>
+
+Key boundaries:
 
 ```text
-<FILL: high-level component and data flow topology>
+<FILL: short architecture or directory map>
 ```
-
-<FILL: 1-2 sentences clarifying boundaries and subsystem interactions>
 
 ## Key paths
 
-- Source: `<FILL: src/ or app/ path>`
-- Tests: `<FILL: tests/ path>`
-- Config: `<FILL: configuration file paths>`
-
-## Code conventions
-
-- <FILL: organizational or module conventions>
-- <FILL: naming and code style conventions>
-- <FILL: error handling and validation standards>
-- <FILL: type safety or linting rules>
-
-## File structure
-
-| Path | Contains |
-| --- | --- |
-| `<FILL: path/>` | <FILL: description of contents> |
+- Source: `<FILL>`
+- Tests: `<FILL>`
+- Configuration: `<FILL>`
+- Documentation: `<FILL>`
 
 ## Commands
 
 | Task | Command |
 | --- | --- |
-| Dev server | `<FILL: dev server command>` |
-| Lint | `<FILL: lint command>` |
-| Format | `<FILL: format command>` |
-| Type check | `<FILL: typecheck command>` |
-| Test | `<FILL: test command>` |
-| Build | `<FILL: build command>` |
+| Install | `<FILL>` |
+| Dev | `<FILL>` |
+| Format check | `<FILL or delete>` |
+| Lint | `<FILL>` |
+| Type check | `<FILL>` |
+| Test | `<FILL>` |
+| E2E | `<FILL or delete>` |
+| Build | `<FILL>` |
 
-<!-- <OPTIONAL: Data storage & migrations — include only when project uses persistent storage> -->
-## Data storage & migrations
+## Code rules
 
-- **Engine:** <FILL: database or storage engine>
-- **Migrations:** `<FILL: migration execution command>`
-- **Seed:** `<FILL: seed command>`
-- **Schema location:** `<FILL: path to schema definition>`
+- <FILL: repository-specific module and ownership conventions>
+- <FILL: validation, error handling, type-safety, or architectural invariants>
+- Prefer established idiomatic patterns unless an approved change explicitly replaces them.
+- Do not add dependencies without a real implementation need.
+- Do not modify generated artifacts manually.
+- Do not commit secrets, credentials, production data, or personal data.
 
-## Testing expectations
+## Testing rules
 
-- <FILL: unit test expectations and runner>
-- <FILL: integration or end-to-end expectations>
-- <FILL: verification criteria required before committing>
-- Test the correct boundary: `Unit → Integration → E2E`. Do not use E2E when a unit or integration test verifies the behavior more simply.
-- Local validation commands must match CI checks (`format`, `lint`, `typecheck`, `test`, `build`). Never push unverified code.
+- Test the smallest correct boundary: unit → integration → E2E.
+- Add or update tests for changed behavior when the repository has that test boundary.
+- Never claim a command passed unless it was actually run successfully.
+- Local validation commands should match the repository's CI contract.
+- Treat flaky tests as defects, not as a reason to hide failures with routine retries.
 
-## Rules and invariants
+## Documentation rules
 
-- Do not modify generated files in `<FILL: generated files path>`.
-- Do not add dependencies without justification; maintain locked dependencies in lockfiles.
-- Never write tests that connect to production databases, external production APIs, or rely on non-deterministic data.
-- Prefer the established structure. Change it when the approved task or architecture materially benefits from the change.
-- Preserve accurate knowledge; update or remove stale comments and documentation.
-- Follow the existing idiomatic patterns in the codebase.
-- **Evidence Mode (Current State):** `README`, `PROJECT`, `ARCHITECTURE`, `DEVELOPMENT`, `TESTING`, `DEPLOYMENT` describe actual repository reality; source code and runtime config are the supreme authority.
-- **Decision Mode (Target State):** `DEVELOPMENT-ROADMAP`, `PROJECT-DESIGN`, `UI-SPEC`, `GITHUB-RULESET-STANDARD` describe approved future reality; specifications are the supreme authority and command the transformation of existing code during reworks/features.
-- **UI implementation scope:** consume ONLY Layer 3 (`PROJECT-DESIGN.md` and `UI-SPEC.md`). Never load or read `INFORME-MAESTRO-DIRECCION-VISUAL.md` during coding.
-- **CI Gate contract:** every repository protecting `main` exposes a single required `CI Gate` check that gates pull requests.
+- Update current-state docs only when implementation makes a new fact true.
+- Keep target-state decisions in their existing authoritative documents.
+- Remove stale claims instead of layering contradictory notes.
+- Local planning, screenshots, audits, and temporary execution notes should remain outside public/shared documentation when the project uses a local-docs boundary.
+
+## Repository delivery
+
+- Use focused, outcome-oriented branches and pull requests.
+- Keep one dominant outcome per PR.
+- Use the repository's normal protected-branch workflow.
+- Keep the default branch runnable after each coherent delivery.
+- Follow `$git-delivery` for naming and delivery text.
