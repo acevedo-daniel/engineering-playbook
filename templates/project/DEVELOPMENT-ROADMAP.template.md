@@ -4,21 +4,23 @@ mode: decision
 type: project-roadmap
 status: template
 scope: single-project
-authority: planning-and-execution
+authority: planning
 ---
 
 # <FILL: Project Name> — Development Roadmap
 
-> Actionable execution roadmap: phase sequencing, deliverables, dependencies, and exit criteria.
+> Actionable planning roadmap: sequencing, deliverables, dependencies, and exit criteria.
 
 # AI READING CONTRACT
 
-Mode: **decision** (Canonical contract: `USAGE.md`). Defines approved target reality; specifications command the transformation of existing code.
+Mode: **decision** (Canonical contract: `USAGE.md`). Defines approved target reality and planning order.
 
 Rules:
 1. Derive the number, names, and sequence of phases from the current project state and desired target state (greenfield, redesign, refactor, hardening, public-repository pass, migration, etc.). Never force a generic lifecycle.
 2. Establish concrete, observable deliverables and testable exit criteria for every phase.
 3. Keep the active phase focused and refer to relevant architectural or design specifications (`ARCHITECTURE.md`, `PROJECT-DESIGN.md`, `UI-SPEC.md`).
+4. Treat phase labels, phase numbers, task numbers, and milestone labels as planning metadata only. They may appear in this roadmap, but they must not be copied into branch names, commit subjects, PR titles or bodies, squash messages, tags, filenames, directories, identifiers, or labels.
+5. When converting roadmap work into implementation or delivery language, use the durable product or engineering outcome instead of the planning container. Use `$plan-implementation` for execution planning and `$git-delivery` for repository-facing delivery text when those skills are available.
 
 ---
 
@@ -80,4 +82,4 @@ Rules:
 ## 4. Roadmap Maintenance
 
 - **When to update:** Update this roadmap when a phase completes, when real technical constraints arise, or when project priorities shift.
-- **How to update:** Edit this document directly in place. Mark completed phases as `Completed`. Move the next phase to `Active`. Avoid separate backlog bureaucracy—keep this file as the single living source of execution truth.
+- **How to update:** Edit this document directly in place. Mark completed phases as `Completed`. Move the next phase to `Active`. Avoid separate backlog bureaucracy—keep this file as the single living source of planning truth.
