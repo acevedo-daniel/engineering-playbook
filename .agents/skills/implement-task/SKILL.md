@@ -27,7 +27,7 @@ They are navigation metadata only:
 1. resolve the referenced plan item;
 2. extract its durable outcome, scope, acceptance criteria, dependencies, and verification;
 3. implement that outcome;
-4. do not copy the planning coordinates into code identifiers, filenames, commit subjects, PR text, or other repository-facing delivery artifacts.
+4. keep the coordinates out of repository-facing artifacts (see `AGENTS.md` › Planning and delivery boundary).
 
 ## Queued execution contract
 
@@ -108,7 +108,6 @@ If authoritative product rules conflict materially, surface the conflict rather 
 - Add dependencies only when the implementation genuinely needs them.
 - Do not edit generated files manually; use the repository's generator when applicable.
 - Keep user-facing copy in the product's intended language while keeping engineering artifacts in English.
-- Do not use roadmap labels or phase identifiers in new code identifiers, filenames, test names, comments, or delivery text unless they are literally part of the product domain.
 
 ## Verification
 
