@@ -796,7 +796,7 @@ Requirements:
 
 # 12. Global anti-patterns
 
-- Generic “4 KPI cards + chart + recent activity” dashboard templates.
+- Generic "4 KPI cards + chart + recent activity" dashboard templates.
 - Decorative metrics without product decisions behind them.
 - Excessive cards or card nesting.
 - Excessive shadows and unnecessary elevation levels.

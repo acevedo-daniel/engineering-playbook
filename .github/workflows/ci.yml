@@ -29,15 +29,27 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
+          import os
           import re
+          import subprocess
+          import sys
           from pathlib import Path
 
           root = Path.cwd()
-          template_files = [path for path in (root / "templates").rglob("*") if path.is_file()]
-          for path in template_files:
-              text = path.read_text(encoding="utf-8")
-              if re.search(r"<(?:FILL|OPTIONAL)>", text):
-                  raise SystemExit(f"non-canonical placeholder in {path}")
+          errors = []
+
+          placeholder_pattern = re.compile(r"<(?:FILL|OPTIONAL)(?!: )")
+          template_files = {path for path in (root / "templates").rglob("*") if path.is_file()}
+          template_files.update(
+              path
+              for path in root.rglob("*.template.*")
+              if path.is_file() and ".git" not in path.relative_to(root).parts
+          )
+          for path in sorted(template_files):
+              relative = path.relative_to(root).as_posix()
+              for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                  if placeholder_pattern.search(line):
+                      errors.append(f"{relative}:{line_number}: non-canonical placeholder")
 
           evidence_files = [root / "README.md", root / "USAGE.md"]
           evidence_files.extend((root / "docs").rglob("*.md"))
@@ -55,7 +67,7 @@ jobs:
                       continue
                   resolved = root / path.lstrip("/") if path.startswith("/") else source.parent / path
                   if not resolved.exists():
-                      raise SystemExit(f"broken internal link in {source}: {target}")
+                      errors.append(f"broken internal link in {source.relative_to(root)}: {target}")
 
           for required in (
               "docs/CI-TESTING-STANDARD.md",
@@ -64,7 +76,76 @@ jobs:
               "templates/github/workflows/ci.template.yml",
           ):
               if not (root / required).exists():
-                  raise SystemExit(f"missing required playbook file: {required}")
+                  errors.append(f"missing required playbook file: {required}")
+
+          def frontmatter_value(lines, field):
+              field_pattern = re.compile(rf"^{re.escape(field)}:\s*(.*)$")
+              for index, line in enumerate(lines):
+                  match = field_pattern.match(line)
+                  if not match:
+                      continue
+                  value = match.group(1).strip()
+                  if value in {"|", "|-", "|+", ">", ">-", ">+"}:
+                      continuation = []
+                      for next_line in lines[index + 1:]:
+                          if next_line and not next_line[0].isspace():
+                              break
+                          continuation.append(next_line.strip())
+                      value = " ".join(part for part in continuation if part)
+                  return value.strip().strip("\"'").strip()
+              return ""
+
+          for skill_path in sorted((root / ".agents" / "skills").glob("*/SKILL.md")):
+              relative = skill_path.relative_to(root).as_posix()
+              lines = skill_path.read_text(encoding="utf-8").splitlines()
+              if not lines or lines[0] != "---":
+                  errors.append(f"{relative}: frontmatter must start with ---")
+                  frontmatter = []
+              else:
+                  closing = next((index for index in range(1, len(lines)) if lines[index] == "---"), None)
+                  if closing is None:
+                      errors.append(f"{relative}: frontmatter is missing closing ---")
+                      frontmatter = lines[1:]
+                  else:
+                      frontmatter = lines[1:closing]
+
+              name = frontmatter_value(frontmatter, "name")
+              expected_name = skill_path.parent.name
+              if name != expected_name:
+                  errors.append(f"{relative}: name must match skill directory {expected_name!r} (found {name!r})")
+              if not frontmatter_value(frontmatter, "description"):
+                  errors.append(f"{relative}: description must be non-empty")
+
+          tracked_paths = subprocess.run(
+              ["git", "ls-files", "-z"], check=True, capture_output=True
+          ).stdout.split(b"\0")
+          forbidden_quotes = ("\u201c", "\u201d", "\u2018", "\u2019")
+          for raw_path in tracked_paths:
+              if not raw_path:
+                  continue
+              relative = Path(os.fsdecode(raw_path))
+              relative_text = relative.as_posix()
+              if relative_text.startswith("docs/research/"):
+                  continue
+
+              path = root / relative
+              data = path.read_bytes()
+              if not data.endswith(b"\n"):
+                  errors.append(f"{relative_text}: missing final newline")
+              if relative.suffix != ".ps1" and b"\r\n" in data:
+                  errors.append(f"{relative_text}: contains CRLF")
+              for line_number, line in enumerate(data.splitlines(), 1):
+                  if line.endswith((b" ", b"\t")):
+                      errors.append(f"{relative_text}:{line_number}: trailing whitespace")
+              text = data.decode("utf-8", errors="replace")
+              for line_number, line in enumerate(text.splitlines(), 1):
+                  for quote in forbidden_quotes:
+                      if quote in line:
+                          errors.append(f"{relative_text}:{line_number}: forbidden curly quote U+{ord(quote):04X}")
+
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              raise SystemExit(1)
           PY
 
       - name: Validate YAML
@@ -73,7 +154,8 @@ jobs:
           set -euo pipefail
           ruby -e 'require "yaml"; ARGV.each { |path| YAML.load_file(path); puts "valid: #{path}" }' \
             .github/workflows/ci.yml \
-            templates/github/dependabot.yml
+            templates/github/dependabot.yml \
+            templates/github/workflows/ci.template.yml
 
   ci-gate:
     name: CI Gate

@@ -285,5 +285,5 @@ Every document and source file in the repository must adhere to strict text hygi
 - **Final newline:** Every text file must terminate with a single trailing newline (`\n`).
 - **Markdown hierarchy:** Maintain a strict heading sequence (`#` title, `##` section, `###` subsection). Never skip levels (e.g. jumping from `#` directly to `###`).
 - **Code fences:** Always specify a language identifier for syntax highlighting (e.g. ````bash`, ````json`, ````css`, ````text`).
-- **Typography & punctuation:** Use clean standard ASCII quotes and punctuation in code, config, and technical documentation (avoid smart/curly quotes `“”` or unexpected unicode characters).
+- **Typography & punctuation:** Use clean standard ASCII quotes and punctuation in code, config, and technical documentation. Avoid curly quotes (U+201C, U+201D) and unexpected unicode characters. Enforced by CI.
 - **Table formatting:** Keep markdown table pipes aligned and clean for easy human inspection in raw diffs.

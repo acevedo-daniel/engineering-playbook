@@ -39,7 +39,8 @@ Before adding a reference, answer:
 
 ## Jordan Hughes / Untitled UI-like family
 
-**URL:** https://www.untitledui.com/  
+**URL:** https://www.untitledui.com/
+
 **Type:** design system / application UI / concept family
 
 **Relevant contexts:** SaaS workspaces, administration, forms, file management, search, onboarding, states, settings, notifications.
@@ -94,7 +95,8 @@ High-weight calibration examples included file managers, command palettes, onboa
 
 ## Logip dashboard concept
 
-**URL:** Not available — calibration screenshot / concept reference.  
+**URL:** Not available — calibration screenshot / concept reference.
+
 **Type:** dashboard / concept
 
 **Relevant contexts:** SaaS workspace, administrative dashboard, productivity products.
@@ -138,7 +140,8 @@ A dashboard can feel premium without enormous whitespace or decorative surfaces.
 
 ## Europe Sector concept
 
-**URL:** Not available — calibration screenshot / concept reference.  
+**URL:** Not available — calibration screenshot / concept reference.
+
 **Type:** dashboard / table-list / concept
 
 **Relevant contexts:** operations, locations, inventory-like data, workspaces, administrative lists.
@@ -181,7 +184,8 @@ Spacing, alignment, columns, and typography can replace many containers. Repeate
 
 ## NexHealth
 
-**URL:** https://www.nexhealth.com/  
+**URL:** https://www.nexhealth.com/
+
 **Type:** real product / healthcare SaaS
 
 **Relevant contexts:** healthcare, dental management, appointment products, patient operations.
@@ -223,7 +227,8 @@ Healthcare software can be visually contemporary and approachable while remainin
 
 ## Apple
 
-**URL:** https://www.apple.com/  
+**URL:** https://www.apple.com/
+
 **Type:** real product / marketing site
 
 **Relevant contexts:** premium marketing, portfolio, product presentation, visual hierarchy.
@@ -270,7 +275,8 @@ Premium perception comes from discipline, photographic lighting, and physics-dri
 
 ## Wise
 
-**URL:** https://wise.com/  
+**URL:** https://wise.com/
+
 **Type:** real product / financial product / marketing site
 
 **Relevant contexts:** marketing, branded SaaS, fintech, consumer products, expressive brand systems.
@@ -315,7 +321,8 @@ The preferred design philosophy is not anti-color. Strong color works when the w
 
 ## PedidosYa
 
-**URL:** https://www.pedidosya.com.ar/  
+**URL:** https://www.pedidosya.com.ar/
+
 **Type:** real product / e-commerce / marketplace
 
 **Relevant contexts:** consumer products, marketplaces, friendly typography, product discovery.
@@ -357,7 +364,8 @@ A professional product can feel friendly, warm, and human without becoming child
 
 ## Linear
 
-**URL:** https://linear.app/  
+**URL:** https://linear.app/
+
 **Type:** real product / operational tool / issue management
 
 **Relevant contexts:** high-velocity workspaces, keyboard-first operations, micro-motion, Obsidian Pro dark mode, tactile precision.
@@ -400,7 +408,8 @@ Speed, physical tactile feedback, and keyboard ergonomics transform a utilitaria
 
 ## Tripadvisor
 
-**URL:** https://www.tripadvisor.com/  
+**URL:** https://www.tripadvisor.com/
+
 **Type:** real product / marketplace / discovery
 
 **Relevant contexts:** travel, discovery, listings, media cards, filters, browsing.
@@ -443,7 +452,8 @@ Clean design does not mean low information density. Media-heavy discovery can re
 
 ## Airbnb
 
-**URL:** https://www.airbnb.com/  
+**URL:** https://www.airbnb.com/
+
 **Type:** real product / marketplace / discovery
 
 **Relevant contexts:** media-first discovery, property/travel cards, search and filters.
@@ -484,7 +494,8 @@ Cards are appropriate when each card is genuinely a visual object rather than a 
 
 ## Financial Tracking Platform concept
 
-**URL:** Not available — calibration screenshot / concept reference.  
+**URL:** Not available — calibration screenshot / concept reference.
+
 **Type:** marketing site / concept
 
 **Relevant contexts:** serious SaaS marketing, finance, portfolio, B2B landing pages.
@@ -527,7 +538,8 @@ A high-quality landing can feel distinctive with one strong composition rather t
 
 ## Guiding You Through Tax concept
 
-**URL:** Not available — calibration screenshot / concept reference.  
+**URL:** Not available — calibration screenshot / concept reference.
+
 **Type:** marketing site / professional services / concept
 
 **Relevant contexts:** serious services, B2B landing, legal/finance, professional portfolio composition.
@@ -569,7 +581,8 @@ Professional seriousness does not require cold corporate styling.
 
 ## Voice Aura authentication concept
 
-**URL:** Not available — calibration screenshot / concept reference.  
+**URL:** Not available — calibration screenshot / concept reference.
+
 **Type:** authentication / concept
 
 **Relevant contexts:** login, register, onboarding entry, branded SaaS auth.
@@ -612,7 +625,8 @@ Authentication can feel like a product surface rather than a generic form withou
 
 ## PineMin authentication concept
 
-**URL:** Not available — calibration screenshot / concept reference.  
+**URL:** Not available — calibration screenshot / concept reference.
+
 **Type:** authentication / concept
 
 **Relevant contexts:** B2B SaaS auth, dashboards, product entry.
@@ -653,7 +667,8 @@ The form should remain the interaction focus while the visual region adds contex
 
 ## Swirlzy concept
 
-**URL:** Not available — calibration screenshot / concept reference.  
+**URL:** Not available — calibration screenshot / concept reference.
+
 **Type:** e-commerce / marketing / concept
 
 **Relevant contexts:** food, consumer, lifestyle, brand-world.
@@ -694,7 +709,8 @@ Expressiveness is contextual. Quality comes from coherence, not low color count.
 
 ## Insight analytics concept
 
-**URL:** Not available — final calibration screenshot / concept reference.  
+**URL:** Not available — final calibration screenshot / concept reference.
+
 **Type:** analytics dashboard / concept
 
 **Relevant contexts:** analytics, reporting, data visualization, SaaS dashboards.
@@ -915,7 +931,7 @@ Reusable patterns observed across multiple references. Patterns often correspond
 
 ## Purple/blue gradient SaaS aesthetic
 
-**Why it looks attractive:** Commonly signals “modern software”.
+**Why it looks attractive:** Commonly signals "modern software".
 
 **Why it is rejected or restricted:** It is generic, often unrelated to product identity, and conflicts with the preference for controlled neutral application UI.
 
