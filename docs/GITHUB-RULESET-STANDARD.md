@@ -91,6 +91,8 @@ The baseline is:
 
 The Ruleset must be **Active**, not only in evaluation mode, for the configuration to protect `main`.
 
+Rulesets are enforced on private repositories only on GitHub plans that support them; on a plan without enforcement, the Ruleset is advisory and a failing `CI Gate` does not block merges. Check the plan before relying on this baseline.
+
 ## 3.1 Solo projects
 
 Use `0` required approvals when one person owns and operates the repository. The pull request remains mandatory; the approval count is zero so the owner does not create a ceremonial self-review.
@@ -179,15 +181,7 @@ Administrative access is not permission to skip review or CI for ordinary featur
 
 Enable GitHub's **Automatically delete head branches** repository setting. After a pull request merges, its feature branch should disappear from the remote repository.
 
-This applies to short-lived branches such as:
-
-```text
-feat/*
-fix/*
-refactor/*
-docs/*
-chore/*
-```
+This applies to every short-lived branch named according to the `git-delivery` skill.
 
 Keep long-lived branches only when the project has a concrete release or maintenance need. They are outside this baseline and must not become an alternative path into `main`.
 

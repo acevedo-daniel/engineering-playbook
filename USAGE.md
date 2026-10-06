@@ -166,43 +166,11 @@ Replace all `<FILL: instruction>` markers with concrete, verified project facts 
 - [ ] Factual, concise prose
 - [ ] No temporary plans or internal notes in the final set
 
-## Git workflow and delivery standard
+## Git workflow
 
-Keep delivery linear, verifiable, and free of bureaucratic ceremony:
+`branch → verify → PR → CI Gate → squash merge → delete branch`
 
-### 1. Delivery lifecycle
-
-```text
-branch → implement → verify → PR → squash merge → delete branch
-```
-
-1. **Branch:** Create a focused short-lived branch from latest `main`.
-2. **Implement:** Make atomic, cohesive changes focused on one task or feature.
-3. **Verify:** Run automated checks locally (lint, format, test, typecheck, build) matching the CI gates defined in `docs/CI-TESTING-STANDARD.md`. Never push unverified code.
-4. **Pull request:** Open a concise PR using the PR template (`Summary`, `Changes`, `Verification`, `Risk or notes`, `Checklist`). The repository Ruleset must require a PR, and all technical checks must converge on the single `CI Gate` check before merge.
-5. **Squash merge:** Rebase and squash merge into `main` to preserve a clean, linear, bisectable commit history.
-6. **Delete branch:** Delete the feature branch immediately after merge; enable GitHub's automatic head-branch deletion for the normal path.
-
-### 2. Branch naming conventions
-
-Use lowercase kebab-case with descriptive prefixes:
-
-| Prefix | Purpose | Example |
-|---|---|---|
-| `feat/` | New user capability or feature | `feat/auth-session-recovery` |
-| `fix/` | Bug fix or regression repair | `fix/dark-mode-table-contrast` |
-| `refactor/` | Code or structural reorganization without changing behavior | `refactor/split-dashboard-shell` |
-| `docs/` | Documentation additions or revisions | `docs/sync-git-workflow-spec` |
-| `chore/` | Tooling, dependencies, or repository maintenance | `chore/update-typescript-config` |
-
-### 3. Commit messages and PR titles
-
-- **Imperative mood:** Use imperative verbs (`Add feature`, `Fix layout bug`, `Refactor state store`), never past tense (`Added`, `Fixed`).
-- **Conventional format:** `<type>: <concise description in 72 characters or less>`
-- **No punctuation at end:** Omit trailing period.
-- **Good:** `feat: add collapsible navigation sidebar`
-- **Good:** `fix: resolve mobile gutter overflow in table views`
-- **Avoid:** `WIP`, `fixed stuff`, `changes as discussed`, `updates`.
+Branch names, commit subjects, PR titles and bodies, and squash messages follow the `git-delivery` skill (`.agents/skills/git-delivery/SKILL.md`). Merge governance follows `docs/GITHUB-RULESET-STANDARD.md`.
 
 ## AI documentation workflow
 

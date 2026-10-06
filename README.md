@@ -52,7 +52,7 @@ templates/
 │   ├── ISSUE_TEMPLATE/
 │   │   ├── bug_report.md               Bug report template
 │   │   └── feature_request.md          Feature request template
-│   ├── PULL_REQUEST_TEMPLATE.md        PR template with pre-merge checklist
+│   ├── PULL_REQUEST_TEMPLATE.md        PR template (Summary and Changes)
 │   ├── dependabot.yml                  Low-noise monthly dependency update template
 │   └── workflows/
 │       └── ci.template.yml             Standard CI workflow (Quality, Tests, Production, CI Gate)
@@ -110,7 +110,7 @@ templates/
 | `CHANGELOG.md` | `/CHANGELOG.md` | Public release history |
 | `bug_report.md` | `/.github/ISSUE_TEMPLATE/bug_report.md` | Issue template |
 | `feature_request.md` | `/.github/ISSUE_TEMPLATE/feature_request.md` | Feature template |
-| `PULL_REQUEST_TEMPLATE.md` | `/.github/PULL_REQUEST_TEMPLATE.md` | Streamlined PR description with checklist |
+| `PULL_REQUEST_TEMPLATE.md` | `/.github/PULL_REQUEST_TEMPLATE.md` | Summary and Changes PR description |
 | `dependabot.yml` | `/.github/dependabot.yml` | Monthly, grouped dependency and GitHub Actions updates |
 | `ci.template.yml` | `/.github/workflows/ci.yml` | Standard GitHub Actions CI pipeline with `CI Gate` contract |
 | `AGENTS.template.md` | `/AGENTS.md` | Canonical agent instructions |
