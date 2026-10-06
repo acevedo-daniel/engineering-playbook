@@ -116,6 +116,7 @@ Key boundaries:
 
 | Task | Command |
 | --- | --- |
+| Verify (mirrors CI Gate) | `<FILL: one command that runs every CI Gate check locally>` |
 | Install | `<FILL: install command>` |
 | Dev | `<FILL: development command>` |
 | Format check | `<OPTIONAL: format check command; delete the row if none>` |
@@ -130,9 +131,19 @@ Key boundaries:
 - <FILL: repository-specific module and ownership conventions>
 - <FILL: validation, error handling, type-safety, or architectural invariants>
 - Prefer established idiomatic patterns unless an approved change explicitly replaces them.
-- Do not add dependencies without a real implementation need.
 - Do not modify generated artifacts manually.
 - Do not commit secrets, credentials, production data, or personal data.
+
+## Ask before
+
+Stop and ask the user before:
+
+- adding, removing, or upgrading a dependency;
+- changing a database schema, migration, or persisted data;
+- deleting files, data, or public API surface;
+- changing CI workflows, repository settings, or branch protection;
+- editing an approved decision document (`DEVELOPMENT-ROADMAP.md`, `PROJECT-DESIGN.md`, `UI-SPEC.md`);
+- creating branches, commits, pushes, or pull requests that were not requested.
 
 ## Testing rules
 
@@ -141,6 +152,8 @@ Key boundaries:
 - Never claim a command passed unless it was actually run successfully.
 - Local validation commands should match the repository's CI contract.
 - Treat flaky tests as defects, not as a reason to hide failures with routine retries.
+- Run the Verify command before reporting work as done.
+- If the same check still fails after two fix attempts, stop and report the command, the failure output, and your hypothesis. Never weaken, skip, or retry a check to make it pass.
 
 ## Documentation rules
 
