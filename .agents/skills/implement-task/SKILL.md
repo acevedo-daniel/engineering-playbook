@@ -145,7 +145,7 @@ Do not rewrite target-state specifications merely to mirror implementation detai
 
 Do not create a new document when an existing source of truth already owns the information.
 
-Keep temporary plans, review screenshots, audits, and scratch evidence local when the repository uses a local-docs boundary.
+Keep temporary plans, review screenshots, audits, and scratch evidence in `local-docs/` (see `AGENTS.md`).
 
 ## Completion report
 

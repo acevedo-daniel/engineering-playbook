@@ -1,0 +1,15 @@
+# Local working space: plans, audits, review screenshots (never linked from tracked docs)
+local-docs/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Personal agent configuration
+CLAUDE.local.md
+.claude/settings.local.json
+
+# OS files
+.DS_Store
+Thumbs.db

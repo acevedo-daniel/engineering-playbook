@@ -11,6 +11,7 @@ Copy what you need into your project:
 ```bash
 # Core essentials
 cp templates/project/README.template.md   my-project/README.md
+cp templates/github/.gitignore            my-project/.gitignore
 cp templates/github/.gitattributes        my-project/.gitattributes
 cp templates/github/.editorconfig         my-project/.editorconfig
 cp templates/agents/AGENTS.template.md    my-project/AGENTS.md
@@ -40,6 +41,7 @@ templates/
 │   └── DEVELOPMENT-ROADMAP.template.md Phase sequencing, scope boundaries, exit criteria
 │
 ├── github/                             GitHub presence & text hygiene (standard conventions)
+│   ├── .gitignore                      Local working space, secrets, and personal agent configuration
 │   ├── .gitattributes                  LF line endings & binary protection
 │   ├── .editorconfig                   UTF-8, whitespace, indentation standards
 │   ├── LICENSE-MIT                     MIT license
@@ -73,7 +75,7 @@ templates/
 
 ### Start a new project
 
-1. **Always copy:** `README.template.md`, `.gitattributes`, and `.editorconfig`.
+1. **Always copy:** `README.template.md`, `.gitignore`, `.gitattributes`, and `.editorconfig`.
 2. **Copy if public / open-source:** `LICENSE-MIT`.
 3. **Copy if using AI agents:** `AGENTS.template.md` (canonical source of truth), plus `CLAUDE.template.md` and/or `GEMINI.template.md` as needed.
 4. **Copy if accepting external contributions:** `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue and PR templates.
@@ -99,6 +101,7 @@ templates/
 | `DEPLOYMENT.template.md` | `/docs/DEPLOYMENT.md` | Hosting topology and release pipeline |
 | `DEVELOPMENT-ROADMAP.template.md` | `/docs/DEVELOPMENT-ROADMAP.md` | Project phases and target milestones |
 | `.gitattributes` | `/.gitattributes` | Line endings and binary protection |
+| `.gitignore` | `/.gitignore` | Local working space, secrets, personal agent config |
 | `.editorconfig` | `/.editorconfig` | Formatting and text hygiene |
 | `LICENSE-MIT` | `/LICENSE` | Public/open-source license |
 | `SECURITY.md` | `/SECURITY.md` or `/.github/SECURITY.md` | Vulnerability disclosure policy |
