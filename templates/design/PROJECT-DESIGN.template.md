@@ -203,7 +203,8 @@ Use **WCAG 2.2 AA** as the product UI baseline. Define product-specific presenta
 ### 9.1 Surfaces & Cards
 <FILL: card background role, border definition, subtle elevation/shadow rules, and internal padding principles>
 
-### 9.2 Tables & Data Lists (if applicable)
+<!-- <OPTIONAL: include only when the view has tables> -->
+### 9.2 Tables & Data Lists
 <FILL: planar structure, row density, divider lines, hover cues, and numeric data alignment>
 
 ### 9.3 Interactive Controls

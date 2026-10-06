@@ -81,7 +81,7 @@ Rules:
 
 ```text
 <FILL: required information to provide>
-<OPTIONAL: optional information, delete if not applicable>
+<OPTIONAL: condition under which the section applies; delete it otherwise>
 ```
 
 Replace every `<FILL: instruction>` placeholder with concrete, production-ready specifications.

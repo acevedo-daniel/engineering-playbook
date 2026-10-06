@@ -99,7 +99,7 @@ jobs:
         # Delete or omit if project does not separate unit and integration commands
         run: echo "<FILL: integration test command, e.g. pnpm test:integration / pytest tests/integration>"
 
-  # OPTIONAL GATE: Uncomment when project includes critical browser or full-system E2E workflows
+  # <OPTIONAL: E2E gate - uncomment when the project has critical browser or full-system workflows>
   # e2e:
   #   name: E2E
   #   runs-on: ubuntu-latest
