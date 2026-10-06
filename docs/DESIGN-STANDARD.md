@@ -18,7 +18,6 @@ Mode: **decision** (Canonical contract: `USAGE.md`). Represents Layer 2 (Global 
 Rules:
 1. Apply principles and element hierarchies, not a fixed visual skin; adapt decisions to product context.
 2. Project-specific `PROJECT-DESIGN.md` defines exact tokens and overrides global defaults when justified.
-3. Never load Layer 1 (`docs/research/INFORME-MAESTRO-DIRECCION-VISUAL.md`) during code implementation.
 
 # 1. Design philosophy
 
