@@ -41,6 +41,8 @@ Implement Phase 1 - Task 3. Commit the changes and open a PR.
 
 Treat each requested task as an atomic execution unit.
 
+When the plan has an `Execution protocol` and a `Progress` table (plans written from the plan-implementation template), follow that protocol, honor its stop conditions over continuing, and update the task's Progress row after each task. The plan's Decisions are settled; do not reopen them.
+
 Before starting each queued task:
 
 - inspect the current branch and working tree;

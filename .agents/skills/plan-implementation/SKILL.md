@@ -69,83 +69,25 @@ Typical reasons:
 
 For a small, obvious, low-risk outcome, a short in-chat plan is enough unless the user requested a file.
 
-## Plan filename
+## Write the plan
 
-When a local execution directory exists, prefer:
+Fill [`PLAN.template.md`](PLAN.template.md) from this skill's directory and save it as:
 
 ```text
 local-docs/execution/<outcome-slug>.md
 ```
 
-Example:
+The template owns the plan structure, the Progress table, and the execution protocol. Do not invent another format. Do not use filenames such as `PHASE-03.md` or task-number filenames unless the user explicitly requests that convention.
 
-```text
-local-docs/execution/golden-screens.md
-```
+Write for a different executor. The plan may be executed by another agent, another tool, or a smaller model that has never seen this conversation, so:
 
-Do not generate filenames such as `PHASE-03.md`, `phase-3-plan.md`, or task-number filenames unless the user explicitly requests that convention.
+- put every decision in Decisions and every missing fact in Open questions; ask the user those questions before marking the plan `ready`;
+- cite the evidence for each Current state fact with `path:line`;
+- give exact text when the wording is itself a decision;
+- set each task's Effort so the user can route mechanical tasks to cheaper executors and judgment tasks to stronger ones;
+- precompute the branch, PR title, and commit subjects with the git-delivery rules.
 
-## Required plan structure
-
-Use this structure and delete sections that do not apply:
-
-```md
-# <Outcome> implementation plan
-
-## Outcome
-
-## Current state
-
-## Scope
-
-## Non-goals
-
-## Execution order
-
-### Task 1 - <Concrete outcome>
-
-#### Goal
-
-#### Changes
-
-#### Acceptance criteria
-
-#### Verification
-
-#### Documentation sync
-
-### Task 2 - <Concrete outcome>
-
-...
-
-## Completion criteria
-```
-
-Task numbers are local addressing coordinates for execution prompts. They may be used to identify work such as `Task 2`, but they are not delivery names and must not be copied into branches, commits, PRs, squash messages, filenames, or identifiers.
-
-## Queue-ready task design
-
-Plans should support sequential execution prompts without requiring the agent to reinterpret scope each time.
-
-Each task must be sufficiently self-contained that a later prompt can say:
-
-```text
-Implement Task 2. Commit the changes.
-```
-
-and the agent can determine exactly what belongs to that task from the plan and current repository state.
-
-For each task:
-
-- state concrete changes rather than vague intentions;
-- state predecessor dependencies when they exist;
-- state observable acceptance criteria;
-- state task-specific verification;
-- state any documentation sync caused by the task;
-- avoid overlapping ownership with later tasks unless the dependency is explicit;
-- size the task so it can reasonably form one cohesive commit when the user requests task-by-task commits.
-
-The final task does not need special plan content merely because the user may later request `open a PR`; PR creation is a delivery action owned by `$git-delivery` after the branch is complete.
+A later prompt such as `Implement Task 2. Commit the changes.` must be enough to execute a task without re-planning. Task numbers are addresses only; never copy them into branches, commits, PRs, filenames, or identifiers.
 
 ## Task sizing
 
@@ -198,11 +140,13 @@ Do not create a second specification when an existing approved document already 
 
 Before finalizing the plan, verify:
 
+- it follows `PLAN.template.md`, with every `<FILL:` resolved and inapplicable `<OPTIONAL:` blocks deleted;
+- Open questions says `None` before Plan status is `ready`;
 - it reflects current code reality;
 - tasks are ordered by real dependencies;
 - every task has a concrete outcome and acceptance criteria;
 - every task is executable from a later queued prompt without re-planning;
-- task boundaries can map cleanly to cohesive commits when requested;
+- task boundaries map cleanly to cohesive commits and each task has an Effort level;
 - no unrelated scope was added;
 - planning identifiers did not leak into generated delivery names;
 - the plan does not duplicate an existing source of truth.
