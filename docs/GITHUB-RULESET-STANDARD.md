@@ -3,11 +3,11 @@ mode: decision
 status: active
 ---
 
-# GitHub Ruleset Standard
+# GitHub ruleset standard
 
 > Standard for protecting `main` and governing pull request merges across personal projects and small teams.
 
-# AI READING CONTRACT
+## AI reading contract
 
 Mode: **decision** (Canonical contract: `USAGE.md`). Represents Layer 2 (Global Operational Standard).
 
@@ -18,7 +18,7 @@ Rules:
 
 ---
 
-# 1. Purpose
+## 1. Purpose
 
 This standard defines the minimum GitHub configuration for a protected `main` branch in personal repositories and small teams.
 
@@ -35,7 +35,7 @@ The standard governs how changes enter `main`. It does not define the project's 
 
 ---
 
-# 2. Responsibility boundary
+## 2. Responsibility boundary
 
 The two standards work together but have different authorities:
 
@@ -56,7 +56,7 @@ Ruleset requires `CI Gate` before merge
 
 ---
 
-# 3. Baseline Ruleset
+## 3. Baseline ruleset
 
 Create one branch Ruleset with:
 
@@ -89,7 +89,7 @@ The Ruleset must be **Active**, not only in evaluation mode, for the configurati
 
 Rulesets are enforced on private repositories only on GitHub plans that support them; on a plan without enforcement, the Ruleset is advisory and a failing `CI Gate` does not block merges. Check the plan before relying on this baseline.
 
-## 3.1 Solo projects
+### 3.1 Solo projects
 
 Use `0` required approvals when one person owns and operates the repository. The pull request remains mandatory; the approval count is zero so the owner does not create a ceremonial self-review.
 
@@ -102,7 +102,7 @@ pull request exists
 + the merge uses squash
 ```
 
-## 3.2 Small teams
+### 3.2 Small teams
 
 Use `1` required approval when two or more people regularly contribute. The approval must come from an authorized collaborator who is not the person whose change is being merged when the repository's normal review model makes that distinction possible.
 
@@ -110,7 +110,7 @@ Do not increase the count, add mandatory Code Owners, or introduce multi-stage a
 
 ---
 
-# 4. Merge policy
+## 4. Merge policy
 
 Squash is the only recommended and enabled merge method.
 
@@ -132,7 +132,7 @@ Do not push directly to `main` as a normal delivery path, even when the contribu
 
 ---
 
-# 5. Required status check
+## 5. Required status check
 
 The Ruleset must require exactly this check:
 
@@ -150,7 +150,7 @@ The technical contract for creating and maintaining `CI Gate` lives in [`CI-TEST
 
 ---
 
-# 6. Recovery and bypass
+## 6. Recovery and bypass
 
 Bypass is an emergency recovery capability, not a second merge workflow.
 
@@ -173,7 +173,7 @@ Administrative access is not permission to skip review or CI for ordinary featur
 
 ---
 
-# 7. Branch lifecycle
+## 7. Branch lifecycle
 
 Enable GitHub's **Automatically delete head branches** repository setting. After a pull request merges, its feature branch should disappear from the remote repository.
 
@@ -183,7 +183,7 @@ Keep long-lived branches only when the project has a concrete release or mainten
 
 ---
 
-# 8. Disabled by default
+## 8. Disabled by default
 
 The following controls are intentionally outside the baseline:
 
@@ -198,7 +198,7 @@ These defaults are deliberate, not omissions. Enabling one requires a project-sp
 
 ---
 
-# 9. Application checklist
+## 9. Application checklist
 
 Configure the repository in this order:
 
@@ -214,7 +214,7 @@ Configure the repository in this order:
 
 ---
 
-# 10. Definition of Done
+## 10. Definition of done
 
 A repository meets this standard when:
 
@@ -234,6 +234,6 @@ A repository meets this standard when:
 
 ---
 
-# 11. Guiding rule
+## 11. Guiding rule
 
 > Protect `main` enough to make the normal path trustworthy, then keep the normal path simple.
