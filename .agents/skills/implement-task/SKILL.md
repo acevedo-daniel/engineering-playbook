@@ -16,7 +16,7 @@ Use this skill for decision-complete implementation work.
 - Reconcile the plan with repository reality before editing.
 - Keep one dominant outcome and avoid opportunistic unrelated cleanup.
 - Never invent product rules or silently change an approved invariant.
-- Do not create repository delivery artifacts unless explicitly requested; use `$git-delivery` when they are requested.
+- Do not create repository delivery artifacts unless explicitly requested; use the `git-delivery` skill when they are requested.
 
 ## Plan addressing
 
@@ -57,7 +57,7 @@ When the user explicitly requests `commit the changes`:
 2. run the task's required verification;
 3. review the diff for task scope;
 4. synchronize documentation that became true;
-5. use `$git-delivery` to create one cohesive commit for the task's durable outcome;
+5. use the `git-delivery` skill to create one cohesive commit for the task's durable outcome;
 6. do not commit a known-broken or incomplete task merely because a commit was requested.
 
 When the user explicitly requests `open a PR` after the task:
@@ -65,7 +65,7 @@ When the user explicitly requests `open a PR` after the task:
 1. finish and commit the current task first;
 2. confirm the working tree is clean apart from intentionally ignored/local planning material;
 3. inspect the full branch diff against the normal base branch, not only the final task diff;
-4. use `$git-delivery` to derive and open the PR from the complete branch outcome;
+4. use the `git-delivery` skill to derive and open the PR from the complete branch outcome;
 5. keep planning labels out of the PR title and body.
 
 ## Load only useful context

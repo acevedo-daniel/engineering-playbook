@@ -4,8 +4,8 @@ Place: /AGENTS.md
 Purpose: canonical project-wide instructions for AI coding agents.
 
 Keep this file short. It defines stable repository rules and points agents to the
-right sources of truth. Repeated task procedures belong in repo skills under
-`.agents/skills/`, not in AGENTS.md.
+right sources of truth. Repeated task procedures belong in skills, not in
+AGENTS.md.
 
 For large monorepos, nested AGENTS.md files MAY add truly local rules. Do not
 repeat the root instructions in nested files.
@@ -25,7 +25,7 @@ Use this order when instructions overlap:
 
 1. explicit user request;
 2. nearest applicable `AGENTS.md`;
-3. invoked repo skill under `.agents/skills/`;
+3. invoked skill;
 4. approved project decision documents;
 5. current source, tests, manifests, runtime configuration, and CI for evidence of what exists now.
 
@@ -57,21 +57,21 @@ Translate planning context into the durable implementation outcome.
 
 ## Skills
 
-Use repository skills for repeated workflows when available:
+Use skills for repeated workflows when available:
 
-- `$plan-implementation` for turning roadmap, phase, milestone, or feature intent into an implementation-ready plan;
-- `$implement-task` for implementing one concrete task from an approved plan, including sequential queued task execution;
-- `$git-delivery` for branches, commits, PRs, and squash merge messages.
+- Use the `plan-implementation` skill for turning roadmap, phase, milestone, or feature intent into an implementation-ready plan;
+- Use the `implement-task` skill for implementing one concrete task from an approved plan, including sequential queued task execution;
+- Use the `git-delivery` skill for branches, commits, PRs, and squash merge messages.
 
 Typical workflow:
 
 ```text
 plan intent
-→ $plan-implementation
-→ create outcome branch with $git-delivery when requested
-→ $implement-task for each task
-→ commit each completed task with $git-delivery when requested
-→ open the PR with $git-delivery after the final task when requested
+→ use the `plan-implementation` skill
+→ create outcome branch with the `git-delivery` skill when requested
+→ use the `implement-task` skill for each task
+→ commit each completed task with the `git-delivery` skill when requested
+→ open the PR with the `git-delivery` skill after the final task when requested
 ```
 
 A skill owns the procedure and exact output shape for its workflow. Do not recreate a competing format in project documentation.
@@ -168,4 +168,4 @@ Stop and ask the user before:
 - Keep one dominant outcome per PR.
 - Use the repository's normal protected-branch workflow.
 - Keep the default branch runnable after each coherent delivery.
-- Follow `$git-delivery` for naming and delivery text.
+- Follow the `git-delivery` skill for naming and delivery text.
