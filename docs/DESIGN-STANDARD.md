@@ -27,12 +27,7 @@ Design professional, friendly, refined products through **neutral-first composit
 
 For administrative and operational software, the preferred baseline is a light canvas, white or near-white surfaces, dark charcoal typography, confident semibold/bold hierarchy, subtle borders, tactile micro-shadows, and controlled accent color.
 
-This baseline is not a mandatory monochrome skin, nor an excuse for sterile, lifeless software. Brand expression, imagery, color, editorial typography, and richer composition must elevate the product when the domain justifies it:
-- **Jordan Hughes / Untitled UI-like:** Represents administrative discipline, component consistency, and structural rigor, not a mandatory visual skin.
-- **Apple:** Represents the pinnacle of tactile restraint, cinematic product proof, volumetric lighting, and physics-driven micro-motion.
-- **Wise:** Demonstrates bold brand confidence, courageous color temperature, and expressive scale that commands attention without compromising usability.
-- **PedidosYa:** Demonstrates warm consumer intimacy, organic geometry, and tactile affordance that turns transactions into delightful, human interactions.
-- **Linear:** Demonstrates keyboard-first operational velocity, instant tactile feedback, and fluid spring physics.
+This baseline is not a mandatory monochrome skin or an excuse for sterile software. Adapt brand expression, imagery, color, typography, and composition to the product's audience and domain; see the prioritized examples in [`DESIGN-REFERENCES.md`](DESIGN-REFERENCES.md).
 
 ## Design goals
 
@@ -69,272 +64,109 @@ An interface is professionally finished only when all of the following are true:
 
 # 2. Global principles
 
-## Principle: Hierarchy before decoration
+## Hierarchy before decoration
 
-**Intent**
+Build structure with typography, spacing, position, grouping, and contrast before adding decoration.
 
-The interface should communicate structure through type, spacing, position, grouping, and contrast before decorative treatments are added.
+- Define roles for page, section, component, body, label, and metadata; make the primary action dominant in its region.
+- Group with whitespace and alignment before adding containers. Check that the interface remains clear without accent color.
+- Avoid using effects to compensate for weak hierarchy or giving every element equal weight.
+- Marketing and brand surfaces may use expressive composition after hierarchy is clear.
 
-**Required behavior**
+## Neutral baseline, atmospheric brand expression
 
-- Establish page, section, component, body, label, and metadata hierarchy explicitly.
-- Make the primary decision or action visually dominant in its local region.
-- Use whitespace and alignment to create grouping before adding containers.
-- Ensure the interface remains understandable with accent colors temporarily removed.
+Start operational software from a clear neutral structure, then adapt the brand expression to the product.
 
-**Avoid**
+- Use a light canvas, neutral surfaces, and high-contrast dark text as the operational baseline.
+- Use brand color to set emotional temperature; keep semantic colors independent.
+- Full-bleed brand color is appropriate for heroes, onboarding, and milestones when the brand narrative supports it.
+- Avoid sterile grayscale or unrelated accents. Consumer, marketplace, editorial, food, and lifestyle products may need richer palettes.
 
-- Using gradients, large shadows, colored cards, or oversized icons to compensate for weak hierarchy.
-- Giving every heading, label, and body element similar visual weight.
+## Reserve emphasis
 
-**Contextual exceptions**
+Limit the number of elements competing for attention.
 
-- Marketing and brand-world surfaces may use expressive composition after information hierarchy is already clear.
+- Keep one primary focus per major region and one dominant action per decision area.
+- Use strong surfaces and brand accents sparingly.
+- Avoid multiple equal CTAs, loud badges, or unrelated accent colors in one view.
+- Analytics may show multiple modules when each answers an independent question.
 
-## Principle: Neutral baseline, atmospheric brand expression
+## Sections before cards
 
-**Intent**
+Separate content with spacing, alignment, headings, columns, dividers, and subtle surfaces before adding containers.
 
-Administrative and operational interfaces should be structurally clear and legible in neutrals, while brand color creates emotional temperature and authentic atmosphere.
+- Use cards for meaningful objects, options, plans, media, or analytics modules.
+- Avoid wrapping every section, metric, field group, or row in nested cards.
+- Marketplaces, media grids, pricing comparisons, and analytics dashboards may need more cards.
 
-**Required behavior**
+## Soft, not bubbly
 
-- Start core operational UI from a white or near-white canvas, neutral surfaces, and high-contrast dark foreground.
-- Use brand color not merely as a 1px marker, but to define emotional temperature: vibrant energy in fintech (Wise), warm inviting appetite in food/marketplace (PedidosYa), or reassuring clinical precision in healthcare (NexHealth).
-- Allow immersive brand moments: heroes, onboarding screens, and key milestone surfaces may use full-bleed brand color backgrounds and bold tonal contrast when the brand narrative calls for it.
-- Keep semantic colors independent from brand color.
+Use contextual rounded geometry to feel friendly without weakening hierarchy.
 
-**Avoid**
+- Increase radius with surface size; keep tables and dense operational views relatively planar.
+- Reserve pills for status, filters, compact choices, and specific marketing actions.
+- Avoid universal pill shapes and identical exaggerated radii.
+- A strongly branded consumer product may use softer geometry when it fits the identity.
 
-- Treating neutral-first as a mandate for sterile, lifeless, or clinical grayscale interfaces.
-- Arbitrary multi-colored clutter that dilutes brand recognition.
+## Border-first, layered micro-depth
 
-**Contextual exceptions**
+Use depth to signal interaction and physical affordance, not to decorate static content.
 
-- Consumer, marketplace, editorial, food, lifestyle, and marketing experiences should actively embrace richer brand palettes that evoke genuine emotional connection.
+- Structure static areas with spacing, subtle tone, and crisp borders.
+- Give interactive controls restrained micro-shadows and a subtle hover lift.
+- Reserve floating elevation for menus, popovers, drawers, tooltips, and dialogs.
+- Avoid blurry shadows on static cards, nested floating layers, and controls that disappear into the background.
+- Dense tables stay planar; marketing mockups may use stronger framing outside the application canvas.
 
-## Principle: Reserve emphasis
+## Color conveys meaning and emotional temperature
 
-**Intent**
+Separate brand, functional, and semantic color roles.
 
-Premium perception depends partly on limiting the number of elements that compete for attention.
+- Use semantic colors consistently and charts to encode real relationships with controlled palettes.
+- Let coherent brand systems use multiple hues when each color has a clear role.
+- Avoid arbitrary accents, rainbow statuses, or color as the only status signal.
 
-**Required behavior**
+## Density follows workflow
 
-- Maintain one clear primary focus per major region.
-- Maintain one dominant action per decision area.
-- Use strong contrast surfaces sparingly.
-- Use a dominant brand accent rather than multiple unrelated accent systems.
+Set whitespace by task frequency and information needs, not by an aesthetic rule.
 
-**Avoid**
+- Use generous spacing for marketing, moderate density for SaaS workspaces, and higher density when operational users benefit from seeing more at once.
+- Keep dense tools light through alignment and restrained borders.
+- Expert workflows may use maximum density when it speeds comparison or action.
+- Do not force marketing whitespace into data-heavy tools.
 
-- Multiple equally strong CTAs.
-- Many black cards, loud badges, colored icon boxes, or unrelated accent colors in the same view.
+## Friendly before technological
 
-**Contextual exceptions**
+Make professional software approachable and trustworthy rather than technical for its own sake.
 
-- Analytics may contain multiple modules when each module represents a genuinely independent analytical question.
+- Prefer human typography and calm composition; express sophistication through workflow quality and product depth.
+- Avoid neon, terminal, sci-fi, cyber-grid, and dominant monospace styling without a functional reason.
+- Technical products and consoles may use a more technical tone when it fits the audience.
 
-## Principle: Sections before cards
+## Photographic art direction and product proof
 
-**Intent**
+Use imagery to show real product value and create relevant emotional context.
 
-Containers should represent semantic objects or modules, not become the default solution for visual separation.
+- Give marketing and consumer imagery deliberate lighting, depth, and physical detail.
+- Use high-resolution captures of real application states with coherent domain data.
+- Pair expressive imagery with typography that keeps the message and function clear.
+- Avoid generic stock, decorative mockups that hide real UI, and empty placeholder boxes.
+- Food, hospitality, and lifestyle products may put human-centered photography at the center.
 
-**Required behavior**
+## Do not invent product to fill layout
 
-- Prefer spacing, alignment, headings, columns, dividers, and subtle surfaces first.
-- Use cards for meaningful objects, options, plans, media items, or analytic modules.
+Visual completeness must come from supported product capabilities.
 
-**Avoid**
+- Use only supported modules, metrics, workflows, roles, users, charts, and claims; keep demo data coherent.
+- Do not add vanity metrics, fake growth, activity, assistants, avatars, customers, testimonials, or integrations.
+- Clearly labeled concept work may use synthetic examples when requested.
 
-- Wrapping every section, metric, field group, and row in a card.
-- Deep card nesting.
+## Accessibility and usability take precedence
 
-**Contextual exceptions**
+Reference fidelity never outranks usability. Use WCAG 2.2 AA as the product UI baseline.
 
-- Marketplaces, media grids, pricing comparisons, and analytics dashboards naturally use more card-based structures.
-
-## Principle: Soft, not bubbly
-
-**Intent**
-
-Rounded geometry should make products feel friendly and contemporary without becoming toy-like.
-
-**Required behavior**
-
-- Use larger radii for larger marketing or feature surfaces.
-- Use moderate radii for cards, dialogs, inputs, and buttons.
-- Keep tables and dense operational surfaces relatively planar.
-- Use pills primarily for status, filters, compact choices, and specific marketing actions.
-
-**Avoid**
-
-- Applying a large pill radius to every control.
-- Using the same exaggerated radius across all hierarchy levels.
-
-**Contextual exceptions**
-
-- Highly branded consumer products may intentionally adopt softer, more playful geometry.
-
-## Principle: Border-first, layered micro-depth
-
-**Intent**
-
-Depth should communicate interaction layers and physical affordance rather than decorate static content with noisy blur.
-
-**Required behavior**
-
-- Structure static layout containers and sections primarily with spacing, subtle tonal differences, and crisp borders.
-- Use layered micro-shadows (1px–3px ambient depth) on interactive controls (buttons, inputs in rest/focus, segmented pills, clickable cards) to provide tactile affordance and pressable physical presence without visual clutter.
-- Provide subtle elevation lift (`translateY(-1px)` and expanded micro-shadow) on hover for interactive cards and clickable objects to signal interactivity.
-- Reserve visible floating elevation (`shadow-raised`, `shadow-dialog`) for layers that physically float above the canvas: popovers, dropdowns, menus, command palettes, drawers, tooltips, and dialogs.
-
-**Avoid**
-
-- Large, saturated, colorful or blurry decorative shadows on every static card or layout section (Dribbble-style shadows).
-- Deeply nested elevation levels where containers float on top of other floating containers.
-- Flat, lifeless controls where buttons and inputs blend indistinguishably into the background plane without tactile affordance.
-
-**Contextual exceptions**
-
-- Marketing mockups and product-proof frames may use stronger presentation framing shadows when highlighting software outside the application canvas.
-- Dense data tables and planar grids remain strictly planar (0px shadow) to maximize scanning speed.
-
-## Principle: Color conveys meaning and emotional temperature
-
-**Intent**
-
-Color should carry functional meaning, identity, orientation, comparison, and domain emotion.
-
-**Required behavior**
-
-- Distinguish brand, functional orientation, and semantic color roles.
-- Use color to set the authentic emotional temperature: warm human connection in food/hospitality, energetic confidence in fintech, calm precision in healthcare.
-- Use success, warning, danger, and information consistently.
-- Use chart color to encode real data relationships with controlled, harmonious palettes.
-
-**Avoid**
-
-- Rainbow status systems where colors have no hierarchical relationship.
-- Random accent colors assigned arbitrarily to modules.
-- Using color as the only status signal without text or shape support.
-
-**Contextual exceptions**
-
-- A coherent brand-world may intentionally use a rich, multi-hue palette when every color serves an intentional atmospheric system (Wise, Swirlzy, PedidosYa).
-
-## Principle: Density follows workflow
-
-**Intent**
-
-Whitespace should support the task, not become a visual ideology.
-
-**Required behavior**
-
-- Use generous spacing in marketing.
-- Use moderate density in standard SaaS workspaces.
-- Increase information density in operational, financial, scheduling, inventory, and expert workflows when simultaneous visibility improves efficiency.
-
-**Avoid**
-
-- Forcing Apple-like whitespace into data-heavy operational tools.
-- Making dense tools visually heavy through unnecessary borders and cards.
-
-**Contextual exceptions**
-
-- Expert tools may reach high density when users benefit from rapid scanning and comparison.
-
-## Principle: Friendly before technological
-
-**Intent**
-
-Professional software should feel approachable and trustworthy rather than visually technical for its own sake.
-
-**Required behavior**
-
-- Prefer clear, human typography and calm composition.
-- Express technical sophistication through workflow quality and product depth.
-
-**Avoid**
-
-- Neon, terminal, sci-fi, hacker, cyber-grid, or developer-tool aesthetics by default.
-- Dominant monospace typography without a functional reason.
-
-**Contextual exceptions**
-
-- Developer products or technical consoles may adopt a more technical tone when it is authentic to the audience.
-
-## Principle: Photographic art direction & product proof
-
-**Intent**
-
-Visual assets must carry genuine product proof, emotional resonance, and cinematic art direction rather than generic layout filler.
-
-**Required behavior**
-
-- Treat imagery as the visual hero in marketing, consumer, and portfolio surfaces: invest in studio lighting, volumetric depth, crisp contact shadows, and macro physical textures (Apple, PedidosYa).
-- In application UI, use high-resolution, pixel-perfect product captures of real, meaningful states with coherent domain data.
-- Integrate imagery seamlessly with typography: let the visual carry emotional desire while confident typography anchors functionality and structure.
-
-**Avoid**
-
-- Generic, sterile corporate stock photography (handshakes, smiling models in call centers).
-- Decorative browser mockups or abstract 3D floating shapes copied from design showcases that obscure real product UI.
-- Flat placeholder boxes that signal an incomplete or unconsidered visual narrative.
-
-**Contextual exceptions**
-
-- Consumer lifestyle, food, and hospitality experiences should put appetizing, human-centric photography at the absolute center of the layout.
-
-## Principle: Do not invent product to fill layout
-
-**Intent**
-
-Visual completeness must not come from fictional product features.
-
-**Required behavior**
-
-- Use only supported modules, metrics, workflows, users, roles, charts, and claims.
-- Keep demo data internally coherent.
-
-**Avoid**
-
-- Generic KPI cards.
-- Fake growth percentages.
-- Invented recent activity.
-- Unrequested AI assistants.
-- Fake avatars, customers, testimonials, logos, or social proof.
-
-**Contextual exceptions**
-
-- Clearly labeled concept exploration may use synthetic sample data when the user explicitly requests conceptual design.
-
-## Principle: Accessibility and usability take precedence
-
-**Intent**
-
-Reference fidelity never outranks usability.
-
-**Required behavior**
-
-- Maintain readable contrast.
-- Use WCAG 2.2 AA as the accessibility baseline for product UI; this is a practical baseline, not a restatement of the full specification.
-- Provide visible focus and keep focused controls from being obscured by author-created content.
-- Support keyboard interaction where relevant.
-- Maintain logical semantic structure, labels, and state communication.
-- Support accessible forms and dialogs.
-- Provide usable touch and pointer targets.
-- Support reduced motion.
-
-**Avoid**
-
-- Copying low-contrast text, tiny type, hidden focus, or ambiguous controls from visual references.
-
-**Contextual exceptions**
-
-- None.
-
+- Maintain readable contrast, visible unobscured focus, keyboard access, semantic structure, labels, clear state communication, usable targets, and reduced-motion support.
+- Do not copy low-contrast text, tiny type, hidden focus, or ambiguous controls from a reference.
 # 3. Visual hierarchy
 
 ## Hierarchy model
@@ -622,7 +454,7 @@ Static interfaces feel like dead documents; physics-driven interfaces feel like 
 
 ## Core interaction dynamics
 
-- **Tactile press compression:** Interactive buttons and cards should compress subtly on active click (`active:scale-[0.98]` or 1px press) to signal physical contact.
+- **Tactile press compression:** Interactive buttons and cards should compress subtly on activation, using a brief scale change or a 1px press to signal physical contact.
 - **Hover lift & tactile affordance:** Clickable cards and appointments elevate with `translateY(-1px)` and expand their micro-shadow on pointer hover.
 - **Coordinated entrance:** Drawers, dialogs, and popovers combine smooth opacity with a subtle scale entrance (`scale: 0.98 → 1.0`) to avoid harsh popping.
 - **Natural easing:** Prefer spring physics or rapid-deceleration curves (`cubic-bezier(0.16, 1, 0.3, 1)`) over mechanical linear or symmetrical ease-in-out timers.
@@ -795,31 +627,27 @@ Requirements:
 
 # 12. Global anti-patterns
 
-- Generic "4 KPI cards + chart + recent activity" dashboard templates.
-- Decorative metrics without product decisions behind them.
-- Excessive cards or card nesting.
-- Excessive shadows and unnecessary elevation levels.
-- Glassmorphism as a default visual language.
-- Gratuitous gradients.
-- Purple/blue SaaS aesthetics chosen by convention instead of brand rationale.
-- Inconsistent radii.
-- Arbitrary colors.
-- Rainbow semantic/status systems.
-- Meaningless animation.
-- Oversized decorative icon boxes.
-- Crowded interfaces caused by unnecessary containers.
-- Tiny low-contrast text.
-- Fake charts or meaningless chart variety.
-- Duplicated navigation or duplicated actions across topbar/header/card.
-- Unnecessary modal usage.
-- Pill-shaped everything.
-- Bold typography applied to everything.
-- Generic stock imagery used to fill space.
-- Dark developer-tool aesthetics applied to non-technical products.
-- Lifeless 2013-style flat interfaces lacking tactile physical affordance.
-- Sterile clinical grayscale design that eliminates brand warmth and emotional temperature.
-- Dribbble/Behance presentation framing copied into actual product UI.
-- Invented AI assistants, activity feeds, avatars, customers, integrations, social proof, or modules.
+| Anti-pattern | Why rejected | Allowed exceptions |
+|---|---|---|
+| Generic KPI dashboards, vanity metrics, and invented modules | They imply capabilities or decisions that do not exist and make unrelated products look alike. | Use real metrics and modules only when they support actual workflows and decisions. |
+| Decorative or misleading charts | A chart without a real question adds noise or suggests fabricated data. | None in production UI; use a number or table when it answers the question more directly. |
+| Card walls, unnecessary containers, or deep card nesting | They fragment hierarchy and replace information structure with visual boxes. | Use cards for meaningful objects, media, pricing choices, and independent analytics modules. |
+| Arbitrary gradients or conventional purple/blue SaaS styling | They create a generic identity when they are not grounded in the product brand. | Use colors and gradients that belong to an intentional brand system. |
+| Dark developer-tool styling by default | It makes unrelated products feel cold or developer-centric. | Use it for authentic developer products and technical consoles. |
+| Glassmorphism and decorative blur | They weaken clarity and contrast while substituting effects for structure. | Use restrained treatments in branded marketing when readability remains strong. |
+| Oversized decorative shadows and unnecessary elevation | They make static surfaces look like floating layers and add visual weight. | Reserve elevation for real overlays or presentation framing outside product UI. |
+| Pill-shaped everything or inconsistent geometry | It erases hierarchy and can make serious products feel toy-like. | Use pills for status, chips, filters, compact choices, or a justified brand treatment. |
+| Rainbow statuses, arbitrary color, or decorative icon boxes | They add noise without communicating a consistent hierarchy or meaning. | Use controlled semantic or categorical palettes when color encodes real distinctions. |
+| Meaningless animation | Motion without feedback or purpose distracts and slows interaction. | Use motion that communicates state or tactility and respects reduced-motion preferences. |
+| Tiny, low-contrast text | It makes content difficult to scan and inaccessible. | None. |
+| Duplicated navigation or actions | Repeating controls across a header, card, or top bar adds clutter and ambiguity. | Repeat an action only when its local context materially improves access. |
+| Unnecessary modal usage | Interrupting a workflow breaks context and makes simple tasks feel heavier. | Use dialogs for focused decisions, destructive confirmation, or workflows that need temporary focus. |
+| Bold typography applied everywhere | It removes typographic hierarchy and makes key information harder to find. | Emphasize only information that deserves higher priority. |
+| Generic stock imagery used as filler | It adds no product proof and can weaken trust or identity. | Use relevant, art-directed imagery when it supports the product story. |
+| Sterile grayscale that removes brand warmth | It turns neutral-first structure into a lifeless visual identity. | Use monochrome when the product has a clear reason for it and remains approachable. |
+| Flat controls without tactile affordance | They make interactive elements blend into static surfaces. | Keep dense data tables and planar grids flat for scanability. |
+| Fake social proof or invented customers, activity, avatars, and integrations | Fabrication undermines product realism and credibility. | Use clearly labeled hypothetical examples in concept exercises. |
+| Presentation framing copied into product UI | Browser frames, mockup backgrounds, and showcase shadows belong to the presentation, not the interface. | Use them in portfolio or mockup material outside the real application UI. |
 
 # 13. Contextual adaptation framework
 
@@ -859,61 +687,22 @@ Density follows user workflow, task frequency, and information needs—it is nev
 
 ## Visual
 
-- [ ] Hierarchy is intentional.
-- [ ] Page purpose is visible immediately.
-- [ ] Primary action is visually dominant in its decision region.
-- [ ] Emphasis is reserved; one dominant focus per region.
-- [ ] Spacing is consistent.
-- [ ] Typography roles are clear.
-- [ ] Supporting text does not compete with primary information.
-- [ ] Geometry is contextual.
-- [ ] Interactive controls exhibit physical tactile affordance (compound depth, crisp 1px border, 1–2px micro-shadow, responsive hover lift).
-- [ ] Accent color is controlled and establishes appropriate emotional temperature.
-- [ ] Semantic colors are meaningful and independent of brand accent.
-- [ ] Surfaces do not rely on flat 2013-style dead planes or blurry decorative Dribbble shadows.
-- [ ] Density matches the workflow context.
-- [ ] Visual tone is friendly and professional, not cold or technological.
-- [ ] Imagery serves product value with photographic art direction, not layout balance.
-- [ ] Repeated components are consistent.
-- [ ] Containers are semantically justified rather than decorative.
-- [ ] The product includes a memorable **Signature Move** elevating it above generic corporate competence.
-- [ ] Product UI is not confused with presentation/mockup framing.
+- [ ] Emphasis is reserved, with one dominant focus per major region.
+- [ ] Semantic colors communicate meaning independently from brand color.
+- [ ] Containers represent meaningful content rather than decoration.
+- [ ] Product UI is not confused with portfolio or mockup presentation framing.
 
 ## UX
 
-- [ ] Primary actions are obvious.
-- [ ] Secondary actions do not compete.
 - [ ] Progressive disclosure is appropriate.
-- [ ] Motion obeys physics (rapid spring deceleration, tactile click compression `active:scale-[0.98]`) rather than mechanical linear timers.
 - [ ] Keyboard shortcuts accelerate high-frequency actions where appropriate.
-- [ ] Empty states exist where relevant.
 - [ ] No-results states are distinct from empty states.
-- [ ] Errors are recoverable.
-- [ ] Loading states exist.
-- [ ] Permission and required-action states exist where relevant.
 - [ ] Feedback is shown at the appropriate level: inline, toast, or banner.
-- [ ] Responsive behavior is intentional.
 - [ ] Drawers, modals, and pages are used according to workflow complexity.
 - [ ] Charts answer explicit questions.
 
-## Accessibility
-
-- [ ] Keyboard works.
-- [ ] Focus is visible and not entirely obscured.
-- [ ] Contrast meets WCAG 2.2 AA.
-- [ ] Status is not color-only.
-- [ ] Targets are usable.
-- [ ] Reduced motion is respected.
-- [ ] Semantic structure is correct.
-- [ ] Forms expose labels, instructions, errors, and recovery paths.
-- [ ] Dialogs expose an accessible name and predictable focus behavior.
-- [ ] Responsive reflow preserves logical reading and focus order.
-
 ## Product realism
 
-- [ ] Product does not look like a generic template.
-- [ ] Data is credible.
-- [ ] Main workflows are complete.
 - [ ] No placeholder content remains.
 - [ ] No fake metrics, testimonials, logos, activity, users, or integrations were invented.
 - [ ] Screenshots used as product proof show meaningful states.
