@@ -1,27 +1,22 @@
 ---
-document: PROJECT-DESIGN
 mode: decision
-type: project-design-direction
 status: template
-project: <FILL: project name>
-authority: product-visual-direction
-inherits_from: DESIGN-STANDARD.md
 ---
 
 # <FILL: Project Name> — Design Direction
 
 > Product-specific visual, UX, and interaction direction.
 
-# AI READING CONTRACT
-
-Mode: **decision** (Canonical contract: `USAGE.md`). Authoritative source of truth for product visual identity and design tokens.
-
+<!--
+TEMPLATE — PROJECT-DESIGN.md
+Place: /design/PROJECT-DESIGN.md
+When: the project needs product-specific visual direction, design tokens, and standards adaptations.
 Rules:
-1. Establish concrete visual identity and design tokens tailored to product purpose.
-2. Section 13 is the single canonical token registry; never duplicate token values across multiple sections.
-3. Update this document directly in place when refining product direction.
-
----
+- Define a concrete visual identity and design tokens tailored to the product.
+- Keep Section 13 as the single canonical token registry; never duplicate values.
+- Update this document in place when refining product direction.
+- When materializing, set `status: approved` and remove this comment.
+-->
 
 ## 1. Product Context
 
@@ -98,7 +93,7 @@ Locale defines formatting and regional behavior. It does not automatically defin
 
 ## 4. Relationship to Global Standard
 
-Defines how this product inherits, customizes, or intentionally breaks from `DESIGN-STANDARD.md`.
+Defines how this product adopts, adapts, or intentionally deviates from the playbook's global design standard.
 
 ### 4.1 Adopted Directly
 - <FILL: list global principles adopted without modification, e.g. Hierarchy before decoration, Border-first shadow-second, Reserve emphasis, Accessibility precedence>
@@ -119,7 +114,7 @@ Defines how this product inherits, customizes, or intentionally breaks from `DES
 
 ## 5. Selected References & Principles
 
-Identify 2–4 relevant reference interfaces from `DESIGN-REFERENCES.md` (or domain benchmarks):
+<!-- Choose 2-4 references from the playbook's docs/DESIGN-REFERENCES.md or domain benchmarks. -->
 
 | Reference Product | Like (What to adopt) | Avoid (What to reject) | Product Application Rationale |
 |---|---|---|---|

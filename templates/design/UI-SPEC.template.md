@@ -1,29 +1,23 @@
 ---
-document: UI-SPEC
 mode: decision
-type: implementation-interface-specification
 status: template
-project: <FILL: project name>
-authority: implementation-ui
-inherits_from:
-  - DESIGN-STANDARD.md
-  - PROJECT-DESIGN.md
 ---
 
 # <FILL: Project Name> — UI Specification
 
 > Detailed interface, state, responsive, and interaction specification.
 
-# AI READING CONTRACT
-
-Mode: **decision** (Canonical contract: `USAGE.md`). Authoritative specification for interface views, states, and components. Implemented alongside existing codebase patterns, architecture, and real data contracts without inventing visual or interaction decisions.
-
+<!--
+TEMPLATE — UI-SPEC.md
+Place: /design/UI-SPEC.md
+When: the project needs view-level layouts, states, responsive behavior, and interactions.
 Rules:
-1. **Visual inheritance:** UI-SPEC strictly inherits visual treatments, tokens, colors, typography, geometry, focus indicators, semantic states, and motion from `PROJECT-DESIGN.md`. UI-SPEC specifies layout structure, interaction behavior, reachable states, and content; it may only specify a visual override if explicitly justified as a view-specific necessity.
-2. **Microcopy inheritance:** Product microcopy follows the product language, locale, writing register, regional voice, and terminology decisions in `PROJECT-DESIGN.md`. UI-SPEC specifies concrete view-level copy without redefining that voice policy.
-3. Specify concrete layout, wireframe structure, component hierarchy, and responsive reflow for every view.
-4. Specify every reachable and meaningful state (e.g. Default, Loading, Empty, Error, and situational states like Success, Permission denied, Required action, Unavailable, Offline, or Degraded data). Never invent states that the product cannot enter.
-5. Preserve the WCAG 2.2 AA baseline: semantic HTML, contrast, keyboard operation, visible and non-obscured focus, labels, accessible forms and dialogs, usable touch/pointer targets, status communication beyond color, and reduced motion.
+- Use this as the authoritative specification for interface views, states, and components, alongside the existing codebase, architecture, and data contracts.
+- Inherit visual treatments and product language, locale, writing register, regional voice, and terminology from PROJECT-DESIGN.md. Define concrete view-level copy without redefining that voice policy.
+- Specify layout, wireframes, component hierarchy, responsive reflow, interactions, and every meaningful reachable state; justify any view-specific visual override and never invent states.
+- Preserve the WCAG 2.2 AA baseline for semantics, contrast, keyboard operation, visible focus, labels, forms, dialogs, target sizes, status communication, and reduced motion.
+- When materializing, set `status: approved` and remove this comment.
+-->
 
 # 1. Global interface rules
 
