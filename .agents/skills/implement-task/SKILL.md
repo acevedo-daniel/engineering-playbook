@@ -123,6 +123,8 @@ Never claim a check passed unless it actually ran successfully.
 
 When a check cannot run because of the environment, report the exact limitation and preserve the distinction between passed, failed, and not run.
 
+Apply the repeated-failure rule in `AGENTS.md` › Testing rules.
+
 ## Diff review
 
 Before completion or commit, inspect the resulting change for:
