@@ -2,10 +2,13 @@
 TEMPLATE — README.md
 Place: /README.md
 When: always — every project needs an entry point.
-Rules:
-- Keep the upper half highly scannable (60-second rule).
-- Delete optional sections that do not apply.
-- Do not invent badges, URLs, screenshots, features, or metrics.
+
+Portfolio README rules:
+- In the upper half, answer what it is, who it serves, what it can do, where to see it, and what merits engineering review (60-second rule).
+- Choose 3–5 verified engineering decisions and support claims with evidence, not adjectives.
+- Use 1440 × 900 desktop screenshots at 100% zoom without browser chrome. Use coherent demo data and never expose secrets.
+- Keep 2–4 WebP screenshots under docs/screenshots/ with descriptive filenames and useful alt text.
+- Delete optional sections that do not apply. Do not invent badges, URLs, screenshots, features, or metrics.
 - Remove this comment before use.
 -->
 

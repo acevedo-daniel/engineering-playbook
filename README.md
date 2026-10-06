@@ -34,109 +34,46 @@ Re-run after pulling playbook updates. Copy them into a project's
 `.agents/skills/` and `.claude/skills/` only when collaborators or cloud agents
 need them inside the repository.
 
-## What's inside
+## Inventory
 
-```text
-docs/                                   Global standards and separated research (centralized in playbook)
-├── CI-TESTING-STANDARD.md              Continuous integration, test boundaries, and CI Gate contract
-├── GITHUB-RULESET-STANDARD.md          Main branch protection and merge governance
-├── DESIGN-STANDARD.md                  Global design principles and quality expectations
-├── DESIGN-REFERENCES.md                Curated visual references and extracted design patterns
-└── research/                            Closed research; never an implementation input
-    └── INFORME-MAESTRO-DIRECCION-VISUAL.md  Foundational design research and calibration evidence
-
-templates/
-├── project/                            Documentation
-│   ├── README.template.md              Project entry point — the first thing anyone sees
-│   ├── PROJECT.template.md             Product scope, domain rules, business constraints
-│   ├── ARCHITECTURE.template.md        Components, boundaries, invariants, trade-offs
-│   ├── DEVELOPMENT.template.md         Local setup, commands, database workflow
-│   ├── TESTING.template.md             Test strategy, layers, CI gates
-│   ├── DEPLOYMENT.template.md          Hosting topology, release flow, configuration
-│   └── DEVELOPMENT-ROADMAP.template.md Phase sequencing, scope boundaries, exit criteria
-│
-├── github/                             GitHub presence & text hygiene (standard conventions)
-│   ├── .gitignore                      Local working space, secrets, and personal agent configuration
-│   ├── .gitattributes                  LF line endings & binary protection
-│   ├── .editorconfig                   UTF-8, whitespace, indentation standards
-│   ├── LICENSE-MIT                     MIT license
-│   ├── SECURITY.md                     Vulnerability disclosure policy
-│   ├── CONTRIBUTING.md                 Contribution guidelines
-│   ├── CODE_OF_CONDUCT.md              Contributor Covenant v3.0
-│   ├── CHANGELOG.md                    Release history (Keep a Changelog)
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── bug_report.md               Bug report template
-│   │   └── feature_request.md          Feature request template
-│   ├── PULL_REQUEST_TEMPLATE.md        PR template (Summary and Changes)
-│   ├── dependabot.yml                  Low-noise monthly dependency update template
-│   └── workflows/
-│       └── ci.template.yml             Standard CI workflow (Quality, Tests, Production, CI Gate)
-│
-├── agents/                             AI coding agents
-│   ├── AGENTS.template.md              Canonical agent instructions (architecture, commands, rules)
-│   ├── CLAUDE.template.md              Claude Code pointer & tool-specific config
-│   └── GEMINI.template.md              Gemini / Antigravity pointer & tool-specific config
-│
-└── design/                             Design documentation
-    ├── README.md                       System guide, precedence, workflow, AI contract
-    ├── PROJECT-DESIGN.template.md      Product-specific design direction (Layer 3)
-    └── UI-SPEC.template.md             View/component/state specification (Layer 3)
-```
-
-## How to use
-
-### Start a new project
-
-1. **Always copy:** `README.template.md`, `.gitignore`, `.gitattributes`, and `.editorconfig`.
-2. **Copy if public / open-source:** `LICENSE-MIT`.
-3. **Copy if using AI agents:** `AGENTS.template.md` (canonical source of truth), plus `CLAUDE.template.md` and/or `GEMINI.template.md` as needed.
-4. **Copy if accepting external contributions:** `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue and PR templates.
-5. **Copy if public vulnerability disclosure is needed:** `SECURITY.md`.
-6. **If automating CI:** `templates/github/workflows/ci.template.yml` into `.github/workflows/ci.yml`.
-7. **If maintaining dependencies automatically:** `templates/github/dependabot.yml` into `.github/dependabot.yml`, then keep the Actions entry and adapt the package ecosystem entries to the real stack.
-8. **When protecting `main`:** configure an active Ruleset using `docs/GITHUB-RULESET-STANDARD.md`.
-9. **Use from playbook when verifying CI and tests:** `docs/CI-TESTING-STANDARD.md` (Layer 2 global engineering standard remains centralized in the playbook).
-10. **Use from playbook when configuring merge governance:** `docs/GITHUB-RULESET-STANDARD.md` (Layer 2 global engineering standard remains centralized in the playbook).
-11. **Use from playbook when designing UI:** `docs/DESIGN-STANDARD.md` and relevant sections of `docs/DESIGN-REFERENCES.md` (Layer 2 global standards remain centralized in the playbook).
-12. **Materialize into the project for UI:** `PROJECT-DESIGN.template.md` and `UI-SPEC.template.md` (Layer 3 product specifications).
-13. **Copy as needed:** other documentation templates when project complexity justifies them (`ARCHITECTURE.template.md`, `DEVELOPMENT.template.md`, `TESTING.template.md`, etc.).
-
-### Destination map
-
-| Template (Source) | Destination (Target Project) | Purpose |
+| Source | Destination | Create when |
 |---|---|---|
-| `README.template.md` | `/README.md` | Project entry point |
-| `PROJECT.template.md` | `/docs/PROJECT.md` | Product domain and scope |
-| `ARCHITECTURE.template.md` | `/docs/ARCHITECTURE.md` | System topology and invariants |
-| `DEVELOPMENT.template.md` | `/docs/DEVELOPMENT.md` | Local setup and developer workflow |
-| `TESTING.template.md` | `/docs/TESTING.md` | Testing strategy and test layers |
-| `DEPLOYMENT.template.md` | `/docs/DEPLOYMENT.md` | Hosting topology and release pipeline |
-| `DEVELOPMENT-ROADMAP.template.md` | `/docs/DEVELOPMENT-ROADMAP.md` | Project phases and target milestones |
-| `.gitattributes` | `/.gitattributes` | Line endings and binary protection |
-| `.gitignore` | `/.gitignore` | Local working space, secrets, personal agent config |
-| `.editorconfig` | `/.editorconfig` | Formatting and text hygiene |
-| `LICENSE-MIT` | `/LICENSE` | Public/open-source license |
-| `SECURITY.md` | `/SECURITY.md` or `/.github/SECURITY.md` | Vulnerability disclosure policy |
-| `CONTRIBUTING.md` | `/CONTRIBUTING.md` | Community contribution guidelines |
-| `CODE_OF_CONDUCT.md` | `/CODE_OF_CONDUCT.md` | Community standards |
-| `CHANGELOG.md` | `/CHANGELOG.md` | Public release history |
-| `bug_report.md` | `/.github/ISSUE_TEMPLATE/bug_report.md` | Issue template |
-| `feature_request.md` | `/.github/ISSUE_TEMPLATE/feature_request.md` | Feature template |
-| `PULL_REQUEST_TEMPLATE.md` | `/.github/PULL_REQUEST_TEMPLATE.md` | Summary and Changes PR description |
-| `dependabot.yml` | `/.github/dependabot.yml` | Monthly, grouped dependency and GitHub Actions updates |
-| `ci.template.yml` | `/.github/workflows/ci.yml` | Standard GitHub Actions CI pipeline with `CI Gate` contract |
-| `AGENTS.template.md` | `/AGENTS.md` | Canonical agent instructions |
-| `CLAUDE.template.md` | `/CLAUDE.md` | Claude Code pointer |
-| `GEMINI.template.md` | `/GEMINI.md` | Gemini / Antigravity pointer |
-| `PROJECT-DESIGN.template.md` | `/design/PROJECT-DESIGN.md` | Product visual identity and tokens (Layer 3) |
-| `UI-SPEC.template.md` | `/design/UI-SPEC.md` | View wireframes and states (Layer 3) |
+| `.agents/skills/*` | User scope: `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code | Install once per machine when using the playbook skills; refresh after playbook updates. |
+| `docs/research/INFORME-MAESTRO-DIRECCION-VISUAL.md` | Keep centralized in the playbook | Foundational design discovery only; never load during implementation. |
+| `docs/CI-TESTING-STANDARD.md` | Keep centralized in the playbook | Setting up CI, automated tests, or verification gates. |
+| `docs/GITHUB-RULESET-STANDARD.md` | Keep centralized in the playbook | Protecting `main` or configuring PR and merge governance. |
+| `docs/DESIGN-STANDARD.md` | Keep centralized in the playbook | Applying shared design principles across products. |
+| `docs/DESIGN-REFERENCES.md` | Keep centralized in the playbook | Evaluating visual references or extracting design patterns. |
+| `templates/project/README.template.md` | `/README.md` | Always; every project needs an entry point. |
+| `templates/project/PROJECT.template.md` | `/docs/PROJECT.md` | When product scope, workflows, or business rules need a durable home. |
+| `templates/project/ARCHITECTURE.template.md` | `/docs/ARCHITECTURE.md` | When the system has meaningful components, boundaries, data flow, or invariants. |
+| `templates/project/DEVELOPMENT.template.md` | `/docs/DEVELOPMENT.md` | When setup and developer workflow exceed the README. |
+| `templates/project/TESTING.template.md` | `/docs/TESTING.md` | When testing has multiple layers, special data, or release gates. |
+| `templates/project/DEPLOYMENT.template.md` | `/docs/DEPLOYMENT.md` | For real deployments with non-trivial configuration or sequencing. |
+| `templates/project/DEVELOPMENT-ROADMAP.template.md` | `/docs/DEVELOPMENT-ROADMAP.md` | When work needs phases, scope boundaries, and exit criteria. |
+| `templates/github/.gitignore` | `/.gitignore` | Always. |
+| `templates/github/.gitattributes` | `/.gitattributes` | Always; normalize line endings and protect binary files. |
+| `templates/github/.editorconfig` | `/.editorconfig` | Always; keep editor settings consistent. |
+| `templates/github/LICENSE-MIT` | `/LICENSE` | For public or open-source repositories. |
+| `templates/github/SECURITY.md` | `/SECURITY.md` or `/.github/SECURITY.md` | When the project needs a vulnerability disclosure policy. |
+| `templates/github/CONTRIBUTING.md` | `/CONTRIBUTING.md` | When accepting external contributions. |
+| `templates/github/CODE_OF_CONDUCT.md` | `/CODE_OF_CONDUCT.md` | For public or community-driven projects. |
+| `templates/github/CHANGELOG.md` | `/CHANGELOG.md` | When tracking public releases. |
+| `templates/github/ISSUE_TEMPLATE/bug_report.md` | `/.github/ISSUE_TEMPLATE/bug_report.md` | When accepting external bug reports. |
+| `templates/github/ISSUE_TEMPLATE/feature_request.md` | `/.github/ISSUE_TEMPLATE/feature_request.md` | When accepting external feature requests. |
+| `templates/github/PULL_REQUEST_TEMPLATE.md` | `/.github/PULL_REQUEST_TEMPLATE.md` | When using a PR-based workflow. |
+| `templates/github/dependabot.yml` | `/.github/dependabot.yml` | When scheduled, grouped dependency updates are useful. |
+| `templates/github/workflows/ci.template.yml` | `/.github/workflows/ci.yml` | When using GitHub Actions or requiring automated verification. |
+| `templates/agents/AGENTS.template.md` | `/AGENTS.md` | When using AI coding agents. |
+| `templates/agents/CLAUDE.template.md` | `/CLAUDE.md` | When using Claude Code. |
+| `templates/agents/GEMINI.template.md` | `/GEMINI.md` | When using Gemini / Antigravity. |
+| `templates/design/README.md` | Keep centralized in the playbook | When applying the design layers, precedence, or workflow. |
+| `templates/design/PROJECT-DESIGN.template.md` | `/design/PROJECT-DESIGN.md` | When defining product visual identity and design tokens. |
+| `templates/design/UI-SPEC.template.md` | `/design/UI-SPEC.md` | When specifying views, states, responsive behavior, and interactions. |
 
-> [!NOTE]
-> **Global standards centralization:** Layer 2 standards (`docs/CI-TESTING-STANDARD.md`, `docs/GITHUB-RULESET-STANDARD.md`, `docs/DESIGN-STANDARD.md`, and `docs/DESIGN-REFERENCES.md`) remain centralized in this playbook and are referenced during development, CI setup, and repository configuration, never copied into individual repositories. Only Layer 3 (`PROJECT-DESIGN.md` and `UI-SPEC.md`) and project docs are materialized per project.
+## Fill the template
 
-### Fill the template
-
-All templates use a single unified syntax: `<FILL: instruction>` for required content and `<OPTIONAL: condition>` for optional sections. Decide design and planning choices concretely; ask for missing facts instead of inventing them (see `USAGE.md`, Decision mode). Delete any optional section that doesn't apply.
+All templates use `<FILL: instruction>` for required content and `<OPTIONAL: condition>` for optional sections. Sources containing `.template.` drop that segment when materialized (for example, `PROJECT.template.md` becomes `PROJECT.md` and `ci.template.yml` becomes `ci.yml`). Native GitHub filenames stay canonical; install `LICENSE-MIT` as `LICENSE`. Decide choices concretely, ask for missing facts instead of inventing them (see `USAGE.md`), and delete optional sections that do not apply.
 
 ## Philosophy
 

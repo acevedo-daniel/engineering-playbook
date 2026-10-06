@@ -6,40 +6,7 @@
 
 > Create only documentation that has a clear and distinct responsibility in the current project. If the information fits cleanly in an existing document, do not create another file.
 
-Templates are starting structures, not checklists to fully materialize.
-
-## When to create each document
-
-| Document | Create when… |
-| --- | --- |
-| **README** | Always — every project needs an entry point |
-| **PROJECT** | Product/domain scope needs a durable source of truth beyond the README |
-| **ARCHITECTURE** | The system has meaningful components, boundaries, data flow, or invariants |
-| **DEVELOPMENT** | Local setup or workflow is too detailed for the README |
-| **TESTING** | Testing has multiple layers, special data, or release gates |
-| **DEPLOYMENT** | Real deployment with non-trivial configuration or sequencing |
-| **DEVELOPMENT-ROADMAP** | The project needs phase sequencing, scope boundaries, and exit criteria |
-| **.gitattributes** | Always — normalizes LF line endings and protects binary files across OSs |
-| **.editorconfig** | Always — enforces consistent UTF-8, indentation, and whitespace rules across editors |
-| **LICENSE** | Always for public/open-source repositories |
-| **SECURITY** | The project needs a vulnerability disclosure policy |
-| **CONTRIBUTING** | The repository accepts external contributions |
-| **CODE_OF_CONDUCT** | The project is public or community-driven; the template is based on Contributor Covenant 3.0 |
-| **CHANGELOG** | The project tracks public versions or releases |
-| **Issue templates** | The project accepts external bug reports or feature requests |
-| **PR template** | The project has a PR-based workflow |
-| **dependabot.yml** | The project uses GitHub Actions or package dependencies and benefits from scheduled, grouped update PRs |
-| **AGENTS.md** | The project uses AI coding agents |
-| **CLAUDE.md** | The project specifically uses Claude Code |
-| **GEMINI.md** | The project specifically uses Gemini / Antigravity |
-| **INFORME-MAESTRO** | Foundational research & taste discovery (Layer 1; kept in playbook, never loaded during implementation) |
-| **CI-TESTING-STANDARD** | Minimum CI and automated testing structure, verification layers, and CI Gate contract (Layer 2; centralized in playbook, not copied to projects) |
-| **GITHUB-RULESET-STANDARD** | Main branch Ruleset, pull request governance, merge policy, and recovery controls (Layer 2; centralized in playbook, not copied to projects) |
-| **DESIGN-STANDARD** | Shared operational design principles across multiple projects (Layer 2; centralized in playbook, not copied to projects) |
-| **DESIGN-REFERENCES** | Visual references with structured evaluation and extraction (Layer 2; centralized in playbook, not copied to projects) |
-| **PROJECT-DESIGN** | Project visual identity and tokens adapting global standards (Layer 3; materialized in project repository) |
-| **UI-SPEC** | View-level state, layout, and interaction specifications (Layer 3; materialized in project repository) |
-| **ci.yml (workflow)** | The project protects main, runs automated verification gates, or uses GitHub Actions |
+Templates are starting structures, not checklists to fully materialize. The root [README inventory](README.md) owns each source, destination, and creation criterion. Use the [apply-playbook skill](.agents/skills/apply-playbook/SKILL.md) to materialize templates.
 
 ## Responsibility boundaries
 
@@ -86,45 +53,11 @@ Decision Mode = approved target state
 2. **Existing code is the transformation target:** During reworks or feature development, existing code is *what must be transformed*, not a justification to preserve deprecated patterns or doubt the specification. If `PROJECT-DESIGN.md` eliminates a sidebar, the code must be updated to remove it.
 3. **Lean local contracts:** Individual templates and documents do not repeat this full contract. Decision artifacts declare `mode: decision` when that metadata is useful for AI execution. Evidence documents rely on their responsibility and governing files; do not add `mode: evidence` only to make metadata look uniform.
 4. **Metadata truthfulness & Git history:** In templates that use frontmatter, declare `status: template`. When materialized for a project, specifications (`PROJECT-DESIGN.md`, `UI-SPEC.md`) become `status: approved`, and execution roadmaps (`DEVELOPMENT-ROADMAP.md`) become `status: active`. Never add YAML metadata to public or operational Evidence documents solely to label their mode. Never include manual `version:` or `last_reviewed:` metadata in project documents; Git commit history is the single source of truth for all revisions and timelines.
-5. **Template source naming convention:** Template source files in this playbook use `.template.md` (e.g. `PROJECT.template.md`, `DEVELOPMENT.template.md`, `AGENTS.template.md`). When materialized into a target project, they drop `.template` (e.g. `PROJECT.md`, `AGENTS.md`). Files whose names represent native GitHub conventions (`SECURITY.md`, `LICENSE-MIT`, etc.) retain their canonical names.
 
 ### Evidence Mode Core Rules:
 1. **Current verified reality:** Evidence documents describe what exists now, verified against source code, runtime configuration, tests, and other authoritative repository facts.
 2. **Responsibility defines the mode:** `README`, `PROJECT`, `ARCHITECTURE`, `DEVELOPMENT`, `TESTING`, and `DEPLOYMENT` do not need `mode: evidence` frontmatter when their document responsibility is unambiguous.
 3. **Canonical governance:** Evidence Mode remains governed by `AGENTS.md`, `USAGE.md`, and the responsibility of the document. Do not contaminate public documentation with unnecessary YAML.
-
-## README standard for portfolio projects
-
-The README is the first screen a recruiter, client, or developer sees. Optimize for scanning and credibility.
-
-### 60-second rule
-
-The upper half should answer:
-
-- What is this?
-- Who is it for?
-- What can it do?
-- Can I see it working?
-- What makes the engineering worth inspecting?
-
-### Engineering highlights
-
-Choose 3–5 verified decisions that show engineering judgment. Let tests, deployment, structure, and decisions demonstrate quality — not adjectives.
-
-**Prefer:**
-- "Integration tests run against PostgreSQL" over "production-grade testing"
-- "Serializable transaction protects this invariant" over "eliminates race conditions"
-- "Generated client keeps schemas synchronized" over "enterprise contract architecture"
-
-### Screenshot standard
-
-- Desktop viewport: `1440 × 900`, zoom 100%, no browser chrome
-- Use coherent demo data, never expose secrets
-- Store under `docs/screenshots/`, use descriptive filenames
-- Compress as WebP, provide useful alt text
-- Typical: 2–4 primary screenshots
-
-Applying the templates to a project, new or existing, is the `apply-playbook` skill's procedure.
 
 ## Git workflow
 
@@ -149,17 +82,17 @@ See [the design guide](templates/design/README.md) for the canonical precedence 
 - Use code blocks for real commands and schemas.
 - Use relative links between documents.
 - List only related docs that actually exist.
-- Keep public documentation in clear professional English.
+- Keep public documentation in clear professional English. Foundational source material in `docs/research/` may remain in Spanish.
 
 ## Text quality and hygiene standards
 
 Every document and source file in the repository must adhere to strict text hygiene:
 
 - **Encoding:** Always UTF-8 without BOM.
-- **Line endings:** Strictly LF (`\n`). Windows environments must rely on `.gitattributes` (`* text=auto eol=lf`) to prevent CRLF pollution.
+- **Line endings:** Use LF (`\n`) for tracked text files. `*.ps1` files may use CRLF; `.gitattributes` and CI enforce this exception.
 - **Trailing whitespace:** Prohibited. Stripped automatically via `.editorconfig`. Do not rely on invisible trailing spaces for markdown line breaks; use explicit blank lines or `<br>`.
 - **Final newline:** Every text file must terminate with a single trailing newline (`\n`).
 - **Markdown hierarchy:** Maintain a strict heading sequence (`#` title, `##` section, `###` subsection). Never skip levels (e.g. jumping from `#` directly to `###`).
 - **Code fences:** Always specify a language identifier for syntax highlighting (e.g. ````bash`, ````json`, ````css`, ````text`).
-- **Typography & punctuation:** Use clean standard ASCII quotes and punctuation in code, config, and technical documentation. Avoid curly quotes (U+201C, U+201D) and unexpected unicode characters. Enforced by CI.
+- **Typography & punctuation:** Keep code and config ASCII. Em dashes are allowed in prose titles. Avoid curly quotation marks (U+201C, U+201D), which CI rejects outside `docs/research/`.
 - **Table formatting:** Keep markdown table pipes aligned and clean for easy human inspection in raw diffs.

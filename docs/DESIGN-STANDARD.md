@@ -1,10 +1,6 @@
 ---
-document: DESIGN-STANDARD
 mode: decision
-type: global-design-standard
 status: active
-scope: all-projects
-authority: global-principles
 ---
 
 # Design Standard
