@@ -19,6 +19,21 @@ cp templates/agents/AGENTS.template.md    my-project/AGENTS.md
 # Replace placeholders with your project's real information
 ```
 
+### Install the agent skills
+
+The workflow skills in `.agents/skills/` are generic. Install them once per
+machine so every project can use them:
+
+```bash
+mkdir -p ~/.agents/skills ~/.claude/skills
+cp -R .agents/skills/. ~/.agents/skills/   # Codex
+cp -R .agents/skills/. ~/.claude/skills/   # Claude Code
+```
+
+Re-run after pulling playbook updates. Copy them into a project's
+`.agents/skills/` and `.claude/skills/` only when collaborators or cloud agents
+need them inside the repository.
+
 ## What's inside
 
 ```text

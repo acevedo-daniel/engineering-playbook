@@ -15,7 +15,7 @@ Use this skill to turn approved roadmap or product intent into an implementation
 - Read only the documents and code boundaries relevant to the requested outcome.
 - Preserve approved product, architecture, design, and testing decisions.
 - Do not invent business rules, APIs, data models, or runtime capabilities.
-- Do not create branches, commits, PRs, or merge text unless the user explicitly asks. When delivery artifacts are requested, use `$git-delivery`.
+- Do not create branches, commits, PRs, or merge text unless the user explicitly asks. When delivery artifacts are requested, use the `git-delivery` skill.
 - Planning labels stay out of filenames and delivery artifacts (see `AGENTS.md` › Planning and delivery boundary).
 
 ## Read order
