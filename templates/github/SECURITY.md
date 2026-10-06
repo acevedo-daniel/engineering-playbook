@@ -30,8 +30,8 @@ Instead, please use a private channel. When enabled for this repository, GitHub 
 Reports are reviewed on a best-effort basis.
 
 <!--
-OPTIONAL — include the response timeline below only when maintainers can reliably
-commit to explicit targets. Adapt or remove these targets before publishing.
+<OPTIONAL: include the response timeline below only when maintainers can reliably
+commit to explicit targets>. Adapt or remove these targets before publishing.
 
 ### Response timeline
 

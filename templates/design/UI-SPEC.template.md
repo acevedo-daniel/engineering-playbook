@@ -189,7 +189,8 @@ Define the structural layout across workspace tiers. For each tier, declare the 
 
 **Loading:** <FILL: button disabled with inline indicator>
 
-### Form behavior (if applicable)
+<!-- <OPTIONAL: include only when the view has forms> -->
+### Form behavior
 
 | Field | Type | Required | Validation | Help text / Placeholder |
 |---|---|---|---|---|
@@ -203,7 +204,8 @@ Define the structural layout across workspace tiers. For each tier, declare the 
 
 **Unsaved changes:** <FILL: prompt modal before navigation if form is dirty>
 
-### Information display & collection behavior (if applicable)
+<!-- <OPTIONAL: include only when the view has collections> -->
+### Information display & collection behavior
 
 **Organization:** <FILL: how items are grouped and displayed (e.g. list, table, cards, timeline, board, canvas)>
 
@@ -215,7 +217,8 @@ Define the structural layout across workspace tiers. For each tier, declare the 
 
 **Item actions:** <FILL: primary action per item and contextual menu actions>
 
-### Dialogs and overlays (if applicable)
+<!-- <OPTIONAL: include only when the view has dialogs> -->
+### Dialogs and overlays
 
 #### Dialog: <FILL: Dialog Name>
 
@@ -237,13 +240,13 @@ Define the structural layout across workspace tiers. For each tier, declare the 
 <!-- Standard states: Default, Loading, Empty, Error -->
 <!-- Additional situational states to consider if reachable: Success, Permission denied, Required action, Unavailable, Offline, Degraded data -->
 
+<!-- <OPTIONAL: add one row per situational state this view can enter: Success, Permission denied, Required action, Offline> -->
 | State | Reachable? | Visual Presentation, Guidance & Recovery |
 |---|:---:|---|
 | **Default** | Yes | <FILL: standard view presentation with expected data or form fields> |
 | **Loading** | <FILL: Yes / No> | <FILL: presentation while data is arriving, or delete if synchronous> |
 | **Empty** | <FILL: Yes / No> | <FILL: context-aware guidance and primary next action, or delete if impossible> |
 | **Error** | <FILL: Yes / No> | <FILL: failure description, affected control, and actionable recovery path, or delete if impossible> |
-| **<OPTIONAL: Success / Permission / Required Action / Offline>** | <FILL: Yes> | <FILL: state behavior and resolution path> |
 
 ## Accessibility
 

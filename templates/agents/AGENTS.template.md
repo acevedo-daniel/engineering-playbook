@@ -94,10 +94,10 @@ Do not create a second source of truth when an existing document already owns th
 
 ## Technology and architecture
 
-- **Language / Runtime:** <FILL>
-- **Framework:** <FILL>
-- **Persistence:** <FILL or delete>
-- **Package / Build tooling:** <FILL>
+- **Language / Runtime:** <FILL: language and runtime version>
+- **Framework:** <FILL: framework>
+- **Persistence:** <OPTIONAL: persistence technology; delete this line if none>
+- **Package / Build tooling:** <FILL: package manager and build tool>
 
 Key boundaries:
 
@@ -107,23 +107,23 @@ Key boundaries:
 
 ## Key paths
 
-- Source: `<FILL>`
-- Tests: `<FILL>`
-- Configuration: `<FILL>`
-- Documentation: `<FILL>`
+- Source: `<FILL: source path>`
+- Tests: `<FILL: test path>`
+- Configuration: `<FILL: configuration path>`
+- Documentation: `<FILL: documentation path>`
 
 ## Commands
 
 | Task | Command |
 | --- | --- |
-| Install | `<FILL>` |
-| Dev | `<FILL>` |
-| Format check | `<FILL or delete>` |
-| Lint | `<FILL>` |
-| Type check | `<FILL>` |
-| Test | `<FILL>` |
-| E2E | `<FILL or delete>` |
-| Build | `<FILL>` |
+| Install | `<FILL: install command>` |
+| Dev | `<FILL: development command>` |
+| Format check | `<OPTIONAL: format check command; delete the row if none>` |
+| Lint | `<FILL: lint command>` |
+| Type check | `<FILL: type-check command>` |
+| Test | `<FILL: test command>` |
+| E2E | `<OPTIONAL: E2E command; delete the row if none>` |
+| Build | `<FILL: build command>` |
 
 ## Code rules
 

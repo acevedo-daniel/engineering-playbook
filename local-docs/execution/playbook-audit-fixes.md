@@ -108,9 +108,9 @@ Until then, preflight fails by design.
 
 | Task | Effort | Status | Commit | Verification | Notes |
 | --- | --- | --- | --- | --- | --- |
-| 1 | mechanical | todo | | | |
-| 2 | standard | todo | | | |
-| 3 | standard | todo | | | |
+| 1 | mechanical | done | | passed | Progress row updated per execution protocol; commit not requested. |
+| 2 | standard | done | `ci: fail loudly on unfilled CI template steps` | passed | Committed as `9aa7c29`; verification passed. |
+| 3 | standard | blocked | `ci: validate templates, skills, and text hygiene` | local passed; remote pending | Local checks passed; GitHub CI verification requires a PR, and none is open. PR creation was not requested. |
 | 4 | mechanical | todo | | | |
 | 5 | standard | todo | | | |
 | 6 | standard | todo | | | |
