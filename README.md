@@ -124,7 +124,7 @@ templates/
 
 ### Fill the template
 
-All templates use a single unified syntax: `<FILL: instruction>` for required content and `<OPTIONAL: condition>` for optional sections. When filling templates, be decisive and concrete—generated specifications are considered approved and authoritative upon creation. Delete any optional section that doesn't apply.
+All templates use a single unified syntax: `<FILL: instruction>` for required content and `<OPTIONAL: condition>` for optional sections. Decide design and planning choices concretely; ask for missing facts instead of inventing them (see `USAGE.md`, Decision mode). Delete any optional section that doesn't apply.
 
 ## Philosophy
 
