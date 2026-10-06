@@ -109,6 +109,16 @@ If authoritative product rules conflict materially, surface the conflict rather 
 - Do not edit generated files manually; use the repository's generator when applicable.
 - Keep user-facing copy in the product's intended language while keeping engineering artifacts in English.
 
+## Fixes
+
+For a bug fix:
+
+1. Reproduce the bug with a test at the lowest boundary that shows it, and confirm the test fails for the reported reason.
+2. Fix the cause, not the symptom.
+3. Confirm the test passes and keep it.
+
+If the bug cannot be reproduced, stop and report what you tried instead of guessing a fix.
+
 ## Verification
 
 Verify from narrow to broad:
