@@ -124,81 +124,11 @@ Choose 3–5 verified decisions that show engineering judgment. Let tests, deplo
 - Compress as WebP, provide useful alt text
 - Typical: 2–4 primary screenshots
 
-## Apply checklist
-
-When applying templates to an existing project:
-
-### 1. Inventory
-
-List existing docs, manifests, source structure, tests, CI, and deployment config. Do not modify yet.
-
-### 2. Select documents
-
-Use the "When to create" table above. Do not create a document when it's not justified.
-
-### 3. Map existing docs
-
-Classify each existing document:
-
-- **RETAIN** — already has a clear unique role
-- **UPDATE** — role is correct but content is stale
-- **MERGE** — useful content belongs in another document
-- **REMOVE** — obsolete, duplicate, or temporary
-
-### 4. Materialize
-
-Replace all `<FILL: instruction>` markers with concrete, verified project facts or decisive design specifications. Delete template comments, `<OPTIONAL: condition>` sections that don't apply, and placeholder text.
-
-### 5. Verify
-
-- [ ] Commands match manifests and scripts
-- [ ] Internal links point to real files
-- [ ] URLs and screenshots are current
-- [ ] Versions and environment keys are accurate
-- [ ] No invented features, badges, or metrics
-- [ ] No duplicate source of truth
-- [ ] No unfilled `<FILL:` markers remain
-
-### 6. Polish
-
-- [ ] README explains the project in under 60 seconds
-- [ ] Consistent titles (`Project Name — Document`)
-- [ ] Factual, concise prose
-- [ ] No temporary plans or internal notes in the final set
+Applying the templates to a project, new or existing, is the `apply-playbook` skill's procedure.
 
 ## Git workflow
 
-`branch → verify → PR → CI Gate → squash merge → delete branch`
-
-Branch names, commit subjects, PR titles and bodies, and squash messages follow the `git-delivery` skill (`.agents/skills/git-delivery/SKILL.md`). Merge governance follows `docs/GITHUB-RULESET-STANDARD.md`.
-
-## AI documentation workflow
-
-When an AI agent updates or creates documentation for a project using these templates:
-
-### Creating new docs
-
-1. Read the target template from this playbook.
-2. Inspect the project's source code, manifests, tests, CI, and deployment config.
-3. Fill the template according to its operating mode: for Evidence documents, use verified repository facts; for Decision documents, derive concrete approved specifications from the requirements, product context, existing constraints, and target state. Do not add mode metadata to Evidence documents unless it is useful for execution.
-4. Delete the template contract comment at the top.
-5. Delete every optional section that does not apply.
-6. Delete every placeholder line that was not filled.
-7. Verify all commands, paths, and links against the real project.
-
-### Updating existing docs
-
-1. Read the corresponding template to understand the intended structure and responsibility boundaries.
-2. Compare the existing document against the template's section order and scope.
-3. Update in place — do not create parallel versions.
-4. Preserve project-specific content, terminology, and knowledge that is accurate.
-5. Remove content that is stale, duplicated, or outside the document's responsibility.
-6. Add missing sections only when the project has real information to fill them.
-7. Verify all commands and links still work.
-
-### Cross-project consistency
-
-When running a documentation pass across multiple projects, use the template section order and heading conventions to maintain visual consistency, but let each project's unique content and scope determine which sections appear.
+Delivery follows `branch → verify → PR → CI Gate → squash merge → delete branch`; branch names, commit subjects, PR titles and bodies, and squash messages follow the `git-delivery` skill (`.agents/skills/git-delivery/SKILL.md`), and merge governance follows `docs/GITHUB-RULESET-STANDARD.md`.
 
 ## Agent guardrails
 
