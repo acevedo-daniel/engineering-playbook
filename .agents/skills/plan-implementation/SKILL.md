@@ -77,6 +77,8 @@ Fill [`PLAN.template.md`](PLAN.template.md) from this skill's directory and save
 local-docs/execution/<outcome-slug>.md
 ```
 
+`local-docs/` is the git-ignored working space defined in `AGENTS.md`.
+
 The template owns the plan structure, the Progress table, and the execution protocol. Do not invent another format. Do not use filenames such as `PHASE-03.md` or task-number filenames unless the user explicitly requests that convention.
 
 Write for a different executor. The plan may be executed by another agent, another tool, or a smaller model that has never seen this conversation, so:

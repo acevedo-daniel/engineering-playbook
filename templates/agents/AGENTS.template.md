@@ -147,7 +147,7 @@ Key boundaries:
 - Update current-state docs only when implementation makes a new fact true.
 - Keep target-state decisions in their existing authoritative documents.
 - Remove stale claims instead of layering contradictory notes.
-- Local planning, screenshots, audits, and temporary execution notes should remain outside public/shared documentation when the project uses a local-docs boundary.
+- `local-docs/` is git-ignored working space for plans, audits, review screenshots, and scratch notes. Tracked documents never link to it.
 
 ## Repository delivery
 
