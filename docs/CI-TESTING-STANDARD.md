@@ -136,6 +136,7 @@ Typical responsibilities:
 - type checking;
 - schema or migration drift;
 - generated-file consistency when relevant.
+- unfilled template placeholders or template headers;
 
 Examples:
 

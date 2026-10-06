@@ -109,7 +109,7 @@ Until then, preflight fails by design.
 | Task | Effort | Status | Commit | Verification | Notes |
 | --- | --- | --- | --- | --- | --- |
 | 1 | mechanical | done | | passed | Progress row updated per execution protocol; commit not requested. |
-| 2 | standard | todo | | | |
+| 2 | standard | done | | passed | Progress row updated per execution protocol; commit not requested. |
 | 3 | standard | todo | | | |
 | 4 | mechanical | todo | | | |
 | 5 | standard | todo | | | |
