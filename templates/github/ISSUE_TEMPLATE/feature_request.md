@@ -4,6 +4,8 @@ about: Suggest an idea for this project
 labels: enhancement
 ---
 
+# Feature request
+
 ## Problem
 
 A clear description of the problem or limitation. Example: _I'm frustrated when…_

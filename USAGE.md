@@ -92,7 +92,7 @@ Every document and source file in the repository must adhere to strict text hygi
 - **Line endings:** Use LF (`\n`) for tracked text files. `*.ps1` files may use CRLF; `.gitattributes` and CI enforce this exception.
 - **Trailing whitespace:** Prohibited. Stripped automatically via `.editorconfig`. Do not rely on invisible trailing spaces for markdown line breaks; use explicit blank lines or `<br>`.
 - **Final newline:** Every text file must terminate with a single trailing newline (`\n`).
-- **Markdown hierarchy:** Maintain a strict heading sequence (`#` title, `##` section, `###` subsection). Never skip levels (e.g. jumping from `#` directly to `###`).
+- **Markdown hierarchy:** Tracked Markdown files outside `docs/research/` and `local-docs/` must have exactly one `#` title outside fenced code blocks. Nest sections without skipping levels.
 - **Code fences:** Always specify a language identifier for syntax highlighting (e.g. ````bash`, ````json`, ````css`, ````text`).
 - **Typography & punctuation:** Keep code and config ASCII. Em dashes are allowed in prose titles. Avoid curly quotation marks (U+201C, U+201D), which CI rejects outside `docs/research/`.
 - **Table formatting:** Keep markdown table pipes aligned and clean for easy human inspection in raw diffs.

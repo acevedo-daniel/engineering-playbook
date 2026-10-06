@@ -3,11 +3,11 @@ mode: evidence
 status: active
 ---
 
-# Design References
+# Design references
 
 > Curated reference library for extracting principles, not copying interfaces.
 
-# AI READING CONTRACT
+## AI reading contract
 
 Mode: **evidence** (Canonical contract: `USAGE.md`). Reference library for principle extraction, not direct copying.
 
@@ -16,7 +16,7 @@ Rules:
 2. Respect `LIKE`, `DO NOT COPY`, `USE WHEN`, and `AVOID WHEN` annotations.
 3. Never import external colors, typography, or component structures without product justification.
 
-# 1. Reference priorities
+## 1. Reference priorities
 
 Use this roster as a source of principles, not visual skins: Jordan Hughes / Untitled UI-like for administrative discipline, Apple for premium restraint and craft, Wise for confident color, PedidosYa for warmth, and Linear for operational speed.
 
@@ -39,7 +39,7 @@ Use this roster as a source of principles, not visual skins: Jordan Hughes / Unt
 | P1 | Insight analytics | Controlled analytics language | Analytics/reporting |
 | P2 | Swirlzy | Coherent expressive brand-world | Consumer/food/lifestyle |
 
-# 2. Reference evaluation criteria
+## 2. Reference evaluation criteria
 
 Before adding a reference, answer:
 
@@ -54,13 +54,13 @@ Before adding a reference, answer:
 - Does it add a new principle, or only duplicate an existing reference?
 - If the source URL is unavailable, is the reference documented as visual evidence only?
 
-# 3. Reference entries
+## 3. Reference entries
 
-## Jordan Hughes / Untitled UI-like family
+### Jordan Hughes / Untitled UI-like family
 
 **URL:** https://www.untitledui.com/ · **Type:** design system / application UI / concept family
 
-### LIKE
+#### Like
 
 - White / near-white application composition.
 - Strong black or charcoal headings and semibold navigation.
@@ -71,7 +71,7 @@ Before adding a reference, answer:
 - Clean forms, file-management views, command palettes, notifications, settings, onboarding, and empty states.
 - Interfaces that remain coherent without strong brand color.
 
-### DO NOT COPY
+#### Do not copy
 
 - Exact component library.
 - Exact sidebar structure.
@@ -82,17 +82,17 @@ Before adding a reference, answer:
 
 **Use when:** Establishing a high-quality neutral baseline for administrative or operational software.; Designing common application patterns without an existing project-specific visual identity.; Auditing whether a screen is overdesigned.. **Avoid when:** The product needs a deliberately expressive consumer or editorial brand world.; Copying the visual skin would erase a project's own identity..
 
-### Transferable principle
+#### Transferable principle
 
 Use Untitled-like discipline in typography, alignment, spacing, complete states, and subtle geometry as a quality baseline, never as a product identity.
 
 ---
 
-## Logip dashboard concept
+### Logip dashboard concept
 
 **URL:** Not available — calibration screenshot / concept reference. · **Type:** dashboard / concept
 
-### LIKE
+#### Like
 
 - White-first workspace.
 - Strong but not aggressive typography.
@@ -101,7 +101,7 @@ Use Untitled-like discipline in typography, alignment, spacing, complete states,
 - Soft cards used selectively.
 - Balanced central dashboard with supporting activity region.
 
-### DO NOT COPY
+#### Do not copy
 
 - Exact dashboard modules.
 - Placeholder people or metrics.
@@ -109,17 +109,17 @@ Use Untitled-like discipline in typography, alignment, spacing, complete states,
 
 **Use when:** Designing a dashboard that needs to feel spacious without becoming sparse.; Balancing primary work with secondary context.. **Avoid when:** The product is data-heavy enough that a dashboard composition would reduce efficiency.; The screen does not actually need a dashboard..
 
-### Transferable principle
+#### Transferable principle
 
 Balance useful density and breathing room; keep supporting panels subordinate and avoid decorative surfaces or excessive whitespace.
 
 ---
 
-## Europe Sector concept
+### Europe Sector concept
 
 **URL:** Not available — calibration screenshot / concept reference. · **Type:** dashboard / table-list / concept
 
-### LIKE
+#### Like
 
 - Metrics integrated directly into the page.
 - Large black values with quiet supporting labels.
@@ -128,24 +128,24 @@ Balance useful density and breathing room; keep supporting panels subordinate an
 - Strong workspace hierarchy.
 - Controlled semantic color.
 
-### DO NOT COPY
+#### Do not copy
 
 - Exact information architecture.
 - Exact data labels or metrics.
 
 **Use when:** Repeated records and comparison are central.; Building operational or administrative pages.; Avoiding over-cardification.. **Avoid when:** The product is genuinely card/media-driven, such as travel or marketplace discovery..
 
-### Transferable principle
+#### Transferable principle
 
 Use spacing, alignment, columns, and typography for dense data; prefer list-like tables over extra containers.
 
 ---
 
-## NexHealth
+### NexHealth
 
 **URL:** https://www.nexhealth.com/ · **Type:** real product / healthcare SaaS
 
-### LIKE
+#### Like
 
 - Clean white application surfaces.
 - Friendly professional visual tone.
@@ -153,7 +153,7 @@ Use spacing, alignment, columns, and typography for dense data; prefer list-like
 - Controlled brand expression.
 - Modern healthcare without hospital-enterprise heaviness.
 
-### DO NOT COPY
+#### Do not copy
 
 - Product-specific workflows.
 - Brand color or exact component design.
@@ -161,17 +161,17 @@ Use spacing, alignment, columns, and typography for dense data; prefer list-like
 
 **Use when:** Designing DMS, appointment management, patient communication, or healthcare admin.; Evaluating whether healthcare UI feels trustworthy without becoming sterile.. **Avoid when:** The target is not healthcare and would inherit unnecessary domain conventions..
 
-### Transferable principle
+#### Transferable principle
 
 Make healthcare calm, modern, and approachable while preserving operational trust; avoid pastel-heavy styling.
 
 ---
 
-## Apple
+### Apple
 
 **URL:** https://www.apple.com/ · **Type:** real product / marketing site
 
-### LIKE
+#### Like
 
 - High-confidence typography.
 - Clear hierarchy.
@@ -182,7 +182,7 @@ Make healthcare calm, modern, and approachable while preserving operational trus
 - Dual lighting mastery: pristine daytime light mode paired with Obsidian Pro dark mode for power workflows.
 - Premium perceived quality without decorative clutter.
 
-### DO NOT COPY
+#### Do not copy
 
 - Extreme whitespace inside operational applications.
 - Product-specific cinematic imagery.
@@ -190,17 +190,17 @@ Make healthcare calm, modern, and approachable while preserving operational trus
 
 **Use when:** Marketing a polished product.; Designing a premium portfolio.; Evaluating whether a composition has enough restraint.. **Avoid when:** Dense operational software needs simultaneous information.; Copying marketing spacing would reduce productivity..
 
-### Transferable principle
+#### Transferable principle
 
 Use calm, precise, product-focused restraint, supported by art direction and physics-driven motion instead of decorative effects.
 
 ---
 
-## Wise
+### Wise
 
 **URL:** https://wise.com/ · **Type:** real product / financial product / marketing site
 
-### LIKE
+#### Like
 
 - Confident large typography.
 - Friendly visual personality.
@@ -210,7 +210,7 @@ Use calm, precise, product-focused restraint, supported by art direction and phy
 - Good spacing.
 - Brand confidence without technological coldness.
 
-### DO NOT COPY
+#### Do not copy
 
 - Wise green.
 - Exact illustration/graphic language.
@@ -218,17 +218,17 @@ Use calm, precise, product-focused restraint, supported by art direction and phy
 
 **Use when:** The product has a mature, expressive brand.; Marketing needs more personality than the neutral workspace baseline.; Demonstrating that controlled color can coexist with premium quality.. **Avoid when:** A serious backoffice or healthcare workspace needs low visual noise..
 
-### Transferable principle
+#### Transferable principle
 
 Use expressive color and scale only when the brand system is intentional and hierarchy already works; do not borrow Wise brand colors or visual styling.
 
 ---
 
-## PedidosYa
+### PedidosYa
 
 **URL:** https://www.pedidosya.com.ar/ · **Type:** real product / e-commerce / marketplace
 
-### LIKE
+#### Like
 
 - Friendly typography.
 - Soft organic geometry.
@@ -236,7 +236,7 @@ Use expressive color and scale only when the brand system is intentional and hie
 - Clear consumer interaction and tactile card affordance with subtle ambient shadows and responsive hover lift.
 - Strong visual confidence without a cold technical tone.
 
-### DO NOT COPY
+#### Do not copy
 
 - Marketplace-specific product structure.
 - Exact brand colors.
@@ -244,17 +244,17 @@ Use expressive color and scale only when the brand system is intentional and hie
 
 **Use when:** A product should feel approachable, warm, and non-technical.; Evaluating typography personality and emotional temperature.. **Avoid when:** The domain requires a more restrained enterprise or operational voice..
 
-### Transferable principle
+#### Transferable principle
 
 Use friendly typography, soft geometry, and warm color to humanize a serious product without reducing clarity.
 
 ---
 
-## Linear
+### Linear
 
 **URL:** https://linear.app/ · **Type:** real product / operational tool / issue management
 
-### LIKE
+#### Like
 
 - Keyboard-first operational velocity: every primary workflow and navigation step can be executed via intuitive keybindings without lifting hands from the keyboard.
 - Physics-based micro-motion: snappy, elastic micro-interactions (100–150ms) that make panel transitions, selection states, and dropdowns feel immediate yet fluid.
@@ -262,7 +262,7 @@ Use friendly typography, soft geometry, and warm color to humanize a serious pro
 - Tactile compound depth: crisp 1px borders paired with ultra-subtle 1px micro-shadows on buttons and active pills.
 - Clean planar density: maximum data visibility without feeling congested or relying on bulky cards.
 
-### DO NOT COPY
+#### Do not copy
 
 - Issue-tracking specific information architecture.
 - Dark-only constraint for daytime clinical or healthcare workspaces.
@@ -270,17 +270,17 @@ Use friendly typography, soft geometry, and warm color to humanize a serious pro
 
 **Use when:** Building operational workflows where expert users spend hours daily and value speed above all.; Implementing keyboard navigation, command palettes, and fast state changes.; Designing high-contrast Obsidian Pro dark modes.. **Avoid when:** The product is consumer discovery or food marketplace where warm imagery and soft emotional temperature are required..
 
-### Transferable principle
+#### Transferable principle
 
 Make operational tools feel crafted through fast keyboard interaction and precise tactile feedback.
 
 ---
 
-## Tripadvisor
+### Tripadvisor
 
 **URL:** https://www.tripadvisor.com/ · **Type:** real product / marketplace / discovery
 
-### LIKE
+#### Like
 
 - Strong black typography.
 - Clean white layouts.
@@ -289,7 +289,7 @@ Make operational tools feel crafted through fast keyboard interaction and precis
 - High-contrast information hierarchy.
 - Dense discovery without visual collapse.
 
-### DO NOT COPY
+#### Do not copy
 
 - Travel-specific IA.
 - Review-system mechanics.
@@ -297,17 +297,17 @@ Make operational tools feel crafted through fast keyboard interaction and precis
 
 **Use when:** Product value depends on browsing and comparing visual entities.; Building marketplace or discovery surfaces.. **Avoid when:** Administrative repeated records are better represented as tables/lists..
 
-### Transferable principle
+#### Transferable principle
 
 Organize dense discovery with strong hierarchy, imagery, predictable cards, and quiet visuals.
 
 ---
 
-## Airbnb
+### Airbnb
 
 **URL:** https://www.airbnb.com/ · **Type:** real product / marketplace / discovery
 
-### LIKE
+#### Like
 
 - Image-first cards.
 - Soft geometry.
@@ -315,7 +315,7 @@ Organize dense discovery with strong hierarchy, imagery, predictable cards, and 
 - Simple search/filter interaction.
 - Friendly premium tone.
 
-### DO NOT COPY
+#### Do not copy
 
 - Exact property card.
 - Exact search system.
@@ -323,17 +323,17 @@ Organize dense discovery with strong hierarchy, imagery, predictable cards, and 
 
 **Use when:** Browsing entities where imagery is core information.. **Avoid when:** Data comparison and operational scanning matter more than media..
 
-### Transferable principle
+#### Transferable principle
 
 Use cards where objects and media are the information; do not turn unrelated products into marketplaces.
 
 ---
 
-## Financial Tracking Platform concept
+### Financial tracking platform concept
 
 **URL:** Not available — calibration screenshot / concept reference. · **Type:** marketing site / concept
 
-### LIKE
+#### Like
 
 - Warm/neutral canvas.
 - Very strong black headline.
@@ -342,7 +342,7 @@ Use cards where objects and media are the information; do not turn unrelated pro
 - Product/lifestyle visual as a clear secondary focus.
 - Controlled geometry.
 
-### DO NOT COPY
+#### Do not copy
 
 - Exact decorative graphics.
 - Exact orange accent.
@@ -350,17 +350,17 @@ Use cards where objects and media are the information; do not turn unrelated pro
 
 **Use when:** Designing a professional landing without a large custom brand world.; Presenting a product in a confident, modern way.. **Avoid when:** The product requires a playful consumer identity or dense in-app workspace..
 
-### Transferable principle
+#### Transferable principle
 
 Build professional heroes around one strong message and product visual instead of decorative sections.
 
 ---
 
-## Guiding You Through Tax concept
+### Guiding you through tax concept
 
 **URL:** Not available — calibration screenshot / concept reference. · **Type:** marketing site / professional services / concept
 
-### LIKE
+#### Like
 
 - Bold heading.
 - White/neutral canvas.
@@ -369,7 +369,7 @@ Build professional heroes around one strong message and product visual instead o
 - Clear CTA.
 - Professional tone without enterprise heaviness.
 
-### DO NOT COPY
+#### Do not copy
 
 - Legal/tax-specific imagery.
 - Exact green.
@@ -377,17 +377,17 @@ Build professional heroes around one strong message and product visual instead o
 
 **Use when:** Designing professional services or serious product marketing.. **Avoid when:** The product needs operational UI rather than public marketing..
 
-### Transferable principle
+#### Transferable principle
 
 Pair serious subject matter with approachable typography and restrained brand color.
 
 ---
 
-## Voice Aura authentication concept
+### Voice Aura authentication concept
 
 **URL:** Not available — calibration screenshot / concept reference. · **Type:** authentication / concept
 
-### LIKE
+#### Like
 
 - Split composition.
 - White clean form.
@@ -396,7 +396,7 @@ Pair serious subject matter with approachable typography and restrained brand co
 - Product-related visual rather than generic decoration.
 - Large soft outer geometry.
 
-### DO NOT COPY
+#### Do not copy
 
 - Exact visual effect.
 - Exact brand style.
@@ -404,17 +404,17 @@ Pair serious subject matter with approachable typography and restrained brand co
 
 **Use when:** Authentication should contribute to product identity.. **Avoid when:** A simple utilitarian login is more appropriate.; Mobile requires a single focused column..
 
-### Transferable principle
+#### Transferable principle
 
 Use a secondary authentication region to express product identity while keeping the form clear and simple.
 
 ---
 
-## PineMin authentication concept
+### PineMin authentication concept
 
 **URL:** Not available — calibration screenshot / concept reference. · **Type:** authentication / concept
 
-### LIKE
+#### Like
 
 - White composition.
 - Strong dark heading.
@@ -422,7 +422,7 @@ Use a secondary authentication region to express product identity while keeping 
 - High-contrast primary CTA.
 - Product/dashboard visualization as supporting context.
 
-### DO NOT COPY
+#### Do not copy
 
 - Yellow accent.
 - Exact dashboard graphic.
@@ -430,17 +430,17 @@ Use a secondary authentication region to express product identity while keeping 
 
 **Use when:** A branded but professional auth surface is required.. **Avoid when:** A highly consumer or editorial brand requires a different expression..
 
-### Transferable principle
+#### Transferable principle
 
 Keep the form primary and use supporting visuals to add relevant product context.
 
 ---
 
-## Swirlzy concept
+### Swirlzy concept
 
 **URL:** Not available — calibration screenshot / concept reference. · **Type:** e-commerce / marketing / concept
 
-### LIKE
+#### Like
 
 - Strong brand world.
 - Friendly custom typography.
@@ -448,24 +448,24 @@ Keep the form primary and use supporting visuals to add relevant product context
 - Multiple colors used intentionally.
 - Product imagery integrated into composition.
 
-### DO NOT COPY
+#### Do not copy
 
 - Playful geometry and color inside serious administrative tools.
 - Exact illustration or type style.
 
 **Use when:** Brand expression is a primary product asset.; Consumer/lifestyle context supports playfulness.. **Avoid when:** Trust, scanning, and operational density require visual restraint..
 
-### Transferable principle
+#### Transferable principle
 
 A broad palette works when its colors belong to a coherent brand world and fit the audience.
 
 ---
 
-## Insight analytics concept
+### Insight analytics concept
 
 **URL:** Not available — final calibration screenshot / concept reference. · **Type:** analytics dashboard / concept
 
-### LIKE
+#### Like
 
 - Light neutral canvas.
 - Strong current metric.
@@ -475,7 +475,7 @@ A broad palette works when its colors belong to a coherent brand world and fit t
 - Semantic positive/negative deltas.
 - Monochromatic heatmap.
 
-### DO NOT COPY
+#### Do not copy
 
 - Exact metrics.
 - Exact purple hue.
@@ -483,13 +483,13 @@ A broad palette works when its colors belong to a coherent brand world and fit t
 
 **Use when:** Designing analytical views that need multiple charts while maintaining visual discipline.. **Avoid when:** A table or simple metric would answer the question more directly..
 
-### Transferable principle
+#### Transferable principle
 
 Give each chart a real question and one controlled visual language; preserve hierarchy across analytical questions.
 
 ---
 
-# 4. Pattern library
+## 4. Pattern library
 
 Reusable patterns connect examples to the authoritative principles in `DESIGN-STANDARD.md`.
 

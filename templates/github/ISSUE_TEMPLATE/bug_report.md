@@ -4,6 +4,8 @@ about: Report a bug to help improve the project
 labels: bug
 ---
 
+# Bug report
+
 ## Description
 
 A clear and concise description of the bug.

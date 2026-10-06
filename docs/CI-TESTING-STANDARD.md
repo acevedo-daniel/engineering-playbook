@@ -3,11 +3,11 @@ mode: decision
 status: active
 ---
 
-# CI & Testing Standard
+# CI and testing standard
 
 > Standard for continuous integration, automated testing, and merge quality gates across projects.
 
-# AI READING CONTRACT
+## AI reading contract
 
 Mode: **decision** (Canonical contract: `USAGE.md`). Represents Layer 2 (Global Operational Standard).
 
@@ -19,7 +19,7 @@ Rules:
 
 ---
 
-# 1. Purpose
+## 1. Purpose
 
 This standard defines the minimum CI and automated testing structure used across projects.
 
@@ -37,9 +37,9 @@ The contract does not.
 
 ---
 
-# 2. Core principles
+## 2. Core principles
 
-## 2.1 CI is a verification system
+### 2.1 CI is a verification system
 
 CI exists to answer:
 
@@ -51,13 +51,13 @@ Checks included in CI must provide meaningful confidence or prevent known classe
 
 ---
 
-## 2.2 Local validation and CI must agree
+### 2.2 Local validation and CI must agree
 
 Anything required by CI SHOULD be reproducible locally when practical.
 
 A developer should not routinely discover requirements only after opening a pull request.
 
-Typical local commands SHOULD expose the same checks executed in CI.
+Typical local commands SHOULD run the same checks executed in CI.
 
 Example:
 
@@ -75,7 +75,7 @@ Exact commands depend on the project.
 
 ---
 
-## 2.3 Test the correct boundary
+### 2.3 Test the correct boundary
 
 Tests MUST be placed at the lowest layer that can verify the behavior reliably.
 
@@ -89,7 +89,7 @@ Do not use E2E tests when a unit or integration test can verify the same behavio
 
 ---
 
-## 2.4 CI architecture is stable; implementation is flexible
+### 2.4 CI architecture is stable; implementation is flexible
 
 Projects may use:
 
@@ -118,9 +118,9 @@ Not every project needs every gate. When a category must be divided across stabl
 
 ---
 
-# 3. Standard CI gates
+## 3. Standard CI gates
 
-## 3.1 Quality
+### 3.1 Quality
 
 **Purpose:** detect static, structural, and repository-level problems quickly.
 
@@ -156,13 +156,13 @@ Quality checks SHOULD:
 
 ---
 
-## 3.2 Tests
+### 3.2 Tests
 
 **Purpose:** validate application and domain behavior.
 
 This gate MAY contain unit and integration testing.
 
-### Unit tests
+#### Unit tests
 
 Use for:
 
@@ -181,7 +181,7 @@ Unit tests SHOULD:
 - avoid network access;
 - produce deterministic results.
 
-### Integration tests
+#### Integration tests
 
 Use when behavior depends on actual infrastructure or boundaries.
 
@@ -202,9 +202,9 @@ Do not mock infrastructure whose real behavior is the purpose of the test.
 
 ---
 
-# 4. End-to-end testing
+## 4. End-to-end testing
 
-## 4.1 Purpose
+### 4.1 Purpose
 
 E2E tests verify critical user workflows through the running application.
 
@@ -221,7 +221,7 @@ Examples:
 
 ---
 
-## 4.2 E2E rules
+### 4.2 E2E rules
 
 E2E tests MUST:
 
@@ -244,7 +244,7 @@ E2E tests SHOULD NOT duplicate large amounts of lower-level test coverage.
 
 ---
 
-## 4.3 Accessibility, responsive and localization checks
+### 4.3 Accessibility, responsive and localization checks
 
 These MAY run as part of E2E when relevant to the product.
 
@@ -262,9 +262,9 @@ They SHOULD exist where the feature is materially important.
 
 ---
 
-# 5. Production verification
+## 5. Production verification
 
-## 5.1 Purpose
+### 5.1 Purpose
 
 Production verification answers:
 
@@ -282,7 +282,7 @@ Depending on the project, this MAY include:
 
 ---
 
-## 5.2 Build verification
+### 5.2 Build verification
 
 A production build SHOULD run in CI for deployable applications.
 
@@ -300,7 +300,7 @@ A successful unit test suite does not replace a production build check.
 
 ---
 
-## 5.3 Container verification
+### 5.3 Container verification
 
 If Docker is part of the real deployment architecture, CI SHOULD at minimum verify that the production image builds.
 
@@ -310,9 +310,9 @@ Docker verification is not mandatory for projects that do not deploy through Doc
 
 ---
 
-# 6. CI Gate
+## 6. CI Gate
 
-Every repository that protects `main` SHOULD expose one stable final required check:
+Every repository that protects `main` MUST expose one stable final required check:
 
 ```text
 CI Gate
@@ -349,7 +349,7 @@ Runtime versions are implementation details and may change without changing repo
 
 ---
 
-## 6.1 Gate behavior
+### 6.1 Gate behavior
 
 `CI Gate` MUST fail when any required upstream CI job:
 
@@ -358,6 +358,8 @@ Runtime versions are implementation details and may change without changing repo
 - does not complete successfully.
 
 Optional checks MUST NOT accidentally block the final gate.
+
+Optional jobs are not listed in `needs`; every listed job is required.
 
 Example structure:
 
@@ -385,13 +387,13 @@ Adapt the dependency list to the project.
 
 ---
 
-# 7. Workflow and gate naming
+## 7. Workflow and gate naming
 
 CI check names in GitHub are a public contract: they communicate health and progress to contributors and provide stable hooks for branch protection.
 
 A consistent naming grammar ensures that workflows across different technology stacks present a predictable, recognizable interface.
 
-## 7.1 Workflow name
+### 7.1 Workflow name
 
 The primary CI workflow file (`.github/workflows/ci.yml`) MUST define its top-level conceptual name as:
 
@@ -412,7 +414,7 @@ CI / CI Gate
 
 The execution event suffixes displayed by GitHub (such as `(pull_request)` or `(push)`) belong to GitHub's runtime event tracking and are not part of the authored naming convention.
 
-## 7.2 Canonical gate vocabulary
+### 7.2 Canonical gate vocabulary
 
 Workflows SHOULD compose verification from this canonical vocabulary:
 
@@ -429,7 +431,7 @@ Workflows SHOULD compose verification from this canonical vocabulary:
 
 Not every project requires every gate. Only configure gates that provide meaningful confidence for the repository.
 
-## 7.3 Scoped gates
+### 7.3 Scoped gates
 
 When a single conceptual gate must be subdivided across stable architectural boundaries (such as a monorepo with multiple independent workspaces or services), use the standard scoped grammar:
 
@@ -453,7 +455,7 @@ Scope rules:
 
 When a project does not require subdivision within a category, use the unscoped canonical gate name directly (e.g. `Tests`, not `Tests / All`).
 
-## 7.4 Semantic correctness over uniform job counts
+### 7.4 Semantic correctness over uniform job counts
 
 Do not combine multiple distinct conceptual layers into a single mixed name.
 
@@ -476,7 +478,7 @@ Do not split jobs purely for visual aesthetics. Real CI workflows may group veri
 
 Standardize the vocabulary and grammar across repositories without forcing every repository into an identical job topology.
 
-## 7.5 Avoid implementation-specific check names
+### 7.5 Avoid implementation-specific check names
 
 Public gate and check names MUST remain neutral to implementation tools, runtime versions, databases, browser engines, and internal execution strategies.
 
@@ -501,7 +503,7 @@ Example:
 
 Execution details (such as whether an E2E suite runs against mocked routes or a real local stack) may be documented in project docs or workflow step names, but MUST NOT alter the canonical check name.
 
-## 7.6 Contract gate
+### 7.6 Contract gate
 
 Use `Contract` when the repository verifies interface compatibility or schema synchronization:
 
@@ -512,7 +514,7 @@ Use `Contract` when the repository verifies interface compatibility or schema sy
 
 Do not expand the gate name into redundant phrases like `API Contract Check` or `OpenAPI Drift Validation` when `Contract` is already unambiguous within the CI workflow.
 
-## 7.7 CI Gate stability and Ruleset decoupling
+### 7.7 CI Gate stability and ruleset decoupling
 
 `CI Gate` is the single global check name that MUST remain stable across all repositories.
 
@@ -526,7 +528,7 @@ The Ruleset MUST NOT require upstream job names. Upstream jobs (such as `Quality
 
 `CI Gate` evaluates all required upstream jobs and fails if any required job fails, is cancelled, or is skipped.
 
-## 7.8 Display names vs implementation IDs
+### 7.8 Display names vs implementation IDs
 
 GitHub Actions distinguishes between the internal YAML job ID and the visible `name:` property.
 
@@ -535,9 +537,9 @@ GitHub Actions distinguishes between the internal YAML job ID and the visible `n
 
 The naming standard defined here governs the visible `name:` properties. YAML job IDs may use snake_case or kebab-case as appropriate for the repository.
 
-## 7.9 Topology examples
+### 7.9 Topology examples
 
-### Unscoped simple model (e.g. single-service project or utility)
+#### Unscoped simple model (e.g. single-service project or utility)
 
 Repositories with a single primary application or shared library do not need scoped gates:
 
@@ -552,7 +554,7 @@ CI Gate
 
 Example: A backend service with unit/integration tests grouped in `Tests`, container verification in `Docker`, and final validation in `CI Gate`.
 
-### Scoped multi-boundary model (e.g. full-stack monorepo)
+#### Scoped multi-boundary model (e.g. full-stack monorepo)
 
 Repositories with multiple distinct boundaries divide gates by scope while preserving canonical naming:
 
@@ -570,7 +572,7 @@ Example: A full-stack application separating API and web test suites, validating
 
 ---
 
-# 8. Workflow triggers
+## 8. Workflow triggers
 
 The primary CI workflow SHOULD run on:
 
@@ -590,7 +592,7 @@ Execution after push to `main` validates the final merged commit and provides re
 
 ---
 
-# 9. Concurrency
+## 9. Concurrency
 
 CI SHOULD cancel obsolete executions for the same branch or pull request.
 
@@ -606,7 +608,7 @@ A new commit supersedes CI runs for older commits on the same branch.
 
 ---
 
-# 10. Timeouts
+## 10. Timeouts
 
 Long-running jobs SHOULD define explicit timeouts.
 
@@ -622,7 +624,7 @@ Timeouts prevent infrastructure failures or hanging tests from consuming runners
 
 ---
 
-# 11. Dependencies and reproducibility
+## 11. Dependencies and reproducibility
 
 CI MUST use locked dependency installation where supported.
 
@@ -639,7 +641,7 @@ Changes to declared dependencies MUST include the corresponding lockfile changes
 
 A dependency installation failure is a valid CI failure.
 
-## 11.1 Supply-chain hygiene
+### 11.1 Supply-chain hygiene
 
 Projects MUST keep dependency resolution reproducible with lockfiles and locked installation commands wherever the ecosystem supports them.
 
@@ -653,7 +655,7 @@ SLSA provenance, SBOMs, and artifact attestations are optional controls for proj
 
 ---
 
-# 12. CI permissions
+## 12. CI permissions
 
 GitHub Actions SHOULD use minimum required permissions.
 
@@ -668,7 +670,7 @@ Additional permissions MUST be added only when required by the workflow.
 
 ---
 
-# 13. External services
+## 13. External services
 
 CI MUST NOT depend on production databases, production APIs, or personal credentials for ordinary validation.
 
@@ -684,7 +686,7 @@ Tests MUST NOT modify production data.
 
 ---
 
-# 14. Secrets
+## 14. Secrets
 
 Secrets MUST NOT be hardcoded into the repository.
 
@@ -698,7 +700,7 @@ Real credentials MUST use GitHub Secrets or another appropriate secret store.
 
 ---
 
-# 15. Test data
+## 15. Test data
 
 Automated tests SHOULD use deterministic data.
 
@@ -714,7 +716,7 @@ Seeds intended for test automation SHOULD produce predictable identifiers and st
 
 ---
 
-# 16. Coverage
+## 16. Coverage
 
 Code coverage is a diagnostic metric, not a primary quality objective.
 
@@ -728,7 +730,7 @@ Do not add meaningless tests solely to increase coverage percentages.
 
 ---
 
-# 17. Flaky tests
+## 17. Flaky tests
 
 Flaky tests are defects.
 
@@ -745,7 +747,7 @@ Retries MAY help diagnose transient browser behavior, but MUST NOT hide consiste
 
 ---
 
-# 18. Pull request verification rule
+## 18. Pull request verification rule
 
 A pull request is technically merge-ready only when:
 
@@ -767,7 +769,7 @@ do not override a failing required CI gate.
 
 ---
 
-# 19. Failure interpretation
+## 19. Failure interpretation
 
 A CI failure does not automatically mean the application tests failed.
 
@@ -802,69 +804,18 @@ Fix the failing boundary instead of bypassing CI.
 
 ---
 
-# 20. Required baseline by project type
+## 20. Required baseline by project type
 
-## Small library or utility
-
-Recommended:
-
-```text
-Quality
-Tests
-CI Gate
-```
+| Project type | Recommended gates |
+|---|---|
+| Small library or utility | Quality, Tests, CI Gate |
+| Backend API | Quality, Tests, Integration, Production, CI Gate; add E2E or Contract when justified. |
+| Web application | Quality, Tests, Integration, E2E, Production, CI Gate |
+| Docker-deployed application | Quality, Tests, E2E, Production, Docker, CI Gate |
 
 ---
 
-## Backend API
-
-Recommended:
-
-```text
-Quality
-Tests
-Integration
-Production
-CI Gate
-```
-
-Add E2E or contract testing when justified.
-
----
-
-## Web application
-
-Recommended:
-
-```text
-Quality
-Tests
-Integration
-E2E
-Production
-CI Gate
-```
-
----
-
-## Docker-deployed application
-
-Recommended:
-
-```text
-Quality
-Tests
-E2E
-Production
-Docker
-CI Gate
-```
-
-Only include layers that provide meaningful verification.
-
----
-
-# 21. What is not standardized
+## 21. What is not standardized
 
 The following MAY vary between projects:
 
@@ -893,7 +844,7 @@ protected main branch
 
 ---
 
-# 22. Definition of Done for CI
+## 22. Definition of done for CI
 
 A project's CI configuration is considered complete when:
 
@@ -917,7 +868,7 @@ A project's CI configuration is considered complete when:
 
 ---
 
-# 23. Guiding rule
+## 23. Guiding rule
 
 > Standardize the contract, not the technology.
 

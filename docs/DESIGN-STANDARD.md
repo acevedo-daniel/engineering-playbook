@@ -3,11 +3,11 @@ mode: decision
 status: active
 ---
 
-# Design Standard
+# Design standard
 
 > Global design principles, quality expectations, and decision framework.
 
-# AI READING CONTRACT
+## AI reading contract
 
 Mode: **decision** (Canonical contract: `USAGE.md`). Represents Layer 2 (Global Operational Standard).
 
@@ -15,9 +15,9 @@ Rules:
 1. Apply principles and element hierarchies, not a fixed visual skin; adapt decisions to product context.
 2. Project-specific `PROJECT-DESIGN.md` defines exact tokens and overrides global defaults when justified.
 
-# 1. Design philosophy
+## 1. Design philosophy
 
-## Core statement
+### Core statement
 
 Design professional, friendly, refined products through **neutral-first composition, strong typographic hierarchy, soft contextual geometry, layered tactile micro-depth, atmospheric color temperature, physics-based motion, and product-specific information structure**.
 
@@ -25,7 +25,7 @@ For administrative and operational software, the preferred baseline is a light c
 
 This baseline is not a mandatory monochrome skin or an excuse for sterile software. Adapt brand expression, imagery, color, typography, and composition to the product's audience and domain; see the prioritized examples in [`DESIGN-REFERENCES.md`](DESIGN-REFERENCES.md).
 
-## Design goals
+### Design goals
 
 - Make purpose, hierarchy, and primary actions understandable immediately.
 - Produce interfaces that feel complete, trustworthy, tactile, and production-ready rather than template-generated or flatly clinical.
@@ -38,7 +38,7 @@ This baseline is not a mandatory monochrome skin or an excuse for sterile softwa
 - Maintain accessibility, consistency, and realistic content throughout the product.
 - Keep systems maintainable by using clear roles and repeatable principles instead of arbitrary one-off styling.
 
-## Definition of professional quality
+### Definition of professional quality
 
 An interface is professionally finished only when all of the following are true:
 
@@ -58,9 +58,9 @@ An interface is professionally finished only when all of the following are true:
 - Decorative depth, color, motion, imagery, or illustration never compensate for weak structure.
 - The product can be maintained and extended without introducing visual drift.
 
-# 2. Global principles
+## 2. Global principles
 
-## Hierarchy before decoration
+### Hierarchy before decoration
 
 Build structure with typography, spacing, position, grouping, and contrast before adding decoration.
 
@@ -69,7 +69,7 @@ Build structure with typography, spacing, position, grouping, and contrast befor
 - Avoid using effects to compensate for weak hierarchy or giving every element equal weight.
 - Marketing and brand surfaces may use expressive composition after hierarchy is clear.
 
-## Neutral baseline, atmospheric brand expression
+### Neutral baseline, atmospheric brand expression
 
 Start operational software from a clear neutral structure, then adapt the brand expression to the product.
 
@@ -78,7 +78,7 @@ Start operational software from a clear neutral structure, then adapt the brand 
 - Full-bleed brand color is appropriate for heroes, onboarding, and milestones when the brand narrative supports it.
 - Avoid sterile grayscale or unrelated accents. Consumer, marketplace, editorial, food, and lifestyle products may need richer palettes.
 
-## Reserve emphasis
+### Reserve emphasis
 
 Limit the number of elements competing for attention.
 
@@ -87,7 +87,7 @@ Limit the number of elements competing for attention.
 - Avoid multiple equal CTAs, loud badges, or unrelated accent colors in one view.
 - Analytics may show multiple modules when each answers an independent question.
 
-## Sections before cards
+### Sections before cards
 
 Separate content with spacing, alignment, headings, columns, dividers, and subtle surfaces before adding containers.
 
@@ -95,7 +95,7 @@ Separate content with spacing, alignment, headings, columns, dividers, and subtl
 - Avoid wrapping every section, metric, field group, or row in nested cards.
 - Marketplaces, media grids, pricing comparisons, and analytics dashboards may need more cards.
 
-## Soft, not bubbly
+### Soft, not bubbly
 
 Use contextual rounded geometry to feel friendly without weakening hierarchy.
 
@@ -104,7 +104,7 @@ Use contextual rounded geometry to feel friendly without weakening hierarchy.
 - Avoid universal pill shapes and identical exaggerated radii.
 - A strongly branded consumer product may use softer geometry when it fits the identity.
 
-## Border-first, layered micro-depth
+### Border-first, layered micro-depth
 
 Use depth to signal interaction and physical affordance, not to decorate static content.
 
@@ -114,7 +114,7 @@ Use depth to signal interaction and physical affordance, not to decorate static 
 - Avoid blurry shadows on static cards, nested floating layers, and controls that disappear into the background.
 - Dense tables stay planar; marketing mockups may use stronger framing outside the application canvas.
 
-## Color conveys meaning and emotional temperature
+### Color conveys meaning and emotional temperature
 
 Separate brand, functional, and semantic color roles.
 
@@ -122,7 +122,7 @@ Separate brand, functional, and semantic color roles.
 - Let coherent brand systems use multiple hues when each color has a clear role.
 - Avoid arbitrary accents, rainbow statuses, or color as the only status signal.
 
-## Density follows workflow
+### Density follows workflow
 
 Set whitespace by task frequency and information needs, not by an aesthetic rule.
 
@@ -131,7 +131,7 @@ Set whitespace by task frequency and information needs, not by an aesthetic rule
 - Expert workflows may use maximum density when it speeds comparison or action.
 - Do not force marketing whitespace into data-heavy tools.
 
-## Friendly before technological
+### Friendly before technological
 
 Make professional software approachable and trustworthy rather than technical for its own sake.
 
@@ -139,7 +139,7 @@ Make professional software approachable and trustworthy rather than technical fo
 - Avoid neon, terminal, sci-fi, cyber-grid, and dominant monospace styling without a functional reason.
 - Technical products and consoles may use a more technical tone when it fits the audience.
 
-## Photographic art direction and product proof
+### Photographic art direction and product proof
 
 Use imagery to show real product value and create relevant emotional context.
 
@@ -149,7 +149,7 @@ Use imagery to show real product value and create relevant emotional context.
 - Avoid generic stock, decorative mockups that hide real UI, and empty placeholder boxes.
 - Food, hospitality, and lifestyle products may put human-centered photography at the center.
 
-## Do not invent product to fill layout
+### Do not invent product to fill layout
 
 Visual completeness must come from supported product capabilities.
 
@@ -157,15 +157,15 @@ Visual completeness must come from supported product capabilities.
 - Do not add vanity metrics, fake growth, activity, assistants, avatars, customers, testimonials, or integrations.
 - Clearly labeled concept work may use synthetic examples when requested.
 
-## Accessibility and usability take precedence
+### Accessibility and usability take precedence
 
 Reference fidelity never outranks usability. Use WCAG 2.2 AA as the product UI baseline.
 
 - Maintain readable contrast, visible unobscured focus, keyboard access, semantic structure, labels, clear state communication, usable targets, and reduced-motion support.
 - Do not copy low-contrast text, tiny type, hidden focus, or ambiguous controls from a reference.
-# 3. Visual hierarchy
+## 3. Visual hierarchy
 
-## Hierarchy model
+### Hierarchy model
 
 Use hierarchy in this order:
 
@@ -190,7 +190,7 @@ Build hierarchy through:
 
 Do not depend on one mechanism alone.
 
-## Primary vs secondary information
+### Primary vs secondary information
 
 Primary information should be:
 
@@ -205,7 +205,7 @@ Metadata should remain legible but visually quiet.
 
 Do not make all text medium gray or all text semibold. Strong contrast between information levels is a key preference.
 
-## Progressive disclosure
+### Progressive disclosure
 
 Show information according to task relevance.
 
@@ -220,7 +220,7 @@ Prefer:
 
 Do not expose every possible property and action simultaneously.
 
-## Density
+### Density
 
 Use density contextually:
 
@@ -232,15 +232,15 @@ Use density contextually:
 
 Use the maximum whitespace compatible with the workflow.
 
-# 4. Spacing
+## 4. Spacing
 
-## Philosophy
+### Philosophy
 
 Spacing should create rhythm, grouping, and hierarchy before borders or containers are added.
 
 Use a consistent scale, but do not force identical spacing across marketing and operational contexts.
 
-## Base spacing scale
+### Base spacing scale
 
 The preferred default foundation is an 8px grid with 4px half-steps for micro-alignment. This scale serves as a global fallback and starting point for initial generation, adaptable by `PROJECT-DESIGN.md` when the product justifies another density or layout scale:
 
@@ -257,7 +257,7 @@ space-16: 64px  /* marketing hero vertical rhythm */
 
 This scale provides a proven starting baseline, not a rigid aesthetic skin. `PROJECT-DESIGN.md` adapts and defines the definitive spacing scale and density stops based on the specific product workflow (e.g. compact operational density vs. spacious marketing rhythm).
 
-## Layout boundaries and gutters
+### Layout boundaries and gutters
 
 Page gutters and maximum container widths are explicitly defined per project in `PROJECT-DESIGN.md`.
 
@@ -269,15 +269,15 @@ Standard defaults:
 - Avoid arbitrary spacing values without a layout reason.
 - Do not use large whitespace merely to imitate premium marketing inside operational views.
 
-# 5. Typography
+## 5. Typography
 
-## Philosophy
+### Philosophy
 
 Typography is the primary visual hierarchy mechanism.
 
 The preferred character is modern, legible, confident, and slightly friendly rather than cold or futuristic.
 
-## Font roles
+### Font roles
 
 | Role | Requirement | Notes |
 |---|---|---|
@@ -285,7 +285,7 @@ The preferred character is modern, legible, confident, and slightly friendly rat
 | Display | Optional | May be a more expressive sans or serif for marketing/editorial contexts. Must support the product identity rather than simulate luxury. |
 | Mono | Optional | Use for code, identifiers, technical values, or operational data only when monospace improves comprehension. Never use as the default personality of non-technical products. |
 
-## Type roles
+### Type roles
 
 - display;
 - hero;
@@ -300,7 +300,7 @@ The preferred character is modern, legible, confident, and slightly friendly rat
 - metric;
 - operational data.
 
-## Rules
+### Rules
 
 - Use clear weight contrast: important headings may be bold, while body and metadata remain calmer.
 - Do not use bold everywhere.
@@ -321,7 +321,7 @@ The preferred character is modern, legible, confident, and slightly friendly rat
 - Use monospace only where character width or technical semantics are useful.
 - Maintain comfortable line height; do not compress body copy to achieve density.
 
-## Anti-patterns
+### Anti-patterns
 
 - Everything set to semibold or bold.
 - Tiny gray body text.
@@ -331,15 +331,15 @@ The preferred character is modern, legible, confident, and slightly friendly rat
 - Using font size alone without spacing and weight hierarchy.
 - Mixing unrelated font personalities without a brand rationale.
 
-# 6. Color
+## 6. Color
 
-## Philosophy
+### Philosophy
 
 Application UI should be visually coherent in neutrals before brand color is added.
 
 Color is intentional, contextual, and meaningful rather than decorative by default.
 
-## Conceptual roles
+### Conceptual roles
 
 | Role | Purpose |
 |---|---|
@@ -357,7 +357,7 @@ Color is intentional, contextual, and meaningful rather than decorative by defau
 | Danger | Error, destructive, failed, or critical state. |
 | Information | Informational or neutral-notice state when a distinct semantic role is useful. |
 
-## Brand vs semantic color
+### Brand vs semantic color
 
 Brand color communicates identity.
 
@@ -369,7 +369,7 @@ Status should not depend on color alone; pair it with text, icon, shape, or labe
 
 A broader multi-color palette is acceptable when a consumer or editorial brand intentionally forms a coherent visual world.
 
-## Contrast & Dual Lighting Mastery
+### Contrast and dual lighting
 
 - Primary content should meet the WCAG 2.2 AA contrast baseline.
 - Use 4.5:1 for normal text, 3:1 for large text, and 3:1 for meaningful graphics and UI components.
@@ -380,7 +380,7 @@ A broader multi-color palette is acceptable when a consumer or editorial brand i
 - **Obsidian Pro dark mode:** A deliberate cinematic tool for power software, creative suites, developer platforms, and high-impact showcases (Apple Pro, Linear). Built on a deep obsidian canvas (`#0a0a0a` to `#121212`), layered charcoal surfaces (`#18181b`), subtle 1px border luminosity, and glowing micro-accents that maximize focus and eliminate eye strain during prolonged sessions.
 - If dark mode is implemented, completely re-engineer the surface hierarchy, border luminosity, and shadow ambient occlusion rather than mechanically inverting hex codes.
 
-## Anti-patterns
+### Anti-patterns
 
 - Random accent colors.
 - Rainbow status systems.
@@ -390,15 +390,15 @@ A broader multi-color palette is acceptable when a consumer or editorial brand i
 - Low-contrast gray-on-gray text.
 - Using dark mode only to appear modern.
 
-# 7. Geometry
+## 7. Geometry
 
-## Philosophy
+### Philosophy
 
 Use soft, contemporary geometry without making the product bubbly or childish.
 
 Geometry should reflect hierarchy and product tone.
 
-## Radius logic
+### Radius logic
 
 | Surface category | Preferred geometry |
 |---|---|
@@ -411,7 +411,7 @@ Geometry should reflect hierarchy and product tone.
 
 Map individual elements (buttons, inputs, tags, images) in `PROJECT-DESIGN.md` per project.
 
-## Shape consistency and radius hierarchy
+### Shape consistency and radius hierarchy
 
 There is no universal border-radius across all products. Exact token values are project-specific and defined exclusively in `PROJECT-DESIGN.md`.
 
@@ -429,7 +429,7 @@ Recommended fallback ranges and candidate defaults for first-pass generation:
 - **Badges and status indicators:** Pills (`radius-pill`) are reserved for discrete status pills, filters, or tags to communicate state.
 - **Large marketing surfaces:** Soft rounded geometry (candidate default: 16–28px) when brand expression calls for it.
 
-## When sharp geometry is appropriate
+### When sharp geometry is appropriate
 
 Sharper geometry may be appropriate for:
 
@@ -440,22 +440,22 @@ Sharper geometry may be appropriate for:
 
 Project-level design should define the exception explicitly.
 
-# 8. Motion & Physics-Based Interaction
+## 8. Motion and physics-based interaction
 
-## Philosophy
+### Philosophy
 
 Motion is not decorative eye-candy; it is the physical tangible response of the software (Apple, Linear). Motion communicates mass, layer relationships, and state transitions.
 
 Static interfaces feel like dead documents; physics-driven interfaces feel like responsive, high-precision tools.
 
-## Core interaction dynamics
+### Core interaction dynamics
 
 - **Tactile press compression:** Interactive buttons and cards should compress subtly on activation, using a brief scale change or a 1px press to signal physical contact.
 - **Hover lift & tactile affordance:** Clickable cards and appointments elevate with `translateY(-1px)` and expand their micro-shadow on pointer hover.
 - **Coordinated entrance:** Drawers, dialogs, and popovers combine smooth opacity with a subtle scale entrance (`scale: 0.98 → 1.0`) to avoid harsh popping.
 - **Natural easing:** Prefer spring physics or rapid-deceleration curves (`cubic-bezier(0.16, 1, 0.3, 1)`) over mechanical linear or symmetrical ease-in-out timers.
 
-## Duration and timing standards
+### Duration and timing standards
 
 - **Micro-interactions (buttons, toggles, hover, focus):** 120–180ms with rapid deceleration. Must feel instant, crisp, and elastic without perceptible lag.
 - **Contextual surfaces & overlays (dropdowns, tooltips, segmented tabs):** 180–240ms with smooth spring curves.
@@ -463,7 +463,7 @@ Static interfaces feel like dead documents; physics-driven interfaces feel like 
 
 `PROJECT-DESIGN.md` defines product-specific motion tokens (`--motion-fast`, `--motion-base`, `--motion-slow`) or simplifies transitions when the domain is strictly planar.
 
-## Reduced motion
+### Reduced motion
 
 - Respect `prefers-reduced-motion` strictly across all platforms.
 - Substitute positional translations with instantaneous or gentle cross-fades.
@@ -471,7 +471,7 @@ Static interfaces feel like dead documents; physics-driven interfaces feel like 
 - Remove or simplify non-essential transformations.
 - Ensure meaning and state remain understandable without animation.
 
-## Discouraged motion
+### Discouraged motion
 
 - Bounce or spring as a universal default.
 - Continuous decorative animation.
@@ -479,15 +479,15 @@ Static interfaces feel like dead documents; physics-driven interfaces feel like 
 - Motion required to understand state.
 - Excessive hover movement in dense interfaces.
 
-# 9. Responsive design
+## 9. Responsive design
 
-## Philosophy
+### Philosophy
 
 Preserve hierarchy and workflow, not desktop geometry.
 
 Responsive design may replace component patterns rather than merely resize them.
 
-## Breakpoint strategy
+### Breakpoint strategy
 
 Use conceptual layout modes instead of treating specific device brands as design targets:
 
@@ -497,7 +497,7 @@ Use conceptual layout modes instead of treating specific device brands as design
 
 Exact breakpoint values are implementation-level project tokens and should be derived from content and layout stress rather than copied globally.
 
-## Mobile priorities
+### Mobile priorities
 
 - Preserve the page purpose and primary action.
 - Reflow content rather than shrinking typography excessively.
@@ -510,7 +510,7 @@ Exact breakpoint values are implementation-level project tokens and should be de
 - Present one chart per row in analytics.
 - Keep critical actions visible.
 
-## Desktop priorities
+### Desktop priorities
 
 - Use available width for comparison, simultaneous context, and efficient workflows.
 - Preserve full tables when column comparison matters.
@@ -518,7 +518,7 @@ Exact breakpoint values are implementation-level project tokens and should be de
 - Use contextual drawers where preserving the parent view improves workflow.
 - Use multi-column layouts only when they create meaningful parallel context.
 
-## Reflow rules
+### Reflow rules
 
 For every important view define:
 
@@ -539,9 +539,9 @@ next content
 
 Do not reduce important product imagery to a tiny thumbnail.
 
-# 10. Accessibility
+## 10. Accessibility
 
-## Minimum standard
+### Minimum standard
 
 Accessibility overrides aesthetic reference fidelity.
 
@@ -559,51 +559,51 @@ Interfaces must maintain:
 - touch-friendly targets around 44–48 CSS pixels when practical, and pointer targets of at least 24 × 24 CSS pixels unless a WCAG exception applies;
 - reduced-motion behavior that respects `prefers-reduced-motion`.
 
-## Keyboard
+### Keyboard
 
 - Interactive desktop product UI should be operable by keyboard where the underlying control supports it.
 - Focus order should follow visual and logical order.
 - Menus, dialogs, command palettes, drawers, tables with actions, and form controls must have predictable keyboard behavior.
 
-## Focus
+### Focus
 
 - Focus must be clearly visible.
 - Do not remove focus outlines without an accessible replacement.
 - Focus treatment may use brand accent or strong neutral contrast.
 - Focused controls must not be entirely hidden by sticky, fixed, floating, or overlay content.
 
-## Color
+### Color
 
 - Never encode status or meaning through color alone.
 - Pair color with labels, text, icons, patterns, or position.
 - Ensure muted text remains accessible.
 
-## Touch targets
+### Touch targets
 
 Touch interfaces should generally provide approximately 44–48 CSS pixels of comfortable interactive target size when practical.
 
 All pointer targets should meet the WCAG 2.2 AA minimum of 24 × 24 CSS pixels, or use a documented WCAG exception. Dense desktop controls may be smaller than the preferred touch size when spacing and the pointer context support accurate use.
 
-## Motion
+### Motion
 
 - Respect reduced-motion preferences.
 - Do not rely on animation for state comprehension.
 
-## Semantic structure
+### Semantic structure
 
 - Use real headings, labels, buttons, links, tables, lists, dialogs, and form semantics.
 - Keep labels associated with controls.
 - Use ARIA only where native semantics are insufficient.
 - Maintain logical reading order after responsive reflow.
 
-## Forms and dialogs
+### Forms and dialogs
 
 - Associate every form control with a visible label or an accessible name; provide instructions when format, required state, or constraints are not obvious.
 - Identify validation errors in text, associate them with the affected control, and provide a recovery path.
 - Give dialogs an accessible name and appropriate native semantics where available.
 - Move focus into modal dialogs, keep it within the modal while open, return it to the trigger on close, and provide Escape or an equivalent visible dismiss action.
 
-# 11. Product realism
+## 11. Product realism
 
 A portfolio-quality application should feel like a real product.
 
@@ -621,7 +621,7 @@ Requirements:
 - Empty, loading, error, permission, required-action, success, and unavailable states should reflect plausible product behavior.
 - A screenshot used for portfolio product proof should show a meaningful state rather than an arbitrary visually attractive screen.
 
-# 12. Global anti-patterns
+## 12. Global anti-patterns
 
 | Anti-pattern | Why rejected | Allowed exceptions |
 |---|---|---|
@@ -645,11 +645,11 @@ Requirements:
 | Fake social proof or invented customers, activity, avatars, and integrations | Fabrication undermines product realism and credibility. | Use clearly labeled hypothetical examples in concept exercises. |
 | Presentation framing copied into product UI | Browser frames, mockup backgrounds, and showcase shadows belong to the presentation, not the interface. | Use them in portfolio or mockup material outside the real application UI. |
 
-# 13. Contextual adaptation framework
+## 13. Contextual adaptation framework
 
 The standard adapts to different product domains through two orthogonal dimensions: **Expression Level** (brand volume) and **Density Level** (information compactness).
 
-## Expression levels (E0–E3)
+### Expression levels (E0–E3)
 
 Expression controls the visual volume, brand presence, and stylistic individuality of the interface:
 
@@ -658,7 +658,7 @@ Expression controls the visual volume, brand presence, and stylistic individuali
 - **E2 — Product Marketing:** For public product landing pages, portfolios, and promotional surfaces. Features large display typography, generous product imagery and media, soft large-radius containers, and expressive editorial or asymmetric layouts.
 - **E3 — Brand World:** For consumer applications, food, lifestyle, entertainment, and rich editorial products. Features richer multi-color palettes, bespoke expressive typography, atmospheric visuals, and immersion while strictly preserving usability and accessibility.
 
-## Density levels (D0–D4)
+### Density levels (D0–D4)
 
 Density follows user workflow, task frequency, and information needs—it is never an arbitrary aesthetic skin:
 
@@ -668,7 +668,7 @@ Density follows user workflow, task frequency, and information needs—it is nev
 - **D3 — Operational:** Tables, schedules, inventory, logistics, and analytics. Tight vertical rhythm, high simultaneous data visibility, compact planar layout without decorative containers.
 - **D4 — Expert Dense:** Specialized expert workflows (e.g. trading terminals, flight dispatch, complex audio/code editors). Maximum information density and compact grids; used only when high data density directly accelerates expert decision-making.
 
-## Contextual adaptation matrix
+### Contextual adaptation matrix
 
 | Product context | Expression | Density | Geometry | Imagery | Motion | Visual tone |
 |---|:---:|:---:|---|---|---|---|
@@ -679,16 +679,16 @@ Density follows user workflow, task frequency, and information needs—it is nev
 | E-commerce / marketplace | E1–E2 | D2 | Soft cards and filters | Appetizing, human product photography | Tactile hover lift & fluid cart interaction | Friendly, discoverable |
 | Healthcare / clinical | E0–E1 | D2–D3 | Soft, calm, restrained | Minimal/clinical context | Calm, subtle spring transitions | Trustworthy, approachable |
 
-# 14. Review checklist
+## 14. Review checklist
 
-## Visual
+### Visual
 
 - [ ] Emphasis is reserved, with one dominant focus per major region.
 - [ ] Semantic colors communicate meaning independently from brand color.
 - [ ] Containers represent meaningful content rather than decoration.
 - [ ] Product UI is not confused with portfolio or mockup presentation framing.
 
-## UX
+### UX
 
 - [ ] Progressive disclosure is appropriate.
 - [ ] Keyboard shortcuts accelerate high-frequency actions where appropriate.
@@ -697,7 +697,7 @@ Density follows user workflow, task frequency, and information needs—it is nev
 - [ ] Drawers, modals, and pages are used according to workflow complexity.
 - [ ] Charts answer explicit questions.
 
-## Product realism
+### Product realism
 
 - [ ] No placeholder content remains.
 - [ ] No fake metrics, testimonials, logos, activity, users, or integrations were invented.

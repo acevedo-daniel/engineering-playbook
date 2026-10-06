@@ -12,6 +12,8 @@ Rules:
 
 @AGENTS.md
 
+# Gemini instructions
+
 ## Gemini / Antigravity-specific behavior
 
 - Use `/memory show` to verify which Gemini context files are loaded when context needs verification.
