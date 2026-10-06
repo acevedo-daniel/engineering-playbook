@@ -34,7 +34,7 @@ Thank you for considering a contribution. This guide helps you get started.
 ## Pull request guidelines
 
 - **Keep PRs focused.** One concern per pull request.
-- **Write clear commit messages.** Use the imperative mood (`Add feature`, not `Added feature`).
+- **Write clear commit messages.** Use Conventional Commits with an imperative, lowercase summary (`feat: add export button`).
 - **Include tests** for new behavior when applicable.
 - **Update documentation** if your change affects usage or setup.
 - **Ensure all checks pass** before requesting review.

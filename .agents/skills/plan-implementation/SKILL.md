@@ -16,7 +16,7 @@ Use this skill to turn approved roadmap or product intent into an implementation
 - Preserve approved product, architecture, design, and testing decisions.
 - Do not invent business rules, APIs, data models, or runtime capabilities.
 - Do not create branches, commits, PRs, or merge text unless the user explicitly asks. When delivery artifacts are requested, use `$git-delivery`.
-- Roadmap labels and numbers may be referenced while reading or addressing the plan, but generated implementation filenames and delivery artifacts should use the durable outcome rather than planning labels.
+- Planning labels stay out of filenames and delivery artifacts (see `AGENTS.md` › Planning and delivery boundary).
 
 ## Read order
 
