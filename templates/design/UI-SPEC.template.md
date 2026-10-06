@@ -3,7 +3,7 @@ mode: decision
 status: template
 ---
 
-# <FILL: Project Name> — UI Specification
+# <FILL: Project Name> — UI specification
 
 > Detailed interface, state, responsive, and interaction specification.
 
@@ -12,331 +12,162 @@ TEMPLATE — UI-SPEC.md
 Place: /design/UI-SPEC.md
 When: the project needs view-level layouts, states, responsive behavior, and interactions.
 Rules:
-- Use this as the authoritative specification for interface views, states, and components, alongside the existing codebase, architecture, and data contracts.
-- Inherit visual treatments and product language, locale, writing register, regional voice, and terminology from PROJECT-DESIGN.md. Define concrete view-level copy without redefining that voice policy.
-- Specify layout, wireframes, component hierarchy, responsive reflow, interactions, and every meaningful reachable state; justify any view-specific visual override and never invent states.
-- Preserve the WCAG 2.2 AA baseline for semantics, contrast, keyboard operation, visible focus, labels, forms, dialogs, target sizes, status communication, and reduced motion.
-- When materializing, set `status: approved` and remove this comment.
+- Use this as the authoritative specification for interface views, states, and components alongside the existing codebase, architecture, and data contracts.
+- Inherit visual treatments and product language, locale, writing register, regional voice, and terminology from PROJECT-DESIGN.md.
+- Specify concrete view-level copy, layout, interactions, and every meaningful reachable state; justify visual overrides and never invent states.
+- On conflict, UI-SPEC wins over PROJECT-DESIGN for layout, states, and interactions.
+- When materializing, set status: approved and remove this comment.
 -->
 
-# 1. Global interface rules
+## 1. Global interface rules
 
-## Application shell
+| Concern | Specification |
+|---|---|
+| Application shell | <FILL: header, navigation, main content, and footer> |
+| Navigation | <FILL: sidebar, top navigation, bottom tabs, command palette, or minimal header> |
+| Page container | <FILL: max width, horizontal padding, and centering using PROJECT-DESIGN tokens> |
+| Spacing | <FILL: section gaps and internal spacing using token roles> |
+| Repeated interactions | <FILL: confirmation dialogs, contextual sheets, dropdowns, tooltips, and popovers> |
+| Feedback | <FILL: notifications, inline validation, and banner patterns using semantic tokens> |
 
-<FILL: header, sidebar, main content wrapper, and footer structure>
+### System states
 
-## Navigation
+Specify only states the product can enter. Give each a clear presentation, guidance, and recovery action.
 
-<FILL: navigation pattern suited to the product structure (e.g. sidebar, top navigation, bottom tabs, command palette, or minimal header)>
+| State | Include when |
+|---|---|
+| Default / populated | Always; show the expected data or form. |
+| Loading | Data arrives asynchronously. |
+| Empty | A collection or search can return no results. |
+| Error | An operation or data request can fail. |
+| Situational | Only when reachable: success, permission denied, required action, unavailable, offline, or degraded data. |
 
-## Page container
-
-<FILL: max-width constraints, horizontal padding, centering rules inheriting tokens from PROJECT-DESIGN.md>
-
-## Standard spacing
-
-<FILL: section gaps, container internal padding, item spacing referencing token roles>
-
-## Repeated interaction patterns
-
-<FILL: confirmation dialogs, contextual sheets, dropdowns, tooltips, popovers>
-
-## Feedback patterns
-
-<FILL: system notifications, inline validation cues, banner alerts inheriting semantic tokens from PROJECT-DESIGN.md>
-
-## System states
-
-Specify every reachable and meaningful state. Never invent states that the product cannot enter:
-- **Default / Populated:** Standard view presentation with expected data.
-- **Asynchronous / Loading:** Required when data arrives over a network boundary (e.g. progressive rendering, skeleton structure, inline indicators). Omit if view is static or immediately synchronous.
-- **Zero-data / Empty:** Required when collections or search results can be empty, providing contextual guidance and next action. Omit if view always has fixed content (e.g. settings forms, static information).
-- **Failure / Error:** Required when operations or data requests can fail, providing clear recovery actions.
-
-Additional situational states to consider ONLY when the product can actually enter them:
-- **Success / Confirmation:** Operation completed with positive feedback cue.
-- **Permission denied / Forbidden:** User lacks role authorization for view or action.
-- **Required action / Blocked:** User must complete a prerequisite step before proceeding.
-- **Unavailable / Maintenance:** Feature, service, or external integration temporarily off.
-- **Offline / Disconnected:** Network connectivity is lost (only for apps supporting offline/network awareness).
-- **Partial / Degraded data:** Non-critical data failed to load while primary content remains usable.
-
-# 2. Route inventory
+## 2. Route inventory
 
 | Route | View | Access | Primary purpose | Priority |
 |---|---|---|---|---|
-| <FILL: /path> | <FILL: View Name> | <FILL: Public / Private> | <FILL: main user objective> | <FILL: P0 / P1 / P2> |
+| <FILL: /path> | <FILL: view name> | <FILL: public / private> | <FILL: user objective> | <FILL: P0 / P1 / P2> |
 
-# 3. View specification template
+## 3. View specification template
 
-Copy this entire section for each key view in the application.
+Copy this section for each key view.
 
----
+### View: <FILL: view name>
 
-# View: <FILL: View Name>
+#### Overview
 
-## Overview
+| Field | Specification |
+|---|---|
+| Route | <FILL: /route> |
+| Access | <FILL: public / authenticated / admin> |
+| Primary user | <FILL: target persona> |
+| Related workflow | <FILL: core workflow from PROJECT-DESIGN.md> |
 
-```text
-Route:            <FILL: /route>
-Access:           <FILL: Public / Authenticated / Admin>
-Priority:         <FILL: P0 / P1 / P2>
-Primary user:     <FILL: target persona>
-Related workflow: <FILL: core workflow from PROJECT-DESIGN.md>
-```
+- **Purpose:** <FILL: what the view lets the user accomplish>
+- **User goal:** <FILL: expected outcome>
+- **Success condition:** <FILL: observable completion state>
 
-**Purpose:** <FILL: what this view allows the user to accomplish>
+#### Information hierarchy and actions
 
-**User goal:** <FILL: specific outcome the user expects>
+1. <FILL: highest-priority content>
+2. <FILL: primary content or interaction>
+3. <FILL: supporting details and actions>
 
-**Success condition:** <FILL: measurable completion state>
+- **Primary action:** <FILL: action, emphasis, and position, or None>
+- **Secondary actions:** <FILL: relevant secondary or contextual actions, or None>
+- **Destructive actions:** <FILL: action and confirmation flow, or None>
 
-## Information hierarchy
+#### Layout
 
-1. <FILL: highest priority element / metric / heading>
-2. <FILL: primary content area or interactive list>
-3. <FILL: secondary metadata / actions>
+**Wireframe:**
+~~~text
+[Header: view context, title, primary action]
+[Main: structure tailored to the user's task]
+[Footer or auxiliary status and actions, when needed]
+~~~
 
-**Primary action:** <FILL: dominant call-to-action for this view, visual emphasis, and position, or None>
+**Notes:** <FILL: alignment, grid, and visual anchors>
 
-**Secondary actions:** <FILL: secondary or contextual actions relevant to this view's user goal, or None>
+#### Responsive behavior
 
-**Destructive actions:** <FILL: destructive or irreversible actions and their confirmation flow, or None>
+Use the breakpoint tokens defined in PROJECT-DESIGN. Describe structural changes at each tier.
 
-## Layout
-
-### Wireframe structure
-
-```text
-┌────────────────────────────────────────────────────────────┐
-│ [Header Area: View context, title, primary action]         │
-├────────────────────────────────────────────────────────────┤
-│                                                            │
-│ [Main Content Area: visual structure tailored to user goal │
-│  e.g. master-detail, grid, feed, form, editor, dashboard]  │
-│                                                            │
-├────────────────────────────────────────────────────────────┤
-│ [Footer / Status / Auxiliary Actions (if applicable)]      │
-└────────────────────────────────────────────────────────────┘
-```
-
-**Wireframe notes:** <FILL: layout details, flex/grid alignment, visual anchors>
-
-### Responsive behavior
-
-Define the structural layout across workspace tiers. For each tier, declare the primary responsive transformation intent:
-- **Preserve:** Keep desktop structure intact (e.g. data table or key metrics remain visible).
-- **Reflow:** Change column arrangement or stack content vertically (e.g. 3-column cards stack to 1-column).
-- **Collapse:** Group secondary content or filters behind a disclosure trigger, sheet, or drawer.
-- **Replace:** Swap desktop component for a mobile-optimized equivalent (e.g. horizontal tab bar becomes dropdown or bottom sheet).
-- **Hide:** Omit strictly non-essential decorative or secondary metadata on small viewports.
-
-| Workspace Tier | Layout Structure | Transformation Intent | Key Adaptations |
+| Workspace tier | PROJECT-DESIGN token | Layout and key adaptations | Intent |
 |---|---|---|---|
-| **Wide Workspace** | <FILL: multi-column layout, side inspector> | `Preserve` | <FILL: default wide composition based on PROJECT-DESIGN breakpoints> |
-| **Medium Workspace** | <FILL: 2-column reflow, collapsed sidebar> | <FILL: Reflow / Collapse> | <FILL: adaptations at medium boundary> |
-| **Compact Workspace** | <FILL: single-column vertical stack, bottom actions> | <FILL: Reflow / Replace / Collapse> | <FILL: touch targets, sheet reveals, sticky actions> |
+| Wide | xl | <FILL: multi-column layout, side inspector, or wide data view> | <FILL: preserve or reflow> |
+| Medium | md | <FILL: two-column reflow or collapsed secondary navigation> | <FILL: reflow, collapse, or replace> |
+| Compact | sm | <FILL: single-column stack, sheet, or bottom actions> | <FILL: reflow, replace, collapse, or hide> |
 
-**Maximum width:** <FILL: container max width inheriting from PROJECT-DESIGN.md>
+- **Maximum width:** <FILL: container max width>
+- **Columns:** <FILL: grid structure across the tiers>
+- **Sticky elements:** <FILL: sticky header or compact bottom actions, or None>
 
-**Columns:** <FILL: grid column structure across tiers>
+#### Content and data
 
-**Sticky elements:** <FILL: e.g. Header bar sticky on scroll, actions anchored at bottom on compact viewports>
-
-## Content sections
-
-### Section: <FILL: Section Name>
-
-**Purpose:** <FILL: what this section presents>
-
-**Content:** <FILL: data fields, graphs, controls>
-
-**Components:** <FILL: list of components used>
-
-**Interaction:** <FILL: click, hover, filter triggers>
-
-### Component inventory
+- **Sections:** <FILL: purpose, content, components, and interactions for each section>
+- **Required data:** <FILL: fields needed to render the view>
+- **Optional data:** <FILL: nullable or conditional fields>
+- **Formatting:** <FILL: date, currency, and relative-time rules>
 
 | Component | Purpose | Variant | Reusable |
 |---|---|---|---|
-| <FILL: name> | <FILL: role> | <FILL: primary/secondary/ghost> | <FILL: Yes / No> |
+| <FILL: component> | <FILL: role> | <FILL: variant> | <FILL: yes / no> |
 
-## Data requirements
+#### Interactions
 
-**Required data:** <FILL: mandatory fields to render view>
+**Primary action:** <FILL: trigger, behavior, loading, success, and failure outcomes>
 
-**Optional data:** <FILL: nullable or conditional fields>
+<!-- <OPTIONAL: include when this view has forms> -->
+**Forms:** <FILL: fields, types, required state, validation, help text, submission, server errors, and unsaved changes>
 
-**Formatting rules:** <FILL: date format, currency, relative timestamps>
+<!-- <OPTIONAL: include when this view has collections> -->
+**Collections:** <FILL: organization, sorting, search, volume handling, and item actions>
 
-## Interactions
+<!-- <OPTIONAL: include when this view has dialogs> -->
+**Dialogs:** <FILL: trigger, purpose, content, primary action, dismissal, and compact behavior>
 
-### Primary action: <FILL: Action Name>
+#### States
 
-**Trigger:** <FILL: e.g. click on button or Enter in form>
+Use the System states glossary above. Include only states this view can reach and specify view-specific presentation and recovery.
 
-**Behavior:** <FILL: what happens immediately (optimistic UI, loading overlay)>
+| State | Reachable? | View-specific presentation and recovery |
+|---|---|---|
+| <FILL: state> | <FILL: yes / no> | <FILL: presentation, guidance, and recovery> |
 
-**Success:** <FILL: toast notification, redirect, state update>
+#### Accessibility
 
-**Failure:** <FILL: inline error message, retry prompt>
+**Baseline:** PROJECT-DESIGN §7.5
 
-**Loading:** <FILL: button disabled with inline indicator>
+<FILL: view-specific exceptions or additions only>
 
-<!-- <OPTIONAL: include only when the view has forms> -->
-### Form behavior
-
-| Field | Type | Required | Validation | Help text / Placeholder |
-|---|---|---|---|---|
-| <FILL: field> | <FILL: text/email/select> | <FILL: Yes / No> | <FILL: e.g. min 3 chars, valid email> | <FILL: example placeholder> |
-
-**Submission:** <FILL: button label and endpoint/action triggered>
-
-**Validation timing:** <FILL: on blur per input, on submit for form>
-
-**Server errors:** <FILL: specify error placement (e.g. form-level banner + field-level inline message), error message copy, affected control, and recovery path. Visual styling inherits semantic danger/error tokens from PROJECT-DESIGN.>
-
-**Unsaved changes:** <FILL: prompt modal before navigation if form is dirty>
-
-<!-- <OPTIONAL: include only when the view has collections> -->
-### Information display & collection behavior
-
-**Organization:** <FILL: how items are grouped and displayed (e.g. list, table, cards, timeline, board, canvas)>
-
-**Ordering & sorting:** <FILL: default sort order and user sorting controls, or None>
-
-**Search & filtering:** <FILL: retrieval mechanism suited to dataset size (e.g. live filter, structured query bar, facets, or none)>
-
-**Volume handling:** <FILL: pagination, continuous scroll, virtualized list, or batching>
-
-**Item actions:** <FILL: primary action per item and contextual menu actions>
-
-<!-- <OPTIONAL: include only when the view has dialogs> -->
-### Dialogs and overlays
-
-#### Dialog: <FILL: Dialog Name>
-
-**Trigger:** <FILL: button or action that opens it>
-
-**Purpose:** <FILL: confirmation, quick edit, detail preview>
-
-**Content:** <FILL: inputs or message text>
-
-**Primary action:** <FILL: "Confirm" / "Save Changes">
-
-**Cancel / dismiss:** <FILL: Esc key, backdrop click, "Cancel" button>
-
-**Compact viewport behavior:** <FILL: full-screen modal or bottom sheet>
-
-## States
-
-<!-- Specify every reachable and meaningful state for this view. Delete rows that this view cannot enter (e.g. static views, local forms). -->
-<!-- Standard states: Default, Loading, Empty, Error -->
-<!-- Additional situational states to consider if reachable: Success, Permission denied, Required action, Unavailable, Offline, Degraded data -->
-
-<!-- <OPTIONAL: add one row per situational state this view can enter: Success, Permission denied, Required action, Offline> -->
-| State | Reachable? | Visual Presentation, Guidance & Recovery |
-|---|:---:|---|
-| **Default** | Yes | <FILL: standard view presentation with expected data or form fields> |
-| **Loading** | <FILL: Yes / No> | <FILL: presentation while data is arriving, or delete if synchronous> |
-| **Empty** | <FILL: Yes / No> | <FILL: context-aware guidance and primary next action, or delete if impossible> |
-| **Error** | <FILL: Yes / No> | <FILL: failure description, affected control, and actionable recovery path, or delete if impossible> |
-
-## Accessibility
-
-**Baseline:** WCAG 2.2 AA. Specify only view-specific accessibility behavior here; do not copy the full WCAG specification into `UI-SPEC.md`.
-
-**Heading structure:** <FILL: logical heading hierarchy for this view>
-
-**Keyboard order:** <FILL: logical tab and focus sequence through interactive controls>
-
-**Focus behavior:** <FILL: describe focus sequence, skip links, and modal focus containment/return. Visual indicator inherits canonical visible focus treatment from PROJECT-DESIGN and must not be entirely obscured by sticky or floating content.>
-
-**Screen-reader labels and status:** <FILL: accessible names for controls, labels for icon-only buttons, and text/icon/shape treatment for status badges so meaning is not color-only>
-
-**Forms:** <FILL: associated labels, instructions, required state, validation/error association, and recovery messaging if this view contains forms>
-
-**Dialogs:** <FILL: accessible name and semantics, focus entry, focus containment while modal, Escape or visible dismiss action, focus return, and background behavior if this view opens dialogs>
-
-**Motion:** <FILL: non-essential motion and the reduced-motion behavior for this view>
-
-**Touch and pointer targets:** <FILL: compact target sizing and spacing; use approximately 44x44 CSS pixels for touch when practical and at least 24x24 CSS pixels for pointer input unless a WCAG exception applies>
-
-## Microcopy
+#### Microcopy
 
 | Element | Copy |
 |---|---|
-| Page title | <FILL: page title> |
-| Primary CTA | <FILL: primary CTA label> |
-| Empty-state message | <FILL: or delete if not applicable> |
-| Error message | <FILL: or delete if not applicable> |
-| Success confirmation | <FILL: or delete if not applicable> |
+| Page title | <FILL: title> |
+| Primary action | <FILL: label> |
+| Empty state | <FILL: message or remove if not applicable> |
+| Error | <FILL: message or remove if not applicable> |
+| Success | <FILL: confirmation or remove if not applicable> |
 
-## Acceptance criteria
+#### View acceptance criteria
 
-- [ ] View matches the responsive layout for Wide, Medium, and Compact workspace tiers.
-- [ ] Every reachable state specified above is verified in runtime; no impossible states are implemented.
-- [ ] Keyboard navigation, focus order, and canonical focus styling verified.
-- [ ] Focused controls remain visible and are not entirely obscured by author-created content.
-- [ ] All interactive controls have native semantics, accessible names, and only necessary ARIA attributes.
-- [ ] Status and feedback remain understandable without color alone.
-- [ ] Forms and dialogs have the specified accessible labels, errors, names, and focus behavior.
-- [ ] Reduced-motion behavior is verified where motion exists.
+- [ ] The view fulfills its purpose and success condition using real product data and reachable behavior.
+- [ ] Wide, Medium, and Compact layouts follow their mapped breakpoint tokens.
+- [ ] Every reachable state has appropriate guidance and recovery.
+- [ ] Actions, copy, data formatting, and view-specific accessibility additions match this view.
 
-# 4. Shared component specification
+## 4. Shared component specification
 
-## Component: <FILL: Component Name>
+### Component: <FILL: component name>
 
-**Purpose:** <FILL: reusable purpose across views>
+- **Purpose:** <FILL: reusable role>
+- **Variants:** <FILL: available variants inheriting PROJECT-DESIGN styles>
+- **Anatomy:** <FILL: leading element, label or content, trailing status or action>
+- **Inputs:** <FILL: key props>
+- **States:** <FILL: reachable states, such as default, focus, active, or disabled>
+- **Responsive behavior:** <FILL: wide presentation and compact adaptation>
 
-**Variants:** <FILL: e.g. default, subtle, danger, compact inheriting styles from PROJECT-DESIGN.md>
+## 5. Implementation notes
 
-### Anatomy
-
-```text
-<Component>
- ├── <FILL: icon / leading element>
- ├── <FILL: label / content text>
- └── <FILL: trailing badge / chevron>
-```
-
-**Props / inputs:** <FILL: list of key props>
-
-**States:** <FILL: list only reachable component states (e.g. default, hover, focus, active, disabled, or N/A for static)>
-
-**Responsive behavior:** <FILL: desktop presentation vs touch-friendly compact target>
-
-# 5. Global state matrix
-
-<!-- Specify only reachable states for each view or feature. Delete rows or state treatments that cannot occur. -->
-<!-- Consider reachable states: Default, Loading, Empty, Error, Success, Permission denied, Required action, Unavailable, Offline, Degraded data -->
-
-| View / Feature | Reachable States | State Treatment & Recovery Behavior |
-|---|---|---|
-| <FILL: View / Feature 1> | <FILL: e.g. Default, Loading, Error> | <FILL: visual presentation, feedback cue, and recovery path> |
-| <FILL: View / Feature 2> | <FILL: e.g. Default, Empty, Required action> | <FILL: contextual guidance, prerequisite banner, or direct primary action> |
-
-# 6. Responsive matrix
-
-| View | Compact Workspace | Medium Workspace | Wide Workspace | Primary Transformation Intent |
-|---|---|---|---|---|
-| <FILL: View 1> | <FILL: compact layout adaptation> | <FILL: medium layout adaptation> | <FILL: wide layout structure> | <FILL: e.g. Reflow + Collapse> |
-| <FILL: View 2> | <FILL: compact layout adaptation> | <FILL: medium layout adaptation> | <FILL: wide layout structure> | <FILL: e.g. Replace + Reflow> |
-
-# 7. Accessibility checklist
-
-<!-- Keep this practical checklist short; do not copy the full WCAG specification here. -->
-
-- [ ] Semantic HTML headings (`h1` through `h4`) in logical order.
-- [ ] Full keyboard operability (Tab, Shift+Tab, Enter, Space, Esc).
-- [ ] Canonical visible focus treatment from `PROJECT-DESIGN.md` verified on all interactive elements and not entirely obscured.
-- [ ] Touch-friendly targets are approximately 44x44 CSS pixels when practical; pointer targets meet 24x24 CSS pixels minimum or a documented WCAG exception.
-- [ ] Status indicators communicate information through text/icons, not color alone.
-- [ ] Form inputs have associated `<label>` elements or another appropriate accessible name, plus actionable error messaging where relevant.
-- [ ] Dialogs have an accessible name, appropriate semantics, predictable focus entry/return, and modal focus containment where applicable.
-- [ ] Reduced-motion behavior is respected where motion exists.
-- [ ] Contrast meets WCAG 2.2 AA: 4.5:1 normal text, 3:1 large text, and 3:1 meaningful graphics and UI components.
-
-# 8. Implementation notes
-
-<FILL: concrete engineering notes, API endpoints used, performance considerations, state management patterns>
+<FILL: relevant APIs, performance constraints, state management, and integration with the existing architecture>
