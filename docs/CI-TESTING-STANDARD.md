@@ -1,10 +1,6 @@
 ---
-document: CI-TESTING-STANDARD
 mode: decision
-type: global-engineering-standard
 status: active
-scope: all-projects
-authority: global-principles
 ---
 
 # CI & Testing Standard

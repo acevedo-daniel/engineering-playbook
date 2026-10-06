@@ -1,10 +1,6 @@
 ---
-document: DESIGN-REFERENCES
 mode: evidence
-type: global-reference-library
 status: active
-scope: all-projects
-authority: inspiration-only
 ---
 
 # Design References
