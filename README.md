@@ -80,10 +80,7 @@ templates/
 └── design/                             Design documentation
     ├── README.md                       System guide, precedence, workflow, AI contract
     ├── PROJECT-DESIGN.template.md      Product-specific design direction (Layer 3)
-    ├── UI-SPEC.template.md             View/component/state specification (Layer 3)
-    └── maintenance/                    Layer 2 playbook maintenance templates (not copied to projects)
-        ├── DESIGN-STANDARD.template.md
-        └── DESIGN-REFERENCES.template.md
+    └── UI-SPEC.template.md             View/component/state specification (Layer 3)
 ```
 
 ## How to use

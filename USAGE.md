@@ -133,15 +133,7 @@ Delivery follows `branch → verify → PR → CI Gate → squash merge → dele
 ## Agent guardrails
 
 ### Design precedence
-- **Strict design precedence order:** When design decisions disagree, apply this hierarchy:
-  1. Explicit current product requirements
-  2. `UI-SPEC.md` (authoritative for views, layout, states, and interactions)
-  3. `PROJECT-DESIGN.md` (authoritative for visual direction, brand identity, and tokens)
-  4. `DESIGN-STANDARD.md` (global quality benchmark and operational principles)
-  5. `DESIGN-REFERENCES.md` (inspiration and extracted patterns only)
-  6. External inspiration
-- **Layer 1 is NEVER loaded during coding:** Never load `INFORME-MAESTRO-DIRECCION-VISUAL.md` into context during implementation tasks. It is Layer 1 foundational research and closed calibration evidence, not an active development input.
-- **Consume ONLY Layer 3 for UI coding:** For all UI coding tasks, consume ONLY Layer 3 (`PROJECT-DESIGN.md` for tokens/styling and `UI-SPEC.md` for wireframes/states/interactions). Refer back to Layer 2 (`DESIGN-STANDARD.md`) only when auditing shared quality rules.
+See [the design guide](templates/design/README.md) for the canonical precedence order.
 
 ### CI and testing
 - **Standardize the contract, not the technology:** Configure and maintain conceptual gates (`Quality`, `Tests`, `Integration`, `Contract`, `E2E`, `Production`, `Docker`, `CI Gate`, using `<Gate> / <Scope>` for scoped boundaries) per `docs/CI-TESTING-STANDARD.md`.
