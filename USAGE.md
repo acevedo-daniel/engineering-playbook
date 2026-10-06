@@ -68,7 +68,7 @@ All repository documents, templates, and agent interactions operate under one of
 | Mode | Authority | Target Artifacts | Core Principle |
 |---|---|---|---|
 | Evidence Mode (mode metadata optional) | **Code is King** | `README`, `PROJECT`, `ARCHITECTURE`, `DEVELOPMENT`, `TESTING`, `DEPLOYMENT` | **Current State.** Reflects actual repository facts. Never document speculative features or non-existent architecture. Verified against code, runtime, and tests. |
-| Decision Mode (`mode: decision` when useful for AI execution) | **Specification is King** | `DEVELOPMENT-ROADMAP`, `PROJECT-DESIGN`, `UI-SPEC`, `GITHUB-RULESET-STANDARD` | **Target State.** **Generation IS decision and approval.** Defines the approved target reality. The specification commands the change; existing code is transformed to match it. Never output `<TBD>`, pending statuses, or candidate lists. |
+| Decision Mode (`mode: decision` when useful for AI execution) | **Specification is King** | `DEVELOPMENT-ROADMAP`, `PROJECT-DESIGN`, `UI-SPEC`, `GITHUB-RULESET-STANDARD` | **Target State.** Defines the approved target reality. The specification commands the change; existing code is transformed to match it. Never output `<TBD>`, pending statuses, or candidate lists. |
 
 Evidence Mode is governed by `AGENTS.md`, this guide, and the responsibility of the document. Public and operational Evidence documents do not need artificial YAML frontmatter when that responsibility already makes their mode clear.
 
@@ -82,7 +82,7 @@ Decision Mode = approved target state
 ```
 
 ### Decision Mode Core Rules:
-1. **Generation IS decision and approval:** When generating artifacts in `mode: decision`, the AI must be 100% concrete, decisive, and complete. All choices (colors, typography, geometry, wireframes, states, roadmap phases) are approved upon creation.
+1. **Decide choices, ask for facts:** Make every design and planning choice (colors, typography, geometry, wireframes, states, phases) concrete and complete. When a required fact is missing (product scope, business rule, audience, data, legal constraint), ask the user before generating; never write `<TBD>`, pending statuses, or candidate lists into the document. A specification becomes approved when the user accepts it.
 2. **Existing code is the transformation target:** During reworks or feature development, existing code is *what must be transformed*, not a justification to preserve deprecated patterns or doubt the specification. If `PROJECT-DESIGN.md` eliminates a sidebar, the code must be updated to remove it.
 3. **Lean local contracts:** Individual templates and documents do not repeat this full contract. Decision artifacts declare `mode: decision` when that metadata is useful for AI execution. Evidence documents rely on their responsibility and governing files; do not add `mode: evidence` only to make metadata look uniform.
 4. **Metadata truthfulness & Git history:** In templates that use frontmatter, declare `status: template`. When materialized for a project, specifications (`PROJECT-DESIGN.md`, `UI-SPEC.md`) become `status: approved`, and execution roadmaps (`DEVELOPMENT-ROADMAP.md`) become `status: active`. Never add YAML metadata to public or operational Evidence documents solely to label their mode. Never include manual `version:` or `last_reviewed:` metadata in project documents; Git commit history is the single source of truth for all revisions and timelines.
@@ -200,23 +200,9 @@ When an AI agent updates or creates documentation for a project using these temp
 
 When running a documentation pass across multiple projects, use the template section order and heading conventions to maintain visual consistency, but let each project's unique content and scope determine which sections appear.
 
-## AI agent operating modes and guardrails
+## Agent guardrails
 
-When an AI or coding agent operates in the repository:
-
-### 1. Evidence Mode — Documenting existing code (README, PROJECT, ARCHITECTURE, DEVELOPMENT, TESTING, DEPLOYMENT)
-- **Code is king:** Strictly document what actually exists in the repository right now. Verify against code, manifests, tests, and runtime config.
-- Do not invent features, architecture, endpoints, or speculative capabilities.
-- Do not add badges, metrics, or compliance claims without verification.
-- Follow existing codebase patterns.
-
-### 2. Decision Mode — Generating & executing design/planning specs (PROJECT-DESIGN.md, UI-SPEC.md, DEVELOPMENT-ROADMAP.md, GITHUB-RULESET-STANDARD.md)
-- **Specification is king:** The target specification defines what must be built or changed.
-- **Generation IS decision and approval:** be 100% decisive, concrete, and complete. Never output `<TBD>`, pending statuses, or approval blockers.
-- **Target state, not fantasy:** Generating target-state specifications does not authorize inventing fictional business requirements or unprompted modules outside the approved product scope.
-- **Transform the code:** When implementing specs, the existing code is *the target of transformation*, not a justification to doubt the specification. If `PROJECT-DESIGN.md` or `UI-SPEC.md` requires removing or redesigning a component, do so boldly according to the spec.
-
-### 3. Execution Scope and Design Precedence
+### Design precedence
 - **Strict design precedence order:** When design decisions disagree, apply this hierarchy:
   1. Explicit current product requirements
   2. `UI-SPEC.md` (authoritative for views, layout, states, and interactions)
@@ -227,7 +213,7 @@ When an AI or coding agent operates in the repository:
 - **Layer 1 is NEVER loaded during coding:** Never load `INFORME-MAESTRO-DIRECCION-VISUAL.md` into context during implementation tasks. It is Layer 1 foundational research and closed calibration evidence, not an active development input.
 - **Consume ONLY Layer 3 for UI coding:** For all UI coding tasks, consume ONLY Layer 3 (`PROJECT-DESIGN.md` for tokens/styling and `UI-SPEC.md` for wireframes/states/interactions). Refer back to Layer 2 (`DESIGN-STANDARD.md`) only when auditing shared quality rules.
 
-### 4. CI & Automated Testing Guardrails
+### CI and testing
 - **Standardize the contract, not the technology:** Configure and maintain conceptual gates (`Quality`, `Tests`, `Integration`, `Contract`, `E2E`, `Production`, `Docker`, `CI Gate`, using `<Gate> / <Scope>` for scoped boundaries) per `docs/CI-TESTING-STANDARD.md`.
 - **Test at the lowest viable boundary:** Prefer `Unit → Integration → E2E`. Do not write slow, brittle E2E tests when unit or integration tests verify the logic reliably.
 - **Local reproducibility & isolated data:** Never write tests connecting to production databases or external production APIs. Keep test data deterministic; use locked dependencies (`--frozen-lockfile`, `npm ci`, `uv sync --locked`).
