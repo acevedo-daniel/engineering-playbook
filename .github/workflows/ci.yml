@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Validate playbook structure and links
         shell: bash
@@ -197,4 +199,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Verify required jobs
-        run: test "${{ needs.quality.result }}" = "success"
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            if [ "$result" != "success" ]; then echo "::error::A required job finished with: $result"; exit 1; fi
+          done

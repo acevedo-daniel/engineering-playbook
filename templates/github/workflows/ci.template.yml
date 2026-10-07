@@ -7,7 +7,7 @@
 # - The final branch protection required check MUST be `CI Gate`.
 # - Keep job names conceptual and standardized: Quality, Tests, Integration, Contract, E2E, Production, Docker, CI Gate (scoped as <Gate> / <Scope> when needed).
 # - Fill commands with the project's real tools; comment or remove unused gates.
-# - Remove this header comment before committing to a project.
+# - Remove this header comment before committing to a project; the placeholder guard rejects any line starting with TEMPLATE.
 
 name: CI
 
@@ -35,11 +35,13 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Check unfilled template placeholders
         run: |
           status=0
-          git grep -nE '<(FILL|OPTIONAL)[:>]|Remove this (header )?comment' -- . ':!.agents/' ':!.claude/' ':!*.template.*' || status=$?
+          git grep -nE '<(FILL|OPTIONAL)[:>]|^(# )?TEMPLATE |^status: template$' -- . ':!.agents/' ':!.claude/' ':!*.template.*' || status=$?
           if [ "$status" -ne 1 ]; then echo "::error::Unfilled template placeholders or template headers found"; exit 1; fi
 
       - name: Set up runtime environment
@@ -91,6 +93,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up runtime environment
         run: echo "::error::Unfilled CI placeholder" && exit 1  # <FILL: replace this step with the project's setup action>
@@ -114,6 +118,8 @@ jobs:
   #   steps:
   #     - name: Check out repository
   #       uses: actions/checkout@v7
+  #       with:
+  #         persist-credentials: false
   #
   #     - name: Set up runtime environment
   #       run: echo "::error::Unfilled CI placeholder" && exit 1  # <FILL: replace this step with the project's setup action>
@@ -145,6 +151,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up runtime environment
         run: echo "::error::Unfilled CI placeholder" && exit 1  # <FILL: replace this step with the project's setup action>
@@ -169,8 +177,9 @@ jobs:
 
     steps:
       - name: Verify required upstream jobs
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
-          test "${{ needs.quality.result }}" = "success"
-          test "${{ needs.tests.result }}" = "success"
-          test "${{ needs.production.result }}" = "success"
-          # test "${{ needs.e2e.result }}" = "success"  # uncomment with the E2E gate
+          for result in $RESULTS; do
+            if [ "$result" != "success" ]; then echo "::error::A required job finished with: $result"; exit 1; fi
+          done
