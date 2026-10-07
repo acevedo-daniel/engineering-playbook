@@ -31,10 +31,7 @@ Layer 3: Product Adaptation & Specification
 | **Layer 3: Product Adaptation** | `PROJECT-DESIGN.md` | Product visual identity, color tokens, typography scales, geometry | One product | **Primary** |
 | **Layer 3: Interface Spec** | `UI-SPEC.md` | View wireframes, component hierarchy, reachable states, responsive reflow | One product | **Primary** |
 
-> [!IMPORTANT]
-> **CRITICAL OPERATING RULE: Layer 1 is NEVER loaded during implementation.**
-> `INFORME-MAESTRO-DIRECCION-VISUAL.md` is historical foundational research and calibration evidence. It is closed.
-> During daily feature implementation, screen development, and coding tasks, developers and AI agents must **ONLY consume Layer 3 (`PROJECT-DESIGN.md` and `UI-SPEC.md`)**, referring back to Layer 2 (`DESIGN-STANDARD.md`) only when auditing global quality rules. Loading Layer 1 during coding floods context and re-opens solved discovery debates.
+Layer 1 is closed research and is never loaded during implementation. Implementation reads Layer 3 (`PROJECT-DESIGN.md` and `UI-SPEC.md`) and consults Layer 2 only to audit global quality rules.
 
 ## Design precedence
 
@@ -47,30 +44,17 @@ When design documents disagree, use this strict precedence order:
 5. `DESIGN-REFERENCES.md` (inspiration and extracted patterns only)
 6. External inspiration
 
-*(Note: Layer 1 research `INFORME-MAESTRO-DIRECCION-VISUAL.md` is closed historical evidence and never participates directly in implementation).*
-
 The global standard defines quality and principles, not a mandatory visual skin. `PROJECT-DESIGN.md` adapts global standards to the specific product context. When a design decision needs to change, update `PROJECT-DESIGN.md` or `UI-SPEC.md` directly.
 
-## AI operating contract
-
-Follow [USAGE.md](../../USAGE.md) and the design precedence order above.
-
-## Placeholder convention
-
-```text
-<FILL: required information to provide>
-<OPTIONAL: condition under which the section applies; delete it otherwise>
-```
-
-Replace every `<FILL: instruction>` placeholder with concrete, production-ready specifications.
+Follow [USAGE.md](../../USAGE.md) for decision-mode rules and the root [README](../../README.md#fill-the-template) for placeholders.
 
 ## Recommended workflow
 
-### 1. Global standard (`DESIGN-STANDARD.md`)
-Define shared quality expectations, typography hierarchy, geometry logic, spacing scales, and the WCAG 2.2 AA accessibility baseline across projects.
+### 1. Choose from the global standard
+Read `DESIGN-STANDARD.md` (centralized in the playbook) and choose the product's expression and density levels; do not copy the standard into the project.
 
 ### 2. Product direction (`PROJECT-DESIGN.md`)
-Adapt the standard to the specific product: brand identity, color tokens (hex/hsl), typography pairings, geometry, density, and CSS variables.
+Adapt the standard to the specific product: brand identity, color tokens in `oklch()`, typography pairings, geometry, density, and CSS variables.
 
 ### 3. Interface specification (`UI-SPEC.md`)
 Specify every view in detail: routes, wireframe layout, responsive behavior, component inventory, interactions, and every reachable and meaningful state. Loading, empty, error, permission, success, offline, etc. are required only when the product can actually enter those states.
