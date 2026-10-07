@@ -11,7 +11,7 @@ Rules:
 
 # <FILL: Project Name> — Deployment
 
-> <FILL: one-line document purpose>
+> Production topology, configuration, release flow, and rollback.
 
 ## Production topology
 
@@ -31,7 +31,11 @@ Rules:
 
 <FILL: what CI automates and what triggers deployment>
 
-<!-- <OPTIONAL: Per-component operational detail — repeat for each hosted component> -->
+## Rollback
+
+<FILL: how to return to the previous release, how long it takes, and what cannot be rolled back, such as applied migrations>
+
+<!-- <OPTIONAL: include once per hosted component> -->
 ## <FILL: Component Name>
 
 - **Config:** `<FILL: manifest / dockerfile / config path>`
@@ -45,7 +49,7 @@ Rules:
 | --- | --- | --- |
 | `<FILL: VARIABLE_NAME>` | `<FILL: component>` | <FILL: rule without secret values> |
 
-<!-- <OPTIONAL: Migrations — include only when production database migrations exist> -->
+<!-- <OPTIONAL: include only when production database migrations exist> -->
 ## Database migrations
 
 ```bash
@@ -55,7 +59,7 @@ Rules:
 Safety rules:
 - <FILL: pre-deployment backup, rolling migration rule, or backward-compatibility constraint>
 
-<!-- <OPTIONAL: Validation — include when deployment has post-release verification> -->
+<!-- <OPTIONAL: include when deployment has post-release verification> -->
 ## Validation
 
 ```bash

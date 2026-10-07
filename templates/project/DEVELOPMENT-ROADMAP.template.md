@@ -19,7 +19,7 @@ Rules:
 
 # <FILL: Project Name> — Development roadmap
 
-> <FILL: one-line purpose of this roadmap>
+> Phase sequencing, scope boundaries, and exit criteria.
 
 ## Objective
 
