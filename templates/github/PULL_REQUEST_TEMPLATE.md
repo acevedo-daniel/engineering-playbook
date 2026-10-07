@@ -1,5 +1,3 @@
-# Pull request template
-
 ## Summary
 
 - <!-- Concise final outcome or reason for this change. -->

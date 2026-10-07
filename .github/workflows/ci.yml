@@ -156,9 +156,9 @@ jobs:
               data = path.read_bytes()
               if relative.suffix == ".md" and not relative_text.startswith(("docs/research/", "local-docs/")):
                   title_count = count_h1_outside_fenced_code(data.decode("utf-8", errors="replace"))
-                  if title_count != 1:
+                  if title_count > 1:
                       errors.append(
-                          f"{relative_text}: expected exactly one H1 heading outside fenced code blocks, found {title_count}"
+                          f"{relative_text}: expected at most one H1 heading outside fenced code blocks, found {title_count}"
                       )
               if not data.endswith(b"\n"):
                   errors.append(f"{relative_text}: missing final newline")
