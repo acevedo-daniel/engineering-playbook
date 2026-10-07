@@ -301,16 +301,24 @@ Apply with `data-theme="dark"` on the root element; set it from the system prefe
 }
 ```
 
-### Breakpoint constants
+### Breakpoints and layout modes
 
-*Media queries cannot use CSS custom properties; define breakpoints as build constants or direct media query values.*
+*Media queries cannot read CSS custom properties; define breakpoints as build constants or literal media query values.*
 
-| Token | Min-width boundary | Primary layout change |
+| Token | Min width | Primary layout change |
 |---|---|---|
-| sm | <FILL: e.g. 640px> | <FILL: single-column stack, full-width cards, or navigation change> |
-| md | <FILL: e.g. 768px> | <FILL: reflow to two columns or collapse secondary navigation> |
-| lg | <FILL: e.g. 1024px> | <FILL: add persistent navigation or multi-pane content> |
-| xl | <FILL: e.g. 1280px or 1440px> | <FILL: widen gutters or center a max-width container> |
+| sm | <FILL: e.g. 640px> | <FILL: layout change at this width> |
+| md | <FILL: e.g. 768px> | <FILL: layout change at this width> |
+| lg | <FILL: e.g. 1024px> | <FILL: layout change at this width> |
+| xl | <FILL: e.g. 1280px> | <FILL: layout change at this width> |
+
+UI-SPEC describes every view in these layout modes:
+
+| Layout mode | Range |
+|---|---|
+| Compact | below `md` |
+| Medium | from `md` up to `lg` |
+| Wide | `lg` and above |
 
 ## Design audit checklist
 
