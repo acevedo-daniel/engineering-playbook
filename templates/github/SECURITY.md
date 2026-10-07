@@ -29,24 +29,18 @@ Instead, please use a private channel. When enabled for this repository, GitHub 
 
 Reports are reviewed on a best-effort basis.
 
-<!--
-<OPTIONAL: include the response timeline below only when maintainers can reliably
-commit to explicit targets>. Adapt or remove these targets before publishing.
-
+<!-- <OPTIONAL: include only when maintainers can reliably commit to these targets> -->
 ### Response timeline
 
 | Step | Target |
 | --- | --- |
-| Acknowledgment | 48 hours |
-| Initial assessment | 5 business days |
+| Acknowledgment | <FILL: e.g. 48 hours> |
+| Initial assessment | <FILL: e.g. 5 business days> |
 | Fix or mitigation | Best effort, communicated in the advisory |
--->
 
 ## Supported versions
 
-| Version | Status |
-| --- | :---: |
-| `<FILL: active major version, e.g. 1.x>` | Supported |
+<FILL: "Only the latest version on main is supported." for continuously deployed projects, or a Version and Status table for released versions>
 
 ## Scope
 

@@ -27,8 +27,8 @@ Thank you for considering a contribution. This guide helps you get started.
 # Run the development server
 <FILL: dev server command>
 
-# Run checks before committing
-<FILL: test / lint check commands>
+# Run every CI Gate check locally
+<FILL: the Verify command from AGENTS.md>
 ```
 
 ## Pull request guidelines
