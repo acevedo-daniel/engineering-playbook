@@ -5,41 +5,42 @@ When: the project has meaningful component boundaries, data flow, or technical i
 Rules:
 - Describe the architecture that exists, not aspirational patterns.
 - Do not document every class or file.
+- Diagrams may use mermaid (GitHub renders it) or text fences.
 - Delete sections that do not apply.
 - Remove this comment before use.
 -->
 
 # <FILL: Project Name> — Architecture
 
-> <FILL: one-line document purpose>
+> Components, boundaries, data flow, invariants, and trade-offs.
 
 ## Summary
 
 <FILL: concise description of system shape, primary responsibility, and boundaries>
 
-<!-- <OPTIONAL: Topology diagram — include when visual flow clarifies structure> -->
+<!-- <OPTIONAL: include when visual flow clarifies structure> -->
 ```text
 <FILL: high-level component or data flow topology>
 ```
 
-<!-- <OPTIONAL: Component boundaries — include when there are meaningful modules or subsystems> -->
+<!-- <OPTIONAL: include when there are meaningful modules or subsystems> -->
 ## Component boundaries
 
 | Component | Owns | Boundary |
 | --- | --- | --- |
 | `<FILL: module/area>` | <FILL: core responsibility> | <FILL: what it must not own> |
 
-<!-- <OPTIONAL: Data persistence — include when storage architecture requires documentation> -->
+<!-- <OPTIONAL: include when storage architecture requires documentation> -->
 ## Data and persistence
 
 <FILL: data ownership, store roles, migration model, consistency rules>
 
-<!-- <OPTIONAL: Hosted topology — include when cloud or deployment structure clarifies boundaries> -->
+<!-- <OPTIONAL: include when cloud or deployment structure clarifies boundaries> -->
 ## Hosted topology
 
 <FILL: concise hosted component boundaries and communication channels>
 
-<!-- <OPTIONAL: Invariants — include when system has non-negotiable technical constraints> -->
+<!-- <OPTIONAL: include when system has non-negotiable technical constraints> -->
 ## Invariants
 
 - **<FILL: invariant name>:** <FILL: condition that must remain true across all operations>

@@ -20,7 +20,7 @@ Use this skill for decision-complete implementation work.
 
 ## Plan addressing
 
-The user may identify work with planning coordinates such as `Phase 1 - Task 2`, `Task 4`, or a milestone label. These coordinates are valid for locating the requested plan item.
+The user may identify work with planning coordinates such as `Task 2`, `Phase: Billing - Task 2`, or a milestone label. These coordinates are valid for locating the requested plan item.
 
 They are navigation metadata only:
 
@@ -34,9 +34,9 @@ They are navigation metadata only:
 Support sequential prompts such as:
 
 ```text
-Implement Phase 1 - Task 1. Commit the changes.
-Implement Phase 1 - Task 2. Commit the changes.
-Implement Phase 1 - Task 3. Commit the changes and open a PR.
+Implement Task 1. Commit the changes.
+Implement Task 2. Commit the changes.
+Implement Task 3. Commit the changes and open a PR.
 ```
 
 Treat each requested task as an atomic execution unit.
@@ -45,30 +45,7 @@ When the plan has an `Execution protocol` and a `Progress` table (plans written 
 
 An issue written from the project's Task issue form is a complete task packet: implement it like a plan task and follow its Deliver field.
 
-Before starting each queued task:
-
-- inspect the current branch and working tree;
-- confirm the referenced task has not already been completed;
-- confirm required predecessor tasks are present in the current branch history or repository state;
-- do not mix unexplained leftover changes from a previous task into the new task;
-- if the working tree contains unresolved changes from a failed or incomplete prior task, do not silently absorb them into the next task.
-
-When the user explicitly requests `commit the changes`:
-
-1. complete the requested task;
-2. run the task's required verification;
-3. review the diff for task scope;
-4. synchronize documentation that became true;
-5. use the `git-delivery` skill to create one cohesive commit for the task's durable outcome;
-6. do not commit a known-broken or incomplete task merely because a commit was requested.
-
-When the user explicitly requests `open a PR` after the task:
-
-1. finish and commit the current task first;
-2. confirm the working tree is clean apart from intentionally ignored/local planning material;
-3. inspect the full branch diff against the normal base branch, not only the final task diff;
-4. use the `git-delivery` skill to derive and open the PR from the complete branch outcome;
-5. keep planning labels out of the PR title and body.
+When the user asks to commit or open a PR, finish and verify the task first, then follow the git-delivery skill. Never commit a known-broken or incomplete task. A PR is derived from the full branch diff against the base branch.
 
 ## Load only useful context
 
@@ -88,6 +65,12 @@ For testing or CI work, read the current test guide and workflow configuration.
 For data, auth, integration, or deployment work, read the relevant architecture and operational contracts.
 
 ## Preflight
+
+Before each queued task:
+
+- inspect the current branch and working tree;
+- confirm the task is not already completed and its predecessor tasks are present in the branch history or repository state;
+- do not absorb unexplained or unresolved changes from a previous or failed task into the new task.
 
 Before editing, verify:
 

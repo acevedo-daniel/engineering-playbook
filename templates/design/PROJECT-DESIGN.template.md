@@ -11,6 +11,7 @@ Rules:
 - Define a concrete visual identity and design tokens tailored to the product.
 - Keep the Canonical token registry section as the single source of design values; never duplicate them.
 - Update this document in place when refining product direction.
+- When the project has no PROJECT.md, add a one-line product summary and the core workflows to Product context.
 - When materializing, set status: approved and remove this comment.
 -->
 
@@ -20,10 +21,10 @@ Rules:
 
 ## Product context
 
-- **Summary:** <FILL: product, core value, and target user outcome>
-- **Users and environment:** <FILL: personas, context, devices, and usage frequency>
-- **Core workflows:** <FILL: primary, frequent secondary, and critical or recovery workflows>
-- **Value and trust:** <FILL: key capability and how the UI establishes credibility, data integrity, and security>
+Product scope, users, and workflows live in [PROJECT.md](../docs/PROJECT.md); record here only what drives design.
+
+- **Usage environment:** <FILL: devices, input methods, session length, and frequency>
+- **Trust signals:** <FILL: how the UI must establish credibility, data integrity, and security>
 
 ## Visual direction and expression
 
@@ -39,12 +40,6 @@ Select exactly one expression tier and one density tier:
 - **Expression level:** <FILL: E0 Neutral Workspace | E1 Branded Product | E2 Product Marketing | E3 Brand World>
 - **Density level:** <FILL: D0 Marketing | D1 Light SaaS | D2 Standard Workspace | D3 Operational | D4 Expert Dense>
 - **Rationale:** <FILL: why this visual expression and density fit the product and daily workflow>
-
-### Visual tension and spectrum positioning
-
-- **Anchors:** clean ↔ expressive; soft ↔ precise; friendly ↔ technical; editorial ↔ operational; spacious ↔ dense
-- **Positioning:** <FILL: concise position across these tensions>
-- **Design consequence:** <FILL: what the position requires and rules out>
 
 ### Tone, voice, and terminology
 
@@ -62,6 +57,7 @@ Locale defines formatting behavior; writing register and regional voice are sepa
 
 - **Traits:** <FILL: choose 3–5 defining traits, such as precise, calm, approachable, or trustworthy>
 - **Experience:** <FILL: clarity, navigation, feedback, and operational confidence>
+- **Position:** <FILL: where the product sits on clean ↔ expressive, soft ↔ precise, friendly ↔ technical, editorial ↔ operational, spacious ↔ dense, and what that rules out>
 
 ### Must not feel
 
@@ -71,19 +67,18 @@ Locale defines formatting behavior; writing register and regional voice are sepa
 
 Defines how this product adopts, adapts, or intentionally deviates from the playbook's global design standard.
 
-### Adopted directly
-
-<FILL: global principles adopted without modification>
+Every DESIGN-STANDARD principle applies unless adapted or deviated from below.
 
 ### Adapted principles
 
+<!-- Write a single None row when no principle is adapted. -->
 | Global principle | Product adaptation | Rationale |
 |---|---|---|
 | <FILL: principle> | <FILL: product adaptation> | <FILL: rationale> |
 
 ### Intentional deviations
 
-<!-- Leave the table empty with "None" only when no deviations exist. -->
+<!-- Write a single None row when no deviations exist. -->
 | Global principle | Deviation | Rationale |
 |---|---|---|
 | <FILL: principle> | <FILL: deviation> | <FILL: rationale> |
@@ -113,7 +108,7 @@ Defines how this product adopts, adapts, or intentionally deviates from the play
 - **Brand and semantic colors:** <FILL: brand action roles versus status colors>
 - **Prohibited combinations:** <FILL: pairings or accent uses this product forbids>
 
-When the product supports dark, design its surface hierarchy deliberately; never invert the light values.
+When the product supports dark, design its surface hierarchy deliberately; never invert the light values. Write colors in `oklch()` so lightness steps stay perceptually even.
 
 ### Typography strategy
 
@@ -171,6 +166,10 @@ Change this registry and that file in the same commit. When they disagree, this 
 
 ~~~css
 :root {
+  color-scheme: <FILL: light | dark | light dark>;
+
+  /* With both schemes, write every color token as light-dark(<light>, <dark>); shadow tokens use light-dark() for their color part. */
+
   /* Color: surfaces */
   --canvas: <FILL: root background>;
   --surface: <FILL: container and card background>;
@@ -256,49 +255,14 @@ Change this registry and that file in the same commit. When they disagree, this 
 }
 ~~~
 
-<!-- <OPTIONAL: include only when Color schemes includes dark> -->
-### Dark scheme overrides
+### Scheme switching
 
-Apply with `data-theme="dark"` on the root element; set it from the system preference when users cannot switch. Redefine only color, focus, and shadow tokens; typography, spacing, geometry, layout, and motion never change by scheme.
+`color-scheme` selects which `light-dark()` value applies; no token is redefined per scheme. Typography, spacing, geometry, layout, and motion never change by scheme.
 
+<!-- <OPTIONAL: include only when users can switch the scheme> -->
 ```css
-:root[data-theme="dark"] {
-  /* Color: surfaces */
-  --canvas: <FILL: dark root background>;
-  --surface: <FILL: dark container and card background>;
-  --surface-raised: <FILL: dark dialogs, sheets, and popovers>;
-
-  /* Color: text */
-  --foreground: <FILL: dark primary text>;
-  --foreground-secondary: <FILL: dark supporting text>;
-  --foreground-muted: <FILL: dark tertiary, disabled, and placeholder text>;
-
-  /* Color: borders and focus */
-  --border-subtle: <FILL: dark internal dividers>;
-  --border: <FILL: dark default structural borders>;
-  --border-strong: <FILL: dark emphasized, active, and focused borders>;
-  --focus-ring-color: <FILL: dark focus outline color meeting the Accessibility baseline contrast>;
-  --focus-ring-width: <FILL: dark focus outline width, e.g. 2px>;
-
-  /* Color: actions and status */
-  --primary: <FILL: dark primary action color>;
-  --primary-foreground: <FILL: dark text on primary>;
-  --secondary: <FILL: dark secondary action background>;
-  --secondary-foreground: <FILL: dark text on secondary>;
-  --accent: <FILL: dark highlight color>;
-  --accent-foreground: <FILL: dark text on accent>;
-  --success: <FILL: dark positive state>;
-  --warning: <FILL: dark caution or pending state>;
-  --danger: <FILL: dark error or destructive state>;
-  --info: <FILL: dark informational state>;
-
-  /* Elevation */
-  --shadow-xs: <FILL: dark subtle control shadow>;
-  --shadow-sm: <FILL: dark resting card elevation>;
-  --shadow-hover: <FILL: dark interactive hover elevation>;
-  --shadow-raised: <FILL: dark floating surfaces>;
-  --shadow-dialog: <FILL: dark modal elevation>;
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 ```
 
 ### Breakpoints and layout modes
@@ -325,7 +289,7 @@ UI-SPEC describes every view in these layout modes:
 - [ ] Product personality and brand intent are clear and specific.
 - [ ] Expression and density are chosen with a rationale.
 - [ ] The token registry is complete, canonical, and not duplicated elsewhere.
-- [ ] Every supported color scheme meets the Accessibility baseline contrast, including focus indicators.
+- [ ] Both values of every light-dark() token meet the Accessibility baseline contrast, including focus indicators.
 - [ ] Controls have intentional tactile affordance, hierarchy, and role-appropriate radius.
 - [ ] Typography has a deliberate role and weight hierarchy.
 - [ ] View-level responsive behavior is specified in UI-SPEC.

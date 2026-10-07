@@ -27,8 +27,8 @@ Thank you for considering a contribution. This guide helps you get started.
 # Run the development server
 <FILL: dev server command>
 
-# Run checks before committing
-<FILL: test / lint check commands>
+# Run every CI Gate check locally
+<FILL: the Verify command from AGENTS.md>
 ```
 
 ## Pull request guidelines
@@ -45,8 +45,7 @@ This project uses automated formatting and linting. Run the project's format and
 
 ## Reporting issues
 
-- **Bugs:** Use the [bug report template](.github/ISSUE_TEMPLATE/bug_report.md).
-- **Features:** Use the [feature request template](.github/ISSUE_TEMPLATE/feature_request.md).
+- **Bugs and features:** [open an issue](https://github.com/<FILL: owner>/<FILL: repo>/issues/new/choose) and pick the matching form.
 - **Security:** See [SECURITY.md](SECURITY.md) for responsible disclosure.
 
 ## License

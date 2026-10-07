@@ -7,7 +7,6 @@ Rules:
 - Prefer the lowest reliable testing boundary: Unit → Integration → E2E.
 - Include only test layers the repository actually has.
 - Do not invent target percentages or describe mocks as real-stack tests.
-- Describe confidence distribution and isolation guarantees rather than requiring a fixed shape or target percentages.
 - Local test commands must reproduce CI validation checks.
 - Delete sections that do not apply.
 - Remove this comment before use.
@@ -15,11 +14,11 @@ Rules:
 
 # <FILL: Project Name> — Testing
 
-> <FILL: one-line document purpose>
+> Test strategy, layers, data, and how to run them.
 
 ## Strategy
 
-<FILL: what the project verifies, how confidence is distributed across test boundaries, and what isolation guarantees each layer provides. Prefer the lowest reliable testing boundary for each behavior.>
+<FILL: what the project verifies, how confidence is distributed across test boundaries, and what isolation guarantees each layer provides.>
 
 Use **Unit → Integration → E2E** as the preferred boundary order, not as a required percentage distribution or fixed shape.
 
@@ -31,7 +30,7 @@ Use **Unit → Integration → E2E** as the preferred boundary order, not as a r
 | Integration | <FILL: queries, transactions, repository implementations, framework boundaries> | `<FILL: runner and path, e.g. vitest tests/integration>` |
 | E2E | <FILL: critical user journeys and browser flows through the running application> | `<FILL: runner and path, e.g. playwright tests/e2e>` |
 
-<!-- <OPTIONAL: Test data — include when tests require fixtures, databases, or non-obvious setup> -->
+<!-- <OPTIONAL: include when tests require fixtures, databases, or non-obvious setup> -->
 ## Test data and dependencies
 
 ### <FILL: test area>
@@ -40,22 +39,18 @@ Use **Unit → Integration → E2E** as the preferred boundary order, not as a r
 
 ## Run tests
 
-```bash
-<FILL: commands to execute test suites locally (e.g. pnpm test, pnpm test:integration)>
-```
+Run the Test and E2E commands in [AGENTS.md › Commands](../AGENTS.md#commands).
 
-<!-- <OPTIONAL: End-to-end verification — include when browser or full-system flows require explanation> -->
+<FILL: setup a run needs beyond those commands, such as starting a test database; delete this line if none>
+
+<!-- <OPTIONAL: include when browser or full-system flows require explanation> -->
 ## End-to-end verification
 
 ### <FILL: critical workflow name>
 
-```bash
-<FILL: e2e test execution command>
-```
-
 <FILL: boundary notes, browser requirements, or runtime constraints>
 
-<!-- <OPTIONAL: CI & Quality Gates — include when CI has meaningful pipeline job stages> -->
+<!-- <OPTIONAL: include when CI has meaningful pipeline job stages> -->
 ## CI and quality gates
 
 <FILL: pipeline jobs (Quality, Tests, Integration, Contract, E2E, Production, Docker; or scoped <Gate> / <Scope>) and the required CI Gate merge contract protecting main>

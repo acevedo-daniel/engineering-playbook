@@ -5,13 +5,14 @@ When: local setup or developer workflow is too detailed for the README.
 Rules:
 - Do not assume any specific database, container runtime, or package manager.
 - Keep production config and release steps in DEPLOYMENT.md.
+- When the project has no AGENTS.md, list every command here instead of linking.
 - Delete sections that do not apply.
 - Remove this comment before use.
 -->
 
 # <FILL: Project Name> — Development
 
-> <FILL: one-line document purpose>
+> Local setup, environment, and developer workflow.
 
 ## Requirements
 
@@ -27,7 +28,7 @@ Rules:
 
 <FILL: OS-specific notes or prerequisite instructions, or delete if not needed>
 
-<!-- <OPTIONAL: Local environment — include when environment variables matter locally> -->
+<!-- <OPTIONAL: include when environment variables matter locally> -->
 ## Local environment
 
 | Variable | Required | Purpose |
@@ -46,11 +47,14 @@ Never include real secrets.
 
 ## Commands
 
-| Task | Command | Purpose |
-| --- | --- | --- |
-| <FILL: task name> | `<FILL: command>` | <FILL: outcome of running this task> |
+Every project command is listed in [AGENTS.md › Commands](../AGENTS.md#commands); Verify mirrors the CI Gate.
 
-<!-- <OPTIONAL: Data storage workflow — include when local database or state requires workflow commands> -->
+<!-- <OPTIONAL: include when a command needs more than its name, such as arguments, side effects, or ordering> -->
+| Command | Notes |
+| --- | --- |
+| `<FILL: command>` | <FILL: what to know before running it> |
+
+<!-- <OPTIONAL: include when local database or state requires workflow commands> -->
 ## Database workflow
 
 ```bash

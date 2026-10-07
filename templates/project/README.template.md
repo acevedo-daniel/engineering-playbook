@@ -16,17 +16,17 @@ Portfolio README rules:
 
 # <FILL: Project Name>
 
-<!-- <OPTIONAL: CI badge — include only when automated CI is actively configured> -->
+<!-- <OPTIONAL: include only when automated CI is actively configured> -->
 [![CI](<FILL: CI badge image URL>)](<FILL: CI workflow URL>)
 
 > <FILL: concise one-line project description>
 
 <FILL: short 1-2 sentence overview of core value and user outcome>
 
-<!-- <OPTIONAL: Live link — include only when a verified live app, API, or demo exists> -->
+<!-- <OPTIONAL: include only when a verified live app, API, or demo exists> -->
 **[<FILL: Action label, e.g. Open Live Application>](<FILL: verified production or demo URL>)**
 
-<!-- <OPTIONAL: Screenshots — include only when images materially prove the interface> -->
+<!-- <OPTIONAL: include only when images materially prove the interface> -->
 ## Screenshots
 
 ### <FILL: Primary view or workflow name>
@@ -35,7 +35,7 @@ Portfolio README rules:
 | --- | --- |
 | ![<FILL: alt text stating what the screenshot proves>](<FILL: docs/screenshots/screen-a.webp>) | ![<FILL: alt text stating what the screenshot proves>](<FILL: docs/screenshots/screen-b.webp>) |
 
-<!-- <OPTIONAL: Full-width screenshot for one key surface> -->
+<!-- <OPTIONAL: include when one key surface needs a full-width screenshot> -->
 ![<FILL: alt text stating what the screenshot proves>](<FILL: docs/screenshots/screen-main.webp>)
 
 ## Key capabilities
@@ -44,13 +44,13 @@ Portfolio README rules:
 - **<FILL: capability name>:** <FILL: concise description of user-facing value>
 - **<FILL: capability name>:** <FILL: concise description of user-facing value>
 
-<!-- <OPTIONAL: Engineering highlights — choose 3–5 verified decisions that show judgment> -->
+<!-- <OPTIONAL: include with 3–5 verified decisions that show judgment> -->
 ## Engineering highlights
 
 - **<FILL: architectural decision>.** <FILL: why it matters and what trade-off was evaluated>
 - **<FILL: engineering decision>.** <FILL: why it matters and what trade-off was evaluated>
 
-<!-- <OPTIONAL: Architecture — include when a short topology summary helps the reader> -->
+<!-- <OPTIONAL: include when a short topology summary helps the reader> -->
 ## Architecture
 
 ```text
@@ -59,13 +59,13 @@ Portfolio README rules:
 
 <FILL: 1-2 sentences clarifying boundaries and runtime isolation>
 
-<!-- <OPTIONAL: Technology stack — include when the stack has meaningful components to surface> -->
+<!-- <OPTIONAL: include when the stack has meaningful components to surface> -->
 ## Technology stack
 
 - **<FILL: Category>:** <FILL: key technologies and libraries>
 - **<FILL: Category>:** <FILL: key technologies and libraries>
 
-<!-- <OPTIONAL: Repository structure — include when top-level layout is informative> -->
+<!-- <OPTIONAL: include when top-level layout is informative> -->
 ## Repository structure
 
 | Path | Responsibility |
@@ -82,7 +82,7 @@ Prerequisites: <FILL: runtime requirements, e.g. Node 24+, Docker>.
 
 <FILL: local URLs or port information>
 
-<!-- <OPTIONAL: Quality — include when the project has automated verification commands> -->
+<!-- <OPTIONAL: include when the project has automated verification commands> -->
 ## Quality
 
 ```bash
@@ -91,7 +91,12 @@ Prerequisites: <FILL: runtime requirements, e.g. Node 24+, Docker>.
 
 <FILL: one sentence on what Verify and the CI Gate check>
 
-<!-- <OPTIONAL: Documentation — list only materialized documents> -->
+<!-- <OPTIONAL: include when other documents exist; list only those> -->
 ## Documentation
 
 - [<FILL: Document Name>](<FILL: relative path>) — <FILL: one-line purpose>.
+
+<!-- <OPTIONAL: include when the repository has a LICENSE file> -->
+## License
+
+[<FILL: license name, e.g. MIT>](LICENSE)

@@ -22,7 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com), and this 
 
 - <FILL: new capability or feature>
 
-## [<FILL: 1.0.0>] — <FILL: YYYY-MM-DD>
+## [<FILL: 1.0.0>] - <FILL: YYYY-MM-DD>
 
 ### Added
 

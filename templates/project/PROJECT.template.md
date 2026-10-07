@@ -11,7 +11,7 @@ Rules:
 
 # <FILL: Project Name> — Project
 
-> <FILL: one-line document purpose>
+> Product purpose, scope, workflows, and business rules.
 
 ## Product
 
@@ -33,7 +33,7 @@ Rules:
 - <FILL: explicit non-goal or deferred capability>
 - <FILL: explicit non-goal or deferred capability>
 
-<!-- <OPTIONAL: Core workflows — include when end-to-end flows clarify product behavior> -->
+<!-- <OPTIONAL: include when end-to-end flows clarify product behavior> -->
 ## Core workflows
 
 ### <FILL: workflow name>
@@ -42,17 +42,17 @@ Rules:
 <FILL: sequential user or system interaction flow>
 ```
 
-<!-- <OPTIONAL: Business rules — include when domain invariants constrain implementation> -->
+<!-- <OPTIONAL: include when domain invariants constrain implementation> -->
 ## Business rules
 
 - <FILL: durable domain rule — describe WHAT must stay true, not technical HOW>
 
-<!-- <OPTIONAL: Current limitations — include when deliberate limitations affect users or maintainers> -->
+<!-- <OPTIONAL: include when deliberate limitations affect users or maintainers> -->
 ## Current limitations
 
 - <FILL: verified constraint or boundary condition>
 
-<!-- <OPTIONAL: Provenance — include when project origin or licensing context matters> -->
+<!-- <OPTIONAL: include when project origin or licensing context matters> -->
 ## Provenance
 
 <FILL: concise project origin, ownership, or historical context>

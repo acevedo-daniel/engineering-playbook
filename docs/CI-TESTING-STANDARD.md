@@ -376,14 +376,15 @@ ci-gate:
 
   steps:
     - name: Verify required jobs
+      env:
+        RESULTS: ${{ join(needs.*.result, ' ') }}
       run: |
-        test "${{ needs.quality.result }}" = "success"
-        test "${{ needs.tests.result }}" = "success"
-        test "${{ needs.e2e.result }}" = "success"
-        test "${{ needs.production.result }}" = "success"
+        for result in $RESULTS; do
+          if [ "$result" != "success" ]; then echo "::error::A required job finished with: $result"; exit 1; fi
+        done
 ```
 
-Adapt the dependency list to the project.
+Adapt the needs list to the project; listing a job in needs is the only edit required to make it required.
 
 ---
 
@@ -646,6 +647,8 @@ A dependency installation failure is a valid CI failure.
 Projects MUST keep dependency resolution reproducible with lockfiles and locked installation commands wherever the ecosystem supports them.
 
 Workflows MUST use official GitHub Actions or well-maintained, trusted third-party actions with clear provenance. Workflows that handle secrets, publish packages, deploy, or request write access SHOULD prefer pinning each action to a full commit SHA, while retaining a human-readable version comment for maintenance.
+
+Check out code with `persist-credentials: false` unless a later step in the same job pushes with git.
 
 Use Dependabot to maintain GitHub Actions and keep action references current. [`templates/github/dependabot.yml`](../templates/github/dependabot.yml) provides a monthly, low-noise baseline and must be adapted to the project's actual package ecosystems.
 
