@@ -15,13 +15,16 @@ Rules for the planner:
   mechanical = exact edits, any model · standard = local reasoning inside fixed decisions ·
   judgment = careful reading or writing within the Decisions; use the strongest executor.
 - Give exact text whenever wording is itself a decision (rules, prompts, user-facing copy).
+- Acceptance criteria measure the outcome. Use size proxies such as line or byte counts only when size is the outcome.
+- A repository-wide check or rule lists what it excludes and which files must not change to satisfy it.
+- A task that renames or deletes a section, heading, or file greps for its references in Verification.
 - Delete <OPTIONAL: ...> blocks that do not apply and this comment.
 -->
 
 # <FILL: Outcome> implementation plan
 
 - **Plan status:** <FILL: draft | ready | in progress | done>
-- **Source:** <FILL: tracked roadmap section, audit report, issue, or request this plan executes>
+- **Source:** <FILL: tracked roadmap phase (e.g. docs/DEVELOPMENT-ROADMAP.md › Phase: Billing), audit report, issue, or request>
 - **Base:** <FILL: branch @ short SHA the plan was verified against>
 
 ## Outcome
@@ -56,6 +59,11 @@ Rules for the planner:
 1. `AGENTS.md`
 2. <FILL: tracked spec, standard, or doc section the outcome depends on>
 
+<!-- <OPTIONAL: include when the user must act before Task 1> -->
+## Prerequisites
+
+- <FILL: user action, with the exact paths to stage or the setting to change>
+
 ## Deliveries
 
 | Delivery | Branch | PR title | Tasks |
@@ -83,6 +91,8 @@ For each task, in order:
 4. **Commit** with the task's Commit subject when the user asked for commits. Adjust the subject only
    if the final diff differs.
 5. **Record** the result in the task's Progress row.
+
+Open exactly one pull request per Deliveries row, using its branch and PR title.
 
 Stop, mark the row `blocked`, explain in Notes, and report back when:
 
