@@ -73,7 +73,7 @@ need them inside the repository.
 
 ## Fill the template
 
-All templates use `<FILL: instruction>` for required content and `<OPTIONAL: condition>` for optional sections. Sources containing `.template.` drop that segment when materialized (for example, `PROJECT.template.md` becomes `PROJECT.md` and `ci.template.yml` becomes `ci.yml`). Native GitHub filenames stay canonical; install `LICENSE-MIT` as `LICENSE`. Decide choices concretely, ask for missing facts instead of inventing them (see `USAGE.md`), and delete optional sections that do not apply.
+All templates use `<FILL: instruction>` for required content and `<OPTIONAL: condition>` for optional sections. Sources containing `.template.` drop that segment when materialized (for example, `PROJECT.template.md` becomes `PROJECT.md` and `ci.template.yml` becomes `ci.yml`). Native GitHub filenames stay canonical; install `LICENSE-MIT` as `LICENSE`. Decide choices concretely, ask for missing facts instead of inventing them (see `USAGE.md`), and delete optional sections that do not apply. Delete the `<OPTIONAL: ...>` marker of every section you keep as well; the CI placeholder guard rejects leftovers.
 
 ## Philosophy
 

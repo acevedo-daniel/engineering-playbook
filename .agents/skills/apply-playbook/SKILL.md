@@ -23,7 +23,7 @@ If the target or mode is unclear, ask before acting.
 
 ## Bootstrap a new project
 
-1. Read the playbook README's **How to use** guidance and **Destination map**. Select only documents justified by the project's purpose and tooling; keep centralized Layer 2 standards in the playbook.
+1. Read the playbook README's **Inventory** table and **Fill the template** rules. Select only documents justified by the project's purpose and tooling; keep centralized Layer 2 standards in the playbook.
 2. Inspect the target project's requirements, source, manifests, tests, CI, and deployment configuration for facts needed by the selected documents.
 3. Copy each selected template to its destination and adapt its content in place.
 4. For Evidence documents, use verified current facts. For Decision documents, make design and planning choices concrete; ask for required missing facts before generating and wait for the user's acceptance before treating the specification as approved. Follow `USAGE.md`'s Evidence/Decision contract.
