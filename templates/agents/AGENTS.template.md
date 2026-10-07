@@ -125,6 +125,7 @@ Key boundaries:
 | Test | `<FILL: test command>` |
 | E2E | `<OPTIONAL: E2E command; delete the row if none>` |
 | Build | `<FILL: build command>` |
+| Screenshots | `<OPTIONAL: command that regenerates README screenshots from deterministic demo data; delete the row if the project has no UI>` |
 
 ## Code rules
 
@@ -159,6 +160,7 @@ Stop and ask the user before:
 
 - Update current-state docs only when implementation makes a new fact true.
 - Keep target-state decisions in their existing authoritative documents.
+- When a change alters a view listed in UI-SPEC's README screenshot column, regenerate that screenshot with the Screenshots command in the same change.
 - Remove stale claims instead of layering contradictory notes.
 - `local-docs/` is git-ignored working space for plans, audits, review screenshots, and scratch notes. Tracked documents never link to it.
 
