@@ -108,7 +108,12 @@ Defines how this product adopts, adapts, or intentionally deviates from the play
 
 ### Color strategy
 
-<FILL: canvas and surface roles, contrast approach, brand and semantic colors, and prohibited combinations>
+- **Color schemes:** <FILL: light only | dark only | light and dark; state the default and whether users can switch>
+- **Surfaces and contrast:** <FILL: canvas and surface roles and how hierarchy is built: borders, tints, or elevation>
+- **Brand and semantic colors:** <FILL: brand action roles versus status colors>
+- **Prohibited combinations:** <FILL: pairings or accent uses this product forbids>
+
+When the product supports dark, design its surface hierarchy deliberately; never invert the light values.
 
 ### Typography strategy
 
@@ -156,56 +161,145 @@ Use WCAG 2.2 AA as the product UI baseline. Define product-specific presentation
 
 ## Canonical token registry
 
-This is the single source of definitive design values used by the code.
+This is the single source of definitive design values.
+
+- **Implemented in:** `<FILL: path of the code file that defines these tokens, e.g. src/styles/tokens.css>`
+
+Change this registry and that file in the same commit. When they disagree, this registry wins and the code is corrected.
 
 ### CSS custom properties
 
 ~~~css
 :root {
-  /* Colors */
-  --canvas: <FILL: root background>; --surface: <FILL: container and card background>;
+  /* Color: surfaces */
+  --canvas: <FILL: root background>;
+  --surface: <FILL: container and card background>;
   --surface-raised: <FILL: dialogs, sheets, and popovers>;
-  --foreground: <FILL: primary text>; --foreground-secondary: <FILL: supporting text>;
+
+  /* Color: text */
+  --foreground: <FILL: primary text>;
+  --foreground-secondary: <FILL: supporting text>;
   --foreground-muted: <FILL: tertiary, disabled, and placeholder text>;
-  --border-subtle: <FILL: internal dividers>; --border: <FILL: default structural borders>;
+
+  /* Color: borders and focus */
+  --border-subtle: <FILL: internal dividers>;
+  --border: <FILL: default structural borders>;
   --border-strong: <FILL: emphasized, active, and focused borders>;
-  --primary: <FILL: primary action color>; --primary-foreground: <FILL: text on primary>;
-  --secondary: <FILL: secondary action background>; --secondary-foreground: <FILL: text on secondary>;
-  --accent: <FILL: highlight color>; --accent-foreground: <FILL: text on accent>;
-  --success: <FILL: positive state>; --warning: <FILL: caution or pending state>;
-  --danger: <FILL: error or destructive state>; --info: <FILL: informational state>;
+  --focus-ring-color: <FILL: focus outline color meeting the Accessibility baseline contrast>;
+  --focus-ring-width: <FILL: focus outline width, e.g. 2px>;
+
+  /* Color: actions and status */
+  --primary: <FILL: primary action color>;
+  --primary-foreground: <FILL: text on primary>;
+  --secondary: <FILL: secondary action background>;
+  --secondary-foreground: <FILL: text on secondary>;
+  --accent: <FILL: highlight color>;
+  --accent-foreground: <FILL: text on accent>;
+  --success: <FILL: positive state>;
+  --warning: <FILL: caution or pending state>;
+  --danger: <FILL: error or destructive state>;
+  --info: <FILL: informational state>;
 
   /* Typography */
-  --font-sans: <FILL: primary UI font stack>; --font-display: <FILL: display font or var(--font-sans)>;
+  --font-sans: <FILL: primary UI font stack>;
+  --font-display: <FILL: display font or var(--font-sans)>;
   --font-mono: <FILL: monospace stack or remove if unused>;
-  --text-xs: <FILL: metadata size>; --text-sm: <FILL: secondary UI size>;
-  --text-base: <FILL: body size>; --text-lg: <FILL: subheading size>;
-  --text-xl: <FILL: section title size>; --text-2xl: <FILL: view header size>;
+  --text-xs: <FILL: metadata size>;
+  --text-sm: <FILL: secondary UI size>;
+  --text-base: <FILL: body size>;
+  --text-lg: <FILL: subheading size>;
+  --text-xl: <FILL: section title size>;
+  --text-2xl: <FILL: view header size>;
   --text-3xl: <FILL: hero or display size>;
-  --leading-tight: <FILL: heading line height>; --leading-normal: <FILL: body line height>;
+  --leading-tight: <FILL: heading line height>;
+  --leading-normal: <FILL: body line height>;
   --leading-relaxed: <FILL: editorial line height>;
-  --font-weight-normal: <FILL: regular weight>; --font-weight-medium: <FILL: medium weight>;
-  --font-weight-semibold: <FILL: semibold weight>; --font-weight-bold: <FILL: bold weight>;
+  --font-weight-normal: <FILL: regular weight>;
+  --font-weight-medium: <FILL: medium weight>;
+  --font-weight-semibold: <FILL: semibold weight>;
+  --font-weight-bold: <FILL: bold weight>;
 
-  /* Spacing and geometry */
-  --spacing-xs: <FILL: compact gap>; --spacing-sm: <FILL: control padding and row gap>;
-  --spacing-md: <FILL: component padding and container gap>; --spacing-lg: <FILL: card padding and section gap>;
-  --spacing-xl: <FILL: large panel padding>; --spacing-2xl: <FILL: major section gap>;
-  --radius-sm: <FILL: controls>; --radius-md: <FILL: cards and panels>;
-  --radius-lg: <FILL: modals and dialogs>; --radius-pill: <FILL: tags and badges>;
+  /* Spacing */
+  --spacing-xs: <FILL: compact gap>;
+  --spacing-sm: <FILL: control padding and row gap>;
+  --spacing-md: <FILL: component padding and container gap>;
+  --spacing-lg: <FILL: card padding and section gap>;
+  --spacing-xl: <FILL: large panel padding>;
+  --spacing-2xl: <FILL: major section gap>;
 
-  /* Layout and motion */
-  --control-height-sm: <FILL: compact controls>; --control-height-md: <FILL: standard controls>;
+  /* Geometry */
+  --radius-sm: <FILL: controls>;
+  --radius-md: <FILL: cards and panels>;
+  --radius-lg: <FILL: modals and dialogs>;
+  --radius-pill: <FILL: tags and badges>;
+
+  /* Layout */
+  --control-height-sm: <FILL: compact controls>;
+  --control-height-md: <FILL: standard controls>;
   --control-height-lg: <FILL: prominent controls>;
-  --max-width: <FILL: container width>; --gutter-desktop: <FILL: desktop margin>;
-  --gutter-tablet: <FILL: tablet margin>; --gutter-mobile: <FILL: mobile margin>;
-  --motion-fast: <FILL: micro-interaction timing>; --motion-normal: <FILL: container timing>;
+  --max-width: <FILL: container width>;
+  --gutter-desktop: <FILL: desktop margin>;
+  --gutter-tablet: <FILL: tablet margin>;
+  --gutter-mobile: <FILL: mobile margin>;
+
+  /* Motion */
+  --motion-fast: <FILL: micro-interaction timing>;
+  --motion-normal: <FILL: container timing>;
   --motion-slow: <FILL: drawer timing and easing>;
-  --shadow-xs: <FILL: subtle control shadow>; --shadow-sm: <FILL: resting card elevation>;
-  --shadow-hover: <FILL: interactive hover elevation>; --shadow-raised: <FILL: floating surfaces>;
+
+  /* Elevation */
+  --shadow-xs: <FILL: subtle control shadow>;
+  --shadow-sm: <FILL: resting card elevation>;
+  --shadow-hover: <FILL: interactive hover elevation>;
+  --shadow-raised: <FILL: floating surfaces>;
   --shadow-dialog: <FILL: modal elevation>;
 }
 ~~~
+
+<!-- <OPTIONAL: include only when Color schemes includes dark> -->
+### Dark scheme overrides
+
+Apply with `data-theme="dark"` on the root element; set it from the system preference when users cannot switch. Redefine only color, focus, and shadow tokens; typography, spacing, geometry, layout, and motion never change by scheme.
+
+```css
+:root[data-theme="dark"] {
+  /* Color: surfaces */
+  --canvas: <FILL: dark root background>;
+  --surface: <FILL: dark container and card background>;
+  --surface-raised: <FILL: dark dialogs, sheets, and popovers>;
+
+  /* Color: text */
+  --foreground: <FILL: dark primary text>;
+  --foreground-secondary: <FILL: dark supporting text>;
+  --foreground-muted: <FILL: dark tertiary, disabled, and placeholder text>;
+
+  /* Color: borders and focus */
+  --border-subtle: <FILL: dark internal dividers>;
+  --border: <FILL: dark default structural borders>;
+  --border-strong: <FILL: dark emphasized, active, and focused borders>;
+  --focus-ring-color: <FILL: dark focus outline color meeting the Accessibility baseline contrast>;
+  --focus-ring-width: <FILL: dark focus outline width, e.g. 2px>;
+
+  /* Color: actions and status */
+  --primary: <FILL: dark primary action color>;
+  --primary-foreground: <FILL: dark text on primary>;
+  --secondary: <FILL: dark secondary action background>;
+  --secondary-foreground: <FILL: dark text on secondary>;
+  --accent: <FILL: dark highlight color>;
+  --accent-foreground: <FILL: dark text on accent>;
+  --success: <FILL: dark positive state>;
+  --warning: <FILL: dark caution or pending state>;
+  --danger: <FILL: dark error or destructive state>;
+  --info: <FILL: dark informational state>;
+
+  /* Elevation */
+  --shadow-xs: <FILL: dark subtle control shadow>;
+  --shadow-sm: <FILL: dark resting card elevation>;
+  --shadow-hover: <FILL: dark interactive hover elevation>;
+  --shadow-raised: <FILL: dark floating surfaces>;
+  --shadow-dialog: <FILL: dark modal elevation>;
+}
+```
 
 ### Breakpoint constants
 
@@ -223,6 +317,7 @@ This is the single source of definitive design values used by the code.
 - [ ] Product personality and brand intent are clear and specific.
 - [ ] Expression and density are chosen with a rationale.
 - [ ] The token registry is complete, canonical, and not duplicated elsewhere.
+- [ ] Every supported color scheme meets the Accessibility baseline contrast, including focus indicators.
 - [ ] Controls have intentional tactile affordance, hierarchy, and role-appropriate radius.
 - [ ] Typography has a deliberate role and weight hierarchy.
 - [ ] View-level responsive behavior is specified in UI-SPEC.
