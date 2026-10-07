@@ -12,6 +12,8 @@ Rules:
 - Inherit visual treatments and product language, locale, writing register, regional voice, and terminology from PROJECT-DESIGN.md.
 - Specify concrete view-level copy, layout, interactions, and every meaningful reachable state; justify visual overrides and never invent states.
 - On conflict, UI-SPEC wins over PROJECT-DESIGN for layout, states, and interactions.
+- The README screenshot column is the only list of views shown in the README; a change that alters a listed view regenerates its screenshot.
+- Past about eight views, move each view section to design/ui-spec/<view>.md and keep this file as the index: global rules, system states, route inventory, and shared components.
 - When materializing, set status: approved and remove this comment.
 -->
 
@@ -44,9 +46,9 @@ Specify only states the product can enter. Give each a clear presentation, guida
 
 ## Route inventory
 
-| Route | View | Access | Primary purpose | Priority |
+| Route | View | Access | Primary purpose | README screenshot |
 |---|---|---|---|---|
-| <FILL: /path> | <FILL: view name> | <FILL: public / private> | <FILL: user objective> | <FILL: P0 / P1 / P2> |
+| <FILL: /path> | <FILL: view name> | <FILL: public / private> | <FILL: user objective> | <FILL: docs/screenshots/<file>.webp with state and layout mode, or —> |
 
 ## View specification template
 
@@ -168,6 +170,6 @@ Use the System states glossary above. Include only states this view can reach an
 - **States:** <FILL: reachable states, such as default, focus, active, or disabled>
 - **Responsive behavior:** <FILL: wide presentation and compact adaptation>
 
-## Implementation notes
+## Implementation constraints
 
-<FILL: relevant APIs, performance constraints, state management, and integration with the existing architecture>
+<FILL: constraints the implementation must respect, such as existing APIs, data contracts, or performance budgets; architecture facts belong in ARCHITECTURE.md>
