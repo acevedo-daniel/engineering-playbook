@@ -44,6 +44,15 @@ Specify only states the product can enter. Give each a clear presentation, guida
 | Error | An operation or data request can fail. |
 | Situational | Only when reachable: success, permission denied, required action, unavailable, offline, or degraded data. |
 
+### View acceptance criteria
+
+Every view meets these; a view section adds only criteria specific to it.
+
+- [ ] The view fulfills its purpose and success condition using real product data and reachable behavior.
+- [ ] Wide, Medium, and Compact layouts follow PROJECT-DESIGN › Breakpoints and layout modes.
+- [ ] Every reachable state has appropriate guidance and recovery.
+- [ ] Actions, copy, data formatting, and view-specific accessibility additions match the view.
+
 ## Route inventory
 
 | Route | View | Access | Primary purpose | README screenshot |
@@ -63,10 +72,9 @@ Copy this section for each key view.
 | Route | <FILL: /route> |
 | Access | <FILL: public / authenticated / admin> |
 | Primary user | <FILL: target persona> |
-| Related workflow | <FILL: core workflow from PROJECT-DESIGN.md> |
+| Related workflow | <FILL: core workflow from PROJECT.md> |
 
-- **Purpose:** <FILL: what the view lets the user accomplish>
-- **User goal:** <FILL: expected outcome>
+- **Purpose:** <FILL: what the user accomplishes in this view>
 - **Success condition:** <FILL: observable completion state>
 
 #### Information hierarchy and actions
@@ -100,7 +108,7 @@ Describe the view in each layout mode defined in PROJECT-DESIGN › Breakpoints 
 | Medium | <FILL: two-column reflow or collapsed secondary navigation> | <FILL: reflow, collapse, or replace> |
 | Compact | <FILL: single-column stack, sheet, or bottom actions> | <FILL: reflow, replace, collapse, or hide> |
 
-- **Maximum width:** <FILL: container max width>
+- **Maximum width:** <FILL: only when it overrides Global interface rules › Page container, or delete this line>
 - **Columns:** <FILL: grid structure across the tiers>
 - **Sticky elements:** <FILL: sticky header or compact bottom actions, or None>
 
@@ -132,15 +140,15 @@ Describe the view in each layout mode defined in PROJECT-DESIGN › Breakpoints 
 
 Use the System states glossary above. Include only states this view can reach and specify view-specific presentation and recovery.
 
-| State | Reachable? | View-specific presentation and recovery |
-|---|---|---|
-| <FILL: state> | <FILL: yes / no> | <FILL: presentation, guidance, and recovery> |
+| State | View-specific presentation and recovery |
+|---|---|
+| <FILL: state> | <FILL: presentation, guidance, and recovery> |
 
 #### Accessibility
 
 **Baseline:** PROJECT-DESIGN › Accessibility baseline
 
-<FILL: view-specific exceptions or additions only>
+<FILL: view-specific exceptions or additions, or None>
 
 #### Microcopy
 
@@ -152,12 +160,10 @@ Use the System states glossary above. Include only states this view can reach an
 | Error | <FILL: message or remove if not applicable> |
 | Success | <FILL: confirmation or remove if not applicable> |
 
-#### View acceptance criteria
+<!-- <OPTIONAL: include when the view has criteria beyond the global ones> -->
+#### Additional acceptance criteria
 
-- [ ] The view fulfills its purpose and success condition using real product data and reachable behavior.
-- [ ] Wide, Medium, and Compact layouts follow PROJECT-DESIGN › Breakpoints and layout modes.
-- [ ] Every reachable state has appropriate guidance and recovery.
-- [ ] Actions, copy, data formatting, and view-specific accessibility additions match this view.
+- [ ] <FILL: view-specific observable criterion>
 
 ## Shared component specification
 
