@@ -3,10 +3,6 @@ mode: decision
 status: template
 ---
 
-# <FILL: Project Name> — UI specification
-
-> Detailed interface, state, responsive, and interaction specification.
-
 <!--
 TEMPLATE — UI-SPEC.md
 Place: /design/UI-SPEC.md
@@ -19,7 +15,11 @@ Rules:
 - When materializing, set status: approved and remove this comment.
 -->
 
-## 1. Global interface rules
+# <FILL: Project Name> — UI specification
+
+> Detailed interface, state, responsive, and interaction specification.
+
+## Global interface rules
 
 | Concern | Specification |
 |---|---|
@@ -42,13 +42,13 @@ Specify only states the product can enter. Give each a clear presentation, guida
 | Error | An operation or data request can fail. |
 | Situational | Only when reachable: success, permission denied, required action, unavailable, offline, or degraded data. |
 
-## 2. Route inventory
+## Route inventory
 
 | Route | View | Access | Primary purpose | Priority |
 |---|---|---|---|---|
 | <FILL: /path> | <FILL: view name> | <FILL: public / private> | <FILL: user objective> | <FILL: P0 / P1 / P2> |
 
-## 3. View specification template
+## View specification template
 
 Copy this section for each key view.
 
@@ -136,7 +136,7 @@ Use the System states glossary above. Include only states this view can reach an
 
 #### Accessibility
 
-**Baseline:** PROJECT-DESIGN §7.5
+**Baseline:** PROJECT-DESIGN › Accessibility baseline
 
 <FILL: view-specific exceptions or additions only>
 
@@ -157,7 +157,7 @@ Use the System states glossary above. Include only states this view can reach an
 - [ ] Every reachable state has appropriate guidance and recovery.
 - [ ] Actions, copy, data formatting, and view-specific accessibility additions match this view.
 
-## 4. Shared component specification
+## Shared component specification
 
 ### Component: <FILL: component name>
 
@@ -168,6 +168,6 @@ Use the System states glossary above. Include only states this view can reach an
 - **States:** <FILL: reachable states, such as default, focus, active, or disabled>
 - **Responsive behavior:** <FILL: wide presentation and compact adaptation>
 
-## 5. Implementation notes
+## Implementation notes
 
 <FILL: relevant APIs, performance constraints, state management, and integration with the existing architecture>

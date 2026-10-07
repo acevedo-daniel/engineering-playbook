@@ -3,50 +3,50 @@ mode: decision
 status: template
 ---
 
-# <FILL: Project Name> — Design direction
-
-> Product-specific visual, UX, and interaction direction.
-
 <!--
 TEMPLATE — PROJECT-DESIGN.md
 Place: /design/PROJECT-DESIGN.md
 When: the project needs product-specific visual direction, design tokens, and standards adaptations.
 Rules:
 - Define a concrete visual identity and design tokens tailored to the product.
-- Keep Section 13 as the single canonical token registry; never duplicate values.
+- Keep the Canonical token registry section as the single source of design values; never duplicate them.
 - Update this document in place when refining product direction.
 - When materializing, set status: approved and remove this comment.
 -->
 
-## 1. Product context
+# <FILL: Project Name> — Design direction
+
+> Product-specific visual, UX, and interaction direction.
+
+## Product context
 
 - **Summary:** <FILL: product, core value, and target user outcome>
 - **Users and environment:** <FILL: personas, context, devices, and usage frequency>
 - **Core workflows:** <FILL: primary, frequent secondary, and critical or recovery workflows>
 - **Value and trust:** <FILL: key capability and how the UI establishes credibility, data integrity, and security>
 
-## 2. Visual direction and expression
+## Visual direction and expression
 
-### 2.1 Aesthetic statement
+### Aesthetic statement
 
 > <FILL: personality, atmosphere, and visual character>
 
 - **Signature move:** <FILL: the one distinctive composition, interaction, or finish detail>
 
-### 2.2 Visual expression and density
+### Visual expression and density
 
 Select exactly one expression tier and one density tier:
 - **Expression level:** <FILL: E0 Neutral Workspace | E1 Branded Product | E2 Product Marketing | E3 Brand World>
 - **Density level:** <FILL: D0 Marketing | D1 Light SaaS | D2 Standard Workspace | D3 Operational | D4 Expert Dense>
 - **Rationale:** <FILL: why this visual expression and density fit the product and daily workflow>
 
-### 2.3 Visual tension and spectrum positioning
+### Visual tension and spectrum positioning
 
 - **Anchors:** clean ↔ expressive; soft ↔ precise; friendly ↔ technical; editorial ↔ operational; spacious ↔ dense
 - **Positioning:** <FILL: concise position across these tensions>
 - **Design consequence:** <FILL: what the position requires and rules out>
 
-### 2.4 Tone, voice, and terminology
+### Tone, voice, and terminology
 
 - **Product language and locale:** <FILL: language and BCP 47 locale>
 - **Writing register:** <FILL: neutral professional, institutional, conversational, friendly, or technical>
@@ -56,39 +56,39 @@ Select exactly one expression tier and one density tier:
 
 Locale defines formatting behavior; writing register and regional voice are separate decisions.
 
-## 3. Must feel and must not feel
+## Must feel and must not feel
 
-### 3.1 Must feel
+### Must feel
 
 - **Traits:** <FILL: choose 3–5 defining traits, such as precise, calm, approachable, or trustworthy>
 - **Experience:** <FILL: clarity, navigation, feedback, and operational confidence>
 
-### 3.2 Must not feel
+### Must not feel
 
 - <FILL: generic, cluttered, over-decorated, cold, confusing, or other product-specific qualities to avoid>
 
-## 4. Relationship to the global standard
+## Relationship to the global standard
 
 Defines how this product adopts, adapts, or intentionally deviates from the playbook's global design standard.
 
-### 4.1 Adopted directly
+### Adopted directly
 
 <FILL: global principles adopted without modification>
 
-### 4.2 Adapted principles
+### Adapted principles
 
 | Global principle | Product adaptation | Rationale |
 |---|---|---|
 | <FILL: principle> | <FILL: product adaptation> | <FILL: rationale> |
 
-### 4.3 Intentional deviations
+### Intentional deviations
 
 <!-- Leave the table empty with "None" only when no deviations exist. -->
 | Global principle | Deviation | Rationale |
 |---|---|---|
 | <FILL: principle> | <FILL: deviation> | <FILL: rationale> |
 
-## 5. Selected references and principles
+## Selected references and principles
 
 <!-- Choose 2-4 references from the playbook's docs/DESIGN-REFERENCES.md or domain benchmarks. -->
 
@@ -98,32 +98,32 @@ Defines how this product adopts, adapts, or intentionally deviates from the play
 | <FILL: product> | <FILL: specific principle> | <FILL: unsuitable pattern> | <FILL: why it serves the workflow> |
 
 <!-- <OPTIONAL: delete this section if the product has no distinct brand or media direction to define.> -->
-## 6. Brand and media direction
+## Brand and media direction
 
 <FILL: wordmark and logo rules, imagery role and style, screenshot treatment, and forbidden media; or delete if not applicable>
 
-## 7. Visual system
+## Visual system
 
 *Exact colors, type, sizes, and dimensions live only in the canonical token registry.*
 
-### 7.1 Color strategy
+### Color strategy
 
 <FILL: canvas and surface roles, contrast approach, brand and semantic colors, and prohibited combinations>
 
-### 7.2 Typography strategy
+### Typography strategy
 
 <FILL: UI and display typefaces, monospace use, and hierarchy; remove roles that are not needed>
 
-### 7.3 Geometry and radius hierarchy
+### Geometry and radius hierarchy
 
 - **Shape character:** <FILL: sharp, restrained, balanced, or soft>
 - **Radius roles:** controls radius-sm; containers radius-md; overlays radius-lg; status tags radius-pill
 
-### 7.4 Iconography
+### Iconography
 
 <FILL: icon family, stroke or fill style, sizing, and accessible names>
 
-### 7.5 Accessibility baseline
+### Accessibility baseline
 
 Use WCAG 2.2 AA as the product UI baseline. Define product-specific presentation and interaction decisions here.
 
@@ -135,30 +135,30 @@ Use WCAG 2.2 AA as the product UI baseline. Define product-specific presentation
 - **Motion:** <FILL: non-essential transitions and the reduced-motion fallback>
 - **Touch and pointer targets:** <FILL: preferred compact control size and spacing>; use 44-48 CSS px touch, 24 x 24 pointer minimum unless an exception applies.
 
-## 8. Layout
+## Layout
 
 <FILL: composition, surface hierarchy, grid, container widths, and spacing between major areas>
 
 <!-- <OPTIONAL: include only when the product needs project-specific surface or component direction.> -->
-## 9. Surfaces and key components
+## Surfaces and key components
 
 <FILL: card and table surfaces, control treatments, focus appearance, and overlay behavior>
 
 <!-- <OPTIONAL: include only when motion needs product-specific rules.> -->
-## 11. Motion and transitions
+## Motion and transitions
 
 <FILL: motion character, allowed and forbidden transitions, and reduced-motion behavior>
 
 <!-- <OPTIONAL: include only when the product has specific UI patterns to prohibit.> -->
-## 12. Explicit anti-patterns
+## Explicit anti-patterns
 
 <FILL: product-specific UI patterns to avoid>
 
-## 13. Canonical token registry
+## Canonical token registry
 
 This is the single source of definitive design values used by the code.
 
-### 13.1 CSS custom properties
+### CSS custom properties
 
 ~~~css
 :root {
@@ -207,7 +207,7 @@ This is the single source of definitive design values used by the code.
 }
 ~~~
 
-### 13.2 Breakpoint constants
+### Breakpoint constants
 
 *Media queries cannot use CSS custom properties; define breakpoints as build constants or direct media query values.*
 
@@ -218,7 +218,7 @@ This is the single source of definitive design values used by the code.
 | lg | <FILL: e.g. 1024px> | <FILL: add persistent navigation or multi-pane content> |
 | xl | <FILL: e.g. 1280px or 1440px> | <FILL: widen gutters or center a max-width container> |
 
-## 14. Design audit checklist
+## Design audit checklist
 
 - [ ] Product personality and brand intent are clear and specific.
 - [ ] Expression and density are chosen with a rationale.
