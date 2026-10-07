@@ -187,7 +187,7 @@ jobs:
           ruby -e 'require "yaml"; ARGV.each { |path| YAML.load_file(path); puts "valid: #{path}" }' \
             .github/workflows/ci.yml \
             templates/github/dependabot.yml \
-            templates/github/ISSUE_TEMPLATE/task.yml \
+            templates/github/ISSUE_TEMPLATE/*.yml \
             templates/github/workflows/ci.template.yml
 
   ci-gate:

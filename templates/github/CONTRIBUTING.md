@@ -45,8 +45,7 @@ This project uses automated formatting and linting. Run the project's format and
 
 ## Reporting issues
 
-- **Bugs:** Use the [bug report template](.github/ISSUE_TEMPLATE/bug_report.md).
-- **Features:** Use the [feature request template](.github/ISSUE_TEMPLATE/feature_request.md).
+- **Bugs and features:** [open an issue](https://github.com/<FILL: owner>/<FILL: repo>/issues/new/choose) and pick the matching form.
 - **Security:** See [SECURITY.md](SECURITY.md) for responsible disclosure.
 
 ## License
