@@ -35,7 +35,7 @@ All repository documents, templates, and agent interactions operate under one of
 | Mode | Authority | Target Artifacts | Core Principle |
 |---|---|---|---|
 | Evidence Mode (mode metadata optional) | **Code is King** | `README`, `PROJECT`, `ARCHITECTURE`, `DEVELOPMENT`, `TESTING`, `DEPLOYMENT` | **Current State.** Reflects actual repository facts. Never document speculative features or non-existent architecture. Verified against code, runtime, and tests. |
-| Decision Mode (`mode: decision` when useful for AI execution) | **Specification is King** | `DEVELOPMENT-ROADMAP`, `PROJECT-DESIGN`, `UI-SPEC`, `GITHUB-RULESET-STANDARD` | **Target State.** Defines the approved target reality. The specification commands the change; existing code is transformed to match it. Never output `<TBD>`, pending statuses, or candidate lists. |
+| Decision Mode (`mode: decision` when useful for AI execution) | **Specification is King** | `DEVELOPMENT-ROADMAP`, `PROJECT-DESIGN`, `UI-SPEC` | **Target State.** Defines the approved target reality. The specification commands the change; existing code is transformed to match it. Never output `<TBD>`, pending statuses, or candidate lists. |
 
 Evidence Mode is governed by `AGENTS.md`, this guide, and the responsibility of the document. Public and operational Evidence documents do not need artificial YAML frontmatter when that responsibility already makes their mode clear.
 
@@ -47,6 +47,8 @@ The artifact lists above describe the default project-facing responsibilities. C
 Evidence Mode = current verified reality
 Decision Mode = approved target state
 ```
+
+`DEVELOPMENT-ROADMAP`, `PROJECT-DESIGN`, and `UI-SPEC` are development documents. They are written for the people and agents who build the product: precise, decision-complete, and optimized for implementation rather than presentation. The README is the public document. It shows only what exists and is the only document kept visually current, with screenshots of the views UI-SPEC marks for the README.
 
 ### Decision mode rules
 1. **Decide choices, ask for facts:** Make every design and planning choice (colors, typography, geometry, wireframes, states, phases) concrete and complete. When a required fact is missing (product scope, business rule, audience, data, legal constraint), ask the user before generating; never write `<TBD>`, pending statuses, or candidate lists into the document. A specification becomes approved when the user accepts it.
