@@ -206,4 +206,5 @@ Before returning or creating an artifact, verify:
 - no unrequested sections;
 - no invented facts;
 - multi-line bodies use real line breaks, never a literal \n;
+- trailers the user or tool requires (for example `Co-authored-by:`) go after a blank line at the end of the message and are not body bullets;
 - queued tasks remain on the intended outcome branch unless a new delivery was explicitly requested.

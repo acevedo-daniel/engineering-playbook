@@ -1,6 +1,6 @@
 ---
 name: apply-playbook
-description: Use when the user asks to "apply the playbook", "bootstrap docs", "sync with the playbook", or "audit playbook conformance".
+description: Bootstrap selected playbook templates into a new project, or audit an existing project for playbook conformance and write a fix plan. Use when the user asks to "apply the playbook", "bootstrap docs", "sync with the playbook", or "audit playbook conformance".
 ---
 
 # Apply Playbook
