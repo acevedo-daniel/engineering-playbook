@@ -90,13 +90,13 @@ Copy this section for each key view.
 
 #### Responsive behavior
 
-Use the breakpoint tokens defined in PROJECT-DESIGN. Describe structural changes at each tier.
+Describe the view in each layout mode defined in PROJECT-DESIGN › Breakpoints and layout modes.
 
-| Workspace tier | PROJECT-DESIGN token | Layout and key adaptations | Intent |
-|---|---|---|---|
-| Wide | xl | <FILL: multi-column layout, side inspector, or wide data view> | <FILL: preserve or reflow> |
-| Medium | md | <FILL: two-column reflow or collapsed secondary navigation> | <FILL: reflow, collapse, or replace> |
-| Compact | sm | <FILL: single-column stack, sheet, or bottom actions> | <FILL: reflow, replace, collapse, or hide> |
+| Layout mode | Layout and key adaptations | Intent |
+|---|---|---|
+| Wide | <FILL: multi-column layout, side inspector, or wide data view> | <FILL: preserve or reflow> |
+| Medium | <FILL: two-column reflow or collapsed secondary navigation> | <FILL: reflow, collapse, or replace> |
+| Compact | <FILL: single-column stack, sheet, or bottom actions> | <FILL: reflow, replace, collapse, or hide> |
 
 - **Maximum width:** <FILL: container max width>
 - **Columns:** <FILL: grid structure across the tiers>
@@ -153,7 +153,7 @@ Use the System states glossary above. Include only states this view can reach an
 #### View acceptance criteria
 
 - [ ] The view fulfills its purpose and success condition using real product data and reachable behavior.
-- [ ] Wide, Medium, and Compact layouts follow their mapped breakpoint tokens.
+- [ ] Wide, Medium, and Compact layouts follow PROJECT-DESIGN › Breakpoints and layout modes.
 - [ ] Every reachable state has appropriate guidance and recovery.
 - [ ] Actions, copy, data formatting, and view-specific accessibility additions match this view.
 
