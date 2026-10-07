@@ -1,4 +1,4 @@
-# Usage Guide
+# Usage guide
 
 > How to apply these templates — decision criteria, responsibility boundaries, and guardrails.
 
@@ -28,7 +28,7 @@ Templates are starting structures, not checklists to fully materialize. The root
 | **PROJECT-DESIGN** | Product visual direction, color/type/geometry tokens | View-level specs, component implementation |
 | **UI-SPEC** | View specs, states, responsive rules, component behavior | Visual direction, global principles |
 
-## Canonical Operating Contract: Evidence Mode vs Decision Mode
+## Evidence mode and decision mode
 
 All repository documents, templates, and agent interactions operate under one of two canonical modes. The mode may be explicit metadata or may be inferred from the artifact's responsibility.
 
@@ -48,13 +48,13 @@ Evidence Mode = current verified reality
 Decision Mode = approved target state
 ```
 
-### Decision Mode Core Rules:
+### Decision mode rules
 1. **Decide choices, ask for facts:** Make every design and planning choice (colors, typography, geometry, wireframes, states, phases) concrete and complete. When a required fact is missing (product scope, business rule, audience, data, legal constraint), ask the user before generating; never write `<TBD>`, pending statuses, or candidate lists into the document. A specification becomes approved when the user accepts it.
 2. **Existing code is the transformation target:** During reworks or feature development, existing code is *what must be transformed*, not a justification to preserve deprecated patterns or doubt the specification. If `PROJECT-DESIGN.md` eliminates a sidebar, the code must be updated to remove it.
 3. **Lean local contracts:** Individual templates and documents do not repeat this full contract. Decision artifacts declare `mode: decision` when that metadata is useful for AI execution. Evidence documents rely on their responsibility and governing files; do not add `mode: evidence` only to make metadata look uniform.
 4. **Metadata truthfulness & Git history:** In templates that use frontmatter, declare `status: template`. When materialized for a project, specifications (`PROJECT-DESIGN.md`, `UI-SPEC.md`) become `status: approved`, and execution roadmaps (`DEVELOPMENT-ROADMAP.md`) become `status: active`. Never add YAML metadata to public or operational Evidence documents solely to label their mode. Never include manual `version:` or `last_reviewed:` metadata in project documents; Git commit history is the single source of truth for all revisions and timelines.
 
-### Evidence Mode Core Rules:
+### Evidence mode rules
 1. **Current verified reality:** Evidence documents describe what exists now, verified against source code, runtime configuration, tests, and other authoritative repository facts.
 2. **Responsibility defines the mode:** `README`, `PROJECT`, `ARCHITECTURE`, `DEVELOPMENT`, `TESTING`, and `DEPLOYMENT` do not need `mode: evidence` frontmatter when their document responsibility is unambiguous.
 3. **Canonical governance:** Evidence Mode remains governed by `AGENTS.md`, `USAGE.md`, and the responsibility of the document. Do not contaminate public documentation with unnecessary YAML.

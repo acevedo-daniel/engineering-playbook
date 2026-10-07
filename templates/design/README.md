@@ -1,8 +1,8 @@
-# Design Documentation System
+# Design documentation system
 
 > Lean, decisive design documentation optimized for human craftsmanship and AI implementation.
 
-## Architectural Layers
+## Architectural layers
 
 The design system is structured into three distinct layers with clear authority, scope, and lifecycles:
 
