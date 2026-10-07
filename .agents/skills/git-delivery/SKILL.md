@@ -204,4 +204,5 @@ Before returning or creating an artifact, verify:
 - exact requested output shape;
 - no unrequested sections;
 - no invented facts;
+- multi-line bodies use real line breaks, never a literal \n;
 - queued tasks remain on the intended outcome branch unless a new delivery was explicitly requested.
