@@ -43,7 +43,7 @@ Engineering artifacts are always written in English, including:
 - squash merge titles and descriptions;
 - test names and technical fixtures unless the fixture intentionally represents localized product copy.
 
-User-facing product copy may use the product's configured language. Product language does not change engineering language.
+User-facing product copy may use the product's configured language. Product language does not change engineering language. When a Delegation section exists, delegated issues use its issue language.
 
 Product language, product locale, and writing register are separate concerns. Product language determines the language of user-facing copy. Locale controls regional behavior and formatting, including dates, numbers, currencies, and related localization behavior. Writing register controls voice, tone, grammatical choices, pronouns, regionalisms, and conversational style. Never infer writing register, pronouns, slang, or regional conversational style from a locale identifier. When an approved project design or copy specification exists, user-facing copy must follow it.
 
@@ -61,7 +61,8 @@ Use skills for repeated workflows when available:
 
 - Use the `plan-implementation` skill for turning roadmap, phase, milestone, or feature intent into an implementation-ready plan;
 - Use the `implement-task` skill for implementing one concrete task from an approved plan, including sequential queued task execution;
-- Use the `git-delivery` skill for branches, commits, PRs, and squash merge messages.
+- Use the `git-delivery` skill for branches, commits, PRs, and squash merge messages;
+- Use the `delegate-task` skill for turning a plan task or ad-hoc request into an issue for a teammate.
 
 Typical workflow:
 
@@ -75,6 +76,14 @@ plan intent
 ```
 
 A skill owns the procedure and exact output shape for its workflow. Do not recreate a competing format in project documentation.
+
+<!-- <OPTIONAL: include when teammates receive tasks as GitHub issues> -->
+## Delegation
+
+- **Issue language:** <FILL: language of delegated issue titles and bodies, e.g. Spanish>
+- **Tracker:** <FILL: GitHub Project owner and number, or repository issues only>
+
+Delegated issues are written with the `delegate-task` skill or the Task issue form. If an issue does not match the repository or the next step is unclear, comment on the issue and wait.
 
 ## Sources of truth
 

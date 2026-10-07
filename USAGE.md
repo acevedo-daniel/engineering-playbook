@@ -65,6 +65,19 @@ Decision Mode = approved target state
 
 Delivery follows `branch → verify → PR → CI Gate → squash merge → delete branch`; branch names, commit subjects, PR titles and bodies, and squash messages follow the `git-delivery` skill (`.agents/skills/git-delivery/SKILL.md`), and merge governance follows `docs/GITHUB-RULESET-STANDARD.md`.
 
+## Task delegation
+
+Delegation is optional and only for team projects; solo plans are unaffected. It turns on when a project's `AGENTS.md` has a Delegation section.
+
+```text
+plan task marked Delegable → "Delegate Task N" → issue → next task
+```
+
+- The planner marks tasks a teammate can finish alone and nothing depends on: manual checks, docs, research, data, small fixes.
+- The `delegate-task` skill writes the issue from the Task issue form (`templates/github/ISSUE_TEMPLATE/task.yml`) and marks the plan row `delegated`; execution skips that row.
+- Issues opened by hand use the same Task form, so both look the same.
+- Teammates who work with agents need the skills copied into the project (see the README's skill install section).
+
 ## Agent guardrails
 
 ### Design precedence

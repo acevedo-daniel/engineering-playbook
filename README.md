@@ -61,6 +61,7 @@ need them inside the repository.
 | `templates/github/CHANGELOG.md` | `/CHANGELOG.md` | When tracking public releases. |
 | `templates/github/ISSUE_TEMPLATE/bug_report.md` | `/.github/ISSUE_TEMPLATE/bug_report.md` | When accepting external bug reports. |
 | `templates/github/ISSUE_TEMPLATE/feature_request.md` | `/.github/ISSUE_TEMPLATE/feature_request.md` | When accepting external feature requests. |
+| `templates/github/ISSUE_TEMPLATE/task.yml` | `/.github/ISSUE_TEMPLATE/task.yml` | Teammates receive tasks as issues; translate field labels and descriptions to the project's issue language. |
 | `templates/github/PULL_REQUEST_TEMPLATE.md` | `/.github/PULL_REQUEST_TEMPLATE.md` | When using a PR-based workflow. |
 | `templates/github/dependabot.yml` | `/.github/dependabot.yml` | When scheduled, grouped dependency updates are useful. |
 | `templates/github/workflows/ci.template.yml` | `/.github/workflows/ci.yml` | When using GitHub Actions or requiring automated verification. |

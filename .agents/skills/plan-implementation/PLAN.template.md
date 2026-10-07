@@ -72,7 +72,7 @@ Rules for the planner:
 
 ## Progress
 
-<!-- The executor edits only this table. Status: todo | done | blocked. Verification: passed | failed | not run (reason). -->
+<!-- The executor edits only this table. Status: todo | done | blocked | delegated (Commit holds the issue `#N`). Verification: passed | failed | not run (reason). -->
 
 | Task | Effort | Status | Commit | Verification | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -80,10 +80,10 @@ Rules for the planner:
 
 ## Execution protocol
 
-For each task, in order:
+For each task, in order, skipping rows marked `delegated` (their issue tracks them):
 
 1. **Preflight.** Confirm you are on the task's delivery branch with no uncommitted changes outside
-   `local-docs/`, that every predecessor row is `done`, and that the task's files and assumptions
+   `local-docs/`, that every task in Depends on is `done`, and that the task's files and assumptions
    still match the repository.
 2. **Implement** only the task's Changes. If a file outside its Files list must change, change it and
    say why in Notes.
@@ -109,6 +109,7 @@ Never weaken, skip, or delete a check to make it pass. Never mark a row `done` w
 
 - **Depends on:** <FILL: none | Task N>
 - **Effort:** <FILL: mechanical | standard | judgment>
+- **Delegable:** <OPTIONAL: yes, only when AGENTS.md has a Delegation section and no task depends on this one; delete this line otherwise>
 - **Files:** <FILL: expected paths; not exhaustive>
 - **Commit:** `<FILL: type: imperative subject>`
 
@@ -133,6 +134,6 @@ Never weaken, skip, or delete a check to make it pass. Never mark a row `done` w
 
 ## Completion criteria
 
-- Every Progress row is `done` with verification `passed`.
+- Every Progress row is `done` with verification `passed`, or `delegated`.
 - <FILL: plan-level condition, e.g. the full local verify command or CI Gate passes on the final branch>
 - <OPTIONAL: when the plan completes a roadmap phase, the final task updates that roadmap's current-phase line>

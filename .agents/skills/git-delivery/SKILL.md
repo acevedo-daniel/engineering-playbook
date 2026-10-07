@@ -156,6 +156,7 @@ PR rules:
 - Do not add `Verification`, `Testing`, `Test plan`, `Risk`, `Notes`, `Checklist`, `Screenshots`, or any other section unless the user explicitly requests it for that PR.
 - Do not list every touched file.
 - Do not repeat the title as a bullet.
+- When the delivery resolves a tracked issue, the last Summary bullet is `- Closes #<number>`.
 - Keep the body concise and factual.
 
 When explicitly asked to open the PR:
