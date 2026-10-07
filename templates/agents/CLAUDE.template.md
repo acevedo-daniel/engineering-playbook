@@ -12,8 +12,6 @@ Rules:
 
 @AGENTS.md
 
-# Claude Code instructions
-
 ## Claude Code-specific behavior
 
 - Use Claude Code's Plan Mode for complex or multi-file changes when explicit planning is useful before editing.
