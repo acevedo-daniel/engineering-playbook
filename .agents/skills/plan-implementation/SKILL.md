@@ -81,13 +81,7 @@ local-docs/execution/<outcome-slug>.md
 
 The template owns the plan structure, the Progress table, and the execution protocol. Do not invent another format. Do not use filenames such as `PHASE-03.md` or task-number filenames unless the user explicitly requests that convention.
 
-Write for a different executor. The plan may be executed by another agent, another tool, or a smaller model that has never seen this conversation, so:
-
-- put every decision in Decisions and every missing fact in Open questions; ask the user those questions before marking the plan `ready`;
-- cite the evidence for each Current state fact with `path:line`;
-- give exact text when the wording is itself a decision;
-- set each task's Effort so the user can route mechanical tasks to cheaper executors and judgment tasks to stronger ones;
-- precompute the branch, PR title, and commit subjects with the git-delivery rules.
+Write for a different executor: another agent, tool, or smaller model that has never seen this conversation. Follow the planner rules in the template's header comment; the plan is the executor's only context. Ask the user the Open questions before marking the plan `ready`.
 
 A later prompt such as `Implement Task 2. Commit the changes.` must be enough to execute a task without re-planning. Task numbers are addresses only; never copy them into branches, commits, PRs, filenames, or identifiers.
 
