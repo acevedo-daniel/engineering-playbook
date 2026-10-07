@@ -6,9 +6,11 @@ When: always — every project needs an entry point.
 Portfolio README rules:
 - In the upper half, answer what it is, who it serves, what it can do, where to see it, and what merits engineering review (60-second rule).
 - Choose 3–5 verified engineering decisions and support claims with evidence, not adjectives.
-- Use 1440 × 900 desktop screenshots at 100% zoom without browser chrome. Use coherent demo data and never expose secrets.
-- Keep 2–4 WebP screenshots under docs/screenshots/ with descriptive filenames and useful alt text.
-- Delete optional sections that do not apply. Do not invent badges, URLs, screenshots, features, or metrics.
+- Use 1440 × 900 desktop screenshots at 100% zoom without browser chrome, coherent demo data, and no secrets.
+- UI-SPEC's README screenshot column decides which views, states, and layout modes appear here. Regenerate them with the Screenshots command in AGENTS.md; never capture them by hand.
+- Keep 2–4 WebP screenshots under docs/screenshots/ with descriptive filenames and alt text that states what each image proves.
+- When the product supports light and dark schemes, show the default scheme; add the other with a <picture> element only when it changes the product's impression.
+- Delete optional sections that do not apply and the <OPTIONAL: ...> marker of every section you keep. Do not invent badges, URLs, screenshots, features, or metrics.
 - Remove this comment before use.
 -->
 
@@ -31,10 +33,10 @@ Portfolio README rules:
 
 | <FILL: Left screen caption> | <FILL: Right screen caption> |
 | --- | --- |
-| ![](<FILL: docs/screenshots/screen-a.webp>) | ![](<FILL: docs/screenshots/screen-b.webp>) |
+| ![<FILL: alt text stating what the screenshot proves>](<FILL: docs/screenshots/screen-a.webp>) | ![<FILL: alt text stating what the screenshot proves>](<FILL: docs/screenshots/screen-b.webp>) |
 
 <!-- <OPTIONAL: Full-width screenshot for one key surface> -->
-![](<FILL: docs/screenshots/screen-main.webp>)
+![<FILL: alt text stating what the screenshot proves>](<FILL: docs/screenshots/screen-main.webp>)
 
 ## Key capabilities
 
@@ -84,10 +86,10 @@ Prerequisites: <FILL: runtime requirements, e.g. Node 24+, Docker>.
 ## Quality
 
 ```bash
-<FILL: test, lint, and typecheck commands>
+<FILL: the Verify command from AGENTS.md>
 ```
 
-<FILL: short CI status description>
+<FILL: one sentence on what Verify and the CI Gate check>
 
 <!-- <OPTIONAL: Documentation — list only materialized documents> -->
 ## Documentation
