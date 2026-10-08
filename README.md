@@ -36,7 +36,7 @@ Rows marked **added in this release** are upcoming skills; some assets already e
 | [git-delivery](.agents/skills/git-delivery/SKILL.md) | Prepare requested branches, commits, PRs, or squash messages | Pull request template |
 | [delegate-task](.agents/skills/delegate-task/SKILL.md) | Hand off a task through a self-contained issue | Task issue form |
 | define-design (**added in this release**) | Define or revise a product's visual direction | PROJECT-DESIGN and UI-SPEC templates |
-| build-ui (**added in this release**) | Build visible UI and review screenshots | Craft, pattern, visual review, and stack references; no assets |
+| [build-ui](.agents/skills/build-ui/SKILL.md) | Build visible UI and review screenshots | Craft, pattern, visual review, and stack references; no assets |
 | [record-lesson](.agents/skills/record-lesson/SKILL.md) | Turn a recurring agent mistake into a skill rule or check | No assets |
 
 ## How to change the playbook
