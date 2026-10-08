@@ -1,6 +1,6 @@
 <!--
 TEMPLATE — implementation plan
-Place: local-docs/execution/<outcome-slug>.md (git-ignored working space)
+Place: local-docs/execution/<outcome-slug>.md (deleted by the local-docs check after its last PR merges)
 Written by: any planner (chat session, coding agent, or the plan-implementation skill).
 Read by: an executor agent that has never seen the planning conversation.
 
@@ -91,6 +91,7 @@ For each task, in order, skipping rows marked `delegated` (their issue tracks th
 4. **Commit** with the task's Commit subject when the user asked for commits. Adjust the subject only
    if the final diff differs.
 5. **Record** the result in the task's Progress row.
+6. **Close.** After the last task, set Plan status to `done`.
 
 Open exactly one pull request per Deliveries row, using its branch and PR title.
 
@@ -134,6 +135,7 @@ Never weaken, skip, or delete a check to make it pass. Never mark a row `done` w
 
 ## Completion criteria
 
+- Plan status is exactly `done`.
 - Every Progress row is `done` with verification `passed`, or `delegated`.
 - <FILL: plan-level condition, e.g. the full local verify command or CI Gate passes on the final branch>
 - <OPTIONAL: when the plan completes a roadmap phase, the final task updates that roadmap's current-phase line>

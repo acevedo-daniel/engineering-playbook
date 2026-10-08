@@ -129,6 +129,8 @@ A task coordinate such as `Task 2` may identify what to inspect, but it must not
 
 ## Pull request
 
+When `gh` needs a body file, write it to `local-docs/tmp/`.
+
 Title format:
 
 ```text

@@ -150,7 +150,7 @@ When a change alters a view listed in UI-SPEC's README screenshot column, regene
 
 Remove stale claims instead of layering contradictory notes.
 
-Keep temporary plans, review screenshots, audits, and scratch evidence in `local-docs/` (see `AGENTS.md`).
+Write scratch files (scripts, PR text, screenshots, build output) only to `local-docs/tmp/`, never to the `local-docs/` root or `execution/`. When a plan's final task is done, set its Plan status to `done`.
 
 ## Completion report
 
