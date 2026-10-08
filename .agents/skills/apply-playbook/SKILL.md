@@ -55,7 +55,7 @@ Create only documents with a distinct responsibility; use an existing document w
 
 ## Bootstrap a new project
 
-1. Select only documents justified by the project's purpose and tooling from this skill's `assets/` folder and the other owning skills' `assets/` folders; keep centralized Layer 2 standards in the playbook.
+1. Select only documents justified by the project's purpose and tooling from this skill's `assets/` folder and the other owning skills' `assets/` folders.
 2. Inspect the target project's requirements, source, manifests, tests, CI, and deployment configuration for facts needed by the selected documents.
 3. Copy each selected template to its destination and adapt its content in place.
 4. Follow the Evidence and decisions contract above for each selected document.

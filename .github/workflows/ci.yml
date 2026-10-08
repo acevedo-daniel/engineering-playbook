@@ -59,7 +59,6 @@ jobs:
                       errors.append(f"{relative}:{line_number}: non-canonical placeholder")
 
           evidence_files = [root / "README.md", root / "AGENTS.md"]
-          evidence_files.extend((root / "docs").rglob("*.md"))
           link_pattern = re.compile(r"\[[^\]]+\]\((?P<target><[^>]+>|[^)\s]+)")
           for source in evidence_files:
               text = source.read_text(encoding="utf-8")
@@ -154,12 +153,10 @@ jobs:
                   continue
               relative = Path(os.fsdecode(raw_path))
               relative_text = relative.as_posix()
-              if relative_text.startswith("docs/research/"):
-                  continue
 
               path = root / relative
               data = path.read_bytes()
-              if relative.suffix == ".md" and not relative_text.startswith(("docs/research/", "local-docs/")):
+              if relative.suffix == ".md" and not relative_text.startswith("local-docs/"):
                   title_count = count_h1_outside_fenced_code(data.decode("utf-8", errors="replace"))
                   if title_count > 1:
                       errors.append(

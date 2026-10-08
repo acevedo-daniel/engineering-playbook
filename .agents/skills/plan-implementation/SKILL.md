@@ -30,7 +30,7 @@ Read when relevant:
 
 - `PROJECT.md` for product boundaries;
 - `ARCHITECTURE.md` for system boundaries and invariants;
-- `PROJECT-DESIGN.md` and `UI-SPEC.md` for UI work;
+- `PROJECT-DESIGN.md` and `UI-SPEC.md` for UI work; plan a final `build-ui` review of the changed views;
 - `TESTING.md` and CI for verification work;
 - `DEVELOPMENT.md` for current development conventions;
 - deployment or integration documentation when the outcome touches those boundaries.
@@ -124,7 +124,7 @@ For each task, state the smallest useful verification boundary first, then broad
 
 Do not claim that checks passed during planning.
 
-For meaningful UI work, include visual verification across the viewports and states defined by the project's UI specification.
+For meaningful UI work, run the build-ui visual review loop.
 
 ## Documentation sync
 

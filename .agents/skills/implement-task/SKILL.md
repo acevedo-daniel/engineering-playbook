@@ -59,7 +59,7 @@ Start with:
 
 Then read only the authoritative documents required by the affected boundary.
 
-For UI work, prefer the project's approved product design and UI specification over broad visual research.
+For UI work, follow the `build-ui` skill.
 
 For testing or CI work, read the current test guide and workflow configuration.
 
@@ -117,7 +117,7 @@ Verify from narrow to broad:
 2. relevant lint/type/contract checks;
 3. broader repository gate when appropriate for the scope.
 
-For meaningful UI work, also inspect the states and viewports required by the project's UI specification.
+For visible UI changes, run the `build-ui` visual review loop.
 
 Never claim a check passed unless it actually ran successfully.
 
