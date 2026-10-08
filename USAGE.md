@@ -65,6 +65,8 @@ Decision Mode = approved target state
 
 Delivery follows `branch → verify → PR → CI Gate → squash merge → delete branch`; branch names, commit subjects, PR titles and bodies, and squash messages follow the `git-delivery` skill (`.agents/skills/git-delivery/SKILL.md`), and merge governance follows `docs/GITHUB-RULESET-STANDARD.md`.
 
+Test authoring and flaky-test repair follow the `write-tests` skill.
+
 ## Task delegation
 
 Delegation is optional and only for team projects; solo plans are unaffected. It turns on when a project's `AGENTS.md` has a Delegation section.

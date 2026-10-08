@@ -21,8 +21,9 @@ cp templates/agents/AGENTS.template.md    my-project/AGENTS.md
 
 ### Install the agent skills
 
-The workflow skills in `.agents/skills/` are generic. Install them once per
-machine so every project can use them:
+The skills in `.agents/skills/` are generic: `apply-playbook`, `plan-implementation`,
+`implement-task`, `write-tests`, `git-delivery`, and `delegate-task`. Install them
+once per machine so every project can use them:
 
 ```bash
 mkdir -p ~/.agents/skills ~/.claude/skills

@@ -61,6 +61,7 @@ Use skills for repeated workflows when available:
 
 - Use the `plan-implementation` skill for turning roadmap, phase, milestone, or feature intent into an implementation-ready plan;
 - Use the `implement-task` skill for implementing one concrete task from an approved plan, including sequential queued task execution;
+- Use the `write-tests` skill for writing, changing, or repairing tests, including flaky or timing-out tests;
 - Use the `git-delivery` skill for branches, commits, PRs, and squash merge messages;
 - Use the `delegate-task` skill for turning a plan task or ad-hoc request into an issue for a teammate.
 
@@ -161,7 +162,9 @@ Stop and ask the user before:
 - Add or update tests for changed behavior when the repository has that test boundary.
 - Never claim a command passed unless it was actually run successfully.
 - Local validation commands should match the repository's CI contract.
-- Treat flaky tests as defects, not as a reason to hide failures with routine retries.
+- Timeouts are budgets set once in test configuration; never add per-test or per-wait timeout overrides. A test that hits its budget has a cause to fix.
+- Browser tests interact only after the project's application-readiness signal: <FILL: readiness signal and fixture path, or delete this line when there are no browser tests>.
+- CI retries E2E tests at most once; a flaky warning is a defect to fix with the `write-tests` skill, not a pass.
 - Run the Verify command before reporting work as done.
 - If the same check still fails after two fix attempts, stop and report the command, the failure output, and your hypothesis. Never weaken, skip, or retry a check to make it pass.
 

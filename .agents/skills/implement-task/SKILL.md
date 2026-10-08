@@ -96,6 +96,8 @@ If authoritative product rules conflict materially, surface the conflict rather 
 
 ## Fixes
 
+A flaky or timing-out test is a bug: follow the `write-tests` skill's flake protocol.
+
 For a bug fix:
 
 1. Reproduce the bug with a test at the lowest boundary that shows it, and confirm the test fails for the reported reason.
@@ -105,6 +107,8 @@ For a bug fix:
 If the bug cannot be reproduced, stop and report what you tried instead of guessing a fix.
 
 ## Verification
+
+When adding, changing, or repairing tests, follow the `write-tests` skill.
 
 Verify from narrow to broad:
 
