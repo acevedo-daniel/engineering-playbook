@@ -132,11 +132,24 @@ jobs:
   #     - name: Run E2E test suite
   #       run: echo "::error::Unfilled CI placeholder" && exit 1  # <FILL: e2e test command, e.g. pnpm test:e2e>
   #
-  #     - name: Upload test artifacts on failure
-  #       if: failure()
+  #     - name: Report flaky E2E tests
+  #       # Reads the Playwright JSON reporter; adapt for other runners.
+  #       if: ${{ !cancelled() }}
+  #       run: |
+  #         report=playwright-report/results.json
+  #         [ -f "$report" ] || exit 0
+  #         jq -r '.. | objects | select(has("specs")) | .specs[] | select(any(.tests[]; .status == "flaky")) | "\(.file):\(.line) \(.title)"' "$report" \
+  #           | sort -u | while read -r entry; do
+  #               echo "::warning title=Flaky E2E test::$entry"
+  #               echo "- $entry" >> "$GITHUB_STEP_SUMMARY"
+  #             done
+  #
+  #     - name: Upload test artifacts
+  #       # keep traces of retried tests too
+  #       if: ${{ !cancelled() }}
   #       uses: actions/upload-artifact@v7
   #       with:
-  #         name: e2e-failure-artifacts
+  #         name: e2e-artifacts
   #         path: |
   #           playwright-report/
   #           test-results/

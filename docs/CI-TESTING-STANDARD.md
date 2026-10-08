@@ -229,6 +229,8 @@ E2E tests MUST:
 - be deterministic;
 - avoid production services;
 - avoid dependency on execution order;
+- wait for an explicit application-readiness signal (for example hydration) before interacting;
+- set an action timeout so a missing element fails fast with its locator instead of exhausting the test budget;
 - retain useful diagnostics when failures occur.
 
 When appropriate, retain:
@@ -607,7 +609,7 @@ A new commit supersedes runs for the same pull request. Runs on `main` are never
 
 ## 10. Timeouts
 
-Long-running jobs SHOULD define explicit timeouts.
+**Job timeouts.** Long-running jobs SHOULD define explicit timeouts.
 
 Example:
 
@@ -618,6 +620,8 @@ timeout-minutes: 15
 Choose a reasonable value for the project.
 
 Timeouts prevent infrastructure failures or hanging tests from consuming runners indefinitely.
+
+**Test budgets.** Set test, action, assertion, and async-utility timeouts once in the framework configuration, sized for CI hardware. Never override them per test or per wait. Inner waits stay below the test budget. A test that exceeds its budget is a defect: find the condition that never happened.
 
 ---
 
@@ -742,7 +746,7 @@ When a flaky test appears:
 3. quarantine it temporarily only when necessary;
 4. restore deterministic coverage as soon as practical.
 
-Retries MAY help diagnose transient browser behavior, but MUST NOT hide consistently unstable tests.
+CI MAY retry E2E tests at most once, to separate a flaky result from a deterministic failure and to capture diagnostics. Every flaky result MUST be surfaced as a warning annotation and in the job summary, and MUST be fixed through the `write-tests` skill's flake protocol. Unit and integration suites MUST NOT retry. Quarantine requires a tracked issue.
 
 ---
 
@@ -859,6 +863,8 @@ A project's CI configuration is considered complete when:
 - [ ] Jobs use clear conceptual names.
 - [ ] Obsolete pull request runs are cancelled; runs on `main` are never cancelled.
 - [ ] Long jobs have timeouts.
+- [ ] Test budgets are configured once; no per-test timeout overrides.
+- [ ] Flaky E2E results are surfaced as warnings.
 - [ ] Workflow permissions are minimal.
 - [ ] No production credentials are required.
 - [ ] A stable `CI Gate` exists.
