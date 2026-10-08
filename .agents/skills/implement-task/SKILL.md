@@ -11,6 +11,7 @@ Use this skill for decision-complete implementation work.
 
 - Implement the requested durable outcome, not the planning label that contains it.
 - Read root `AGENTS.md` first.
+- Resolve overlapping instructions in this order: explicit user request, nearest applicable `AGENTS.md`, invoked skill, approved decision documents, then current source, tests, manifests, runtime configuration, and CI as evidence of what exists.
 - Treat current source, tests, manifests, runtime configuration, and CI as evidence of what exists now.
 - Treat approved decision documents as target-state authority for the requested scope.
 - Reconcile the plan with repository reality before editing.
@@ -27,7 +28,7 @@ They are navigation metadata only:
 1. resolve the referenced plan item;
 2. extract its durable outcome, scope, acceptance criteria, dependencies, and verification;
 3. implement that outcome;
-4. keep the coordinates out of repository-facing artifacts (see `AGENTS.md` › Planning and delivery boundary).
+4. keep the coordinates out of repository-facing artifacts (see the `git-delivery` skill).
 
 ## Queued execution contract
 
@@ -122,7 +123,7 @@ Never claim a check passed unless it actually ran successfully.
 
 When a check cannot run because of the environment, report the exact limitation and preserve the distinction between passed, failed, and not run.
 
-Apply the repeated-failure rule in `AGENTS.md` › Testing rules.
+Apply the repeated-failure rule in the project's `AGENTS.md`.
 
 ## Diff review
 
@@ -144,6 +145,10 @@ Update current-state documentation only for facts that became true because of th
 Do not rewrite target-state specifications merely to mirror implementation details.
 
 Do not create a new document when an existing source of truth already owns the information.
+
+When a change alters a view listed in UI-SPEC's README screenshot column, regenerate that screenshot with the Screenshots command in the same change.
+
+Remove stale claims instead of layering contradictory notes.
 
 Keep temporary plans, review screenshots, audits, and scratch evidence in `local-docs/` (see `AGENTS.md`).
 

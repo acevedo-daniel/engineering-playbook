@@ -75,7 +75,7 @@ Check these conformance points when they apply:
 - Confirm the workflow defines the stable `CI Gate` job.
 - Resolve `OWNER` and `REPO` from the target repository's configured GitHub remote before querying its Ruleset.
 - When GitHub access is available, inspect the main branch Ruleset read-only with `gh api "repos/$OWNER/$REPO/rulesets"`. Check that an active Ruleset targets `main` and requires `CI Gate`; report unavailable access rather than guessing.
-- Compare each installed skills directory with the playbook using `diff -r /path/to/playbook/.agents/skills /path/to/installed/skills`. Check project-level and user-level installs that are in scope; do not assume project copies are required.
+- Compare `.agents/skills/PLAYBOOK_VERSION` with the playbook HEAD (`git -C <playbook> rev-parse --short HEAD`) and use `diff -r` for each vendored playbook skill in both `.agents/skills/` and `.claude/skills/`. Report missing markers, missing skills, and drift; preserve project-specific skills. The fix is running `scripts/sync-skills.sh --project <path>` from the playbook (PowerShell: `scripts/sync-skills.ps1 -Project <path>`), never hand edits. Check user-level installs only when in scope; do not assume project copies are required.
 - Preserve accurate project-specific details. Flag stale, duplicate, missing, or out-of-scope content rather than editing it.
 
 ## Report findings
