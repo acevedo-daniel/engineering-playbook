@@ -48,7 +48,7 @@ for index in "${!targets[@]}"; do
 done
 
 for target in "${targets[@]}"; do
-  for name in "${skills[@]}" "${RETIRED_SKILLS[@]}"; do
+  for name in "${skills[@]}" ${RETIRED_SKILLS[@]+"${RETIRED_SKILLS[@]}"}; do
     # Symlinks are removed themselves; rm never traverses their destinations.
     rm -rf -- "$target/$name"
   done

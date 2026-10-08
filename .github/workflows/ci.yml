@@ -1,5 +1,7 @@
 name: CI
 
+# Unlike setup-ci's PR-only template, this private repository has no enforced ruleset,
+# so push to main is the post-merge verification of the merged tree.
 on:
   pull_request:
     branches:
@@ -7,6 +9,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -59,6 +62,8 @@ jobs:
                       errors.append(f"{relative}:{line_number}: non-canonical placeholder")
 
           evidence_files = [root / "README.md", root / "AGENTS.md"]
+          evidence_files.extend(sorted((root / ".agents" / "skills").glob("*/SKILL.md")))
+          evidence_files.extend(sorted((root / ".agents" / "skills").glob("*/references/*.md")))
           link_pattern = re.compile(r"\[[^\]]+\]\((?P<target><[^>]+>|[^)\s]+)")
           for source in evidence_files:
               text = source.read_text(encoding="utf-8")

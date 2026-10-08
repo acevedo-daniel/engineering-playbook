@@ -27,9 +27,7 @@ Use one row per finding; identify the control/region and the value or condition 
 - Compact is a scaled-down Wide layout instead of reflowed/substituted controls.
 - Dark appears inverted instead of using readable foregrounds and lighter depth surfaces.
 
-Name one specific way the screenshot falls short of the closest reference - spacing rhythm, type contrast, density, depth, or imagery - and record it as a Major finding.
-
-When no reference was supplied, compare against craft and record the most specific observed gap; do not invent a reference or claim a gap when none exists.
+Compare each capture with the closest supplied reference and record the most specific gap - spacing rhythm, type contrast, density, depth, or imagery - at the severity its effect deserves. When the capture matches the reference, record no gap. Without a reference, compare against craft. Never invent a reference or a gap.
 
 ## Polish
 
