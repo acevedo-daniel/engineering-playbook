@@ -185,6 +185,116 @@ jobs:
               raise SystemExit(1)
           PY
 
+      - name: Test local-docs check
+        shell: bash
+        run: |
+          set -euo pipefail
+          check="$PWD/.agents/skills/apply-playbook/scripts/check_local_docs.py"
+          fixture=$(mktemp -d "$RUNNER_TEMP/local-docs-check.XXXXXX")
+          trap 'rm -rf "$fixture"' EXIT
+          git init -q "$fixture/repo"
+          repo="$fixture/repo"
+          printf 'local-docs/\n' > "$repo/.gitignore"
+          mkdir -p "$repo/local-docs/"{execution,issues,keep,tmp/old}
+          printf 'stray\n' > "$repo/local-docs/stray.txt"
+          printf 'private\n' > "$repo/local-docs/keep/data.csv"
+          printf 'old\n' > "$repo/local-docs/tmp/old/file.txt"
+          touch -d '10 days ago' "$repo/local-docs/tmp/old/file.txt" "$repo/local-docs/tmp/old"
+          printf 'fresh\n' > "$repo/local-docs/tmp/new.txt"
+          printf '%s\n' '- **Plan status:** complete' > "$repo/local-docs/execution/invalid.md"
+          expect_exit() {
+            local expected="$1"
+            shift
+            local actual=0
+            "$@" > "$fixture/output.txt" || actual=$?
+            cat "$fixture/output.txt"
+            test "$actual" -eq "$expected"
+          }
+          expect_exit 1 python "$check" "$repo"
+          grep -F 'FINDING local-docs/stray.txt:' "$fixture/output.txt"
+          grep -F 'FINDING local-docs/execution/invalid.md: invalid Plan status' "$fixture/output.txt"
+          test -f "$repo/local-docs/tmp/old/file.txt"
+          expect_exit 1 python "$check" "$repo" --fix
+          test ! -e "$repo/local-docs/tmp/old"
+          test -f "$repo/local-docs/stray.txt"
+          test -f "$repo/local-docs/keep/data.csv"
+          test -f "$repo/local-docs/tmp/new.txt"
+          git init -q "$fixture/not-ignored"
+          mkdir -p "$fixture/not-ignored/local-docs/tmp"
+          printf 'old\n' > "$fixture/not-ignored/local-docs/tmp/old.txt"
+          touch -d '10 days ago' "$fixture/not-ignored/local-docs/tmp/old.txt"
+          expect_exit 2 python "$check" "$fixture/not-ignored" --fix
+          test -f "$fixture/not-ignored/local-docs/tmp/old.txt"
+          git init -q "$fixture/empty"
+          expect_exit 0 python "$check" "$fixture/empty"
+          git init -q --bare "$fixture/not-worktree"
+          expect_exit 2 python "$check" "$fixture/not-worktree" --fix
+
+          # Control GitHub results at the process boundary; never query real issues.
+          mkdir -p "$fixture/bin"
+          cat > "$fixture/bin/gh" <<'SH'
+          #!/usr/bin/env bash
+          if [ "$1" = pr ]; then
+            case "$*" in
+              *fail*) exit 1 ;;
+              *pending*) printf '[]\n' ;;
+              *) printf '[{"number": 1}]\n' ;;
+            esac
+          else
+            printf '[{"title": "Posted draft"}]\n'
+          fi
+          SH
+          chmod +x "$fixture/bin/gh"
+          if [ "${OS:-}" = Windows_NT ]; then
+            cat > "$fixture/bin/gh.cmd" <<'CMD'
+          @echo off
+          if "%1"=="issue" (echo [{"title": "Posted draft"}] & exit /b 0)
+          if "%6"=="fail-branch" exit /b 1
+          if "%6"=="pending-branch" (echo [] & exit /b 0)
+          if "%6"=="pending-other" (echo [] & exit /b 0)
+          echo [{"number": 1}]
+          CMD
+          fi
+          export PATH="$fixture/bin:$PATH"
+          plan() {
+            printf '%s\n' '- **Plan status:** done' '## Deliveries' \
+              '| Delivery | Branch | PR title | Tasks |' '| --- | --- | --- | --- |' \
+              "| 1 | \`$2\` | title | 1 |" > "$repo/local-docs/execution/$1.md"
+          }
+          plan merged merged-branch
+          plan pending merged-branch
+          printf '%s\n' '| 2 | `pending-other` | title | 2 |' >> "$repo/local-docs/execution/pending.md"
+          plan failed fail-branch
+          printf '%s\n' '<!-- title: Posted draft -->' > "$repo/local-docs/issues/posted.md"
+          printf '%s\n' '<!-- title: Posted -->' > "$repo/local-docs/issues/unposted.md"
+          printf 'invalid\n' > "$repo/local-docs/execution/body.txt"
+          mkdir -p "$repo/local-docs/tmp/recent-child"
+          printf 'fresh\n' > "$repo/local-docs/tmp/recent-child/new.txt"
+          touch -d '10 days ago' "$repo/local-docs/tmp/recent-child"
+          if [ "${OS:-}" = Windows_NT ]; then
+            python - "$repo/local-docs/tmp/private-link" "$repo/local-docs/keep" <<'PY'
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          command = subprocess.list2cmdline(["mklink", "/J", *(str(Path(p).resolve()) for p in sys.argv[1:])])
+          subprocess.run(command, shell=True, check=True)
+          PY
+          else
+            ln -s "$repo/local-docs/keep" "$repo/local-docs/tmp/private-link"
+          fi
+          expect_exit 1 python "$check" "$repo" --fix
+          grep -F 'UNVERIFIED local-docs/execution/failed.md:' "$fixture/output.txt"
+          test ! -e "$repo/local-docs/execution/merged.md"
+          test ! -e "$repo/local-docs/issues/posted.md"
+          test -f "$repo/local-docs/execution/pending.md"
+          test -f "$repo/local-docs/execution/failed.md"
+          test -f "$repo/local-docs/issues/unposted.md"
+          test -f "$repo/local-docs/execution/body.txt"
+          test -f "$repo/local-docs/tmp/recent-child/new.txt"
+          test -d "$repo/local-docs/tmp/private-link"
+          test -f "$repo/local-docs/keep/data.csv"
+
       - name: Validate YAML
         shell: bash
         run: |
