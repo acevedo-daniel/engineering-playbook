@@ -24,8 +24,6 @@ Sync replaces playbook skill directories and removes explicitly retired names, p
 
 ## Skill catalog
 
-Rows marked **added in this release** are upcoming skills; some assets already exist, and their procedures will follow.
-
 | Skill | Use when | Owns |
 | --- | --- | --- |
 | [apply-playbook](.agents/skills/apply-playbook/SKILL.md) | Bootstrap project documents or audit playbook conformance | Agent instructions; README, PROJECT, ARCHITECTURE, DEVELOPMENT, TESTING, DEPLOYMENT; repository configuration, policies, and bug/feature issue forms |
@@ -35,8 +33,8 @@ Rows marked **added in this release** are upcoming skills; some assets already e
 | [setup-ci](.agents/skills/setup-ci/SKILL.md) | Set up CI gates, branch protection, or Dependabot | CI workflow, ruleset, and Dependabot assets |
 | [git-delivery](.agents/skills/git-delivery/SKILL.md) | Prepare requested branches, commits, PRs, or squash messages | Pull request template |
 | [delegate-task](.agents/skills/delegate-task/SKILL.md) | Hand off a task through a self-contained issue | Task issue form |
-| define-design (**added in this release**) | Define or revise a product's visual direction | PROJECT-DESIGN and UI-SPEC templates |
-| build-ui (**added in this release**) | Build visible UI and review screenshots | Craft, pattern, visual review, and stack references; no assets |
+| [define-design](.agents/skills/define-design/SKILL.md) | Define or revise a product's visual direction | PROJECT-DESIGN and UI-SPEC templates |
+| [build-ui](.agents/skills/build-ui/SKILL.md) | Build visible UI and review screenshots | Craft, pattern, visual review, and stack references; no assets |
 | [record-lesson](.agents/skills/record-lesson/SKILL.md) | Turn a recurring agent mistake into a skill rule or check | No assets |
 
 ## How to change the playbook
