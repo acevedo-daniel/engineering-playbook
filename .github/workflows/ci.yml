@@ -58,7 +58,7 @@ jobs:
                   if placeholder_pattern.search(line):
                       errors.append(f"{relative}:{line_number}: non-canonical placeholder")
 
-          evidence_files = [root / "README.md", root / "USAGE.md"]
+          evidence_files = [root / "README.md", root / "AGENTS.md"]
           evidence_files.extend((root / "docs").rglob("*.md"))
           link_pattern = re.compile(r"\[[^\]]+\]\((?P<target><[^>]+>|[^)\s]+)")
           for source in evidence_files:

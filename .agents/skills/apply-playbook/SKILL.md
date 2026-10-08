@@ -21,14 +21,48 @@ Use this skill to bootstrap selected playbook documents into a new project or to
 
 If the target or mode is unclear, ask before acting.
 
+## Documents
+
+Create only documents with a distinct responsibility; use an existing document when the information fits there.
+
+| Document | Owns | Must not own |
+| --- | --- | --- |
+| README | Identity, proof, capabilities, engineering signals, quick start, navigation | Deep domain rules, full architecture, exhaustive setup |
+| PROJECT | Product purpose, scope, workflows, business rules | Technical implementation, setup, deployment |
+| ARCHITECTURE | Components, boundaries, data flow, invariants, trade-offs | Product marketing, setup commands, ops procedures |
+| DEVELOPMENT | Local setup, environment, commands, database workflow | Production config, release runbooks |
+| TESTING | Strategy, layers, data/dependencies, commands | Product scope, testing theory |
+| DEPLOYMENT | Topology, configuration, release flow, migrations | Generic cloud advice, hypothetical hosting |
+| DEVELOPMENT-ROADMAP | Direction, phase sequencing, scope boundaries, exit criteria | Implementation details, issue tracking, changelog |
+| PROJECT-DESIGN | Product visual direction, color/type/geometry tokens | View-level specs, component implementation |
+| UI-SPEC | View specs, states, responsive rules, component behavior | Visual direction, global principles |
+
+## Evidence and decisions
+
+- Evidence documents describe current reality verified against source, runtime configuration, and tests.
+- Decision documents define the approved target; existing code is transformed to match it.
+- Decide choices, ask for missing facts, and never write `<TBD>`, pending statuses, or candidate lists.
+- A specification becomes approved only when the user accepts it.
+- Materialized specifications change `status: template` to `status: approved`; roadmaps use `status: active`.
+- Do not add artificial frontmatter to public or operational evidence documents, or manual `version:` or `last_reviewed:` metadata; Git owns revision history.
+
+## Documentation presentation
+
+- Use sentence-case headings and short paragraphs.
+- Use tables when structure helps and code blocks for real commands and schemas.
+- Use relative links and list only related documents that exist.
+- Keep public documentation in clear professional English.
+
 ## Bootstrap a new project
 
 1. Select only documents justified by the project's purpose and tooling from this skill's `assets/` folder and the other owning skills' `assets/` folders; keep centralized Layer 2 standards in the playbook.
 2. Inspect the target project's requirements, source, manifests, tests, CI, and deployment configuration for facts needed by the selected documents.
 3. Copy each selected template to its destination and adapt its content in place.
-4. For Evidence documents, use verified current facts. For Decision documents, make design and planning choices concrete; ask for required missing facts before generating and wait for the user's acceptance before treating the specification as approved. Follow `USAGE.md`'s Evidence/Decision contract.
-5. Remove template header comments, inapplicable optional sections, and all unfilled placeholders. Verify commands, paths, links, versions, environment keys, URLs, and screenshots against the project.
+4. Follow the Evidence and decisions contract above for each selected document.
+5. Fill required `<FILL: instruction>` content; delete inapplicable optional sections and remove the `<OPTIONAL: condition>` markers from sections you keep. Remove template header comments and all unfilled placeholders. Verify commands, paths, links, versions, environment keys, URLs, and screenshots against the project.
 6. Keep headings and section order consistent with the templates while retaining only content relevant to this project.
+
+Sources containing `.template.` drop that segment when materialized (for example, `PROJECT.template.md` becomes `PROJECT.md`). Keep native GitHub filenames canonical and install `LICENSE-MIT` as `LICENSE`.
 
 ## Sync or audit an existing project
 

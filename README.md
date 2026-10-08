@@ -1,92 +1,47 @@
 # Engineering Playbook
 
-> Curated project templates for solo developers and small teams — optimized for 2026.
+Reusable agent skills that carry a way of working across projects. Each skill owns its procedure, output templates in `assets/`, and any detail loaded on demand in `references/`.
 
-A minimal, opinionated set of templates that give every new project a professional foundation: documentation, GitHub presence, licensing, and AI agent instructions — without the overhead of enterprise frameworks.
+## Install and sync
 
-## Quick start
-
-Copy what you need into your project:
+From this repository, install the skills for both Codex and Claude Code:
 
 ```bash
-# Core essentials
-cp .agents/skills/apply-playbook/assets/docs/README.template.md   my-project/README.md
-cp .agents/skills/apply-playbook/assets/github/.gitignore            my-project/.gitignore
-cp .agents/skills/apply-playbook/assets/github/.gitattributes        my-project/.gitattributes
-cp .agents/skills/apply-playbook/assets/github/.editorconfig         my-project/.editorconfig
-cp .agents/skills/apply-playbook/assets/agents/AGENTS.template.md    my-project/AGENTS.md
-
-# Replace placeholders with your project's real information
+bash scripts/sync-skills.sh
+bash scripts/sync-skills.sh --project /path/to/project
 ```
 
-### Install the agent skills
+In PowerShell:
 
-The skills in `.agents/skills/` are generic: `apply-playbook`, `plan-implementation`,
-`implement-task`, `write-tests`, `git-delivery`, and `delegate-task`. Install them
-once per machine so every project can use them:
-
-```bash
-mkdir -p ~/.agents/skills ~/.claude/skills
-cp -R .agents/skills/. ~/.agents/skills/   # Codex
-cp -R .agents/skills/. ~/.claude/skills/   # Claude Code
+```powershell
+.\scripts\sync-skills.ps1
+.\scripts\sync-skills.ps1 -Project C:\path\to\project
 ```
 
-Re-run after pulling playbook updates. Copy them into a project's
-`.agents/skills/` and `.claude/skills/` only when collaborators or cloud agents
-need them inside the repository.
+Run after every pull; run with `--project` (PowerShell: `-Project`) to vendor into a repo. Machine installs go to `~/.agents/skills/` and `~/.claude/skills/`; project installs use those directories inside the target project and stamp `.agents/skills/PLAYBOOK_VERSION` with the playbook's short commit SHA.
 
-## Inventory
+Sync replaces playbook skill directories and removes explicitly retired names, preserving project-specific skills and `synced/`. It rejects uncommitted changes under the playbook's `.agents/skills/`.
 
-| Source | Destination | Create when |
-|---|---|---|
-| `.agents/skills/*` | User scope: `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code | Install once per machine when using the playbook skills; refresh after playbook updates. |
-| `docs/research/INFORME-MAESTRO-DIRECCION-VISUAL.md` | Keep centralized in the playbook | Foundational design discovery only; never load during implementation. |
-| `docs/CI-TESTING-STANDARD.md` | Keep centralized in the playbook | Setting up CI, automated tests, or verification gates. |
-| `docs/GITHUB-RULESET-STANDARD.md` | Keep centralized in the playbook | Protecting `main` or configuring PR and merge governance. |
-| `docs/DESIGN-STANDARD.md` | Keep centralized in the playbook | Applying shared design principles across products. |
-| `docs/DESIGN-REFERENCES.md` | Keep centralized in the playbook | Evaluating visual references or extracting design patterns. |
-| `.agents/skills/apply-playbook/assets/docs/README.template.md` | `/README.md` | Always; every project needs an entry point. |
-| `.agents/skills/apply-playbook/assets/docs/PROJECT.template.md` | `/docs/PROJECT.md` | When product scope, workflows, or business rules need a durable home. |
-| `.agents/skills/apply-playbook/assets/docs/ARCHITECTURE.template.md` | `/docs/ARCHITECTURE.md` | When the system has meaningful components, boundaries, data flow, or invariants. |
-| `.agents/skills/apply-playbook/assets/docs/DEVELOPMENT.template.md` | `/docs/DEVELOPMENT.md` | When setup and developer workflow exceed the README. |
-| `.agents/skills/apply-playbook/assets/docs/TESTING.template.md` | `/docs/TESTING.md` | When testing has multiple layers, special data, or release gates. |
-| `.agents/skills/apply-playbook/assets/docs/DEPLOYMENT.template.md` | `/docs/DEPLOYMENT.md` | For real deployments with non-trivial configuration or sequencing. |
-| `.agents/skills/plan-implementation/assets/DEVELOPMENT-ROADMAP.template.md` | `/docs/DEVELOPMENT-ROADMAP.md` | When work needs phases, scope boundaries, and exit criteria. |
-| `.agents/skills/apply-playbook/assets/github/.gitignore` | `/.gitignore` | Always. |
-| `.agents/skills/apply-playbook/assets/github/.gitattributes` | `/.gitattributes` | Always; normalize line endings and protect binary files. |
-| `.agents/skills/apply-playbook/assets/github/.editorconfig` | `/.editorconfig` | Always; keep editor settings consistent. |
-| `.agents/skills/apply-playbook/assets/github/LICENSE-MIT` | `/LICENSE` | For public or open-source repositories. |
-| `.agents/skills/apply-playbook/assets/github/SECURITY.md` | `/SECURITY.md` or `/.github/SECURITY.md` | When the project needs a vulnerability disclosure policy. |
-| `.agents/skills/apply-playbook/assets/github/CONTRIBUTING.md` | `/CONTRIBUTING.md` | When accepting external contributions. |
-| `.agents/skills/apply-playbook/assets/github/CODE_OF_CONDUCT.md` | `/CODE_OF_CONDUCT.md` | For public or community-driven projects. |
-| `.agents/skills/apply-playbook/assets/github/CHANGELOG.md` | `/CHANGELOG.md` | When tracking public releases. |
-| `.agents/skills/apply-playbook/assets/github/ISSUE_TEMPLATE/bug_report.yml` | `/.github/ISSUE_TEMPLATE/bug_report.yml` | When accepting external bug reports. |
-| `.agents/skills/apply-playbook/assets/github/ISSUE_TEMPLATE/feature_request.yml` | `/.github/ISSUE_TEMPLATE/feature_request.yml` | When accepting external feature requests. |
-| `.agents/skills/apply-playbook/assets/github/ISSUE_TEMPLATE/config.yml` | `/.github/ISSUE_TEMPLATE/config.yml` | With SECURITY.md; links the issue chooser to private vulnerability reporting. |
-| `.agents/skills/delegate-task/assets/task.yml` | `/.github/ISSUE_TEMPLATE/task.yml` | Teammates receive tasks as issues; translate field labels and descriptions to the project's issue language. |
-| `.agents/skills/git-delivery/assets/PULL_REQUEST_TEMPLATE.md` | `/.github/PULL_REQUEST_TEMPLATE.md` | When using a PR-based workflow. |
-| `.agents/skills/setup-ci/assets/dependabot.yml` | `/.github/dependabot.yml` | When scheduled, grouped dependency updates are useful. |
-| `.agents/skills/setup-ci/assets/ci.template.yml` | `/.github/workflows/ci.yml` | When using GitHub Actions or requiring automated verification. |
-| `.agents/skills/apply-playbook/assets/agents/AGENTS.template.md` | `/AGENTS.md` | When using AI coding agents. |
-| `.agents/skills/apply-playbook/assets/agents/CLAUDE.template.md` | `/CLAUDE.md` | When using Claude Code. |
-| `.agents/skills/apply-playbook/assets/agents/GEMINI.template.md` | `/GEMINI.md` | When using Gemini / Antigravity. |
-| `templates/design/README.md` | Keep centralized in the playbook | When applying the design layers, precedence, or workflow. |
-| `.agents/skills/define-design/assets/PROJECT-DESIGN.template.md` | `/design/PROJECT-DESIGN.md` | When defining product visual identity and design tokens. |
-| `.agents/skills/define-design/assets/UI-SPEC.template.md` | `/design/UI-SPEC.md` | When specifying views, states, responsive behavior, and interactions. |
+## Skill catalog
 
-## Fill the template
+Rows marked **added in this release** are upcoming skills; some assets already exist, and their procedures will follow.
 
-All templates use `<FILL: instruction>` for required content and `<OPTIONAL: condition>` for optional sections. Sources containing `.template.` drop that segment when materialized (for example, `PROJECT.template.md` becomes `PROJECT.md` and `ci.template.yml` becomes `ci.yml`). Native GitHub filenames stay canonical; install `LICENSE-MIT` as `LICENSE`. Decide choices concretely, ask for missing facts instead of inventing them (see `USAGE.md`), and delete optional sections that do not apply. Delete the `<OPTIONAL: ...>` marker of every section you keep as well; the CI placeholder guard rejects leftovers.
+| Skill | Use when | Owns |
+| --- | --- | --- |
+| [apply-playbook](.agents/skills/apply-playbook/SKILL.md) | Bootstrap project documents or audit playbook conformance | Agent instructions; README, PROJECT, ARCHITECTURE, DEVELOPMENT, TESTING, DEPLOYMENT; repository configuration, policies, and bug/feature issue forms |
+| [plan-implementation](.agents/skills/plan-implementation/SKILL.md) | Turn an approved outcome into an execution plan | PLAN and DEVELOPMENT-ROADMAP templates |
+| [implement-task](.agents/skills/implement-task/SKILL.md) | Implement a concrete task or feature slice and verify it | No assets |
+| [write-tests](.agents/skills/write-tests/SKILL.md) | Write or repair tests, including flaky tests and CI failures | Stack testing references and lint guards |
+| setup-ci (**added in this release**) | Set up CI gates, branch protection, or Dependabot | CI workflow, ruleset, and Dependabot assets |
+| [git-delivery](.agents/skills/git-delivery/SKILL.md) | Prepare requested branches, commits, PRs, or squash messages | Pull request template |
+| [delegate-task](.agents/skills/delegate-task/SKILL.md) | Hand off a task through a self-contained issue | Task issue form |
+| define-design (**added in this release**) | Define or revise a product's visual direction | PROJECT-DESIGN and UI-SPEC templates |
+| build-ui (**added in this release**) | Build visible UI and review screenshots | Craft, pattern, visual review, and stack references; no assets |
+| record-lesson (**added in this release**) | Turn a recurring agent mistake into a skill rule or check | No assets |
 
-## Philosophy
+## How to change the playbook
 
-- **Create only what has a purpose.** If a document doesn't earn its place, don't create it.
-- **Document what exists.** Don't describe planned features as implemented.
-- **Evidence over adjectives.** Let code, tests, and deployments speak for themselves.
-- **Scale with complexity.** Small projects get small documentation.
-- **Optimize for the reader.** Recruiters, clients, and contributors scan — make scanning effective.
-
-See [USAGE.md](USAGE.md) for the complete standard, decision criteria, and AI agent guardrails.
+Follow [AGENTS.md](AGENTS.md) for authoring, text hygiene, and verification. Edit the owning skill and its assets together. Use `record-lesson` once available to route recurring mistakes into checks, skill guidance, or an always-on rule.
 
 ## License
 

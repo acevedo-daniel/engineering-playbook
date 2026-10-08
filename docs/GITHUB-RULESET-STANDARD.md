@@ -9,7 +9,7 @@ status: active
 
 ## AI reading contract
 
-Mode: **decision** (Canonical contract: `USAGE.md`). Represents Layer 2 (Global Operational Standard).
+Mode: **decision** (Canonical contract: [apply-playbook](../.agents/skills/apply-playbook/SKILL.md#evidence-and-decisions)). Represents Layer 2 (Global Operational Standard).
 
 Rules:
 1. Protect `main` with one active GitHub Ruleset targeted at the `main` branch.
