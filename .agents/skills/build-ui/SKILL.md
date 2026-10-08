@@ -33,11 +33,11 @@ When sources disagree, follow the user's request, then UI-SPEC, then PROJECT-DES
 
 Run this loop for every visible change before reporting it done.
 
-1. Start the app with the project's Dev command and wait until the route responds. Create `local-docs/ui-review/<view>/`.
+1. Start the app with the project's Dev command and wait until the route responds. Create `local-docs/tmp/ui-review/<view>/`.
 2. Capture each changed route at three widths in every color scheme the product supports:
 
    ```bash
-   pnpm exec playwright screenshot --full-page --viewport-size=390,844 --color-scheme=light <url> local-docs/ui-review/<view>/390-light.png
+   pnpm exec playwright screenshot --full-page --viewport-size=390,844 --color-scheme=light <url> local-docs/tmp/ui-review/<view>/390-light.png
    ```
 
    Repeat with `768,1024` and `1440,900`, and with `--color-scheme=dark` when the product supports dark. Use the project's package runner when it is not pnpm. When the scheme is set by an in-app toggle instead of the system preference, capture through the project's E2E setup. If Playwright browsers are missing, ask before installing them.

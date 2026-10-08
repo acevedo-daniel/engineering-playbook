@@ -71,6 +71,8 @@ For a small, obvious, low-risk outcome, a short in-chat plan is enough unless th
 
 ## Write the plan
 
+Before saving, run `python ../apply-playbook/scripts/check_local_docs.py --fix <project-root>` from this skill's directory (`python3` where `python` is unavailable). Report deleted files and remaining findings in one line; do not resolve findings unasked.
+
 Fill [`PLAN.template.md`](assets/PLAN.template.md) from this skill's assets directory and save it as:
 
 ```text

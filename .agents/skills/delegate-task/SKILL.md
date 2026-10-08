@@ -53,6 +53,8 @@ gh issue create --title "<title>" --body-file local-docs/issues/<outcome-slug>.m
 gh project item-add <number> --owner <owner> --url <issue-url>   # only when AGENTS.md sets a tracker
 ```
 
+After the issue is created, delete the draft; the issue is the record.
+
 When the issue came from a plan, set that task's Progress row to Status `delegated` with `#<issue>` in Commit.
 
 ## Final check
