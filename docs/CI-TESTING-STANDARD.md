@@ -575,37 +575,33 @@ Example: A full-stack application separating API and web test suites, validating
 
 ## 8. Workflow triggers
 
-The primary CI workflow SHOULD run on:
+The primary CI workflow runs on pull requests targeting `main` and on manual dispatch.
 
 ```yaml
-pull_request:
-  branches:
-    - main
-
-push:
-  branches:
-    - main
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
 ```
 
-Pull request execution validates changes before merge.
-
-Execution after push to `main` validates the final merged commit and provides repository health history.
+CI does not rerun after a push to `main`. The Ruleset requires up-to-date branches, so the pull request's run already verified the exact tree the squash merge produces. A rerun adds no evidence, doubles exposure to nondeterministic tests, and records unrelated failures in `main` history. Use `workflow_dispatch` for an on-demand health check of `main`.
 
 ---
 
 ## 9. Concurrency
 
-CI SHOULD cancel obsolete executions for the same branch or pull request.
+CI SHOULD cancel obsolete executions for the same pull request.
 
 Recommended:
 
 ```yaml
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 ```
 
-A new commit supersedes CI runs for older commits on the same branch.
+A new commit supersedes runs for the same pull request. Runs on `main` are never cancelled.
 
 ---
 
@@ -852,7 +848,7 @@ protected main branch
 A project's CI configuration is considered complete when:
 
 - [ ] Pull requests to `main` trigger CI.
-- [ ] Pushes to `main` trigger CI.
+- [ ] CI runs on pull requests and manual dispatch; the Ruleset requires up-to-date branches.
 - [ ] Dependencies install reproducibly.
 - [ ] Formatting and linting are validated.
 - [ ] Static/type checks run where applicable.
@@ -861,7 +857,7 @@ A project's CI configuration is considered complete when:
 - [ ] Critical browser flows have E2E coverage when relevant.
 - [ ] Production build or artifact is verified.
 - [ ] Jobs use clear conceptual names.
-- [ ] Obsolete runs are cancelled.
+- [ ] Obsolete pull request runs are cancelled; runs on `main` are never cancelled.
 - [ ] Long jobs have timeouts.
 - [ ] Workflow permissions are minimal.
 - [ ] No production credentials are required.

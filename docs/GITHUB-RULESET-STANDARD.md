@@ -80,7 +80,7 @@ The baseline is:
 | Status checks | Require status checks to pass before merging | Enabled |
 | Status checks | Required check | Exactly one: `CI Gate` |
 | Status checks | Expected source | `GitHub Actions`, when GitHub provides the source selector |
-| Status checks | Require branches to be up to date before merging | Disabled by default |
+| Status checks | Require branches to be up to date before merging | Enabled |
 | Branch safety | Restrict deletions / block branch deletion | Enabled |
 | Branch safety | Block force pushes | Enabled |
 | Bypass | Ruleset bypass actors | Administrative recovery only |
@@ -144,7 +144,7 @@ CI Gate
 
 When GitHub exposes an **Expected source** or equivalent source selector for the required check, select **GitHub Actions**. This prevents an unrelated integration from satisfying the same check name. If the selector is not available, keep `CI Gate` uniquely named and verify that the check is produced by the repository's intended workflow.
 
-Branch freshness is intentionally loose by default: leave **Require branches to be up to date before merging** disabled. This avoids forcing repeated branch updates and CI runs for small repositories. Enable it only when integration risk or concurrent merge volume justifies the extra cost.
+Branch freshness is required: enable **Require branches to be up to date before merging**. CI runs on the pull request and not again on `main` (see [`CI-TESTING-STANDARD.md`](CI-TESTING-STANDARD.md) §8), so the pull request's run must verify the exact tree that the squash merge produces. When concurrent merge volume makes repeated branch updates costly, adopt a merge queue instead of relaxing freshness.
 
 The technical contract for creating and maintaining `CI Gate` lives in [`CI-TESTING-STANDARD.md`](CI-TESTING-STANDARD.md).
 
@@ -189,10 +189,9 @@ The following controls are intentionally outside the baseline:
 
 | Control | Default | Reason |
 |---|---|---|
-| Merge queue | Disabled | Useful for high-throughput protected branches, unnecessary ceremony for personal projects and small teams |
+| Merge queue | Disabled | Upgrade path when concurrent merge volume makes up-to-date branch updates costly; unnecessary for personal projects and small teams |
 | Required signed commits | Disabled | Adds key-management work without being necessary for the baseline merge contract |
 | Required deployments | Disabled | Deployment readiness belongs to the project when it has a real environment and a concrete pre-merge need |
-| Branch up-to-date requirement | Disabled | Avoids redundant rebases and CI runs; enable when integration risk justifies it |
 
 These defaults are deliberate, not omissions. Enabling one requires a project-specific reason and a documented workflow that contributors can actually operate.
 
@@ -203,10 +202,10 @@ These defaults are deliberate, not omissions. Enabling one requires a project-sp
 Configure the repository in this order:
 
 1. Create an active branch Ruleset targeting `main`.
-2. Enable the pull request, conversation resolution, linear history, deletion block, and force-push block rules.
+2. Enable the pull request, conversation resolution, linear history, deletion block, and force-push block rules; require up-to-date branches.
 3. Set required approvals to `0` for solo work or `1` for a small team.
 4. Require only `CI Gate`; select `GitHub Actions` as its expected source when the field is available.
-5. Leave branch freshness, merge queue, signed commits, and required deployments disabled unless a documented project need says otherwise.
+5. Leave merge queue, signed commits, and required deployments disabled unless a documented project need says otherwise.
 6. Configure repository merge settings for squash only.
 7. Enable automatic deletion of head branches.
 8. Confirm that normal contributors cannot bypass the Ruleset.
@@ -227,7 +226,8 @@ A repository meets this standard when:
 - [ ] Deletion and force pushes are blocked.
 - [ ] Exactly one required status check exists: `CI Gate`.
 - [ ] The expected source is `GitHub Actions` when GitHub provides that option.
-- [ ] Branch up-to-date, merge queue, signed commits, and required deployments remain disabled by default.
+- [ ] Branches must be up to date before merging.
+- [ ] Merge queue, signed commits, and required deployments remain disabled by default.
 - [ ] Bypass is limited to administrative recovery.
 - [ ] Feature branches are automatically deleted after merge.
 - [ ] The repository's CI implements `CI Gate` according to [`CI-TESTING-STANDARD.md`](CI-TESTING-STANDARD.md).

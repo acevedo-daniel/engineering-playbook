@@ -5,6 +5,7 @@
 # Rules:
 # - Standardize the contract, not the technology.
 # - The final branch protection required check MUST be `CI Gate`.
+# - PR-only CI requires the Ruleset to require up-to-date branches (GITHUB-RULESET-STANDARD.md §5).
 # - Keep job names conceptual and standardized: Quality, Tests, Integration, Contract, E2E, Production, Docker, CI Gate (scoped as <Gate> / <Scope> when needed).
 # - Fill commands with the project's real tools; comment or remove unused gates.
 # - Remove this header comment before committing to a project; the placeholder guard rejects any line starting with TEMPLATE.
@@ -15,13 +16,11 @@ on:
   pull_request:
     branches:
       - main
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
