@@ -46,4 +46,4 @@ Write `design/UI-SPEC.md` from [its template](assets/UI-SPEC.template.md) only w
 
 ## Approve
 
-Show the user the final screenshots and the PROJECT-DESIGN diff. Set `status: approved` only after the user accepts them. To change direction later, edit PROJECT-DESIGN and the token file together and capture the preview again.
+Show the user the final screenshots and the PROJECT-DESIGN diff. Set `status: approved` in PROJECT-DESIGN, and in UI-SPEC when it was written, only after the user accepts them. To change direction later, edit PROJECT-DESIGN and the token file together and capture the preview again.

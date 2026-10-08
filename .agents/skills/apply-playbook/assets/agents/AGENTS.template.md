@@ -45,7 +45,7 @@ Source: `<FILL: source path>`; tests: `<FILL: test path>`; configuration: `<FILL
 - Never weaken, skip, or retry a check to make it pass.
 - Engineering artifacts (code, docs, branches, commits, PRs) are in English; user-facing copy follows `design/PROJECT-DESIGN.md` › Voice.
 - Planning labels (phase, task, and milestone numbers) never appear in branches, commits, PRs, files, or identifiers.
-- Current code is evidence of what exists; `DEVELOPMENT-ROADMAP.md`, `PROJECT-DESIGN.md`, and `UI-SPEC.md` are the approved target.
+- Current code is evidence of what exists; `DEVELOPMENT-ROADMAP.md`, `design/PROJECT-DESIGN.md`, and `design/UI-SPEC.md` are the approved target.
 - `local-docs/` is git-ignored working space for plans, audits, and screenshots; tracked files never link to it.
 
 ## Ask before
@@ -54,7 +54,7 @@ Source: `<FILL: source path>`; tests: `<FILL: test path>`; configuration: `<FILL
 - Changing a database schema, migration, or persisted data.
 - Deleting files, data, or public API surface.
 - Changing CI workflows, repository settings, or branch protection.
-- Editing an approved decision document (`DEVELOPMENT-ROADMAP.md`, `PROJECT-DESIGN.md`, `UI-SPEC.md`).
+- Editing an approved decision document (`DEVELOPMENT-ROADMAP.md`, `design/PROJECT-DESIGN.md`, `design/UI-SPEC.md`).
 - Creating branches, commits, pushes, or pull requests that were not requested.
 
 ## Skills
