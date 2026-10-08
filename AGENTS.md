@@ -28,7 +28,7 @@ Use `write-tests` for test authoring and repair. Run the task's verification; af
 
 - Write UTF-8 without BOM, with LF line endings; `*.ps1` may use CRLF as configured in `.gitattributes`.
 - Strip trailing whitespace and end each text file with a single newline; use blank lines or `<br>` for Markdown breaks.
-- Give tracked Markdown exactly one H1 outside code fences and nest headings without skipping levels; existing research and `local-docs/` are exempt.
+- Give tracked Markdown at most one H1 outside code fences (import-only files such as `CLAUDE.md` have none) and nest headings without skipping levels; `local-docs/` is exempt.
 - Specify a language on every code fence. Keep code and configuration ASCII.
 - Avoid curly quotation marks; em dashes are allowed in prose titles.
 - Keep Markdown table pipes aligned and readable.

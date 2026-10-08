@@ -47,7 +47,6 @@ Do not mock away the boundary whose behavior the test claims to verify.
 - Derive unique values from test/run identity when parallel workers share infrastructure.
 - Never depend on execution order, another test's records, or another test's mutations.
 - Reset mocks, subscriptions, timers, and resources through established teardown.
-- Interact only after the project's explicit application-readiness signal.
 - Observe asynchronous completion before asserting its result.
 - Prefer semantic queries that describe how the user finds the control.
 
