@@ -26,7 +26,7 @@ Sync replaces playbook skill directories and removes explicitly retired names, p
 
 | Skill | Use when | Owns |
 | --- | --- | --- |
-| [apply-playbook](.agents/skills/apply-playbook/SKILL.md) | Bootstrap project documents or audit playbook conformance | Agent instructions; README, PROJECT, ARCHITECTURE, DEVELOPMENT, TESTING, DEPLOYMENT; repository configuration, policies, and bug/feature issue forms |
+| [apply-playbook](.agents/skills/apply-playbook/SKILL.md) | Bootstrap project documents, audit playbook conformance, or clean local-docs | Agent instructions; README, PROJECT, ARCHITECTURE, DEVELOPMENT, TESTING, DEPLOYMENT; repository configuration, policies, bug/feature issue forms, and local-docs hygiene |
 | [plan-implementation](.agents/skills/plan-implementation/SKILL.md) | Turn an approved outcome into an execution plan | PLAN and DEVELOPMENT-ROADMAP templates |
 | [implement-task](.agents/skills/implement-task/SKILL.md) | Implement a concrete task or feature slice and verify it | No assets |
 | [write-tests](.agents/skills/write-tests/SKILL.md) | Write or repair tests, including flaky tests and CI failures | Stack testing references and lint guards |
