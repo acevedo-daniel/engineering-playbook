@@ -18,7 +18,7 @@ Vocabulary, used everywhere: **skill** = how a kind of work is done; **asset** =
 
 Use `implement-task` for implementation and `git-delivery` for requested Git artifacts. Keep planning coordinates in execution plans; delivery artifacts describe the durable outcome.
 
-Keep temporary plans, audits, review screenshots, and scratch evidence in git-ignored `local-docs/`; never link that directory from tracked documentation.
+Keep working files in git-ignored `local-docs/`: active plans in `execution/`, issue drafts in `issues/`, human-kept material in `keep/`, and every other agent-written file (scripts, PR text, screenshots, build output) in `tmp/`. Never link `local-docs/` from tracked files. Deleting `tmp/` contents, plans whose PRs merged, and posted issue drafts needs no confirmation; never delete `keep/`.
 
 ## Testing rules
 
@@ -38,8 +38,8 @@ Use `write-tests` for test authoring and repair. Run the task's verification; af
 Run the playbook CI structure, links, skill metadata, placeholder, and text hygiene validator from the repository root:
 
 ```bash
-mkdir -p local-docs
-sed -n '/python3 - <<.PY./,/^          PY$/p' .github/workflows/ci.yml | sed '1d;$d' | sed 's/^          //' > local-docs/validate.py && python3 local-docs/validate.py && echo ok
+mkdir -p local-docs/tmp
+sed -n '/python3 - <<.PY./,/^          PY$/p' .github/workflows/ci.yml | sed '1d;$d' | sed 's/^          //' > local-docs/tmp/validate.py && python3 local-docs/tmp/validate.py && echo ok
 ```
 
-On Windows, use the installed `python` command if `python3` is unavailable. Validate YAML using the paths and command in `.github/workflows/ci.yml`.
+On Windows, use the installed `python` command if `python3` is unavailable. Validate YAML using the paths and command in `.github/workflows/ci.yml`. Install any validation tooling under `local-docs/tmp/`.
