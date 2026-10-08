@@ -1,181 +1,83 @@
 ---
-mode: decision
 status: template
 ---
 
-<!--
-TEMPLATE — UI-SPEC.md
-Place: /design/UI-SPEC.md
-When: the project needs view-level layouts, states, responsive behavior, and interactions.
-Rules:
-- Use this as the authoritative specification for interface views, states, and components alongside the existing codebase, architecture, and data contracts.
-- Inherit visual treatments and product language, locale, writing register, regional voice, and terminology from PROJECT-DESIGN.md.
-- Specify concrete view-level copy, layout, interactions, and every meaningful reachable state; justify visual overrides and never invent states.
-- On conflict, UI-SPEC wins over PROJECT-DESIGN for layout, states, and interactions.
-- The README screenshot column is the only list of views shown in the README; a change that alters a listed view regenerates its screenshot.
-- Past about eight views, move each view section to design/ui-spec/<view>.md and keep this file as the index: global rules, system states, route inventory, and shared components.
-- When materializing, set status: approved and remove this comment.
+<!-- TEMPLATE — UI-SPEC.md
+Written by define-design when multiple views need explicit content order or states.
+Remove this comment when materializing the document.
 -->
 
-# <FILL: Project Name> — UI specification
+# UI Specification
 
-> Detailed interface, state, responsive, and interaction specification.
+This document owns view structure and behavior. Inherit visual decisions and Voice from PROJECT-DESIGN.md; specify only states the product can actually reach.
 
 ## Global interface rules
 
-| Concern | Specification |
-|---|---|
-| Application shell | <FILL: header, navigation, main content, and footer> |
-| Navigation | <FILL: sidebar, top navigation, bottom tabs, command palette, or minimal header> |
-| Page container | <FILL: max width, horizontal padding, and centering using PROJECT-DESIGN tokens> |
-| Spacing | <FILL: section gaps and internal spacing using token roles> |
-| Repeated interactions | <FILL: confirmation dialogs, contextual sheets, dropdowns, tooltips, and popovers> |
-| Feedback | <FILL: notifications, inline validation, and banner patterns using semantic tokens> |
+| Concern | Rule |
+| --- | --- |
+| Application shell | <FILL: persistent regions and boundaries> |
+| Navigation | <FILL: hierarchy, active item, and route transitions> |
+| Page container | <FILL: width and alignment> |
+| Spacing | <FILL: section and content rhythm> |
+| Repeated interactions | <FILL: shared action and confirmation behavior> |
+| Feedback | <FILL: inline, toast, and persistent feedback placement> |
 
-### System states
+## System states
 
-Specify only states the product can enter. Give each a clear presentation, guidance, and recovery action.
-
-| State | Include when |
-|---|---|
-| Default / populated | Always; show the expected data or form. |
-| Loading | Data arrives asynchronously. |
-| Empty | A collection or search can return no results. |
-| Error | An operation or data request can fail. |
-| Situational | Only when reachable: success, permission denied, required action, unavailable, offline, or degraded data. |
-
-### View acceptance criteria
-
-Every view meets these; a view section adds only criteria specific to it.
-
-- [ ] The view fulfills its purpose and success condition using real product data and reachable behavior.
-- [ ] Wide, Medium, and Compact layouts follow PROJECT-DESIGN › Breakpoints and layout modes.
-- [ ] Every reachable state has appropriate guidance and recovery.
-- [ ] Actions, copy, data formatting, and view-specific accessibility additions match the view.
+| State | Presentation and behavior |
+| --- | --- |
+| Default / populated | <FILL: normal content and available actions> |
+| Loading | <FILL: pending content and interaction availability> |
+| Empty | <FILL: explanation and next action> |
+| Error | <FILL: message, preserved input, and recovery action> |
+| Situational | <FILL: reachable success, permission, or other states; omit irrelevant states> |
 
 ## Route inventory
 
 | Route | View | Access | Primary purpose | README screenshot |
-|---|---|---|---|---|
-| <FILL: /path> | <FILL: view name> | <FILL: public / private> | <FILL: user objective> | <FILL: docs/screenshots/<file>.webp with state and layout mode, or —> |
+| --- | --- | --- | --- | --- |
+| <FILL: route> | <FILL: view> | <FILL: access> | <FILL: purpose> | <FILL: docs/screenshots/name.png, or None> |
 
-## View specification template
+The README screenshot column lists only views shown in README. When a listed view changes, regenerate its screenshot with the project's Screenshots command in the same change.
 
-Copy this section for each key view.
+Beyond about eight views, split view details into `design/ui-spec/<view>.md` and link them from this document. Keep global rules, system states, and route inventory here.
 
-### View: <FILL: view name>
+## Views
 
-#### Overview
+Repeat this block per view, or link its detail file after splitting.
 
-| Field | Specification |
-|---|---|
-| Route | <FILL: /route> |
-| Access | <FILL: public / authenticated / admin> |
-| Primary user | <FILL: target persona> |
-| Related workflow | <FILL: core workflow from PROJECT.md> |
+### View: <FILL: name>
 
-- **Purpose:** <FILL: what the user accomplishes in this view>
-- **Success condition:** <FILL: observable completion state>
+- Route: <FILL: path and parameters>
+- Purpose and success condition: <FILL: what the user accomplishes and observable success>
+- Primary action: <FILL: action and destination or result>
 
-#### Information hierarchy and actions
+#### Content order
 
-1. <FILL: highest-priority content>
-2. <FILL: primary content or interaction>
-3. <FILL: supporting details and actions>
+<FILL: ordered regions and content; for marketing pages, list sections in reading order. Include necessary data and behavior.>
 
-- **Primary action:** <FILL: action, emphasis, and position, or None>
-- **Secondary actions:** <FILL: relevant secondary or contextual actions, or None>
-- **Destructive actions:** <FILL: action and confirmation flow, or None>
+#### Wireframe
 
-#### Layout
+OPTIONAL — omit when content order is sufficient.
 
-**Wireframe:**
-~~~text
-[Header: view context, title, primary action]
-[Main: structure tailored to the user's task]
-[Footer or auxiliary status and actions, when needed]
-~~~
+```text
+<FILL: the view's actual hierarchy and placement>
+```
 
-**Notes:** <FILL: alignment, grid, and visual anchors>
+#### Responsive exceptions
 
-#### Responsive behavior
-
-Describe the view in each layout mode defined in PROJECT-DESIGN › Breakpoints and layout modes.
-
-| Layout mode | Layout and key adaptations | Intent |
-|---|---|---|
-| Wide | <FILL: multi-column layout, side inspector, or wide data view> | <FILL: preserve or reflow> |
-| Medium | <FILL: two-column reflow or collapsed secondary navigation> | <FILL: reflow, collapse, or replace> |
-| Compact | <FILL: single-column stack, sheet, or bottom actions> | <FILL: reflow, replace, collapse, or hide> |
-
-- **Maximum width:** <FILL: only when it overrides Global interface rules › Page container, or delete this line>
-- **Columns:** <FILL: grid structure across the tiers>
-- **Sticky elements:** <FILL: sticky header or compact bottom actions, or None>
-
-#### Content and data
-
-- **Sections:** <FILL: purpose, content, components, and interactions for each section>
-- **Required data:** <FILL: fields needed to render the view>
-- **Optional data:** <FILL: nullable or conditional fields>
-- **Formatting:** <FILL: date, currency, and relative-time rules>
-
-| Component | Purpose | Variant | Reusable |
-|---|---|---|---|
-| <FILL: component> | <FILL: role> | <FILL: variant> | <FILL: yes / no> |
-
-#### Interactions
-
-**Primary action:** <FILL: trigger, behavior, loading, success, and failure outcomes>
-
-<!-- <OPTIONAL: include when this view has forms> -->
-**Forms:** <FILL: fields, types, required state, validation, help text, submission, server errors, and unsaved changes>
-
-<!-- <OPTIONAL: include when this view has collections> -->
-**Collections:** <FILL: organization, sorting, search, volume handling, and item actions>
-
-<!-- <OPTIONAL: include when this view has dialogs> -->
-**Dialogs:** <FILL: trigger, purpose, content, primary action, dismissal, and compact behavior>
+<FILL: only where this view departs from craft › Responsive, or None>
 
 #### States
 
-Use the System states glossary above. Include only states this view can reach and specify view-specific presentation and recovery.
+<FILL: reachable view states, how they differ from system defaults, and recovery actions>
 
-| State | View-specific presentation and recovery |
-|---|---|
-| <FILL: state> | <FILL: presentation, guidance, and recovery> |
-
-#### Accessibility
-
-**Baseline:** PROJECT-DESIGN › Accessibility baseline
-
-<FILL: view-specific exceptions or additions, or None>
-
-#### Microcopy
+#### Copy
 
 | Element | Copy |
-|---|---|
-| Page title | <FILL: title> |
+| --- | --- |
+| Title | <FILL: title> |
 | Primary action | <FILL: label> |
-| Empty state | <FILL: message or remove if not applicable> |
-| Error | <FILL: message or remove if not applicable> |
-| Success | <FILL: confirmation or remove if not applicable> |
-
-<!-- <OPTIONAL: include when the view has criteria beyond the global ones> -->
-#### Additional acceptance criteria
-
-- [ ] <FILL: view-specific observable criterion>
-
-## Shared component specification
-
-### Component: <FILL: component name>
-
-- **Purpose:** <FILL: reusable role>
-- **Variants:** <FILL: available variants inheriting PROJECT-DESIGN styles>
-- **Anatomy:** <FILL: leading element, label or content, trailing status or action>
-- **Inputs:** <FILL: key props>
-- **States:** <FILL: reachable states, such as default, focus, active, or disabled>
-- **Responsive behavior:** <FILL: wide presentation and compact adaptation>
-
-## Implementation constraints
-
-<FILL: constraints the implementation must respect, such as existing APIs, data contracts, or performance budgets; architecture facts belong in ARCHITECTURE.md>
+| Empty | <FILL: message and next action, or None> |
+| Error | <FILL: message and recovery, or None> |
+| Success | <FILL: confirmation, or None> |
