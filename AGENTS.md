@@ -11,7 +11,7 @@ Vocabulary, used everywhere: **skill** = how a kind of work is done; **asset** =
 - Keep each `SKILL.md` under 220 lines; its description says when to use it and includes trigger phrases.
 - Put output templates in the owning skill's `assets/` and on-demand detail in `references/`.
 - Keep reusable procedures and guidance inside skills; do not add standalone documents outside them.
-- Every new rule names its owning skill. Route recurring lessons through `record-lesson` when available.
+- Every new rule names its owning skill. Route recurring lessons through `record-lesson`.
 - Follow `skill-creator` when creating or updating a skill, and preserve the authorized scope.
 
 ## Planning and delivery boundary

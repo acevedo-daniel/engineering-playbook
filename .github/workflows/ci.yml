@@ -77,8 +77,6 @@ jobs:
                       errors.append(f"broken internal link in {source.relative_to(root)}: {target}")
 
           for required in (
-              "docs/CI-TESTING-STANDARD.md",
-              "docs/GITHUB-RULESET-STANDARD.md",
               ".agents/skills/setup-ci/assets/dependabot.yml",
               ".agents/skills/setup-ci/assets/ci.template.yml",
           ):

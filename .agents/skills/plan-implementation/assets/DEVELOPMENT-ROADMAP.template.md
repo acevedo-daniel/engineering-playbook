@@ -12,7 +12,7 @@ Rules:
 - Give every phase observable deliverables and testable exit criteria.
 - The Current phase line is the only phase status, and it matches one `Phase:` heading exactly.
 - A plan cites its phase as `docs/DEVELOPMENT-ROADMAP.md › Phase: <name>`.
-- Phase names and numbers are planning metadata (see AGENTS.md, Planning and delivery boundary).
+- Phase names and numbers are planning metadata (see the git-delivery skill).
 - Plan a phase with the plan-implementation skill; the plan cites this roadmap, never the reverse.
 - When materializing, set `status: active` and remove this comment.
 -->

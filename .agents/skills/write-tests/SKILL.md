@@ -16,6 +16,7 @@ Use this skill for test authoring and flake repair across stacks.
 - Assert user-observable outcomes or public contracts rather than internal call sequences.
 - Preserve project authorization and scope; this skill does not authorize data or dependency changes.
 - Do not invent a passing verification result or report a retried pass as stable.
+- Browser tests interact only after the project's application-readiness signal named in TESTING.md.
 
 ## Establish the boundary
 

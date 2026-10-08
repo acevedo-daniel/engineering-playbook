@@ -2,7 +2,6 @@
 TEMPLATE — TESTING.md
 Place: /docs/TESTING.md
 When: testing has multiple meaningful layers, special data, or release gates.
-Canonical Standard: docs/CI-TESTING-STANDARD.md (Layer 2 playbook standard)
 Rules:
 - Prefer the lowest reliable testing boundary: Unit → Integration → E2E.
 - Include only test layers the repository actually has.
@@ -61,7 +60,7 @@ Test authoring and flaky-test repair follow the `write-tests` skill.
 - **Flaky reporting:** <FILL: warning annotations and job-summary reporting for every flaky E2E result, plus retained diagnostic artifacts; delete this item when there are no E2E tests>
 - **Lint guards:** <FILL: rules and configuration paths preventing fixed sleeps, timeout overrides, focused tests, and browser tests bypassing the readiness fixture, as applicable>
 
-Follow the playbook's CI testing standard for [test budgets (section 10)](https://github.com/acevedo-daniel/engineering-playbook/blob/main/docs/CI-TESTING-STANDARD.md#10-timeouts) and [flaky-test policy (section 17)](https://github.com/acevedo-daniel/engineering-playbook/blob/main/docs/CI-TESTING-STANDARD.md#17-flaky-tests).
+Test budgets, readiness, and flaky-test handling follow the `write-tests` skill; CI gates follow the `setup-ci` skill.
 
 <!-- <OPTIONAL: include when CI has meaningful pipeline job stages> -->
 ## CI and quality gates

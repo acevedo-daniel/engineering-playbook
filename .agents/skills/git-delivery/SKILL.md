@@ -11,7 +11,7 @@ Use this skill for branch names or creation, commit messages or creation, pull r
 
 - Write all Git delivery artifacts in English.
 - Describe the durable engineering or product outcome.
-- Planning metadata (roadmap labels, phase, task, and milestone numbers) never appears in delivery text; see `AGENTS.md` › Planning and delivery boundary.
+- Planning metadata (roadmap labels, phase, task, and milestone numbers) never appears in delivery text.
 - The product UI language is independent from Git delivery language.
 - Do not invent verification, behavior, metrics, issue numbers, or affected areas.
 - Perform Git or GitHub mutations only when the user explicitly asks for the action. Otherwise return text only.

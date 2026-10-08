@@ -32,16 +32,16 @@ Rows marked **added in this release** are upcoming skills; some assets already e
 | [plan-implementation](.agents/skills/plan-implementation/SKILL.md) | Turn an approved outcome into an execution plan | PLAN and DEVELOPMENT-ROADMAP templates |
 | [implement-task](.agents/skills/implement-task/SKILL.md) | Implement a concrete task or feature slice and verify it | No assets |
 | [write-tests](.agents/skills/write-tests/SKILL.md) | Write or repair tests, including flaky tests and CI failures | Stack testing references and lint guards |
-| setup-ci (**added in this release**) | Set up CI gates, branch protection, or Dependabot | CI workflow, ruleset, and Dependabot assets |
+| [setup-ci](.agents/skills/setup-ci/SKILL.md) | Set up CI gates, branch protection, or Dependabot | CI workflow, ruleset, and Dependabot assets |
 | [git-delivery](.agents/skills/git-delivery/SKILL.md) | Prepare requested branches, commits, PRs, or squash messages | Pull request template |
 | [delegate-task](.agents/skills/delegate-task/SKILL.md) | Hand off a task through a self-contained issue | Task issue form |
 | define-design (**added in this release**) | Define or revise a product's visual direction | PROJECT-DESIGN and UI-SPEC templates |
 | build-ui (**added in this release**) | Build visible UI and review screenshots | Craft, pattern, visual review, and stack references; no assets |
-| record-lesson (**added in this release**) | Turn a recurring agent mistake into a skill rule or check | No assets |
+| [record-lesson](.agents/skills/record-lesson/SKILL.md) | Turn a recurring agent mistake into a skill rule or check | No assets |
 
 ## How to change the playbook
 
-Follow [AGENTS.md](AGENTS.md) for authoring, text hygiene, and verification. Edit the owning skill and its assets together. Use `record-lesson` once available to route recurring mistakes into checks, skill guidance, or an always-on rule.
+Follow [AGENTS.md](AGENTS.md) for authoring, text hygiene, and verification. Edit the owning skill and its assets together. Use [record-lesson](.agents/skills/record-lesson/SKILL.md) to route recurring mistakes into checks, skill guidance, or an always-on rule.
 
 ## License
 

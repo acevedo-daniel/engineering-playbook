@@ -12,7 +12,7 @@ Use this skill to turn a plan task or an ad-hoc request into a GitHub issue a te
 - The issue is the teammate's only context. They never see the plan, `local-docs/`, or this conversation.
 - Follow the project's Task issue form exactly; do not invent another format.
 - Link only tracked files, routes, and URLs. Never link `local-docs/`.
-- Planning labels (phase, task, and milestone numbers) never appear in the title or body; see `AGENTS.md` › Planning and delivery boundary.
+- Planning labels (phase, task, and milestone numbers) never appear in the title or body; see the `git-delivery` skill.
 - Run `gh` mutations only when the user explicitly asks to create the issue. Otherwise return the draft.
 
 ## Inputs
