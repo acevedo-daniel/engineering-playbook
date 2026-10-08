@@ -41,7 +41,12 @@ jobs:
           errors = []
 
           placeholder_pattern = re.compile(r"<(?:FILL|OPTIONAL)(?!: )")
-          template_files = {path for path in (root / "templates").rglob("*") if path.is_file()}
+          template_files = {
+              path
+              for assets in (root / ".agents" / "skills").glob("*/assets")
+              for path in assets.rglob("*")
+              if path.is_file()
+          }
           template_files.update(
               path
               for path in root.rglob("*.template.*")
@@ -53,7 +58,7 @@ jobs:
                   if placeholder_pattern.search(line):
                       errors.append(f"{relative}:{line_number}: non-canonical placeholder")
 
-          evidence_files = [root / "README.md", root / "USAGE.md"]
+          evidence_files = [root / "README.md", root / "AGENTS.md"]
           evidence_files.extend((root / "docs").rglob("*.md"))
           link_pattern = re.compile(r"\[[^\]]+\]\((?P<target><[^>]+>|[^)\s]+)")
           for source in evidence_files:
@@ -74,8 +79,8 @@ jobs:
           for required in (
               "docs/CI-TESTING-STANDARD.md",
               "docs/GITHUB-RULESET-STANDARD.md",
-              "templates/github/dependabot.yml",
-              "templates/github/workflows/ci.template.yml",
+              ".agents/skills/setup-ci/assets/dependabot.yml",
+              ".agents/skills/setup-ci/assets/ci.template.yml",
           ):
               if not (root / required).exists():
                   errors.append(f"missing required playbook file: {required}")
@@ -186,9 +191,10 @@ jobs:
           set -euo pipefail
           ruby -e 'require "yaml"; ARGV.each { |path| YAML.load_file(path); puts "valid: #{path}" }' \
             .github/workflows/ci.yml \
-            templates/github/dependabot.yml \
-            templates/github/ISSUE_TEMPLATE/*.yml \
-            templates/github/workflows/ci.template.yml
+            .agents/skills/setup-ci/assets/dependabot.yml \
+            .agents/skills/apply-playbook/assets/github/ISSUE_TEMPLATE/*.yml \
+            .agents/skills/delegate-task/assets/task.yml \
+            .agents/skills/setup-ci/assets/ci.template.yml
 
   ci-gate:
     name: CI Gate

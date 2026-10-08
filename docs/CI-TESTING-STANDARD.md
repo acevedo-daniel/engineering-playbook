@@ -9,7 +9,7 @@ status: active
 
 ## AI reading contract
 
-Mode: **decision** (Canonical contract: `USAGE.md`). Represents Layer 2 (Global Operational Standard).
+Mode: **decision** (Canonical contract: [apply-playbook](../.agents/skills/apply-playbook/SKILL.md#evidence-and-decisions)). Represents Layer 2 (Global Operational Standard).
 
 Rules:
 1. Standardize the contract and quality gates, not the specific technology stack.
@@ -650,7 +650,7 @@ Workflows MUST use official GitHub Actions or well-maintained, trusted third-par
 
 Check out code with `persist-credentials: false` unless a later step in the same job pushes with git.
 
-Use Dependabot to maintain GitHub Actions and keep action references current. [`templates/github/dependabot.yml`](../templates/github/dependabot.yml) provides a monthly, low-noise baseline and must be adapted to the project's actual package ecosystems.
+Use Dependabot to maintain GitHub Actions and keep action references current. [`.agents/skills/setup-ci/assets/dependabot.yml`](../.agents/skills/setup-ci/assets/dependabot.yml) provides a monthly, low-noise baseline and must be adapted to the project's actual package ecosystems.
 
 Workflow permissions MUST follow least privilege. See §12 CI permissions.
 

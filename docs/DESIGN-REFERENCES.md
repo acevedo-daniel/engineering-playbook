@@ -9,7 +9,7 @@ status: active
 
 ## AI reading contract
 
-Mode: **evidence** (Canonical contract: `USAGE.md`). Reference library for principle extraction, not direct copying.
+Mode: **evidence** (Canonical contract: [apply-playbook](../.agents/skills/apply-playbook/SKILL.md#evidence-and-decisions)). Reference library for principle extraction, not direct copying.
 
 Rules:
 1. Extract design principles rather than cloning layouts or presentation mockups.

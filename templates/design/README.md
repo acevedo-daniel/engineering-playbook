@@ -46,7 +46,7 @@ When design documents disagree, use this strict precedence order:
 
 The global standard defines quality and principles, not a mandatory visual skin. `PROJECT-DESIGN.md` adapts global standards to the specific product context. When a design decision needs to change, update `PROJECT-DESIGN.md` or `UI-SPEC.md` directly.
 
-Follow [USAGE.md](../../USAGE.md) for decision-mode rules and the root [README](../../README.md#fill-the-template) for placeholders.
+Follow [apply-playbook](../../.agents/skills/apply-playbook/SKILL.md#evidence-and-decisions) for decision rules and its [bootstrap procedure](../../.agents/skills/apply-playbook/SKILL.md#bootstrap-a-new-project) for placeholders.
 
 ## Recommended workflow
 
