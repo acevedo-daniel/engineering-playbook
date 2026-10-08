@@ -9,7 +9,7 @@ Use this skill to bootstrap selected playbook documents into a new project or to
 
 ## Core contract
 
-- Use the playbook path or repository URL supplied by the user. If neither is available, ask for it. Never guess the playbook location.
+- Bootstrap reads templates from this skill's assets/ folder. Ask for the playbook path only for the skill drift check.
 - Use the target project path supplied by the user, or the current workspace only when the user clearly identifies it as the target.
 - Bootstrap creates the selected documents. Sync/audit keeps target-project files read-only: report findings and write only a plan under `local-docs/`; wait for `Implement Task N` before changing target files.
 - Preserve accurate project-specific content. Do not invent product facts, architecture, commands, or legal requirements.
@@ -23,7 +23,7 @@ If the target or mode is unclear, ask before acting.
 
 ## Bootstrap a new project
 
-1. Read the playbook README's **Inventory** table and **Fill the template** rules. Select only documents justified by the project's purpose and tooling; keep centralized Layer 2 standards in the playbook.
+1. Select only documents justified by the project's purpose and tooling from this skill's `assets/` folder and the other owning skills' `assets/` folders; keep centralized Layer 2 standards in the playbook.
 2. Inspect the target project's requirements, source, manifests, tests, CI, and deployment configuration for facts needed by the selected documents.
 3. Copy each selected template to its destination and adapt its content in place.
 4. For Evidence documents, use verified current facts. For Decision documents, make design and planning choices concrete; ask for required missing facts before generating and wait for the user's acceptance before treating the specification as approved. Follow `USAGE.md`'s Evidence/Decision contract.
@@ -36,7 +36,7 @@ Keep all inspection read-only. Inventory its documentation, manifests, source tr
 
 Check these conformance points when they apply:
 
-- Compare project documents with their corresponding playbook templates. For `AGENTS.md`, compare the section headings and order with `templates/agents/AGENTS.template.md`, preserving valid project-specific instructions.
+- Compare project documents with their corresponding playbook templates. For `AGENTS.md`, compare the section headings and order with `assets/agents/AGENTS.template.md`, preserving valid project-specific instructions.
 - Inspect `.github/workflows/ci.yml` for a placeholder guard that rejects unfilled `<FILL: ...>` and `<OPTIONAL: ...>` markers and template headers left in the project.
 - Confirm the workflow defines the stable `CI Gate` job.
 - Resolve `OWNER` and `REPO` from the target repository's configured GitHub remote before querying its Ruleset.
@@ -48,4 +48,4 @@ Check these conformance points when they apply:
 
 Return a findings table with these columns: **ID**, **File**, **Evidence** (`path:line`), **Severity**, and **Action**. Keep evidence specific and distinguish verified facts from inferences.
 
-Write a queue-ready plan from the adjacent `../plan-implementation/PLAN.template.md` to `local-docs/execution/<slug>.md`. Include only actions supported by findings, resolve missing facts before marking the plan ready, and do not edit the target project until the user asks for `Implement Task N`.
+Write a queue-ready plan from the adjacent `../plan-implementation/assets/PLAN.template.md` to `local-docs/execution/<slug>.md`. Include only actions supported by findings, resolve missing facts before marking the plan ready, and do not edit the target project until the user asks for `Implement Task N`.

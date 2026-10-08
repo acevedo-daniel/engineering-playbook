@@ -650,7 +650,7 @@ Workflows MUST use official GitHub Actions or well-maintained, trusted third-par
 
 Check out code with `persist-credentials: false` unless a later step in the same job pushes with git.
 
-Use Dependabot to maintain GitHub Actions and keep action references current. [`templates/github/dependabot.yml`](../templates/github/dependabot.yml) provides a monthly, low-noise baseline and must be adapted to the project's actual package ecosystems.
+Use Dependabot to maintain GitHub Actions and keep action references current. [`.agents/skills/setup-ci/assets/dependabot.yml`](../.agents/skills/setup-ci/assets/dependabot.yml) provides a monthly, low-noise baseline and must be adapted to the project's actual package ecosystems.
 
 Workflow permissions MUST follow least privilege. See §12 CI permissions.
 

@@ -71,7 +71,7 @@ For a small, obvious, low-risk outcome, a short in-chat plan is enough unless th
 
 ## Write the plan
 
-Fill [`PLAN.template.md`](PLAN.template.md) from this skill's directory and save it as:
+Fill [`PLAN.template.md`](assets/PLAN.template.md) from this skill's assets directory and save it as:
 
 ```text
 local-docs/execution/<outcome-slug>.md

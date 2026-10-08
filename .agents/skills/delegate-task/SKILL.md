@@ -27,7 +27,7 @@ If other tasks in the plan depend on the requested task, say which ones will wai
 Read, in order:
 
 1. `AGENTS.md` › Delegation for the issue language and the tracker;
-2. the project's `.github/ISSUE_TEMPLATE/task.yml`, or the playbook's `templates/github/ISSUE_TEMPLATE/task.yml` when the project has none.
+2. the project's `.github/ISSUE_TEMPLATE/task.yml`, or `assets/task.yml` next to this skill when the project has none.
 
 Ask the user for the issue language or tracker when `AGENTS.md` does not set them.
 

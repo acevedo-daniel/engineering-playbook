@@ -10,11 +10,11 @@ Copy what you need into your project:
 
 ```bash
 # Core essentials
-cp templates/project/README.template.md   my-project/README.md
-cp templates/github/.gitignore            my-project/.gitignore
-cp templates/github/.gitattributes        my-project/.gitattributes
-cp templates/github/.editorconfig         my-project/.editorconfig
-cp templates/agents/AGENTS.template.md    my-project/AGENTS.md
+cp .agents/skills/apply-playbook/assets/docs/README.template.md   my-project/README.md
+cp .agents/skills/apply-playbook/assets/github/.gitignore            my-project/.gitignore
+cp .agents/skills/apply-playbook/assets/github/.gitattributes        my-project/.gitattributes
+cp .agents/skills/apply-playbook/assets/github/.editorconfig         my-project/.editorconfig
+cp .agents/skills/apply-playbook/assets/agents/AGENTS.template.md    my-project/AGENTS.md
 
 # Replace placeholders with your project's real information
 ```
@@ -45,34 +45,34 @@ need them inside the repository.
 | `docs/GITHUB-RULESET-STANDARD.md` | Keep centralized in the playbook | Protecting `main` or configuring PR and merge governance. |
 | `docs/DESIGN-STANDARD.md` | Keep centralized in the playbook | Applying shared design principles across products. |
 | `docs/DESIGN-REFERENCES.md` | Keep centralized in the playbook | Evaluating visual references or extracting design patterns. |
-| `templates/project/README.template.md` | `/README.md` | Always; every project needs an entry point. |
-| `templates/project/PROJECT.template.md` | `/docs/PROJECT.md` | When product scope, workflows, or business rules need a durable home. |
-| `templates/project/ARCHITECTURE.template.md` | `/docs/ARCHITECTURE.md` | When the system has meaningful components, boundaries, data flow, or invariants. |
-| `templates/project/DEVELOPMENT.template.md` | `/docs/DEVELOPMENT.md` | When setup and developer workflow exceed the README. |
-| `templates/project/TESTING.template.md` | `/docs/TESTING.md` | When testing has multiple layers, special data, or release gates. |
-| `templates/project/DEPLOYMENT.template.md` | `/docs/DEPLOYMENT.md` | For real deployments with non-trivial configuration or sequencing. |
-| `templates/project/DEVELOPMENT-ROADMAP.template.md` | `/docs/DEVELOPMENT-ROADMAP.md` | When work needs phases, scope boundaries, and exit criteria. |
-| `templates/github/.gitignore` | `/.gitignore` | Always. |
-| `templates/github/.gitattributes` | `/.gitattributes` | Always; normalize line endings and protect binary files. |
-| `templates/github/.editorconfig` | `/.editorconfig` | Always; keep editor settings consistent. |
-| `templates/github/LICENSE-MIT` | `/LICENSE` | For public or open-source repositories. |
-| `templates/github/SECURITY.md` | `/SECURITY.md` or `/.github/SECURITY.md` | When the project needs a vulnerability disclosure policy. |
-| `templates/github/CONTRIBUTING.md` | `/CONTRIBUTING.md` | When accepting external contributions. |
-| `templates/github/CODE_OF_CONDUCT.md` | `/CODE_OF_CONDUCT.md` | For public or community-driven projects. |
-| `templates/github/CHANGELOG.md` | `/CHANGELOG.md` | When tracking public releases. |
-| `templates/github/ISSUE_TEMPLATE/bug_report.yml` | `/.github/ISSUE_TEMPLATE/bug_report.yml` | When accepting external bug reports. |
-| `templates/github/ISSUE_TEMPLATE/feature_request.yml` | `/.github/ISSUE_TEMPLATE/feature_request.yml` | When accepting external feature requests. |
-| `templates/github/ISSUE_TEMPLATE/config.yml` | `/.github/ISSUE_TEMPLATE/config.yml` | With SECURITY.md; links the issue chooser to private vulnerability reporting. |
-| `templates/github/ISSUE_TEMPLATE/task.yml` | `/.github/ISSUE_TEMPLATE/task.yml` | Teammates receive tasks as issues; translate field labels and descriptions to the project's issue language. |
-| `templates/github/PULL_REQUEST_TEMPLATE.md` | `/.github/PULL_REQUEST_TEMPLATE.md` | When using a PR-based workflow. |
-| `templates/github/dependabot.yml` | `/.github/dependabot.yml` | When scheduled, grouped dependency updates are useful. |
-| `templates/github/workflows/ci.template.yml` | `/.github/workflows/ci.yml` | When using GitHub Actions or requiring automated verification. |
-| `templates/agents/AGENTS.template.md` | `/AGENTS.md` | When using AI coding agents. |
-| `templates/agents/CLAUDE.template.md` | `/CLAUDE.md` | When using Claude Code. |
-| `templates/agents/GEMINI.template.md` | `/GEMINI.md` | When using Gemini / Antigravity. |
+| `.agents/skills/apply-playbook/assets/docs/README.template.md` | `/README.md` | Always; every project needs an entry point. |
+| `.agents/skills/apply-playbook/assets/docs/PROJECT.template.md` | `/docs/PROJECT.md` | When product scope, workflows, or business rules need a durable home. |
+| `.agents/skills/apply-playbook/assets/docs/ARCHITECTURE.template.md` | `/docs/ARCHITECTURE.md` | When the system has meaningful components, boundaries, data flow, or invariants. |
+| `.agents/skills/apply-playbook/assets/docs/DEVELOPMENT.template.md` | `/docs/DEVELOPMENT.md` | When setup and developer workflow exceed the README. |
+| `.agents/skills/apply-playbook/assets/docs/TESTING.template.md` | `/docs/TESTING.md` | When testing has multiple layers, special data, or release gates. |
+| `.agents/skills/apply-playbook/assets/docs/DEPLOYMENT.template.md` | `/docs/DEPLOYMENT.md` | For real deployments with non-trivial configuration or sequencing. |
+| `.agents/skills/plan-implementation/assets/DEVELOPMENT-ROADMAP.template.md` | `/docs/DEVELOPMENT-ROADMAP.md` | When work needs phases, scope boundaries, and exit criteria. |
+| `.agents/skills/apply-playbook/assets/github/.gitignore` | `/.gitignore` | Always. |
+| `.agents/skills/apply-playbook/assets/github/.gitattributes` | `/.gitattributes` | Always; normalize line endings and protect binary files. |
+| `.agents/skills/apply-playbook/assets/github/.editorconfig` | `/.editorconfig` | Always; keep editor settings consistent. |
+| `.agents/skills/apply-playbook/assets/github/LICENSE-MIT` | `/LICENSE` | For public or open-source repositories. |
+| `.agents/skills/apply-playbook/assets/github/SECURITY.md` | `/SECURITY.md` or `/.github/SECURITY.md` | When the project needs a vulnerability disclosure policy. |
+| `.agents/skills/apply-playbook/assets/github/CONTRIBUTING.md` | `/CONTRIBUTING.md` | When accepting external contributions. |
+| `.agents/skills/apply-playbook/assets/github/CODE_OF_CONDUCT.md` | `/CODE_OF_CONDUCT.md` | For public or community-driven projects. |
+| `.agents/skills/apply-playbook/assets/github/CHANGELOG.md` | `/CHANGELOG.md` | When tracking public releases. |
+| `.agents/skills/apply-playbook/assets/github/ISSUE_TEMPLATE/bug_report.yml` | `/.github/ISSUE_TEMPLATE/bug_report.yml` | When accepting external bug reports. |
+| `.agents/skills/apply-playbook/assets/github/ISSUE_TEMPLATE/feature_request.yml` | `/.github/ISSUE_TEMPLATE/feature_request.yml` | When accepting external feature requests. |
+| `.agents/skills/apply-playbook/assets/github/ISSUE_TEMPLATE/config.yml` | `/.github/ISSUE_TEMPLATE/config.yml` | With SECURITY.md; links the issue chooser to private vulnerability reporting. |
+| `.agents/skills/delegate-task/assets/task.yml` | `/.github/ISSUE_TEMPLATE/task.yml` | Teammates receive tasks as issues; translate field labels and descriptions to the project's issue language. |
+| `.agents/skills/git-delivery/assets/PULL_REQUEST_TEMPLATE.md` | `/.github/PULL_REQUEST_TEMPLATE.md` | When using a PR-based workflow. |
+| `.agents/skills/setup-ci/assets/dependabot.yml` | `/.github/dependabot.yml` | When scheduled, grouped dependency updates are useful. |
+| `.agents/skills/setup-ci/assets/ci.template.yml` | `/.github/workflows/ci.yml` | When using GitHub Actions or requiring automated verification. |
+| `.agents/skills/apply-playbook/assets/agents/AGENTS.template.md` | `/AGENTS.md` | When using AI coding agents. |
+| `.agents/skills/apply-playbook/assets/agents/CLAUDE.template.md` | `/CLAUDE.md` | When using Claude Code. |
+| `.agents/skills/apply-playbook/assets/agents/GEMINI.template.md` | `/GEMINI.md` | When using Gemini / Antigravity. |
 | `templates/design/README.md` | Keep centralized in the playbook | When applying the design layers, precedence, or workflow. |
-| `templates/design/PROJECT-DESIGN.template.md` | `/design/PROJECT-DESIGN.md` | When defining product visual identity and design tokens. |
-| `templates/design/UI-SPEC.template.md` | `/design/UI-SPEC.md` | When specifying views, states, responsive behavior, and interactions. |
+| `.agents/skills/define-design/assets/PROJECT-DESIGN.template.md` | `/design/PROJECT-DESIGN.md` | When defining product visual identity and design tokens. |
+| `.agents/skills/define-design/assets/UI-SPEC.template.md` | `/design/UI-SPEC.md` | When specifying views, states, responsive behavior, and interactions. |
 
 ## Fill the template
 
