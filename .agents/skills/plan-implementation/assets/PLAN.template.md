@@ -11,9 +11,14 @@ Rules for the planner:
 - Verify every Current state fact against the Base commit and cite `path:line`.
 - One task = one cohesive commit. Number tasks globally (Task 1..N); numbers are addresses, never names.
 - Precompute branch, PR title, and commit subjects with the git-delivery rules; no planning labels.
-- Effort routes each task to an executor tier:
-  mechanical = exact edits, any model · standard = local reasoning inside fixed decisions ·
-  judgment = careful reading or writing within the Decisions; use the strongest executor.
+- Effort routes each task to an executor tier and reasoning level. Ask: can Verification (checks
+  or the user's explicit approval) reject a wrong result? If yes, the task is complex at most.
+  mechanical = exact edits or exact text given; any model, low reasoning ·
+  standard = local reasoning in a few files inside fixed decisions; medium reasoning ·
+  complex = multi-file or cross-boundary work inside fixed decisions; strong model, medium reasoning ·
+  judgment = success the checks cannot prove (visual quality, rule or spec wording, security
+  design, conflicting sources); strongest model, high reasoning.
+- Split a task when only part of it needs judgment.
 - Give exact text whenever wording is itself a decision (rules, prompts, user-facing copy).
 - Acceptance criteria measure the outcome. Use size proxies such as line or byte counts only when size is the outcome.
 - A repository-wide check or rule lists what it excludes and which files must not change to satisfy it.
@@ -102,6 +107,9 @@ Stop, mark the row `blocked`, explain in Notes, and report back when:
 - the work would cross into Scope › Out or into a later task;
 - two authoritative documents conflict.
 
+A stop on a task below `judgment` is retried one Effort tier up, not again at the same tier.
+A task executed below its Effort tier gets a review at its tier before its pull request merges.
+
 Never weaken, skip, or delete a check to make it pass. Never mark a row `done` with failed verification.
 
 ## Tasks
@@ -109,7 +117,7 @@ Never weaken, skip, or delete a check to make it pass. Never mark a row `done` w
 ### Task 1 - <FILL: concrete outcome in imperative form>
 
 - **Depends on:** <FILL: none | Task N>
-- **Effort:** <FILL: mechanical | standard | judgment>
+- **Effort:** <FILL: mechanical | standard | complex | judgment>
 - **Delegable:** <OPTIONAL: yes, only when AGENTS.md has a Delegation section and no task depends on this one; delete this line otherwise>
 - **Files:** <FILL: expected paths; not exhaustive>
 - **Commit:** `<FILL: type: imperative subject>`
