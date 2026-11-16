@@ -1,6 +1,6 @@
 # Engineering Playbook rules
 
-This repository owns reusable agent skills in `.agents/skills/` and their machine/project sync scripts in `scripts/`.
+This repository owns reusable agent skills in `.agents/skills/`, and their sync scripts and repository checks in `scripts/`.
 
 ## Vocabulary
 
@@ -8,7 +8,7 @@ Vocabulary, used everywhere: **skill** = how a kind of work is done; **asset** =
 
 ## Skill authoring
 
-- Keep each `SKILL.md` under 220 lines; its description says when to use it and includes trigger phrases.
+- Keep each `SKILL.md` at most 220 lines; its description says when to use it and includes trigger phrases.
 - Put output templates in the owning skill's `assets/` and on-demand detail in `references/`.
 - Keep reusable procedures and guidance inside skills; do not add standalone documents outside them.
 - Every new rule names its owning skill. Route recurring lessons through `record-lesson`.
@@ -35,11 +35,10 @@ Use `write-tests` for test authoring and repair. Run the task's verification; af
 
 ## Verify
 
-Run the playbook CI structure, links, skill metadata, placeholder, and text hygiene validator from the repository root:
+Run the validator that CI runs, from the repository root:
 
 ```bash
-mkdir -p local-docs/tmp
-sed -n '/python3 - <<.PY./,/^          PY$/p' .github/workflows/ci.yml | sed '1d;$d' | sed 's/^          //' > local-docs/tmp/validate.py && python3 local-docs/tmp/validate.py && echo ok
+python3 scripts/validate_playbook.py && echo ok
 ```
 
 On Windows, use the installed `python` command if `python3` is unavailable. Validate YAML using the paths and command in `.github/workflows/ci.yml`. Install any validation tooling under `local-docs/tmp/`.
