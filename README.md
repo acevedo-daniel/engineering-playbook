@@ -41,6 +41,8 @@ Sync replaces playbook skill directories and removes explicitly retired names, p
 
 Follow [AGENTS.md](AGENTS.md) for authoring, text hygiene, and verification. Edit the owning skill and its assets together. Use [record-lesson](.agents/skills/record-lesson/SKILL.md) to route recurring mistakes into checks, skill guidance, or an always-on rule.
 
+The monthly Action drift workflow fails when any `actions/*@vN` reference in the repository is behind that action's latest major release; update every reference it lists in one change.
+
 ## License
 
 [MIT](LICENSE)

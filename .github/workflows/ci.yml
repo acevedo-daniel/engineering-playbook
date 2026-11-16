@@ -38,6 +38,7 @@ jobs:
           set -euo pipefail
           ruby -e 'require "yaml"; ARGV.each { |path| YAML.load_file(path); puts "valid: #{path}" }' \
             .github/workflows/ci.yml \
+            .github/workflows/action-drift.yml \
             .agents/skills/setup-ci/assets/dependabot.yml \
             .agents/skills/apply-playbook/assets/github/ISSUE_TEMPLATE/*.yml \
             .agents/skills/delegate-task/assets/task.yml \
