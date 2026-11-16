@@ -53,7 +53,7 @@ gh issue create --title "<title>" --body-file local-docs/issues/<outcome-slug>.m
 gh project item-add <number> --owner <owner> --url <issue-url>   # only when AGENTS.md sets a tracker
 ```
 
-After the issue is created, delete the draft; the issue is the record.
+After the issue and its tracker metadata are verified, delete the draft; the issue is the record.
 
 When the issue came from a plan, set that task's Progress row to Status `delegated` with `#<issue>` in Commit.
 
@@ -63,4 +63,11 @@ When the issue came from a plan, set that task's Progress row to Status `delegat
 - a teammate can finish it from the issue alone;
 - no `local-docs/` link or planning label;
 - the issue language matches `AGENTS.md` › Delegation;
+- the tracker metadata has been read back and matches the project's requirements;
 - nothing was created on GitHub without an explicit request.
+
+## Gotchas
+
+- After `gh project item-add`, set every field the tracker requires, including `Priority` and `Size` when the project defines them, using each field's allowed options; read the item back and report each field left empty instead of calling the handoff complete.
+
+Observed in [Artemis TLI issues #23–#29](https://github.com/acevedo-daniel/artemis-tli/issues/23): the issues reached the board with status and milestone, but priority and size were left empty until the coordinator pointed it out.
