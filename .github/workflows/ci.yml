@@ -32,6 +32,35 @@ jobs:
       - name: Validate playbook conventions
         run: python3 scripts/validate_playbook.py
 
+      - name: Validate YAML
+        shell: bash
+        run: |
+          set -euo pipefail
+          ruby -e 'require "yaml"; ARGV.each { |path| YAML.load_file(path); puts "valid: #{path}" }' \
+            .github/workflows/ci.yml \
+            .agents/skills/setup-ci/assets/dependabot.yml \
+            .agents/skills/apply-playbook/assets/github/ISSUE_TEMPLATE/*.yml \
+            .agents/skills/delegate-task/assets/task.yml \
+            .agents/skills/setup-ci/assets/ci.template.yml
+
+  tests:
+    name: Tests / ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Linux
+            os: ubuntu-latest
+          - platform: Windows
+            os: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
       - name: Test local-docs check
         shell: bash
         run: |
@@ -142,22 +171,99 @@ jobs:
           test -d "$repo/local-docs/tmp/private-link"
           test -f "$repo/local-docs/keep/data.csv"
 
-      - name: Validate YAML
+      - name: Test sync scripts
         shell: bash
         run: |
           set -euo pipefail
-          ruby -e 'require "yaml"; ARGV.each { |path| YAML.load_file(path); puts "valid: #{path}" }' \
-            .github/workflows/ci.yml \
-            .agents/skills/setup-ci/assets/dependabot.yml \
-            .agents/skills/apply-playbook/assets/github/ISSUE_TEMPLATE/*.yml \
-            .agents/skills/delegate-task/assets/task.yml \
-            .agents/skills/setup-ci/assets/ci.template.yml
+          fixture=$(mktemp -d "$RUNNER_TEMP/sync-skills.XXXXXX")
+          trap 'rm -rf "$fixture"' EXIT
+          # pwsh is a native Windows program there: hand it Windows paths.
+          native() {
+            if command -v cygpath > /dev/null; then cygpath -w "$1"; else printf '%s\n' "$1"; fi
+          }
+          playbook="$fixture/playbook"
+          mkdir -p "$playbook"
+          cp -R scripts .agents "$playbook/"
+          git -C "$playbook" init -q -b main
+          git -C "$playbook" config core.autocrlf false
+          git -C "$playbook" add -A
+          git -C "$playbook" -c user.name=ci -c user.email=ci@example.invalid commit -qm fixture
+          version=$(git -C "$playbook" rev-parse --short HEAD)
+          skills=$(cd "$playbook/.agents/skills" && for dir in */; do printf '%s\n' "${dir%/}"; done)
+          sync() {
+            local runner=$1 home=$2 mode=$3
+            if [ "$runner" = bash ]; then
+              case $mode in
+                machine) HOME="$home" bash "$playbook/scripts/sync-skills.sh" ;;
+                allow) HOME="$home" bash "$playbook/scripts/sync-skills.sh" --allow-branch ;;
+                project) HOME="$home" bash "$playbook/scripts/sync-skills.sh" --project "$4" ;;
+              esac
+            else
+              local script
+              script=$(native "$playbook/scripts/sync-skills.ps1")
+              case $mode in
+                machine) HOME=$(native "$home") pwsh -NoProfile -File "$script" ;;
+                allow) HOME=$(native "$home") pwsh -NoProfile -File "$script" -AllowBranch ;;
+                project) HOME=$(native "$home") pwsh -NoProfile -File "$script" -Project "$(native "$4")" ;;
+              esac
+            fi
+          }
+          expect_fail() {
+            if "$@" > "$fixture/output.txt" 2>&1; then
+              cat "$fixture/output.txt"
+              echo "expected failure: $*"
+              return 1
+            fi
+          }
+          installed() {
+            for skill in $skills; do
+              test -f "$1/.claude/skills/$skill/SKILL.md"
+              test -f "$1/.agents/skills/$skill/SKILL.md"
+            done
+          }
+          for runner in bash pwsh; do
+            echo "--- $runner"
+            home="$fixture/home-$runner"
+            project="$fixture/project-$runner"
+            stamp="$project/.agents/skills/PLAYBOOK_VERSION"
+            mkdir -p "$home" "$project/.agents/skills/local-skill"
+            printf 'local\n' > "$project/.agents/skills/local-skill/SKILL.md"
+
+            sync "$runner" "$home" machine
+            installed "$home"
+            sync "$runner" "$home" project "$project"
+            installed "$project"
+            test "$(cat "$stamp")" = "$version"
+            test -f "$project/.agents/skills/local-skill/SKILL.md"
+
+            git -C "$playbook" switch -qc "feat/$runner"
+            printf 'previous\n' > "$stamp"
+            expect_fail sync "$runner" "$home" project "$project"
+            grep -F "Cannot sync into a project from feat/$runner" "$fixture/output.txt"
+            test "$(cat "$stamp")" = previous
+            expect_fail sync "$runner" "$home" machine
+            grep -F "Cannot sync from feat/$runner" "$fixture/output.txt"
+            rm -rf "$home"
+            sync "$runner" "$home" allow
+            installed "$home"
+
+            git -C "$playbook" switch -q --detach
+            expect_fail sync "$runner" "$home" machine
+            grep -F "Cannot sync from a detached HEAD" "$fixture/output.txt"
+
+            git -C "$playbook" switch -q main
+            printf 'draft\n' > "$playbook/.agents/skills/uncommitted.md"
+            expect_fail sync "$runner" "$home" machine
+            grep -F "uncommitted skill changes" "$fixture/output.txt"
+            rm "$playbook/.agents/skills/uncommitted.md"
+          done
 
   ci-gate:
     name: CI Gate
     if: ${{ always() }}
     needs:
       - quality
+      - tests
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
