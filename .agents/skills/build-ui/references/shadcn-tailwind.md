@@ -8,10 +8,10 @@ Ask before running init/add or installing fonts, themes, or browsers: these comm
 
 ```bash
 npx shadcn@latest init
-npx shadcn@latest add button input label textarea select checkbox dialog sheet dropdown-menu table badge card tabs tooltip skeleton sonner
+npx shadcn@latest add button input label textarea select checkbox dialog sheet dropdown-menu table badge card tabs tooltip skeleton toast
 ```
 
-Read `components.json` for aliases and the CSS file. Enable CSS-variable theming; keep primitives in `components/ui/`. Use [blocks](https://ui.shadcn.com/blocks) and component examples as code references for the required section, adapting content and tokens to the product.
+`init` prompts for a base primitive library and a preset; keep the project's existing choice, and accept the CLI default for a new project. Read `components.json` for aliases and the CSS file. Enable CSS-variable theming; keep primitives in `components/ui/`. Use [blocks](https://ui.shadcn.com/blocks) and component examples as code references for the required section, adapting content and tokens to the product.
 
 ## Tokens and themes
 
@@ -19,6 +19,7 @@ Store full `oklch()` colors in `:root` and override the same tokens in `.dark`. 
 
 ```css
 @import "tailwindcss";
+@import "shadcn/tailwind.css";
 @custom-variant dark (&:is(.dark *));
 @theme inline {
   --color-background: var(--background);
@@ -49,7 +50,7 @@ When both schemes are approved, wrap the layout with `next-themes` using `attrib
 ## Variants and utilities
 
 - Customize tokens first; for a distinct control role, add a `cva` variant inside `components/ui/` and expose it through the primitive's typed variant prop.
-- Use the project's `cn()` helper (typically `clsx` plus `tailwind-merge`) for conditional utility composition; never use it to hide per-call color, radius, or shadow overrides.
+- Use the project's `cn()` helper for conditional utility composition (current shadcn installs it from the `cn` package; older projects define it with `clsx` plus `tailwind-merge`); never use it to hide per-call color, radius, or shadow overrides.
 - Use `text-balance` for headings, `tabular-nums` for comparable numbers, and `size-*` for equal width/height controls or icons.
 - Use one lucide stroke width (default 2) across equal-role icons; use an existing approved icon family instead when the product already has one.
 
@@ -73,6 +74,6 @@ Add this entry to the existing ESLint flat config, preserving its parser and exi
 }
 ```
 
-This `ignores` applies only to this entry: primitive files still receive normal linting from other entries. In legacy configs, put the same rule in an `overrides` entry with `excludedFiles: ["**/components/ui/**"]` instead.
+This `ignores` applies only to this entry: primitive files still receive normal linting from other entries.
 
 Verify one page fixture containing all five raw tags fails lint, while a primitive under `components/ui/` and a page composing `Button` pass. The rule rejects lowercase JSX elements; aliases or `createElement()` must still respect the three-layer contract in review.
