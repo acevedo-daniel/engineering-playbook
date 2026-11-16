@@ -2,14 +2,20 @@
 set -euo pipefail
 
 usage() {
-  echo "Usage: sync-skills.sh [--project <path>]" >&2
+  echo "Usage: sync-skills.sh [--project <path> | --allow-branch]" >&2
   exit 1
 }
 
 project=''
-if (( $# > 0 )); then
-  [[ $# == 2 && $1 == --project && -n $2 ]] || usage
+allow_branch=0
+if (( $# == 0 )); then
+  :
+elif [[ $# == 1 && $1 == --allow-branch ]]; then
+  allow_branch=1
+elif [[ $# == 2 && $1 == --project && -n $2 ]]; then
   project=$2
+else
+  usage
 fi
 
 playbook=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
@@ -18,6 +24,17 @@ changes=$(git -C "$playbook" status --porcelain --untracked-files=all -- .agents
 if [[ -n $changes ]]; then
   echo 'Cannot sync: the playbook has uncommitted skill changes.' >&2
   exit 1
+fi
+branch=$(git -C "$playbook" symbolic-ref --quiet --short HEAD || true)
+if [[ $branch != main ]]; then
+  ref=${branch:-a detached HEAD}
+  if [[ -n $project ]]; then
+    echo "Cannot sync into a project from $ref: check out main in the playbook." >&2
+    exit 1
+  elif (( ! allow_branch )); then
+    echo "Cannot sync from $ref: check out main or pass --allow-branch." >&2
+    exit 1
+  fi
 fi
 version=$(git -C "$playbook" rev-parse --short HEAD)
 
