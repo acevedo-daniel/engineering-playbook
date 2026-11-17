@@ -1,6 +1,6 @@
 ---
 name: build-ui
-description: Use when building, restyling, or polishing user interface, such as pages, views, landing sections, dashboards, forms, or components; when the user asks to make UI look better, more premium, or more modern; or when the user asks to review a page's visual quality. Applies the project's design decisions with concrete craft defaults and proves the result with a screenshot review loop.
+description: Use when building, restyling, or polishing user interface, such as pages, views, landing sections, dashboards, forms, or components; when the user asks to make UI look better, more premium, or more modern; or when the user asks to review a page's visual quality. Applies the project's design decisions with concrete craft defaults and proves the result with a screenshot review loop. Also use for "mejorar la UI", "que se vea más premium", or "revisar la página".
 ---
 
 # Build UI

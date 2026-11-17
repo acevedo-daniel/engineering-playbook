@@ -1,6 +1,6 @@
 ---
 name: setup-ci
-description: Use when adding, changing, or repairing a project's GitHub Actions CI, choosing verification gates, adding a Verify command, protecting main with a ruleset, or configuring Dependabot. Builds CI from the workflow template around one required CI Gate check and applies the main branch ruleset.
+description: Use when adding, changing, or repairing a project's GitHub Actions CI, choosing verification gates, adding a Verify command, protecting main with a ruleset, or configuring Dependabot. Builds CI from the workflow template around one required CI Gate check and applies the main branch ruleset. Also use for "configurar CI", "proteger main", or "agregar Dependabot".
 ---
 
 # Setup CI

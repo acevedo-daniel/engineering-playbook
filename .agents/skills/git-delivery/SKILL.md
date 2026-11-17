@@ -1,6 +1,6 @@
 ---
 name: git-delivery
-description: Use whenever the user asks to create, name, draft, or prepare Git delivery artifacts such as branches, commits, pull requests, or squash merge messages. Enforce the repository's English delivery language, outcome-oriented naming, exact PR structure, and roadmap-metadata boundary.
+description: Use whenever the user asks to create, name, draft, or prepare Git delivery artifacts such as branches, commits, pull requests, or squash merge messages. Enforce the repository's English delivery language, outcome-oriented naming, exact PR structure, and roadmap-metadata boundary. Also use for "haz commit", "crea la rama", "abre el PR", or "mensaje de squash".
 ---
 
 # Git Delivery

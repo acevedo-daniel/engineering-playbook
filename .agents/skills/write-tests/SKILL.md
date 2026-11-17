@@ -1,6 +1,6 @@
 ---
 name: write-tests
-description: Use when writing, changing, or repairing automated tests, including flaky, intermittently failing, or timing-out tests and CI test failures. Choose the lowest reliable boundary, write deterministic tests by default, and fix flakes at their cause instead of raising timeouts or adding retries.
+description: Use when writing, changing, or repairing automated tests, including flaky, intermittently failing, or timing-out tests and CI test failures. Choose the lowest reliable boundary, write deterministic tests by default, and fix flakes at their cause instead of raising timeouts or adding retries. Also use for "escribir tests", "arreglar un test flaky", or "falla un test en CI".
 ---
 
 # Write Tests
