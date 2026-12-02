@@ -76,7 +76,7 @@ Resolve `OWNER` and `REPO` from the target's GitHub remote. Replace `<skill>` wi
 
 ```bash
 gh api -X POST "repos/$OWNER/$REPO/rulesets" --input "<skill>/assets/ruleset.json"
-gh api -X PATCH "repos/$OWNER/$REPO" -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false -F delete_branch_on_merge=true
+gh api -X PATCH "repos/$OWNER/$REPO" -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false -F squash_merge_commit_title=PR_TITLE -F delete_branch_on_merge=true
 ```
 
 Validate asset changes against the [GitHub REST ruleset contract](https://docs.github.com/en/rest/repos/rules#create-a-repository-ruleset); include all required PR parameters even when false.

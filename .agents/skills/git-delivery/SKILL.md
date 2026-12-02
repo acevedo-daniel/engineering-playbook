@@ -173,10 +173,10 @@ When explicitly asked to open the PR:
 Squash title:
 
 ```text
-<type>(<optional-scope>): <final outcome>
+<type>(<optional-scope>): <final outcome> (#<number>)
 ```
 
-Use the final PR title when available.
+Use the final PR title followed by its pull request number (`(#<number>)`).
 
 Squash body format is exact:
 
