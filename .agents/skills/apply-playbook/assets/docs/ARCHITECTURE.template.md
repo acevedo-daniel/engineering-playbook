@@ -26,8 +26,8 @@ Rules:
 <!-- <OPTIONAL: include when there are meaningful modules or subsystems> -->
 ## Component boundaries
 
-| Component | Owns | Boundary |
-| --- | --- | --- |
+| Component             | Owns                        | Boundary                     |
+| --------------------- | --------------------------- | ---------------------------- |
 | `<FILL: module/area>` | <FILL: core responsibility> | <FILL: what it must not own> |
 
 <!-- <OPTIONAL: include when storage architecture requires documentation> -->

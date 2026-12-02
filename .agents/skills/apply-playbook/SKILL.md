@@ -28,17 +28,17 @@ If the target or mode is unclear, ask before acting.
 
 Create only documents with a distinct responsibility; use an existing document when the information fits there.
 
-| Document | Owns | Must not own |
-| --- | --- | --- |
-| README | Identity, proof, capabilities, engineering signals, quick start, navigation | Deep domain rules, full architecture, exhaustive setup |
-| PROJECT | Product purpose, scope, workflows, business rules | Technical implementation, setup, deployment |
-| ARCHITECTURE | Components, boundaries, data flow, invariants, trade-offs | Product marketing, setup commands, ops procedures |
-| DEVELOPMENT | Local setup, environment, commands, database workflow | Production config, release runbooks |
-| TESTING | Strategy, layers, data/dependencies, commands | Product scope, testing theory |
-| DEPLOYMENT | Topology, configuration, release flow, migrations | Generic cloud advice, hypothetical hosting |
-| DEVELOPMENT-ROADMAP | Direction, phase sequencing, scope boundaries, exit criteria | Implementation details, issue tracking, changelog |
-| PROJECT-DESIGN | Product visual direction, color/type/geometry tokens | View-level specs, component implementation |
-| UI-SPEC | View specs, states, responsive rules, component behavior | Visual direction, global principles |
+| Document            | Owns                                                                        | Must not own                                           |
+| ------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------ |
+| README              | Identity, proof, capabilities, engineering signals, quick start, navigation | Deep domain rules, full architecture, exhaustive setup |
+| PROJECT             | Product purpose, scope, workflows, business rules                           | Technical implementation, setup, deployment            |
+| ARCHITECTURE        | Components, boundaries, data flow, invariants, trade-offs                   | Product marketing, setup commands, ops procedures      |
+| DEVELOPMENT         | Local setup, environment, commands, database workflow                       | Production config, release runbooks                    |
+| TESTING             | Strategy, layers, data/dependencies, commands                               | Product scope, testing theory                          |
+| DEPLOYMENT          | Topology, configuration, release flow, migrations                           | Generic cloud advice, hypothetical hosting             |
+| DEVELOPMENT-ROADMAP | Direction, phase sequencing, scope boundaries, exit criteria                | Implementation details, issue tracking, changelog      |
+| PROJECT-DESIGN      | Product visual direction, color/type/geometry tokens                        | View-level specs, component implementation             |
+| UI-SPEC             | View specs, states, responsive rules, component behavior                    | Visual direction, global principles                    |
 
 ## Evidence and decisions
 

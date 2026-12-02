@@ -71,17 +71,17 @@ Rules for the planner:
 
 ## Deliveries
 
-| Delivery | Branch | PR title | Tasks |
-| --- | --- | --- | --- |
-| 1 | `<FILL: type/outcome-slug>` | `<FILL: type: outcome>` | <FILL: 1-N> |
+| Delivery | Branch                      | PR title                | Tasks       |
+| -------- | --------------------------- | ----------------------- | ----------- |
+| 1        | `<FILL: type/outcome-slug>` | `<FILL: type: outcome>` | <FILL: 1-N> |
 
 ## Progress
 
 <!-- The executor edits only this table. Status: todo | done | blocked | delegated (Commit holds the issue `#N`). Verification: passed | failed | not run (reason). -->
 
-| Task | Effort | Status | Commit | Verification | Notes |
-| --- | --- | --- | --- | --- | --- |
-| 1 | <FILL: effort> | todo | | | |
+| Task | Effort         | Status | Commit | Verification | Notes |
+| ---- | -------------- | ------ | ------ | ------------ | ----- |
+| 1    | <FILL: effort> | todo   |        |              |       |
 
 ## Execution protocol
 

@@ -31,8 +31,8 @@ Portfolio README rules:
 
 ### <FILL: Primary view or workflow name>
 
-| <FILL: Left screen caption> | <FILL: Right screen caption> |
-| --- | --- |
+| <FILL: Left screen caption>                                                                    | <FILL: Right screen caption>                                                                   |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | ![<FILL: alt text stating what the screenshot proves>](<FILL: docs/screenshots/screen-a.webp>) | ![<FILL: alt text stating what the screenshot proves>](<FILL: docs/screenshots/screen-b.webp>) |
 
 <!-- <OPTIONAL: include when one key surface needs a full-width screenshot> -->
@@ -68,8 +68,8 @@ Portfolio README rules:
 <!-- <OPTIONAL: include when top-level layout is informative> -->
 ## Repository structure
 
-| Path | Responsibility |
-| --- | --- |
+| Path            | Responsibility         |
+| --------------- | ---------------------- |
 | `<FILL: path/>` | <FILL: responsibility> |
 
 ## Local development

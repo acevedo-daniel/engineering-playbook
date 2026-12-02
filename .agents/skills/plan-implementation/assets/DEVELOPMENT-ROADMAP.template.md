@@ -34,8 +34,8 @@ Rules:
 
 ## Phases
 
-| Phase | Outcome | Depends on |
-| --- | --- | --- |
+| Phase              | Outcome                   | Depends on                 |
+| ------------------ | ------------------------- | -------------------------- |
 | <FILL: phase name> | <FILL: milestone outcome> | <FILL: none or phase name> |
 
 ## Phase: <FILL: phase name>

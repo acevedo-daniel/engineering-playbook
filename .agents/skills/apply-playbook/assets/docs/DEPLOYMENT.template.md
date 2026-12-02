@@ -19,8 +19,8 @@ Rules:
 <FILL: hosted infrastructure topology flow>
 ```
 
-| Component | Platform | Responsibility |
-| --- | --- | --- |
+| Component                | Platform                          | Responsibility                     |
+| ------------------------ | --------------------------------- | ---------------------------------- |
 | `<FILL: component name>` | <FILL: hosting platform / target> | <FILL: operational responsibility> |
 
 ## Release flow
@@ -45,8 +45,8 @@ Rules:
 
 ## Production configuration
 
-| Variable | Component | Requirement |
-| --- | --- | --- |
+| Variable                | Component           | Requirement                        |
+| ----------------------- | ------------------- | ---------------------------------- |
 | `<FILL: VARIABLE_NAME>` | `<FILL: component>` | <FILL: rule without secret values> |
 
 <!-- <OPTIONAL: include only when production database migrations exist> -->

@@ -120,10 +120,16 @@ def count_h1_outside_fenced_code(text):
             count += 1
     return count
 
+# Match escapes and complete code spans before looking for table delimiters.
+table_tokens = re.compile(r"\\.|(?P<ticks>`+)(?!`).*?(?<!`)(?P=ticks)(?!`)|`+|\|")
+
+
 def check_markdown_structure(relative_text, text):
     fence_character = None
     fence_length = 0
     previous_level = 0
+    table_start = None
+    expected_pipes = None
     for line_number, line in enumerate(text.splitlines(), 1):
         fence = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
         if fence_character is not None:
@@ -137,11 +143,22 @@ def check_markdown_structure(relative_text, text):
                 fence_length = 0
             continue
         if fence is not None:
+            table_start = None
             fence_character = fence.group(1)[0]
             fence_length = len(fence.group(1))
             if not fence.group(2).strip():
                 errors.append(f"{relative_text}:{line_number}: code fence must specify a language")
             continue
+        if line.lstrip().startswith("|"):
+            pipes = tuple(token.start() for token in table_tokens.finditer(line) if token.group() == "|")
+            if table_start is None:
+                table_start = line_number
+                expected_pipes = pipes
+            elif expected_pipes is not None and pipes != expected_pipes:
+                errors.append(f"{relative_text}:{table_start}: table pipes not aligned")
+                expected_pipes = None
+            continue
+        table_start = None
         heading = re.match(r"^(#{1,6}) ", line)
         if heading:
             level = len(heading.group(1))

@@ -6,18 +6,18 @@
 
 ## Commands
 
-| Task | Command |
-| --- | --- |
-| Verify (mirrors CI Gate) | `<FILL: one command that runs every CI Gate check locally>` |
-| Install | `<FILL: install command>` |
-| Dev | `<FILL: development command>` |
-| Format check | `<OPTIONAL: format check command; delete the row if none>` |
-| Lint | `<FILL: lint command>` |
-| Type check | `<FILL: type-check command>` |
-| Test | `<FILL: test command>` |
-| E2E | `<OPTIONAL: E2E command; delete the row if none>` |
-| Build | `<FILL: build command>` |
-| Screenshots | `<OPTIONAL: command that regenerates README screenshots from deterministic demo data; delete the row if the project has no UI>` |
+| Task                     | Command                                                                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| Verify (mirrors CI Gate) | `<FILL: one command that runs every CI Gate check locally>`                                                                     |
+| Install                  | `<FILL: install command>`                                                                                                       |
+| Dev                      | `<FILL: development command>`                                                                                                   |
+| Format check             | `<OPTIONAL: format check command; delete the row if none>`                                                                      |
+| Lint                     | `<FILL: lint command>`                                                                                                          |
+| Type check               | `<FILL: type-check command>`                                                                                                    |
+| Test                     | `<FILL: test command>`                                                                                                          |
+| E2E                      | `<OPTIONAL: E2E command; delete the row if none>`                                                                               |
+| Build                    | `<FILL: build command>`                                                                                                         |
+| Screenshots              | `<OPTIONAL: command that regenerates README screenshots from deterministic demo data; delete the row if the project has no UI>` |
 
 ## Key paths
 
@@ -59,18 +59,18 @@ Source: `<FILL: source path>`; tests: `<FILL: test path>`; configuration: `<FILL
 
 ## Skills
 
-| Work | Skill |
-| --- | --- |
-| Plan a feature, phase, or refactor | `plan-implementation` |
-| Implement a planned task, fix, or feature | `implement-task` |
-| Write or repair tests | `write-tests` |
-| Set up or change CI or protect main | `setup-ci` |
-| Branch, commit, PR, or merge text | `git-delivery` |
-| Visual direction and design tokens | `define-design` |
-| Any visible UI change or visual review | `build-ui` |
-| Hand work to a teammate | `delegate-task` |
-| Bootstrap or audit this project against the playbook | `apply-playbook` |
-| Record a recurring agent mistake | `record-lesson` |
+| Work                                                 | Skill                 |
+| ---------------------------------------------------- | --------------------- |
+| Plan a feature, phase, or refactor                   | `plan-implementation` |
+| Implement a planned task, fix, or feature            | `implement-task`      |
+| Write or repair tests                                | `write-tests`         |
+| Set up or change CI or protect main                  | `setup-ci`            |
+| Branch, commit, PR, or merge text                    | `git-delivery`        |
+| Visual direction and design tokens                   | `define-design`       |
+| Any visible UI change or visual review               | `build-ui`            |
+| Hand work to a teammate                              | `delegate-task`       |
+| Bootstrap or audit this project against the playbook | `apply-playbook`      |
+| Record a recurring agent mistake                     | `record-lesson`       |
 <!-- <OPTIONAL: include when teammates receive tasks as GitHub issues> -->
 ## Delegation
 

@@ -24,14 +24,14 @@ Use these defaults unless approved product decisions specify other values; acces
 - D3 Operational: tables, schedules, and inventory; 14px body, 12-16px padding, planar rows instead of decorative cards.
 - D4 Expert Dense: trading/dispatch/editor workflows only when density accelerates expert decisions; 14px body, compact grids, and keyboard access to frequent actions.
 
-| Context | Expression | Density | Geometry / imagery / motion checks |
-| --- | --- | --- | --- |
-| Marketing | E2 | D0 | 16-28px surfaces, art-directed real imagery, one focal visual per section |
-| SaaS workspace | E1 | D2 | 8-14px cards, real workflow states, micro feedback within 180ms |
-| Operational tool | E0 | D3 | 0-4px tables, imagery only when operationally relevant, keyboard-first controls |
-| Editorial | E2-E3 | D1-D2 | Sharp or art-directed geometry, editorial images with a defined reading order |
-| E-commerce / marketplace | E1-E2 | D2 | Product-object cards, genuine product imagery, hover lift only in D0-D2 |
-| Healthcare / clinical | E0-E1 | D2-D3 | Restrained surfaces, clinical context only, no bounce or decorative motion |
+| Context                  | Expression | Density | Geometry / imagery / motion checks                                              |
+| ------------------------ | ---------- | ------- | ------------------------------------------------------------------------------- |
+| Marketing                | E2         | D0      | 16-28px surfaces, art-directed real imagery, one focal visual per section       |
+| SaaS workspace           | E1         | D2      | 8-14px cards, real workflow states, micro feedback within 180ms                 |
+| Operational tool         | E0         | D3      | 0-4px tables, imagery only when operationally relevant, keyboard-first controls |
+| Editorial                | E2-E3      | D1-D2   | Sharp or art-directed geometry, editorial images with a defined reading order   |
+| E-commerce / marketplace | E1-E2      | D2      | Product-object cards, genuine product imagery, hover lift only in D0-D2         |
+| Healthcare / clinical    | E0-E1      | D2-D3   | Restrained surfaces, clinical context only, no bounce or decorative motion      |
 
 ## Hierarchy and visual budgets
 
