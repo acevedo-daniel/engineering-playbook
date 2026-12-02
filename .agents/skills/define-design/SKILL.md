@@ -1,6 +1,6 @@
 ---
 name: define-design
-description: Use when starting a product's visual design, creating or revising design/PROJECT-DESIGN.md, design/UI-SPEC.md, or design tokens, choosing a visual direction or style for a website or app, or when UI work starts in a project without design/PROJECT-DESIGN.md. Turns the user's references and product facts into tokens in code, a design preview page, and screenshots the user approves.
+description: Use when starting a product's visual design, creating or revising design/PROJECT-DESIGN.md, design/UI-SPEC.md, or design tokens, choosing a visual direction or style for a website or app, or when UI work starts in a project without design/PROJECT-DESIGN.md. Turns the user's references and product facts into tokens in code, a design preview page, and screenshots the user approves. Also use for "definir el diseño", "elegir el estilo visual", or "tokens de diseño".
 ---
 
 # Define Design

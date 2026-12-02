@@ -1,6 +1,6 @@
 ---
 name: implement-task
-description: Use when the user asks to implement a concrete engineering task, task packet, approved plan item, feature slice, fix, refactor, or UI delivery. Reconcile the requested outcome with current repository reality, implement only the agreed scope, verify the smallest correct boundaries, and synchronize documentation that became true. Also handles queued task execution when the user explicitly asks to commit each completed task or open a PR after the final task.
+description: Use when the user asks to implement a concrete engineering task, task packet, approved plan item, feature slice, fix, refactor, or UI delivery. Reconcile the requested outcome with current repository reality, implement only the agreed scope, verify the smallest correct boundaries, and synchronize documentation that became true. Also handles queued task execution when the user explicitly asks to commit each completed task or open a PR after the final task. Also use for "implementa la Task N", "implementar", or "arreglar este bug".
 ---
 
 # Implement Task

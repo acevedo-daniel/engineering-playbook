@@ -1,6 +1,6 @@
 ---
 name: plan-implementation
-description: Use when the user asks to plan the implementation of a roadmap item, phase, milestone, feature, refactor, redesign, migration, or other multi-step engineering outcome. Inspect current repository reality and relevant decision documents, then produce a decision-complete implementation plan without leaking planning labels into delivery artifacts.
+description: Use when the user asks to plan the implementation of a roadmap item, phase, milestone, feature, refactor, redesign, migration, or other multi-step engineering outcome. Inspect current repository reality and relevant decision documents, then produce a decision-complete implementation plan without leaking planning labels into delivery artifacts. Also use for "planificar", "armar un plan", or "crea un plan de implementación".
 ---
 
 # Plan Implementation

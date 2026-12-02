@@ -1,6 +1,6 @@
 ---
 name: apply-playbook
-description: Bootstrap selected playbook templates into a new project, audit an existing project for playbook conformance and write a fix plan, or clean local working files. Use when the user asks to "apply the playbook", "bootstrap docs", "sync with the playbook", "audit playbook conformance", "clean local-docs", or "limpiar local-docs".
+description: Bootstrap selected playbook templates into a new project, audit an existing project for playbook conformance and write a fix plan, or clean local working files. Use when the user asks to "apply the playbook", "bootstrap docs", "sync with the playbook", "audit playbook conformance", "clean local-docs", or "limpiar local-docs". Also use for "aplicar el playbook" or "auditar el proyecto contra el playbook".
 ---
 
 # Apply Playbook
