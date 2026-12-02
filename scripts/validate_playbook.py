@@ -51,6 +51,19 @@ for required in (
     if not (root / required).exists():
         errors.append(f"missing required playbook file: {required}")
 
+asset_dotfiles = root / ".agents" / "skills" / "apply-playbook" / "assets" / "github"
+for dotfile in (".editorconfig", ".gitattributes"):
+    root_dotfile = root / dotfile
+    asset_dotfile = asset_dotfiles / dotfile
+    if not root_dotfile.is_file() or root_dotfile.read_bytes() != asset_dotfile.read_bytes():
+        errors.append(f"{dotfile}: differs from its apply-playbook asset")
+
+gitignore_parts = (asset_dotfiles / ".gitignore").read_bytes().split(b"\n\n", 1)
+expected_gitignore = gitignore_parts[1] if len(gitignore_parts) == 2 else b""
+root_gitignore = root / ".gitignore"
+if not root_gitignore.is_file() or root_gitignore.read_bytes() != expected_gitignore:
+    errors.append(".gitignore: differs from its apply-playbook asset")
+
 def frontmatter_value(lines, field):
     field_pattern = re.compile(rf"^{re.escape(field)}:\s*(.*)$")
     for index, line in enumerate(lines):
