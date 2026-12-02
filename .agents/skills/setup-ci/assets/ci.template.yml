@@ -1,4 +1,4 @@
-# TEMPLATE — ci.yml
+# TEMPLATE - ci.yml
 # Place: /.github/workflows/ci.yml
 # When: the project protects main and validates changes through automated CI.
 # Rules:

@@ -1,0 +1,25 @@
+name: Action drift
+
+on:
+  schedule:
+    - cron: "0 9 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  action-versions:
+    name: Action versions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Compare referenced actions with latest releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/check_action_versions.py

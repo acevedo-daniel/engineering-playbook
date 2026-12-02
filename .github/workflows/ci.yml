@@ -29,161 +29,38 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Validate playbook structure and links
+      - name: Validate playbook conventions
+        run: python3 scripts/validate_playbook.py
+
+      - name: Validate YAML
         shell: bash
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-          import os
-          import re
-          import subprocess
-          import sys
-          from pathlib import Path
+          ruby -e 'require "yaml"; ARGV.each { |path| YAML.load_file(path); puts "valid: #{path}" }' \
+            .github/workflows/ci.yml \
+            .github/workflows/action-drift.yml \
+            .agents/skills/setup-ci/assets/dependabot.yml \
+            .agents/skills/apply-playbook/assets/github/ISSUE_TEMPLATE/*.yml \
+            .agents/skills/delegate-task/assets/task.yml \
+            .agents/skills/setup-ci/assets/ci.template.yml
 
-          root = Path.cwd()
-          errors = []
-
-          placeholder_pattern = re.compile(r"<(?:FILL|OPTIONAL)(?!: )")
-          template_files = {
-              path
-              for assets in (root / ".agents" / "skills").glob("*/assets")
-              for path in assets.rglob("*")
-              if path.is_file()
-          }
-          template_files.update(
-              path
-              for path in root.rglob("*.template.*")
-              if path.is_file() and ".git" not in path.relative_to(root).parts
-          )
-          for path in sorted(template_files):
-              relative = path.relative_to(root).as_posix()
-              for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-                  if placeholder_pattern.search(line):
-                      errors.append(f"{relative}:{line_number}: non-canonical placeholder")
-
-          evidence_files = [root / "README.md", root / "AGENTS.md"]
-          evidence_files.extend(sorted((root / ".agents" / "skills").glob("*/SKILL.md")))
-          evidence_files.extend(sorted((root / ".agents" / "skills").glob("*/references/*.md")))
-          link_pattern = re.compile(r"\[[^\]]+\]\((?P<target><[^>]+>|[^)\s]+)")
-          for source in evidence_files:
-              text = source.read_text(encoding="utf-8")
-              for match in link_pattern.finditer(text):
-                  target = match.group("target").strip("<>")
-                  if target.startswith(("http://", "https://", "mailto:", "#")):
-                      continue
-                  if "<FILL" in target or "<OPTIONAL" in target:
-                      continue
-                  path = target.split("#", 1)[0]
-                  if not path:
-                      continue
-                  resolved = root / path.lstrip("/") if path.startswith("/") else source.parent / path
-                  if not resolved.exists():
-                      errors.append(f"broken internal link in {source.relative_to(root)}: {target}")
-
-          for required in (
-              ".agents/skills/setup-ci/assets/dependabot.yml",
-              ".agents/skills/setup-ci/assets/ci.template.yml",
-          ):
-              if not (root / required).exists():
-                  errors.append(f"missing required playbook file: {required}")
-
-          def frontmatter_value(lines, field):
-              field_pattern = re.compile(rf"^{re.escape(field)}:\s*(.*)$")
-              for index, line in enumerate(lines):
-                  match = field_pattern.match(line)
-                  if not match:
-                      continue
-                  value = match.group(1).strip()
-                  if value in {"|", "|-", "|+", ">", ">-", ">+"}:
-                      continuation = []
-                      for next_line in lines[index + 1:]:
-                          if next_line and not next_line[0].isspace():
-                              break
-                          continuation.append(next_line.strip())
-                      value = " ".join(part for part in continuation if part)
-                  return value.strip().strip("\"'").strip()
-              return ""
-
-          for skill_path in sorted((root / ".agents" / "skills").glob("*/SKILL.md")):
-              relative = skill_path.relative_to(root).as_posix()
-              lines = skill_path.read_text(encoding="utf-8").splitlines()
-              if not lines or lines[0] != "---":
-                  errors.append(f"{relative}: frontmatter must start with ---")
-                  frontmatter = []
-              else:
-                  closing = next((index for index in range(1, len(lines)) if lines[index] == "---"), None)
-                  if closing is None:
-                      errors.append(f"{relative}: frontmatter is missing closing ---")
-                      frontmatter = lines[1:]
-                  else:
-                      frontmatter = lines[1:closing]
-
-              name = frontmatter_value(frontmatter, "name")
-              expected_name = skill_path.parent.name
-              if name != expected_name:
-                  errors.append(f"{relative}: name must match skill directory {expected_name!r} (found {name!r})")
-              if not frontmatter_value(frontmatter, "description"):
-                  errors.append(f"{relative}: description must be non-empty")
-
-          def count_h1_outside_fenced_code(text):
-              count = 0
-              fence_character = None
-              fence_length = 0
-              for line in text.splitlines():
-                  fence = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
-                  if fence_character is not None:
-                      if (
-                          fence is not None
-                          and fence.group(1)[0] == fence_character
-                          and len(fence.group(1)) >= fence_length
-                          and not fence.group(2).strip()
-                      ):
-                          fence_character = None
-                          fence_length = 0
-                      continue
-                  if fence is not None:
-                      fence_character = fence.group(1)[0]
-                      fence_length = len(fence.group(1))
-                      continue
-                  if line.startswith("# "):
-                      count += 1
-              return count
-
-          tracked_paths = subprocess.run(
-              ["git", "ls-files", "-z"], check=True, capture_output=True
-          ).stdout.split(b"\0")
-          forbidden_quotes = ("\u201c", "\u201d", "\u2018", "\u2019")
-          for raw_path in tracked_paths:
-              if not raw_path:
-                  continue
-              relative = Path(os.fsdecode(raw_path))
-              relative_text = relative.as_posix()
-
-              path = root / relative
-              data = path.read_bytes()
-              if relative.suffix == ".md" and not relative_text.startswith("local-docs/"):
-                  title_count = count_h1_outside_fenced_code(data.decode("utf-8", errors="replace"))
-                  if title_count > 1:
-                      errors.append(
-                          f"{relative_text}: expected at most one H1 heading outside fenced code blocks, found {title_count}"
-                      )
-              if not data.endswith(b"\n"):
-                  errors.append(f"{relative_text}: missing final newline")
-              if relative.suffix != ".ps1" and b"\r\n" in data:
-                  errors.append(f"{relative_text}: contains CRLF")
-              for line_number, line in enumerate(data.splitlines(), 1):
-                  if line.endswith((b" ", b"\t")):
-                      errors.append(f"{relative_text}:{line_number}: trailing whitespace")
-              text = data.decode("utf-8", errors="replace")
-              for line_number, line in enumerate(text.splitlines(), 1):
-                  for quote in forbidden_quotes:
-                      if quote in line:
-                          errors.append(f"{relative_text}:{line_number}: forbidden curly quote U+{ord(quote):04X}")
-
-          if errors:
-              print("\n".join(errors), file=sys.stderr)
-              raise SystemExit(1)
-          PY
+  tests:
+    name: Tests / ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Linux
+            os: ubuntu-latest
+          - platform: Windows
+            os: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Test local-docs check
         shell: bash
@@ -295,22 +172,99 @@ jobs:
           test -d "$repo/local-docs/tmp/private-link"
           test -f "$repo/local-docs/keep/data.csv"
 
-      - name: Validate YAML
+      - name: Test sync scripts
         shell: bash
         run: |
           set -euo pipefail
-          ruby -e 'require "yaml"; ARGV.each { |path| YAML.load_file(path); puts "valid: #{path}" }' \
-            .github/workflows/ci.yml \
-            .agents/skills/setup-ci/assets/dependabot.yml \
-            .agents/skills/apply-playbook/assets/github/ISSUE_TEMPLATE/*.yml \
-            .agents/skills/delegate-task/assets/task.yml \
-            .agents/skills/setup-ci/assets/ci.template.yml
+          fixture=$(mktemp -d "$RUNNER_TEMP/sync-skills.XXXXXX")
+          trap 'rm -rf "$fixture"' EXIT
+          # pwsh is a native Windows program there: hand it Windows paths.
+          native() {
+            if command -v cygpath > /dev/null; then cygpath -w "$1"; else printf '%s\n' "$1"; fi
+          }
+          playbook="$fixture/playbook"
+          mkdir -p "$playbook"
+          cp -R scripts .agents "$playbook/"
+          git -C "$playbook" init -q -b main
+          git -C "$playbook" config core.autocrlf false
+          git -C "$playbook" add -A
+          git -C "$playbook" -c user.name=ci -c user.email=ci@example.invalid commit -qm fixture
+          version=$(git -C "$playbook" rev-parse --short HEAD)
+          skills=$(cd "$playbook/.agents/skills" && for dir in */; do printf '%s\n' "${dir%/}"; done)
+          sync() {
+            local runner=$1 home=$2 mode=$3
+            if [ "$runner" = bash ]; then
+              case $mode in
+                machine) HOME="$home" bash "$playbook/scripts/sync-skills.sh" ;;
+                allow) HOME="$home" bash "$playbook/scripts/sync-skills.sh" --allow-branch ;;
+                project) HOME="$home" bash "$playbook/scripts/sync-skills.sh" --project "$4" ;;
+              esac
+            else
+              local script
+              script=$(native "$playbook/scripts/sync-skills.ps1")
+              case $mode in
+                machine) HOME=$(native "$home") pwsh -NoProfile -File "$script" ;;
+                allow) HOME=$(native "$home") pwsh -NoProfile -File "$script" -AllowBranch ;;
+                project) HOME=$(native "$home") pwsh -NoProfile -File "$script" -Project "$(native "$4")" ;;
+              esac
+            fi
+          }
+          expect_fail() {
+            if "$@" > "$fixture/output.txt" 2>&1; then
+              cat "$fixture/output.txt"
+              echo "expected failure: $*"
+              return 1
+            fi
+          }
+          installed() {
+            for skill in $skills; do
+              test -f "$1/.claude/skills/$skill/SKILL.md"
+              test -f "$1/.agents/skills/$skill/SKILL.md"
+            done
+          }
+          for runner in bash pwsh; do
+            echo "--- $runner"
+            home="$fixture/home-$runner"
+            project="$fixture/project-$runner"
+            stamp="$project/.agents/skills/PLAYBOOK_VERSION"
+            mkdir -p "$home" "$project/.agents/skills/local-skill"
+            printf 'local\n' > "$project/.agents/skills/local-skill/SKILL.md"
+
+            sync "$runner" "$home" machine
+            installed "$home"
+            sync "$runner" "$home" project "$project"
+            installed "$project"
+            test "$(cat "$stamp")" = "$version"
+            test -f "$project/.agents/skills/local-skill/SKILL.md"
+
+            git -C "$playbook" switch -qc "feat/$runner"
+            printf 'previous\n' > "$stamp"
+            expect_fail sync "$runner" "$home" project "$project"
+            grep -F "Cannot sync into a project from feat/$runner" "$fixture/output.txt"
+            test "$(cat "$stamp")" = previous
+            expect_fail sync "$runner" "$home" machine
+            grep -F "Cannot sync from feat/$runner" "$fixture/output.txt"
+            rm -rf "$home"
+            sync "$runner" "$home" allow
+            installed "$home"
+
+            git -C "$playbook" switch -q --detach
+            expect_fail sync "$runner" "$home" machine
+            grep -F "Cannot sync from a detached HEAD" "$fixture/output.txt"
+
+            git -C "$playbook" switch -q main
+            printf 'draft\n' > "$playbook/.agents/skills/uncommitted.md"
+            expect_fail sync "$runner" "$home" machine
+            grep -F "uncommitted skill changes" "$fixture/output.txt"
+            rm "$playbook/.agents/skills/uncommitted.md"
+          done
 
   ci-gate:
     name: CI Gate
     if: ${{ always() }}
     needs:
       - quality
+      - tests
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

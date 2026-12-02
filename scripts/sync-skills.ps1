@@ -2,10 +2,16 @@
 param(
     [Parameter()]
     [ValidateNotNullOrEmpty()]
-    [string]$Project
+    [string]$Project,
+
+    [Parameter()]
+    [switch]$AllowBranch
 )
 
 $ErrorActionPreference = 'Stop'
+if ($Project -and $AllowBranch) {
+    throw 'Use either -Project or -AllowBranch, not both.'
+}
 $playbook = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).ProviderPath
 $sourceDirectory = Join-Path $playbook '.agents/skills'
 $changes = & git -C $playbook status --porcelain --untracked-files=all -- .agents/skills/
@@ -14,6 +20,22 @@ if ($LASTEXITCODE -ne 0) {
 }
 if ($changes) {
     throw 'Cannot sync: the playbook has uncommitted skill changes.'
+}
+$branch = & git -C $playbook symbolic-ref --quiet --short HEAD
+if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne 1) {
+    throw 'Cannot inspect the playbook Git branch.'
+}
+if ($LASTEXITCODE -ne 0) {
+    $branch = ''
+}
+if ($branch -ne 'main') {
+    $ref = if ($branch) { $branch } else { 'a detached HEAD' }
+    if ($Project) {
+        throw "Cannot sync into a project from ${ref}: check out main in the playbook."
+    }
+    if (-not $AllowBranch) {
+        throw "Cannot sync from ${ref}: check out main or pass -AllowBranch."
+    }
 }
 $version = & git -C $playbook rev-parse --short HEAD
 if ($LASTEXITCODE -ne 0) {

@@ -18,7 +18,7 @@ In PowerShell:
 .\scripts\sync-skills.ps1 -Project C:\path\to\project
 ```
 
-Run after every pull; run with `--project` (PowerShell: `-Project`) to vendor into a repo. Machine installs go to `~/.agents/skills/` and `~/.claude/skills/`; project installs use those directories inside the target project and stamp `.agents/skills/PLAYBOOK_VERSION` with the playbook's short commit SHA.
+Run after every pull; run with `--project` (PowerShell: `-Project`) to vendor into a repo. Machine installs go to `~/.agents/skills/` and `~/.claude/skills/`; project installs use those directories inside the target project and stamp `.agents/skills/PLAYBOOK_VERSION` with the playbook's short commit SHA. Sync from `main`: a project sync is refused on any other branch, and a machine sync from another branch, for trying unmerged skills, needs `--allow-branch` (PowerShell: `-AllowBranch`).
 
 Sync replaces playbook skill directories and removes explicitly retired names, preserving project-specific skills and `synced/`. It rejects uncommitted changes under the playbook's `.agents/skills/`.
 
@@ -40,6 +40,8 @@ Sync replaces playbook skill directories and removes explicitly retired names, p
 ## How to change the playbook
 
 Follow [AGENTS.md](AGENTS.md) for authoring, text hygiene, and verification. Edit the owning skill and its assets together. Use [record-lesson](.agents/skills/record-lesson/SKILL.md) to route recurring mistakes into checks, skill guidance, or an always-on rule.
+
+The monthly Action drift workflow fails when any `actions/*@vN` reference in the repository is behind that action's latest major release; update every reference it lists in one change.
 
 ## License
 
