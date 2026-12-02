@@ -146,7 +146,7 @@ Before finalizing the plan, verify:
 - tasks are ordered by real dependencies;
 - every task has a concrete outcome and acceptance criteria;
 - every task is executable from a later queued prompt without re-planning;
-- task boundaries map cleanly to cohesive commits and each task has an Effort level;
+- task boundaries map cleanly to cohesive commits and each task's Effort follows the template's classification test;
 - no task depends on a `Delegable` task;
 - no unrelated scope was added;
 - planning identifiers did not leak into generated delivery names;
