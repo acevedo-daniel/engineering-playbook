@@ -259,6 +259,94 @@ jobs:
             rm "$playbook/.agents/skills/uncommitted.md"
           done
 
+          # Local skills survive; the shared manifest lets either runner update the other's install.
+          base=$(git -C "$playbook" rev-parse HEAD)
+          commit() {
+            git -C "$playbook" add -A
+            git -C "$playbook" -c user.name=ci -c user.email=ci@example.invalid commit -qm "$1"
+          }
+          snapshot() {
+            (cd "$1" && find . | LC_ALL=C sort && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum)
+          }
+          matches_source() {
+            test "$(cat "$1/.agents/skills/PLAYBOOK_VERSION")" = "$(git -C "$playbook" rev-parse --short HEAD)"
+            for dir in "$playbook"/.agents/skills/*/; do
+              skill=$(basename "$dir")
+              diff -r "$dir" "$1/.agents/skills/$skill"
+              diff -r "$dir" "$1/.claude/skills/$skill"
+            done
+            cmp "$1/.agents/skills/.playbook-sync-manifest" "$1/.claude/skills/.playbook-sync-manifest"
+          }
+          for pair in 'bash pwsh' 'pwsh bash'; do
+            read -r first second <<< "$pair"
+            echo "--- $first then $second"
+            home="$fixture/home-manifest"
+            project="$fixture/manifest-$first"
+            agents="$project/.agents/skills"
+            claude="$project/.claude/skills"
+            mkdir -p "$agents/local-skill" "$claude/write-tests"
+            cp -R "$playbook/.agents/skills/." "$agents/"
+            printf 'local\n' > "$agents/local-skill/SKILL.md"
+            printf 'previous\n' > "$agents/PLAYBOOK_VERSION"
+            printf 'custom\n' > "$claude/write-tests/SKILL.md"
+
+            # A custom skill in the second destination stops sync before the first changes.
+            before=$(snapshot "$project")
+            expect_fail sync "$first" "$home" project "$project"
+            cat "$fixture/output.txt"
+            grep -E '\.claude[\\/]skills[\\/]write-tests: differs from the playbook' "$fixture/output.txt"
+            test "$(snapshot "$project")" = "$before"
+
+            # Identical copies from an earlier install are adopted.
+            rm -rf "$claude/write-tests"
+            sync "$first" "$home" project "$project"
+            matches_source "$project"
+            test "$(grep -c . "$agents/.playbook-sync-manifest")" = "$(echo "$skills" | grep -c .)"
+
+            # Each runner updates the other's recorded install, including added and deleted files.
+            printf 'update\n' >> "$playbook/.agents/skills/write-tests/SKILL.md"
+            printf 'added\n' > "$playbook/.agents/skills/write-tests/added.md"
+            commit update
+            sync "$second" "$home" project "$project"
+            matches_source "$project"
+            rm "$playbook/.agents/skills/write-tests/added.md"
+            commit delete
+            sync "$first" "$home" project "$project"
+            matches_source "$project"
+            test ! -e "$claude/write-tests/added.md"
+
+            # A local edit in the second destination stops sync before the first changes.
+            printf 'mine\n' >> "$claude/write-tests/SKILL.md"
+            before=$(snapshot "$project")
+            printf 'again\n' >> "$playbook/.agents/skills/write-tests/SKILL.md"
+            commit again
+            expect_fail sync "$second" "$home" project "$project"
+            cat "$fixture/output.txt"
+            grep -E '\.claude[\\/]skills[\\/]write-tests: has local changes' "$fixture/output.txt"
+            test "$(snapshot "$project")" = "$before"
+
+            # Retiring removes the unchanged copy and keeps the edited one.
+            git -C "$playbook" rm -qr .agents/skills/write-tests
+            sed -i 's/^RETIRED_SKILLS=()/RETIRED_SKILLS=(write-tests)/' "$playbook/scripts/sync-skills.sh"
+            sed -i "s/^\\\$RETIRED_SKILLS = @()/\\\$RETIRED_SKILLS = @('write-tests')/" "$playbook/scripts/sync-skills.ps1"
+            grep -F 'RETIRED_SKILLS=(write-tests)' "$playbook/scripts/sync-skills.sh"
+            grep -F "\$RETIRED_SKILLS = @('write-tests')" "$playbook/scripts/sync-skills.ps1"
+            commit retire
+            sync "$second" "$home" project "$project" > "$fixture/output.txt" 2>&1
+            cat "$fixture/output.txt"
+            grep -E '\.claude[\\/]skills[\\/]write-tests: kept retired skill' "$fixture/output.txt"
+            test ! -e "$agents/write-tests"
+            grep -F mine "$claude/write-tests/SKILL.md"
+            if grep -F write-tests "$agents/.playbook-sync-manifest"; then exit 1; fi
+            matches_source "$project"
+
+            # A repeated sync keeps managed skills identical and unrelated skills in place.
+            sync "$first" "$home" project "$project"
+            matches_source "$project"
+            test "$(cat "$agents/local-skill/SKILL.md")" = local
+            git -C "$playbook" reset -q --hard "$base"
+          done
+
   ci-gate:
     name: CI Gate
     if: ${{ always() }}

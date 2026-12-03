@@ -20,7 +20,7 @@ In PowerShell:
 
 Run after every pull; run with `--project` (PowerShell: `-Project`) to vendor into a repo. Machine installs go to `~/.agents/skills/` and `~/.claude/skills/`; project installs use those directories inside the target project and stamp `.agents/skills/PLAYBOOK_VERSION` with the playbook's short commit SHA. Sync from `main`: a project sync is refused on any other branch, and a machine sync from another branch, for trying unmerged skills, needs `--allow-branch` (PowerShell: `-AllowBranch`).
 
-Sync replaces playbook skill directories and removes explicitly retired names, preserving project-specific skills and `synced/`. It rejects uncommitted changes under the playbook's `.agents/skills/`.
+Sync records the skills it installs in each target's `.playbook-sync-manifest`. It installs missing skills, adopts identical copies, updates only copies unchanged since the last sync, and removes unchanged explicitly retired names, preserving project-specific skills and `synced/`. It stops before changing either target when a local skill would be overwritten, naming each conflicting path, and rejects uncommitted changes under the playbook's `.agents/skills/`.
 
 ## Skill catalog
 
