@@ -69,6 +69,9 @@ jobs:
           check="$PWD/.agents/skills/apply-playbook/scripts/check_local_docs.py"
           fixture=$(mktemp -d "$RUNNER_TEMP/local-docs-check.XXXXXX")
           trap 'rm -rf "$fixture"' EXIT
+          : > "$fixture/gitconfig"
+          export GIT_CONFIG_GLOBAL="$fixture/gitconfig"
+          export GIT_CONFIG_NOSYSTEM=1
           git init -q "$fixture/repo"
           repo="$fixture/repo"
           printf 'local-docs/\n' > "$repo/.gitignore"
@@ -102,8 +105,36 @@ jobs:
           touch -d '10 days ago' "$fixture/not-ignored/local-docs/tmp/old.txt"
           expect_exit 2 python "$check" "$fixture/not-ignored" --fix
           test -f "$fixture/not-ignored/local-docs/tmp/old.txt"
+          expect_exit 2 python "$check" "$fixture/not-ignored" --fix --plan-path local-docs/execution/first.md
+          test -f "$fixture/not-ignored/local-docs/tmp/old.txt"
           git init -q "$fixture/empty"
           expect_exit 0 python "$check" "$fixture/empty"
+          expect_exit 2 python "$check" "$fixture/empty" --plan-path local-docs/execution/first.md
+          expect_exit 2 python "$check" "$fixture/empty" --fix --plan-path local-docs/execution/first.md
+          test ! -e "$fixture/empty/local-docs"
+          printf 'local-docs/\n' > "$fixture/empty/.gitignore"
+          git -C "$fixture/empty" add .gitignore
+          git -C "$fixture/empty" -c user.name=ci -c user.email=ci@example.invalid commit -qm gitignore
+          expect_exit 0 python "$check" "$fixture/empty" --plan-path local-docs/execution/first.md
+          expect_exit 0 python "$check" "$fixture/empty" --fix --plan-path local-docs/execution/first.md
+          mkdir -p "$fixture/empty/local-docs/execution"
+          printf '%s\n' '- **Plan status:** draft' > "$fixture/empty/local-docs/execution/first.md"
+          test -z "$(git -C "$fixture/empty" status --short --untracked-files=all)"
+          git init -q "$fixture/tracked"
+          printf 'local-docs/\n' > "$fixture/tracked/.gitignore"
+          mkdir -p "$fixture/tracked/local-docs/execution"
+          printf '%s\n' '- **Plan status:** draft' > "$fixture/tracked/local-docs/execution/tracked.md"
+          git -C "$fixture/tracked" add .gitignore
+          git -C "$fixture/tracked" add -f local-docs/execution/tracked.md
+          git -C "$fixture/tracked" -c user.name=ci -c user.email=ci@example.invalid commit -qm tracked
+          expect_exit 2 python "$check" "$fixture/tracked" --plan-path local-docs/execution/tracked.md
+          grep -F 'tracked by Git' "$fixture/output.txt"
+          expect_exit 2 python "$check" "$fixture/tracked" --fix --plan-path local-docs/execution/tracked.md
+          git init -q "$fixture/exception"
+          printf '%s\n' 'local-docs/**' '!local-docs/execution/' '!local-docs/execution/unignored.md' > "$fixture/exception/.gitignore"
+          expect_exit 0 python "$check" "$fixture/exception" --plan-path local-docs/execution/other.md
+          expect_exit 2 python "$check" "$fixture/exception" --plan-path local-docs/execution/unignored.md
+          expect_exit 2 python "$check" "$fixture/exception" --fix --plan-path local-docs/execution/unignored.md
           git init -q --bare "$fixture/not-worktree"
           expect_exit 2 python "$check" "$fixture/not-worktree" --fix
 

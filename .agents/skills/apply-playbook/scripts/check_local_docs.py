@@ -11,7 +11,7 @@ import re
 import shutil
 import subprocess
 import time
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 
 def linked(path):
@@ -160,10 +160,46 @@ class Check:
                 self.report("FINDING", path, "unexpected local-docs root entry")
 
 
+def validate_plan_path(raw):
+    normalized = raw.replace("\\", "/")
+    rel = PurePosixPath(normalized)
+    if rel.is_absolute() or len(rel.parts) != 3:
+        raise ValueError("plan-path must be a project-relative Markdown file directly inside local-docs/execution/")
+    if rel.parts[:2] != ("local-docs", "execution") or rel.parts[2] in {"", ".", ".."}:
+        raise ValueError("plan-path must be a project-relative Markdown file directly inside local-docs/execution/")
+    if rel.suffix != ".md" or rel.name == ".md":
+        raise ValueError("plan-path must end with .md")
+    return rel.as_posix()
+
+
+def check_plan_path(root, raw_path):
+    """Verify a proposed plan path is untracked and ignored before writing or cleanup."""
+    plan_rel = validate_plan_path(raw_path)
+    execution = root / "local-docs" / "execution"
+    if execution.exists() and (linked(execution) or not execution.is_dir()):
+        raise ValueError("local-docs/execution must be a directory and never linked")
+    target = root / plan_rel
+    if target.exists() and linked(target):
+        raise ValueError(f"{plan_rel} must not be a linked file")
+    if run(root, ["git", "ls-files", "--", plan_rel]).stdout.strip():
+        raise ValueError(f"{plan_rel} is tracked by Git; untrack it and ignore local-docs/ before saving a plan")
+    git = shutil.which("git")
+    if git is None:
+        raise FileNotFoundError("git is not available on PATH")
+    result = subprocess.run([git, "check-ignore", "--quiet", "--", plan_rel],
+                            cwd=root, capture_output=True, text=True)
+    if result.returncode == 1:
+        raise ValueError(f"{plan_rel} is not ignored by Git; add local-docs/ to .gitignore before saving a plan")
+    if result.returncode != 0:
+        detail = result.stderr.strip() or f"exit {result.returncode}"
+        raise ValueError(f"could not check Git ignore rules for {plan_rel}: {detail}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project_root", nargs="?", default=".", type=Path)
     parser.add_argument("--fix", action="store_true")
+    parser.add_argument("--plan-path")
     args = parser.parse_args()
     root = args.project_root.resolve()
     check = Check(root, args.fix)
@@ -174,6 +210,8 @@ def main():
         local = root / "local-docs"
         if linked(local):
             raise ValueError("local-docs must not be a linked directory")
+        if args.plan_path is not None:
+            check_plan_path(root, args.plan_path)
         if local.exists():
             run(root, ["git", "check-ignore", "-q", "local-docs/"])
             if not local.is_dir():
