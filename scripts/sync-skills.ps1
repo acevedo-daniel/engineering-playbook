@@ -41,6 +41,7 @@ $version = & git -C $playbook rev-parse --short HEAD
 if ($LASTEXITCODE -ne 0) {
     throw 'Cannot read the playbook version.'
 }
+$licenseSource = Join-Path $playbook 'LICENSE'
 
 # Add old playbook skill names here when retiring or renaming a skill.
 $RETIRED_SKILLS = @()
@@ -60,6 +61,17 @@ function Test-Link($Item) {
     [bool]($Item.Attributes -band [IO.FileAttributes]::ReparsePoint)
 }
 
+function Get-Hex([byte[]]$Bytes) {
+    ([BitConverter]::ToString($Bytes) -replace '-', '').ToLowerInvariant()
+}
+
+$licenseItem = Get-Entry $licenseSource
+if (-not $licenseItem -or (Test-Link $licenseItem) -or $licenseItem.PSIsContainer) {
+    throw "Cannot sync: the playbook LICENSE is missing or not a regular file: $licenseSource"
+}
+$licenseBytes = [IO.File]::ReadAllBytes($licenseSource)
+$licenseHash = Get-Hex ($sha256.ComputeHash($licenseBytes))
+
 # Returns why a path cannot be digested or replaced safely, or '' for a plain directory tree.
 function Get-UnsafeReason([string]$Path) {
     $item = Get-Item -LiteralPath $Path -Force
@@ -75,10 +87,6 @@ function Get-UnsafeReason([string]$Path) {
         }
     }
     return ''
-}
-
-function Get-Hex([byte[]]$Bytes) {
-    ([BitConverter]::ToString($Bytes) -replace '-', '').ToLowerInvariant()
 }
 
 # Hashes the "<file sha256>  ./<relative path>" lines sorted by UTF-8 bytes, as sync-skills.sh
@@ -167,6 +175,17 @@ $problems = [Collections.Generic.List[string]]::new()
 $warnings = [Collections.Generic.List[string]]::new()
 $plans = [Collections.Generic.List[object]]::new()
 foreach ($target in $targets) {
+    $licenseDestination = Join-Path $target 'PLAYBOOK_LICENSE'
+    $licenseEntry = Get-Entry $licenseDestination
+    if ($licenseEntry -and ((Test-Link $licenseEntry) -or $licenseEntry.PSIsContainer)) {
+        $problems.Add("${licenseDestination}: is not a regular file")
+    } elseif ($licenseEntry) {
+        $existingLicenseHash = Get-Hex ($sha256.ComputeHash([IO.File]::ReadAllBytes($licenseDestination)))
+        if ($existingLicenseHash -cne $licenseHash) {
+            $problems.Add("${licenseDestination}: differs from the playbook LICENSE")
+        }
+    }
+
     $manifest = Join-Path $target $manifestFile
     $recorded = [Collections.Generic.Dictionary[string, string]]::new([StringComparer]::Ordinal)
     $item = Get-Entry $manifest
@@ -260,7 +279,7 @@ if ($problems.Count -gt 0) {
     foreach ($problem in $problems) {
         [Console]::Error.WriteLine("  $problem")
     }
-    [Console]::Error.WriteLine('Move a local skill aside, reconcile its changes, or repair the manifest, then retry.')
+    [Console]::Error.WriteLine('Move a local skill or conflicting file aside, reconcile its changes, or repair the manifest, then retry.')
     exit 1
 }
 
@@ -274,6 +293,11 @@ foreach ($plan in $plans) {
             Remove-Item -LiteralPath $destination -Recurse -Force
         }
         Copy-Item -LiteralPath (Join-Path $sourceDirectory $name) -Destination $destination -Recurse -Force
+    }
+    $licenseDestination = Join-Path $plan.Target 'PLAYBOOK_LICENSE'
+    $licenseEntry = Get-Entry $licenseDestination
+    if (-not $licenseEntry -or (Get-Hex ($sha256.ComputeHash([IO.File]::ReadAllBytes($licenseDestination)))) -cne $licenseHash) {
+        [IO.File]::WriteAllBytes($licenseDestination, $licenseBytes)
     }
     $records = $plan.Records.ToArray()
     [Array]::Sort($records, [StringComparer]::Ordinal)

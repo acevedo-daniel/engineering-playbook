@@ -20,6 +20,11 @@ fi
 
 playbook=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 source_dir="$playbook/.agents/skills"
+license_source="$playbook/LICENSE"
+if [[ -L $license_source || ! -f $license_source ]]; then
+  echo "Cannot sync: the playbook LICENSE is missing or not a regular file: $license_source" >&2
+  exit 1
+fi
 changes=$(git -C "$playbook" status --porcelain --untracked-files=all -- .agents/skills/)
 if [[ -n $changes ]]; then
   echo 'Cannot sync: the playbook has uncommitted skill changes.' >&2
@@ -158,6 +163,12 @@ retirements=()
 manifests=()
 for index in "${!targets[@]}"; do
   target=${targets[$index]}
+  license_dest=$target/PLAYBOOK_LICENSE
+  if [[ -L $license_dest || ( -e $license_dest && ! -f $license_dest ) ]]; then
+    problems+=("$license_dest: is not a regular file")
+  elif [[ -f $license_dest ]] && ! cmp -s -- "$license_source" "$license_dest"; then
+    problems+=("$license_dest: differs from the playbook LICENSE")
+  fi
   manifest=$target/$manifest_file
   recorded_names=()
   recorded_digests=()
@@ -241,7 +252,7 @@ if (( ${#problems[@]} )); then
   {
     echo 'Cannot sync: nothing was changed because these paths need attention:'
     printf '  %s\n' "${problems[@]}"
-    echo 'Move a local skill aside, reconcile its changes, or repair the manifest, then retry.'
+    echo 'Move a local skill or conflicting file aside, reconcile its changes, or repair the manifest, then retry.'
   } >&2
   exit 1
 fi
@@ -259,6 +270,9 @@ for index in "${!targets[@]}"; do
       cp -R -- "$source_dir/${entry#*/}" "$target/${entry#*/}"
     fi
   done
+  if [[ ! -f $target/PLAYBOOK_LICENSE ]] || ! cmp -s -- "$license_source" "$target/PLAYBOOK_LICENSE"; then
+    cp -- "$license_source" "$target/PLAYBOOK_LICENSE"
+  fi
   printf '%s\n' "${manifests[$index]}" > "$target/$manifest_file"
   echo "Synced ${#skills[@]} skills to $target"
 done

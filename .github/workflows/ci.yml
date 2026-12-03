@@ -215,7 +215,7 @@ jobs:
           }
           playbook="$fixture/playbook"
           mkdir -p "$playbook"
-          cp -R scripts .agents "$playbook/"
+          cp -R scripts .agents LICENSE "$playbook/"
           git -C "$playbook" init -q -b main
           git -C "$playbook" config core.autocrlf false
           git -C "$playbook" add -A
@@ -252,6 +252,8 @@ jobs:
               test -f "$1/.claude/skills/$skill/SKILL.md"
               test -f "$1/.agents/skills/$skill/SKILL.md"
             done
+            cmp "$playbook/LICENSE" "$1/.claude/skills/PLAYBOOK_LICENSE"
+            cmp "$playbook/LICENSE" "$1/.agents/skills/PLAYBOOK_LICENSE"
           }
           for runner in bash pwsh; do
             echo "--- $runner"
@@ -261,6 +263,8 @@ jobs:
             mkdir -p "$home" "$project/.agents/skills/local-skill"
             printf 'local\n' > "$project/.agents/skills/local-skill/SKILL.md"
 
+            sync "$runner" "$home" machine
+            installed "$home"
             sync "$runner" "$home" machine
             installed "$home"
             sync "$runner" "$home" project "$project"
@@ -306,6 +310,8 @@ jobs:
               diff -r "$dir" "$1/.agents/skills/$skill"
               diff -r "$dir" "$1/.claude/skills/$skill"
             done
+            cmp "$playbook/LICENSE" "$1/.agents/skills/PLAYBOOK_LICENSE"
+            cmp "$playbook/LICENSE" "$1/.claude/skills/PLAYBOOK_LICENSE"
             cmp "$1/.agents/skills/.playbook-sync-manifest" "$1/.claude/skills/.playbook-sync-manifest"
           }
           for pair in 'bash pwsh' 'pwsh bash'; do
@@ -375,6 +381,25 @@ jobs:
             sync "$first" "$home" project "$project"
             matches_source "$project"
             test "$(cat "$agents/local-skill/SKILL.md")" = local
+
+            # A conflicting or non-file PLAYBOOK_LICENSE in the second destination leaves both targets unchanged.
+            printf 'custom license\n' > "$claude/PLAYBOOK_LICENSE"
+            printf 'sentinel\n' > "$agents/PLAYBOOK_VERSION"
+            before=$(snapshot "$project")
+            expect_fail sync "$first" "$home" project "$project"
+            cat "$fixture/output.txt"
+            grep -E '\.claude[\\/]skills[\\/]PLAYBOOK_LICENSE: differs from the playbook LICENSE' "$fixture/output.txt"
+            test "$(snapshot "$project")" = "$before"
+            test "$(cat "$claude/PLAYBOOK_LICENSE")" = 'custom license'
+            test "$(cat "$agents/PLAYBOOK_VERSION")" = sentinel
+            test "$(cat "$agents/local-skill/SKILL.md")" = local
+            cmp "$playbook/LICENSE" "$agents/PLAYBOOK_LICENSE"
+            rm "$claude/PLAYBOOK_LICENSE"
+            mkdir "$claude/PLAYBOOK_LICENSE"
+            expect_fail sync "$second" "$home" project "$project"
+            grep -E '\.claude[\\/]skills[\\/]PLAYBOOK_LICENSE: is not a regular file' "$fixture/output.txt"
+            test -d "$claude/PLAYBOOK_LICENSE"
+            test "$(cat "$agents/PLAYBOOK_VERSION")" = sentinel
             git -C "$playbook" reset -q --hard "$base"
           done
 
