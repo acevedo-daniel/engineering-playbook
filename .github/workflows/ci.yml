@@ -1,19 +1,14 @@
 name: CI
 
-# Unlike setup-ci's PR-only template, this private repository has no enforced ruleset,
-# so push to main is the post-merge verification of the merged tree.
 on:
   pull_request:
-    branches:
-      - main
-  push:
     branches:
       - main
   workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
