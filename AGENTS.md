@@ -12,7 +12,7 @@ Vocabulary, used everywhere: **skill** = how a kind of work is done; **asset** =
 - Put output templates in the owning skill's `assets/` and on-demand detail in `references/`.
 - Keep reusable procedures and guidance inside skills; do not add standalone documents outside them.
 - Every new rule names its owning skill. Route recurring lessons through `record-lesson`.
-- Follow `skill-creator` when creating or updating a skill, and preserve the authorized scope.
+- When creating or updating a skill, follow the `skill-creator` skill if your agent provides one, and preserve the authorized scope.
 
 ## Planning and delivery boundary
 
