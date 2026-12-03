@@ -19,16 +19,16 @@ Build reproducible verification for the project's actual stack and protect its d
 
 ## Gates
 
-| Gate | Purpose |
-| --- | --- |
-| Quality | Formatting, linting, types, authored text, and static schemas |
-| Tests | Unit, domain, route, or combined workspace behavior tests |
-| Integration | Real services, databases, or multi-component boundaries separated from standard tests |
-| Contract | API validation, generated clients, schema compatibility, or consumer/provider contracts |
-| E2E | Critical user workflows through running applications |
-| Production | Production builds, packaging, or deployment smoke checks |
-| Docker | Container build and runtime smoke checks when containers are part of delivery |
-| CI Gate | Stable aggregate result required by the ruleset |
+| Gate        | Purpose                                                                                 |
+| ----------- | --------------------------------------------------------------------------------------- |
+| Quality     | Formatting, linting, types, authored text, and static schemas                           |
+| Tests       | Unit, domain, route, or combined workspace behavior tests                               |
+| Integration | Real services, databases, or multi-component boundaries separated from standard tests   |
+| Contract    | API validation, generated clients, schema compatibility, or consumer/provider contracts |
+| E2E         | Critical user workflows through running applications                                    |
+| Production  | Production builds, packaging, or deployment smoke checks                                |
+| Docker      | Container build and runtime smoke checks when containers are part of delivery           |
+| CI Gate     | Stable aggregate result required by the ruleset                                         |
 
 Split a gate only across stable architecture or product boundaries, using `<Gate> / <Scope>`:
 
@@ -39,12 +39,12 @@ Invalid: Tests / Vitest, Tests / Jest, E2E / Playwright, Tests / All
 
 Use the unscoped name when no subdivision is needed. Never use tools, versions, or transient execution strategies as scopes, or combine distinct layers into one mixed name.
 
-| Project type | Typical gates |
-| --- | --- |
-| Small library or utility | Quality, Tests, CI Gate |
-| Backend API | Quality, Tests, Integration, Production, CI Gate; add E2E or Contract when justified |
-| Web application | Quality, Tests, Integration, E2E, Production, CI Gate |
-| Docker-deployed application | Quality, Tests, E2E, Production, Docker, CI Gate |
+| Project type                | Typical gates                                                                        |
+| --------------------------- | ------------------------------------------------------------------------------------ |
+| Small library or utility    | Quality, Tests, CI Gate                                                              |
+| Backend API                 | Quality, Tests, Integration, Production, CI Gate; add E2E or Contract when justified |
+| Web application             | Quality, Tests, Integration, E2E, Production, CI Gate                                |
+| Docker-deployed application | Quality, Tests, E2E, Production, Docker, CI Gate                                     |
 
 Interpret failures at the failing boundary:
 
@@ -76,7 +76,7 @@ Resolve `OWNER` and `REPO` from the target's GitHub remote. Replace `<skill>` wi
 
 ```bash
 gh api -X POST "repos/$OWNER/$REPO/rulesets" --input "<skill>/assets/ruleset.json"
-gh api -X PATCH "repos/$OWNER/$REPO" -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false -F delete_branch_on_merge=true
+gh api -X PATCH "repos/$OWNER/$REPO" -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false -F squash_merge_commit_title=PR_TITLE -F delete_branch_on_merge=true
 ```
 
 Validate asset changes against the [GitHub REST ruleset contract](https://docs.github.com/en/rest/repos/rules#create-a-repository-ruleset); include all required PR parameters even when false.

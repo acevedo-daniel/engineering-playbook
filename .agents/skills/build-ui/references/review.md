@@ -4,9 +4,9 @@ Inspect every changed route at 390, 768, and 1440px in every supported scheme, a
 
 ## Findings
 
-| # | Screenshot | Severity | Finding | Fix |
-| --- | --- | --- | --- | --- |
-| 1 | Screenshot path and viewport/scheme | Blocking, Major, or Polish | Concrete observed failure and location | Specific correction |
+| #   | Screenshot                          | Severity                   | Finding                                | Fix                 |
+| --- | ----------------------------------- | -------------------------- | -------------------------------------- | ------------------- |
+| 1   | Screenshot path and viewport/scheme | Blocking, Major, or Polish | Concrete observed failure and location | Specific correction |
 
 Use one row per finding; identify the control/region and the value or condition it violates. Return no invented findings when the capture passes.
 

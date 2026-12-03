@@ -24,9 +24,9 @@ Remove this comment when materializing the document.
 
 OPTIONAL — omit this section when there are no references.
 
-| Reference (image, URL, or code path) | Take | Avoid |
-| --- | --- | --- |
-| <FILL: reference> | <FILL: one thing> | <FILL: one thing> |
+| Reference (image, URL, or code path) | Take              | Avoid             |
+| ------------------------------------ | ----------------- | ----------------- |
+| <FILL: reference>                    | <FILL: one thing> | <FILL: one thing> |
 
 ## Voice
 
@@ -99,21 +99,21 @@ OPTIONAL — include `.dark` only when dark mode is selected; specify every chan
 }
 ```
 
-| Role | Size / line height | Weight | Tracking | Class |
-| --- | --- | --- | --- | --- |
+| Role                                                       | Size / line height         | Weight         | Tracking         | Class         |
+| ---------------------------------------------------------- | -------------------------- | -------------- | ---------------- | ------------- |
 | <FILL: one row per display, heading, body, and label role> | <FILL: size / line height> | <FILL: weight> | <FILL: tracking> | <FILL: class> |
 
-| Font role | Family and fallback | Weights | Token / class |
-| --- | --- | --- | --- |
-| UI | <FILL: family and fallback> | <FILL: weights> | <FILL: --font-ui / class> |
-| Heading | <FILL: family and fallback> | <FILL: weights> | <FILL: --font-heading / class> |
+| Font role | Family and fallback         | Weights         | Token / class                  |
+| --------- | --------------------------- | --------------- | ------------------------------ |
+| UI        | <FILL: family and fallback> | <FILL: weights> | <FILL: --font-ui / class>      |
+| Heading   | <FILL: family and fallback> | <FILL: weights> | <FILL: --font-heading / class> |
 
 ## Breakpoints and layout modes
 
 Default to Tailwind `md` at 768px and `lg` at 1024px; record any deliberate overrides here and in code.
 
-| Mode | Width | Layout |
-| --- | --- | --- |
-| Compact | < 768px | <FILL: navigation, columns, and container> |
-| Medium | 768px to < 1024px | <FILL: navigation, columns, and container> |
-| Wide | >= 1024px | <FILL: navigation, columns, and max-width> |
+| Mode    | Width             | Layout                                     |
+| ------- | ----------------- | ------------------------------------------ |
+| Compact | < 768px           | <FILL: navigation, columns, and container> |
+| Medium  | 768px to < 1024px | <FILL: navigation, columns, and container> |
+| Wide    | >= 1024px         | <FILL: navigation, columns, and max-width> |

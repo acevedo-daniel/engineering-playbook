@@ -23,11 +23,11 @@ Use **Unit → Integration → E2E** as the preferred boundary order, not as a r
 
 ## Test layers
 
-| Layer | Purpose | Tool / location |
-| --- | --- | --- |
-| Unit | <FILL: domain logic, rules, pure services without external infrastructure> | `<FILL: runner and path, e.g. vitest tests/unit>` |
-| Integration | <FILL: queries, transactions, repository implementations, framework boundaries> | `<FILL: runner and path, e.g. vitest tests/integration>` |
-| E2E | <FILL: critical user journeys and browser flows through the running application> | `<FILL: runner and path, e.g. playwright tests/e2e>` |
+| Layer       | Purpose                                                                          | Tool / location                                          |
+| ----------- | -------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Unit        | <FILL: domain logic, rules, pure services without external infrastructure>       | `<FILL: runner and path, e.g. vitest tests/unit>`        |
+| Integration | <FILL: queries, transactions, repository implementations, framework boundaries>  | `<FILL: runner and path, e.g. vitest tests/integration>` |
+| E2E         | <FILL: critical user journeys and browser flows through the running application> | `<FILL: runner and path, e.g. playwright tests/e2e>`     |
 
 <!-- <OPTIONAL: include when tests require fixtures, databases, or non-obvious setup> -->
 ## Test data and dependencies

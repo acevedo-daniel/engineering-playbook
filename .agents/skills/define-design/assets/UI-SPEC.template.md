@@ -13,29 +13,29 @@ This document owns view structure and behavior. Inherit visual decisions and Voi
 
 ## Global interface rules
 
-| Concern | Rule |
-| --- | --- |
-| Application shell | <FILL: persistent regions and boundaries> |
-| Navigation | <FILL: hierarchy, active item, and route transitions> |
-| Page container | <FILL: width and alignment> |
-| Spacing | <FILL: section and content rhythm> |
-| Repeated interactions | <FILL: shared action and confirmation behavior> |
-| Feedback | <FILL: inline, toast, and persistent feedback placement> |
+| Concern               | Rule                                                     |
+| --------------------- | -------------------------------------------------------- |
+| Application shell     | <FILL: persistent regions and boundaries>                |
+| Navigation            | <FILL: hierarchy, active item, and route transitions>    |
+| Page container        | <FILL: width and alignment>                              |
+| Spacing               | <FILL: section and content rhythm>                       |
+| Repeated interactions | <FILL: shared action and confirmation behavior>          |
+| Feedback              | <FILL: inline, toast, and persistent feedback placement> |
 
 ## System states
 
-| State | Presentation and behavior |
-| --- | --- |
-| Default / populated | <FILL: normal content and available actions> |
-| Loading | <FILL: pending content and interaction availability> |
-| Empty | <FILL: explanation and next action> |
-| Error | <FILL: message, preserved input, and recovery action> |
-| Situational | <FILL: reachable success, permission, or other states; omit irrelevant states> |
+| State               | Presentation and behavior                                                      |
+| ------------------- | ------------------------------------------------------------------------------ |
+| Default / populated | <FILL: normal content and available actions>                                   |
+| Loading             | <FILL: pending content and interaction availability>                           |
+| Empty               | <FILL: explanation and next action>                                            |
+| Error               | <FILL: message, preserved input, and recovery action>                          |
+| Situational         | <FILL: reachable success, permission, or other states; omit irrelevant states> |
 
 ## Route inventory
 
-| Route | View | Access | Primary purpose | README screenshot |
-| --- | --- | --- | --- | --- |
+| Route         | View         | Access         | Primary purpose | README screenshot                          |
+| ------------- | ------------ | -------------- | --------------- | ------------------------------------------ |
 | <FILL: route> | <FILL: view> | <FILL: access> | <FILL: purpose> | <FILL: docs/screenshots/name.png, or None> |
 
 The README screenshot column lists only views shown in README. When a listed view changes, regenerate its screenshot with the project's Screenshots command in the same change.
@@ -74,10 +74,10 @@ OPTIONAL — omit when content order is sufficient.
 
 #### Copy
 
-| Element | Copy |
-| --- | --- |
-| Title | <FILL: title> |
-| Primary action | <FILL: label> |
-| Empty | <FILL: message and next action, or None> |
-| Error | <FILL: message and recovery, or None> |
-| Success | <FILL: confirmation, or None> |
+| Element        | Copy                                     |
+| -------------- | ---------------------------------------- |
+| Title          | <FILL: title>                            |
+| Primary action | <FILL: label>                            |
+| Empty          | <FILL: message and next action, or None> |
+| Error          | <FILL: message and recovery, or None>    |
+| Success        | <FILL: confirmation, or None>            |

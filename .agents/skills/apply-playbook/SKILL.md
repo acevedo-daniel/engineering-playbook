@@ -28,17 +28,17 @@ If the target or mode is unclear, ask before acting.
 
 Create only documents with a distinct responsibility; use an existing document when the information fits there.
 
-| Document | Owns | Must not own |
-| --- | --- | --- |
-| README | Identity, proof, capabilities, engineering signals, quick start, navigation | Deep domain rules, full architecture, exhaustive setup |
-| PROJECT | Product purpose, scope, workflows, business rules | Technical implementation, setup, deployment |
-| ARCHITECTURE | Components, boundaries, data flow, invariants, trade-offs | Product marketing, setup commands, ops procedures |
-| DEVELOPMENT | Local setup, environment, commands, database workflow | Production config, release runbooks |
-| TESTING | Strategy, layers, data/dependencies, commands | Product scope, testing theory |
-| DEPLOYMENT | Topology, configuration, release flow, migrations | Generic cloud advice, hypothetical hosting |
-| DEVELOPMENT-ROADMAP | Direction, phase sequencing, scope boundaries, exit criteria | Implementation details, issue tracking, changelog |
-| PROJECT-DESIGN | Product visual direction, color/type/geometry tokens | View-level specs, component implementation |
-| UI-SPEC | View specs, states, responsive rules, component behavior | Visual direction, global principles |
+| Document            | Owns                                                                        | Must not own                                           |
+| ------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------ |
+| README              | Identity, proof, capabilities, engineering signals, quick start, navigation | Deep domain rules, full architecture, exhaustive setup |
+| PROJECT             | Product purpose, scope, workflows, business rules                           | Technical implementation, setup, deployment            |
+| ARCHITECTURE        | Components, boundaries, data flow, invariants, trade-offs                   | Product marketing, setup commands, ops procedures      |
+| DEVELOPMENT         | Local setup, environment, commands, database workflow                       | Production config, release runbooks                    |
+| TESTING             | Strategy, layers, data/dependencies, commands                               | Product scope, testing theory                          |
+| DEPLOYMENT          | Topology, configuration, release flow, migrations                           | Generic cloud advice, hypothetical hosting             |
+| DEVELOPMENT-ROADMAP | Direction, phase sequencing, scope boundaries, exit criteria                | Implementation details, issue tracking, changelog      |
+| PROJECT-DESIGN      | Product visual direction, color/type/geometry tokens                        | View-level specs, component implementation             |
+| UI-SPEC             | View specs, states, responsive rules, component behavior                    | Visual direction, global principles                    |
 
 ## Evidence and decisions
 
@@ -74,7 +74,7 @@ Keep all inspection read-only. Inventory its documentation, manifests, source tr
 Check these conformance points when they apply:
 
 - Compare project documents with their corresponding playbook templates. For `AGENTS.md`, compare the section headings and order with `assets/agents/AGENTS.template.md`, preserving valid project-specific instructions.
-- Run `scripts/check_local_docs.py <project>` in report mode. Turn each FINDING into a fix task: durable material moves to `keep/`, and the task also updates tracked paths that referenced the old location (grep for them); disposable material moves to `tmp/` or is deleted with the user's confirmation. Flag an `AGENTS.md` whose `local-docs/` rule differs from the template.
+- Resolve the final audit plan path `local-docs/execution/<slug>.md` first and run `scripts/check_local_docs.py --plan-path local-docs/execution/<slug>.md <project>` in report mode before saving. Turn each FINDING into a fix task: durable material moves to `keep/`, and the task also updates tracked paths that referenced the old location (grep for them); disposable material moves to `tmp/` or is deleted with the user's confirmation. Flag an `AGENTS.md` whose `local-docs/` rule differs from the template.
 - Inspect `.github/workflows/ci.yml` for a placeholder guard that rejects unfilled `<FILL: ...>` and `<OPTIONAL: ...>` markers and template headers left in the project.
 - Confirm the workflow defines the stable `CI Gate` job.
 - Resolve `OWNER` and `REPO` from the target repository's configured GitHub remote before querying its Ruleset.
@@ -86,4 +86,4 @@ Check these conformance points when they apply:
 
 Return a findings table with these columns: **ID**, **File**, **Evidence** (`path:line`), **Severity**, and **Action**. Keep evidence specific and distinguish verified facts from inferences.
 
-For sync/audit, write a queue-ready plan from the adjacent `../plan-implementation/assets/PLAN.template.md` to `local-docs/execution/<slug>.md`. Include only actions supported by findings, resolve missing facts before marking the plan ready, and do not edit the target project until the user asks for `Implement Task N`.
+If the ignore preflight fails (exit 2), report the findings in chat and ask for the ignore rule to be set before saving a plan. Otherwise, for sync/audit, write a queue-ready plan from the adjacent `../plan-implementation/assets/PLAN.template.md` to that verified `local-docs/execution/<slug>.md` path. Include only actions supported by findings, resolve missing facts before marking the plan ready, and do not edit the target project until the user asks for `Implement Task N`.

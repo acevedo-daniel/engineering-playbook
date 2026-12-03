@@ -16,8 +16,8 @@ Rules:
 
 ## Requirements
 
-| Tool | Version | Source |
-| --- | --- | --- |
+| Tool                 | Version         | Source                           |
+| -------------------- | --------------- | -------------------------------- |
 | <FILL: tool/runtime> | <FILL: version> | `<FILL: source file / manifest>` |
 
 ## Setup
@@ -31,8 +31,8 @@ Rules:
 <!-- <OPTIONAL: include when environment variables matter locally> -->
 ## Local environment
 
-| Variable | Required | Purpose |
-| --- | :---: | --- |
+| Variable                | Required         | Purpose                          |
+| ----------------------- | :--------------: | -------------------------------- |
 | `<FILL: VARIABLE_NAME>` | <FILL: Yes / No> | <FILL: purpose and valid format> |
 
 Never include real secrets.
@@ -50,8 +50,8 @@ Never include real secrets.
 Every project command is listed in [AGENTS.md › Commands](../AGENTS.md#commands); Verify mirrors the CI Gate.
 
 <!-- <OPTIONAL: include when a command needs more than its name, such as arguments, side effects, or ordering> -->
-| Command | Notes |
-| --- | --- |
+| Command           | Notes                                  |
+| ----------------- | -------------------------------------- |
 | `<FILL: command>` | <FILL: what to know before running it> |
 
 <!-- <OPTIONAL: include when local database or state requires workflow commands> -->

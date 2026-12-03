@@ -32,11 +32,11 @@ Reports are reviewed on a best-effort basis.
 <!-- <OPTIONAL: include only when maintainers can reliably commit to these targets> -->
 ### Response timeline
 
-| Step | Target |
-| --- | --- |
-| Acknowledgment | <FILL: e.g. 48 hours> |
-| Initial assessment | <FILL: e.g. 5 business days> |
-| Fix or mitigation | Best effort, communicated in the advisory |
+| Step               | Target                                    |
+| ------------------ | ----------------------------------------- |
+| Acknowledgment     | <FILL: e.g. 48 hours>                     |
+| Initial assessment | <FILL: e.g. 5 business days>              |
+| Fix or mitigation  | Best effort, communicated in the advisory |
 
 ## Supported versions
 
