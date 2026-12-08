@@ -158,6 +158,7 @@ PR rules:
 - Do not add `Verification`, `Testing`, `Test plan`, `Risk`, `Notes`, `Checklist`, `Screenshots`, or any other section unless the user explicitly requests it for that PR.
 - Do not list every touched file.
 - Do not repeat the title as a bullet.
+- Never put the PR number in the PR title (no `(#54)`); the squash title adds it on merge.
 - When the delivery resolves a tracked issue, the last Summary bullet is `- Closes #<number>`.
 - Keep the body concise and factual.
 
@@ -176,7 +177,7 @@ Squash title:
 <type>(<optional-scope>): <final outcome> (#<number>)
 ```
 
-Use the final PR title followed by its pull request number (`(#<number>)`).
+Use the final PR title followed by its pull request number (`(#<number>)`), which is GitHub's default squash title. Keep that suffix: it links each commit on `main` to its PR. It is a PR reference, not planning metadata, so never strip it. When merging with `gh pr merge --squash`, do not pass `--subject` unless it ends with the same suffix.
 
 Squash body format is exact:
 
@@ -204,6 +205,7 @@ Before returning or creating an artifact, verify:
 - English delivery language;
 - no `phase` or roadmap numbering leaked into repository-facing text;
 - correct type and optional scope;
+- PR title has no `(#<number>)`; squash title ends with ` (#<number>)`;
 - exact requested output shape;
 - no unrequested sections;
 - no invented facts;
