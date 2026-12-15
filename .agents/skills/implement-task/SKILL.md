@@ -1,6 +1,6 @@
 ---
 name: implement-task
-description: Use when the user asks to implement a concrete engineering task, task packet, approved plan item, feature slice, fix, refactor, or UI delivery. Reconcile the requested outcome with current repository reality, implement only the agreed scope, verify the smallest correct boundaries, and synchronize documentation that became true. Also handles queued task execution when the user explicitly asks to commit each completed task or open a PR after the final task. Also use for "implementa la Task N", "implementar", or "arreglar este bug".
+description: Use when the user asks to implement a concrete engineering task, task packet, approved plan item, feature slice, fix, refactor, or UI delivery. Reconcile the requested outcome with current repository reality, implement only the agreed scope, verify the smallest correct boundaries, and synchronize documentation that became true. Also handles queued task execution, honoring each task's commit choice, such as "commit the changes", "not committed", or "no commitees", and any later push or PR request. Also use for "implementa la Task N", "implementar", or "arreglar este bug".
 ---
 
 # Implement Task
@@ -36,17 +36,21 @@ Support sequential prompts such as:
 
 ```text
 Implement Task 1. Commit the changes.
-Implement Task 2. Commit the changes.
-Implement Task 3. Commit the changes and open a PR.
+Implement Task 2. Do not commit.
+Implement Task 3. Commit the changes, push, and open a PR.
 ```
 
 Treat each requested task as an atomic execution unit.
+
+Git actions follow the `git-delivery` skill's Authority rule: honor the user's commit choice for each task, and stop at the last authorized action. A push, pull request, or merge request never authorizes a new commit, and an exclusion such as `not committed` or `no commitees` holds until the user releases it for that scope.
 
 When the plan has an `Execution protocol` and a `Progress` table (plans written from the plan-implementation template), follow that protocol, honor its stop conditions over continuing, and update the task's Progress row after each task. The plan's Decisions are settled; do not reopen them. Skip rows marked `delegated`; their issue tracks them.
 
 An issue written from the project's Task issue form is a complete task packet: implement it like a plan task and follow its Deliver field.
 
 When the user asks to commit or open a PR, finish and verify the task first, then follow the git-delivery skill. Never commit a known-broken or incomplete task. A PR is derived from the full branch diff against the base branch.
+
+Without a commit request, leave the verified changes local, leave the Progress Commit cell blank, and record the changed paths and verification in Notes so a later agent can compare them.
 
 ## Load only useful context
 
@@ -71,7 +75,9 @@ Before each queued task:
 
 - inspect the current branch and working tree;
 - confirm the task is not already completed and its predecessor tasks are present in the branch history or repository state;
-- do not absorb unexplained or unresolved changes from a previous or failed task into the new task.
+- a previous verified uncommitted task may remain when its Notes identify its exact changes; never include it in this task's commit;
+- when the user committed a previous task manually, compare that commit to the recorded work and record it as that task's commit;
+- do not absorb unexplained or unresolved changes from a previous or failed task into the new task; stop on unexplained overlap.
 
 Before editing, verify:
 
@@ -158,8 +164,8 @@ Return a concise completion report containing:
 
 - what changed;
 - verification actually performed and its status;
-- commit created when explicitly requested;
-- PR opened when explicitly requested;
+- commit created when explicitly requested, or the uncommitted paths left local;
+- PR opened when explicitly requested, and the last Git action reached;
 - any genuine blocker or follow-up.
 
 Do not add unrequested branch, PR, squash, or merge text.

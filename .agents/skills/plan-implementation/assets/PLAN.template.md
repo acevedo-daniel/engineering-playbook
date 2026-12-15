@@ -87,18 +87,26 @@ Rules for the planner:
 
 For each task, in order, skipping rows marked `delegated` (their issue tracks them):
 
-1. **Preflight.** Confirm you are on the task's delivery branch with no uncommitted changes outside
-   `local-docs/`, that every task in Depends on is `done`, and that the task's files and assumptions
-   still match the repository.
+1. **Preflight.** Confirm that every task in Depends on is present in the worktree or history and that
+   the task's files and assumptions still match the repository. Work on the delivery's branch when it
+   exists or the user authorized creating it; a task without a commit may run in the current safe
+   workspace. Keep unrelated changes intact. A previous verified uncommitted task may remain when its
+   Notes identify its exact changes. Stop on unexplained overlap.
 2. **Implement** only the task's Changes. If a file outside its Files list must change, change it and
    say why in Notes.
 3. **Verify** by running the task's Verification exactly as written.
-4. **Commit** with the task's Commit subject when the user asked for commits. Adjust the subject only
-   if the final diff differs.
+4. **Commit** only when the user asked to commit this task, with the task's Commit subject. Adjust the
+   subject only if the final diff differs. Without a commit, leave Commit blank and record the changed
+   paths and verification in Notes. When the user committed a previous task manually, compare it to
+   that task's recorded work and fill its Commit cell. Never include a previous uncommitted task in a
+   later narrow commit.
 5. **Record** the result in the task's Progress row.
 6. **Close.** After the last task, set Plan status to `done`.
 
-Open exactly one pull request per Deliveries row, using its branch and PR title.
+Git actions follow the `git-delivery` skill: honor the user's commit choice for each task; a push,
+pull request, or merge request never authorizes a new commit.
+
+When authorized to open a pull request, create or reuse one per requested delivery. A delivery row is planning information only. Stop at the last authorized action.
 
 Stop, mark the row `blocked`, explain in Notes, and report back when:
 

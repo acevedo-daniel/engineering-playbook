@@ -16,6 +16,7 @@ Use this skill to turn approved roadmap or product intent into an implementation
 - Preserve approved product, architecture, design, and testing decisions.
 - Do not invent business rules, APIs, data models, or runtime capabilities.
 - Do not create branches, commits, PRs, or merge text unless the user explicitly asks. When delivery artifacts are requested, use the `git-delivery` skill.
+- Deliveries rows, branches, PR titles, and commit subjects are planning information and authorize nothing. The executor honors the user's commit choice for each task and stops at the last authorized action, per the `git-delivery` skill.
 - Planning labels stay out of filenames and delivery artifacts (see the `git-delivery` skill).
 
 ## Read order
@@ -85,7 +86,7 @@ The template owns the plan structure, the Progress table, and the execution prot
 
 Write for a different executor: another agent, tool, or smaller model that has never seen this conversation. Follow the planner rules in the template's header comment; the plan is the executor's only context. Ask the user the Open questions before marking the plan `ready`.
 
-A later prompt such as `Implement Task 2. Commit the changes.` must be enough to execute a task without re-planning. Task numbers are addresses only; never copy them into branches, commits, PRs, filenames, or identifiers.
+A later prompt such as `Implement Task 2. Commit the changes.` or `Implement Task 2. Do not commit.` must be enough to execute a task without re-planning. Task numbers are addresses only; never copy them into branches, commits, PRs, filenames, or identifiers.
 
 ## Task sizing
 
