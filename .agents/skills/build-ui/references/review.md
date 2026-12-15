@@ -1,12 +1,39 @@
 # Visual review
 
-Inspect every changed route at 390, 768, and 1440px in every supported scheme, and inspect the closest supplied reference beside it. A screenshot cannot prove keyboard behavior or computed contrast: confirm those in the running app or token pairs.
+Capture each reachable state at every supported review width and color scheme. Record the state trigger and observable readiness condition. Treat missing evidence as incomplete review.
+
+## Evidence matrix
+
+- States: the view's rows in UI-SPEC › States. Without a UI-SPEC, use populated plus loading, empty, and error for each data request the view makes, and validation where it takes input. Never invent a business scenario to fill the matrix.
+- Widths: 390x844, 768x1024, and 1440x900.
+- Schemes: every color scheme the product supports, switched through the real in-app toggle when the product has one.
+- Paths: `local-docs/tmp/ui-review/<view>/<state>/<width>-<scheme>.png`, one capture per cell. A form with five reachable states in light and dark needs 30 captures; a one-state, light-only page needs 3.
+
+Trigger each state with deterministic demo data and the project's existing test setup. For loading, hold the relevant response until every capture of that state is taken. Wait for the observable Ready when signal, never a fixed delay. In review-only mode, change no project source: keep capture scripts and temporary setup under `local-docs/tmp/`.
+
+Report the matrix with one row per state:
+
+| State ID   | Trigger                        | Ready when                    | Captures                 |
+| ---------- | ------------------------------ | ----------------------------- | ------------------------ |
+| State name | Setup or fixture actually used | Signal observed before saving | Paths, or missing: cause |
+
+A state that cannot be triggered, a Ready when signal that never appears, or a missing cell is missing evidence: report it as a Blocking finding with its cause, and the review stays incomplete.
+
+## Inspection
+
+Open every capture beside the closest supplied reference, and inspect the running app in each state:
+
+- Visual hierarchy: reading order and the primary action are clear at every width.
+- Reference comparison: record the most specific gap, as described under Major.
+- Keyboard operation: every control is reachable and operable in a logical order, and dialogs follow craft's focus rules.
+- Visible focus: each focused control shows craft's focus ring in every scheme, never obscured by sticky content.
+- Computed contrast: confirm actual token pairs or computed colors against craft's minimums; a screenshot cannot prove contrast or keyboard behavior.
 
 ## Findings
 
-| #   | Screenshot                          | Severity                   | Finding                                | Fix                 |
-| --- | ----------------------------------- | -------------------------- | -------------------------------------- | ------------------- |
-| 1   | Screenshot path and viewport/scheme | Blocking, Major, or Polish | Concrete observed failure and location | Specific correction |
+| #   | Capture                                   | Severity                   | Finding                                | Fix                 |
+| --- | ----------------------------------------- | -------------------------- | -------------------------------------- | ------------------- |
+| 1   | Capture path, or state for app-only check | Blocking, Major, or Polish | Concrete observed failure and location | Specific correction |
 
 Use one row per finding; identify the control/region and the value or condition it violates. Return no invented findings when the capture passes.
 
@@ -14,7 +41,8 @@ Use one row per finding; identify the control/region and the value or condition 
 
 - Horizontal scroll or clipped content, especially at 390px.
 - Text/UI contrast below craft's minimums; confirm actual token pairs or computed colors.
-- A reachable UI-SPEC state is missing; capture each listed state rather than inferring it from a happy path.
+- A control that cannot be reached or operated by keyboard, or focus that is invisible or obscured.
+- Missing evidence: a reachable state, width, or scheme without a capture or observed readiness; never infer a state from the happy path.
 - Placeholder or invented content, including metrics, features, customer logos, or testimonials.
 - A broken image or unloaded/wrong font; verify network/font readiness before capturing again.
 

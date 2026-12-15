@@ -26,30 +26,32 @@ When sources disagree, follow the user's request, then UI-SPEC, then PROJECT-DES
 1. State the view's purpose and its one primary action.
 2. Rank its content before writing markup: what the eye must reach first, second, and third.
 3. Build the Wide layout, then adapt Medium and Compact with [craft](references/craft.md) › Responsive.
-4. Implement every state UI-SPEC lists for the view. Without a UI-SPEC, implement loading, empty, and error for each data request the view makes.
+4. Implement every state UI-SPEC lists for the view. Without a UI-SPEC, implement loading, empty, and error for each data request the view makes, and validation where it takes input; these, plus populated, are the view's review states.
 5. Read [patterns](references/patterns.md) for the section or component you are building, and the stack reference that matches the project.
 
 ## Visual review loop
 
 Run this loop for every visible change before reporting it done.
 
-1. Start the app with the project's Dev command and wait until the route responds. Create `local-docs/tmp/ui-review/<view>/`.
-2. Capture each changed route at three widths in every color scheme the product supports:
+> Capture each reachable state at every supported review width and color scheme. Record the state trigger and observable readiness condition. Treat missing evidence as incomplete review.
+
+1. Start the app with the project's Dev command and wait until the route responds. List the view's review states (UI-SPEC › States, or Build step 4) with each trigger and Ready when signal. The matrix crosses those states with `390x844`, `768x1024`, and `1440x900` and every supported scheme; see [review](references/review.md) › Evidence matrix.
+2. For each state, apply its trigger, wait for its Ready when signal, and save one capture per width and scheme as `local-docs/tmp/ui-review/<view>/<state>/<width>-<scheme>.png`. A state reachable by URL alone can use the CLI:
 
    ```bash
-   pnpm exec playwright screenshot --full-page --viewport-size=390,844 --color-scheme=light <url> local-docs/tmp/ui-review/<view>/390-light.png
+   pnpm exec playwright screenshot --full-page --viewport-size=390,844 --color-scheme=light --wait-for-selector='<ready selector>' <url> local-docs/tmp/ui-review/<view>/populated/390-light.png
    ```
 
-   Repeat with `768,1024` and `1440,900`, and with `--color-scheme=dark` when the product supports dark. Use the project's package runner when it is not pnpm. When the scheme is set by an in-app toggle instead of the system preference, capture through the project's E2E setup. If Playwright browsers are missing, ask before installing them.
-3. Open every screenshot and the closest reference. Review them with [review](references/review.md) and list findings by severity.
+   Repeat with `768,1024` and `1440,900`, and with `--color-scheme=dark` when the product supports dark. Use the project's package runner when it is not pnpm. Capture states that need a fixture, a held or failed response, or input through the project's E2E setup, and switch schemes through the real in-app toggle when the product has one. If Playwright browsers are missing, ask before installing them.
+3. Open every capture and the closest reference, inspect the running app for keyboard operation, visible focus, and computed contrast, and review with [review](references/review.md). List findings by severity and any state without evidence.
 4. Fix Blocking and Major findings, then capture again.
 5. Stop after three rounds and report what remains, with its severity.
 
-Never report a visual result you did not capture and look at.
+Never report a visual result you did not capture and look at. These captures are review evidence; refresh README screenshots only with the project's Screenshots command.
 
 ## Review mode
 
-When the user asks to review or audit a page without changing it, run steps 1-3 of the loop, return the findings table from [review](references/review.md), and change nothing.
+When the user asks to review or audit a page without changing it, run steps 1-3 of the loop, return the findings table and evidence matrix from [review](references/review.md), and change nothing. Review-only mode is read-only for project sources: keep any capture script under `local-docs/tmp/`, and report a state that cannot be reached without changing sources as missing evidence.
 
 ## Stack references
 
@@ -61,4 +63,4 @@ For another stack, apply the same contract with its own theming mechanism.
 
 ## Report
 
-Return what changed, the screenshot paths reviewed, the findings fixed, and any finding left open with its severity.
+Return what changed, the evidence matrix with each state's trigger, readiness, and capture paths, the findings fixed, and any finding or missing evidence left open with its severity.

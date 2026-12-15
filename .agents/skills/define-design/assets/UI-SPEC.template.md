@@ -71,7 +71,17 @@ Repeat this block per view, or link its detail file after splitting.
 
 #### States
 
-<FILL: reachable view states, how they differ from system defaults, and recovery actions>
+<FILL: one row per state this view can reach. Keep the rows below that apply: validation only when the view takes input. Add product-specific states such as no results, permission denied, or success when reachable. Delete rows the view cannot reach; never invent a business scenario to fill one.>
+
+Each row must be reproducible: build-ui captures every row at every review width and color scheme as `<view>/<state>/<width>-<scheme>.png`. Trigger a state with deterministic demo data and the project's existing test setup, and give an observable Ready when signal, never a fixed delay.
+
+| State ID   | Setup or fixture                                                  | Ready when                                     | Expected behavior                                  | Recovery                           |
+| ---------- | ----------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------- | ---------------------------------- |
+| populated  | <FILL: demo data or test fixture that fills the view>             | <FILL: element or text visible when complete>  | <FILL: content and available actions>              | None                               |
+| loading    | <FILL: request held by the test setup until capture is complete>  | <FILL: pending indicator visible>              | <FILL: pending content and interaction limits>     | None                               |
+| empty      | <FILL: fixture with no records>                                   | <FILL: empty message visible>                  | <FILL: explanation and next action>                | <FILL: action that adds content>   |
+| error      | <FILL: test setup that fails the request>                         | <FILL: error message visible>                  | <FILL: message, preserved input, differences>      | <FILL: retry or recovery action>   |
+| validation | <FILL: invalid input submitted through the form>                  | <FILL: field error associated with its input>  | <FILL: inline errors and preserved values>         | <FILL: correction path>            |
 
 #### Copy
 
