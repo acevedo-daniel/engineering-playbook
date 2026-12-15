@@ -77,14 +77,7 @@ Format:
 <type>/<short-kebab-case-outcome>
 ```
 
-Rules:
-
-- lowercase;
-- concise kebab-case;
-- outcome-oriented;
-- no planning labels or numbering;
-- no personal initials;
-- no temporary implementation wording.
+Rules: lowercase, concise kebab-case, and outcome-oriented, with no planning labels or numbering, personal initials, or temporary implementation wording.
 
 Examples:
 
@@ -107,15 +100,7 @@ Subject format:
 <type>(<optional-scope>): <imperative summary>
 ```
 
-Rules:
-
-- English;
-- imperative wording;
-- lowercase after the colon;
-- no trailing period;
-- concise, preferably 72 characters or fewer;
-- one cohesive outcome per commit;
-- no roadmap, phase, milestone, or task numbering.
+Rules: English, imperative wording, lowercase after the colon, no trailing period, concise (preferably 72 characters or fewer), one cohesive outcome per commit, and no roadmap, phase, milestone, or task numbering.
 
 When explicitly asked to commit changes:
 
@@ -201,6 +186,18 @@ Squash rules:
 - no review discussion;
 - no planning metadata;
 - keep only information worth preserving in `main` history.
+
+## Merge and cleanup
+
+Merge only when asked to merge that PR or to close the full delivery; clean up branches only within that request or an explicit request to clean merged branches. Never bypass a protection: an open, queued, or blocked PR is pending, so preserve its branches and report the actual state.
+
+Before deleting any branch, prove its merge with the read-only checker, run from this skill's `scripts/` directory after `git fetch --prune <remote>`:
+
+```bash
+python check_branch_cleanup.py --repo PATH --remote NAME --base BRANCH --branch BRANCH --pr NUMBER
+```
+
+Exit 0 means eligible or already clean, 1 preserved work, 2 unavailable or inconsistent evidence; only exit 0 permits deletion. The merge, switch, fast-forward, and guarded deletion steps are in [delivery](references/delivery.md#merge-and-cleanup).
 
 ## Final check
 

@@ -92,6 +92,36 @@ Use one compact table:
 | `api`      | `fix/session-expiry@1a2b3c` | Verify passed       | Committed, not pushed | local only                | none                         |
 | `web`      | `feat/filters@4d5e6f`       | Verify failed: lint | Stopped before commit | local only                | `src/filters.ts` uncommitted |
 
+## Merge and cleanup
+
+These steps run only within a request that authorizes them: merge this PR, close the full delivery, or clean already merged branches.
+
+### Merge
+
+1. Confirm the PR's exact head SHA matches the verified tree (see Verification above).
+2. Wait for every required check on that exact head, including the configured CI Gate, plus the required review decision, resolved conversations, branch freshness, and mergeability, for example with `gh pr checks <number> --required --watch` and `gh pr view <number> --json headRefOid,mergeStateStatus,reviewDecision`.
+3. Merge with the allowed squash strategy and the title and body rules in the skill, pinned to the checked head: `gh pr merge <number> --squash --match-head-commit <sha>`.
+4. Never bypass protections (`--admin`, disabling rules, or dismissing reviews). If checks fail, or authorization, permissions, reviews, or a merge queue prevent completion, preserve the branches and report the actual state. A queued or open PR is pending, not merged.
+5. Confirm the PR is merged and its resulting commit is in the refreshed base (`gh pr view <number> --json state,mergeCommit`, then `git fetch --prune <remote>`) before any cleanup.
+
+### Clean up one delivery branch
+
+1. Fetch the specific remote and prune its stale tracking refs: `git fetch --prune <remote>`. A pruned remote-tracking ref is not a deleted local branch, and a deleted upstream is never proof of integration.
+2. Run the checker (command in the skill). Continue only on exit 0; on 1 or 2 preserve every ref and report its reason.
+3. If `switch_to_base_first` is true, the delivery branch is checked out in this clean worktree: `git switch <base>`. On the base, fast-forward only: `git merge --ff-only <remote>/<base>`. Leave other checkouts alone; the checker preserves diverged bases, dirty worktrees, and branches checked out in other worktrees. Never reset, stash, or discard local changes.
+4. Run the checker again right before deleting, and use its `expected_head`.
+5. Local ref: when `refs.local.delete` is `safe`, use `git branch -d <branch>`. When it is `guarded` (a squash leaves the old head outside base ancestry), delete only with an atomic comparison to the expected old SHA: `git update-ref -d refs/heads/<branch> <expected_head>`. Never use `git branch -D` or a broad force deletion.
+6. Remote ref: prefer the repository's automatic branch deletion. If the remote branch still exists and the request covers it, delete only that branch with an expected-tip guard: `git push --force-with-lease=refs/heads/<branch>:<expected_head> <remote> :refs/heads/<branch>`. The lease guards a deletion; it is never a force push of content. Otherwise preserve it.
+7. Fetch with prune again and rerun the checker; expect `clean`. Re-read the refs and report any partial cleanup per ref.
+
+A move of either tip between the check and the deletion makes the guarded command fail; preserve that branch and report it.
+
+### Clean already merged branches
+
+- A PR merged in the web UI follows the same steps: `Ya lo mergeé, dejá el repo limpio` starts at Merge step 5.
+- For older branches, first list candidates read-only: each local branch with its matching merged PR (`gh pr list --state merged --head <branch> --json number,headRefOid,baseRefName`), the checker's decision, and its reason. Then process only the branches the user authorized and owns.
+- A normal task may flag stale branch candidates in its report but never starts a sweep.
+
 ## Lifecycle
 
 For a multi-task implementation plan, use one outcome branch for the complete coherent delivery unless the user explicitly requests a different split:
