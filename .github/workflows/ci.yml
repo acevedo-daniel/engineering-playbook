@@ -216,7 +216,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          fixture=$(mktemp -d "$RUNNER_TEMP/sync-skills.XXXXXX")
+          runner_temp=$RUNNER_TEMP
+          if command -v cygpath > /dev/null; then runner_temp=$(cygpath -u "$runner_temp"); fi
+          fixture=$(mktemp -d "$runner_temp/sync-skills.XXXXXX")
           trap 'rm -rf "$fixture"' EXIT
           # pwsh is a native Windows program there: hand it Windows paths.
           native() {
@@ -261,13 +263,24 @@ jobs:
                 project) HOME="$home" bash "$playbook/scripts/sync-skills.sh" --project "$4" ;;
               esac
             else
-              local script
+              local script project=''
               script=$(native "$playbook/scripts/sync-skills.ps1")
-              case $mode in
-                machine) HOME=$(native "$home") pwsh -NoProfile -File "$script" ;;
-                allow) HOME=$(native "$home") pwsh -NoProfile -File "$script" -AllowBranch ;;
-                project) HOME=$(native "$home") pwsh -NoProfile -File "$script" -Project "$(native "$4")" ;;
-              esac
+              if [ "$mode" = project ]; then project=$(native "$4"); fi
+              # Assert the exception message independently of terminal line wrapping.
+              HOME=$(native "$home") PLAYBOOK_TEST_SYNC_SCRIPT="$script" \
+                PLAYBOOK_TEST_SYNC_MODE="$mode" PLAYBOOK_TEST_SYNC_PROJECT="$project" \
+                pwsh -NoProfile -NonInteractive -Command '
+                  try {
+                    switch ($env:PLAYBOOK_TEST_SYNC_MODE) {
+                      machine { & $env:PLAYBOOK_TEST_SYNC_SCRIPT }
+                      allow { & $env:PLAYBOOK_TEST_SYNC_SCRIPT -AllowBranch }
+                      project { & $env:PLAYBOOK_TEST_SYNC_SCRIPT -Project $env:PLAYBOOK_TEST_SYNC_PROJECT }
+                    }
+                  } catch {
+                    [Console]::Error.WriteLine($_.Exception.Message)
+                    exit 1
+                  }
+                '
             fi
           }
           expect_fail() {
@@ -511,7 +524,10 @@ jobs:
               test -z "$(git -C "$playbook" status --porcelain --untracked-files=all)"
               before=$(snapshot "$project")
               expect_fail sync "$runner" "$home" project "$project"
-              grep -F "${scenario#*:}" "$fixture/output.txt"
+              if ! grep -F "${scenario#*:}" "$fixture/output.txt"; then
+                cat "$fixture/output.txt"
+                exit 1
+              fi
               test "$(snapshot "$project")" = "$before"
               sed -i '/^\/LICENSE$/d' "$playbook/.git/info/exclude"
               git -C "$playbook" reset -q --hard "$base"
