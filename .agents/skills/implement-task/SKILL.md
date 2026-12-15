@@ -50,6 +50,8 @@ An issue written from the project's Task issue form is a complete task packet: i
 
 When the user asks to commit or open a PR, finish and verify the task first, then follow the git-delivery skill. Never commit a known-broken or incomplete task. A PR is derived from the full branch diff against the base branch.
 
+Before committing or publishing, verify the exact changes in scope with the project's required checks. A required check that fails, cannot run, or no longer covers the outgoing changes stops that delivery: report the command and reason. Commit or publish only the tree that passed, and process each requested repository independently, as the `git-delivery` skill's delivery reference describes.
+
 Without a commit request, leave the verified changes local, leave the Progress Commit cell blank, and record the changed paths and verification in Notes so a later agent can compare them.
 
 ## Load only useful context
@@ -127,7 +129,7 @@ For visible UI changes, run the `build-ui` visual review loop.
 
 Never claim a check passed unless it actually ran successfully.
 
-When a check cannot run because of the environment, report the exact limitation and preserve the distinction between passed, failed, and not run.
+When a check cannot run because of the environment, report the exact limitation and preserve the distinction between passed, failed, and not run. A required check that did not run still blocks a requested commit or publication.
 
 Apply the repeated-failure rule in the project's `AGENTS.md`.
 
@@ -166,6 +168,7 @@ Return a concise completion report containing:
 - verification actually performed and its status;
 - commit created when explicitly requested, or the uncommitted paths left local;
 - PR opened when explicitly requested, and the last Git action reached;
+- for a request spanning several repositories, the per-repository table from the `git-delivery` skill;
 - any genuine blocker or follow-up.
 
 Do not add unrequested branch, PR, squash, or merge text.

@@ -35,6 +35,63 @@ The controlling rule:
 - Opening a PR again for the same head branch reuses the existing open PR: update its title or body only when the branch outcome changed.
 - Settings, destructive actions, and protected branches keep their own permission boundaries. Never bypass a protection or force-push to finish a request.
 
+## Before committing or publishing
+
+> Before committing or publishing, verify the exact changes in scope using the project's required checks. Stop the affected delivery if a required check fails, cannot run or no longer covers the outgoing changes. Report the command and reason.
+
+A known limitation is a reason to stop that delivery, not a disclosure that permits it.
+
+### Inventory
+
+Before any mutation, inventory every requested repository:
+
+- Resolve only the named repositories or a clearly bounded workspace. Never infer permission for unrelated repositories, nested dependencies, or other worktrees.
+- Deduplicate by repository and worktree.
+- For each one, inspect its local rules (`AGENTS.md`), default branch, remote ownership, current branch, divergence from its upstream and base, any ongoing merge, rebase, cherry-pick, or bisect, linked worktrees, an existing PR for the branch, and staged, unstaged, and untracked paths.
+
+### Scope and staging
+
+- Distinguish an explicit bulk request (`commit all pending`) from incidental pending work found while doing something else. Incidental work stays out unless the user names it.
+- Group eligible changes by outcome; one cohesive outcome per commit.
+- Preserve unrelated staging: stage paths explicitly and leave other index entries as they were.
+- Review the full outgoing commits and diff against the current intended base, including generated artifacts, secrets, unrelated edits, and planning labels.
+- Never use blind bulk staging (`git add -A`, `git commit -a`), force pushes, resets, stashes, direct pushes to the default branch, or a new branch per task.
+
+### Branch
+
+- Reuse an aligned outcome branch: one whose commits all belong to the same outcome and whose base is the intended base.
+- Create a branch from the verified base only within authority and when the changes can be carried over safely.
+- Stop that repository for mixed inseparable changes, a detached HEAD, unexpected divergence, or conflicting ownership, and report why.
+- Never silently omit intended work from a PR; name what is missing and stop that delivery.
+
+### Verification
+
+- Run focused checks first, then the repository's actual Verify command, with diff hygiene (`git diff --check` and `git diff --cached --check`) and every applicable UI check.
+- When only part of a dirty worktree is outgoing, verify that part in a disposable isolated tree (for example a temporary worktree at the staged tree) instead of the mixed checkout.
+- Compare tree identities: the tested tree must equal the staged tree before commit (`git write-tree`) and the committed tree before push (`git rev-parse HEAD^{tree}`).
+- Reuse earlier evidence only for the identical tree, the same relevant base, and the same verification configuration. Anything else needs a new run.
+- Recheck local and remote refs immediately before publishing. If the head moved after verification, verify again; a stale result never publishes a different tree.
+- A PR request for a head that is already on the remote still requires verification of that head.
+- Repeating a request for an unchanged verified result adds no commit and no PR: report the existing ones.
+
+### Multiple repositories
+
+- Process independent repositories separately; one failure does not stop the others.
+- Hold a dependent delivery while its prerequisite fails or is blocked.
+- Never roll back a successful repository automatically.
+- Do not report success for the whole batch when only part of it succeeded.
+
+### Report
+
+For each repository, report its scope, branch, verified SHA and tree, checks and limitations, the action reached, PR and CI state when applicable, exclusions, remaining local and remote branches, and the next blocking action. When closing a delivery, also report whether the working tree is clean and whether the local base matches the fetched remote tip. Mention only verified state, and keep this report in the response, never in the PR body.
+
+Use one compact table:
+
+| Repository | Branch / SHA                | Checks              | Last action / PR      | Local and remote branches | Pending work                 |
+| ---------- | --------------------------- | ------------------- | --------------------- | ------------------------- | ---------------------------- |
+| `api`      | `fix/session-expiry@1a2b3c` | Verify passed       | Committed, not pushed | local only                | none                         |
+| `web`      | `feat/filters@4d5e6f`       | Verify failed: lint | Stopped before commit | local only                | `src/filters.ts` uncommitted |
+
 ## Lifecycle
 
 For a multi-task implementation plan, use one outcome branch for the complete coherent delivery unless the user explicitly requests a different split:
