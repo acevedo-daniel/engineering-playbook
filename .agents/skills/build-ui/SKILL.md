@@ -42,7 +42,7 @@ Run this loop for every visible change before reporting it done.
    pnpm exec playwright screenshot --full-page --viewport-size=390,844 --color-scheme=light --wait-for-selector='<ready selector>' <url> local-docs/tmp/ui-review/<view>/populated/390-light.png
    ```
 
-   Repeat with `768,1024` and `1440,900`, and with `--color-scheme=dark` when the product supports dark. Use the project's package runner when it is not pnpm. Capture states that need a fixture, a held or failed response, or input through the project's E2E setup, and switch schemes through the real in-app toggle when the product has one. If Playwright browsers are missing, ask before installing them.
+   Repeat with `768,1024` and `1440,900`, and with `--color-scheme=dark` when the product supports dark. Use the project's package runner when it is not pnpm. Capture states that need a fixture, a held or failed response, or input through the project's E2E setup, and switch schemes through the real in-app toggle when the product has one. If Playwright browsers are missing, ask before installing them. To capture the whole matrix with diagnostics and check its coverage, use the helper and checker in [review](references/review.md) › Automated evidence; projects may keep their own runner when it writes the same records.
 3. Open every capture and the closest reference, inspect the running app for keyboard operation, visible focus, and computed contrast, and review with [review](references/review.md). List findings by severity and any state without evidence.
 4. Fix Blocking and Major findings, then capture again.
 5. Stop after three rounds and report what remains, with its severity.

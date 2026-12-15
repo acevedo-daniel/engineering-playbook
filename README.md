@@ -62,7 +62,7 @@ Run sync after pulling `main`. To try committed skills from another branch on yo
 | [git-delivery](.agents/skills/git-delivery/SKILL.md)               | Commit, push, open PRs, or merge, stopping at the authorized action          | Pull request template; delivery authority reference; read-only merged-branch check                            |
 | [delegate-task](.agents/skills/delegate-task/SKILL.md)             | Hand off a task through a self-contained issue                               | Task issue form                                                                                               |
 | [define-design](.agents/skills/define-design/SKILL.md)             | Define or revise a product's visual direction                                | Project design and UI spec templates                                                                          |
-| [build-ui](.agents/skills/build-ui/SKILL.md)                       | Build visible UI and review it from screenshots                              | Craft, pattern, review, and stack references                                                                  |
+| [build-ui](.agents/skills/build-ui/SKILL.md)                       | Build visible UI and review it from screenshots                              | Craft, pattern, review, and stack references; state capture helper and review coverage check                  |
 | [record-lesson](.agents/skills/record-lesson/SKILL.md)             | Turn a recurring agent mistake into a check or skill rule                    | Procedure only                                                                                                |
 
 ## How it works
@@ -110,6 +110,14 @@ To compare two revisions, prepare one fixture per revision from each checkout. R
 [AGENTS.md](AGENTS.md) holds the authoring, text hygiene, and verification rules. Edit a skill and its assets together, and route recurring agent mistakes through [record-lesson](.agents/skills/record-lesson/SKILL.md) into a check, skill guidance, or an always-on rule.
 
 The monthly Action drift workflow fails when any `actions/*@vN` reference in the repository is behind that action's latest major release; update every reference it lists in one change.
+
+The UI review browser smoke test runs only on request, because CI provisions no browser. It needs Node.js and an installed Playwright with Chromium; set `PLAYWRIGHT_MODULE` to a Playwright package directory when `playwright` does not resolve from this repository:
+
+```bash
+python scripts/tests/test_ui_review.py --browser-smoke
+```
+
+It captures a local page in loading, error, and populated states, checks the evidence, confirms that a known-defect page is rejected, and prints the capture paths to open.
 
 ## Contributions
 

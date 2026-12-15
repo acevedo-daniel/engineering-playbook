@@ -19,6 +19,26 @@ Report the matrix with one row per state:
 
 A state that cannot be triggered, a Ready when signal that never appears, or a missing cell is missing evidence: report it as a Blocking finding with its cause, and the review stays incomplete.
 
+## Automated evidence
+
+Before capturing, declare the matrix in `local-docs/tmp/ui-review/expected.json` with a new run ID for each capture run; `viewports` defaults to the three review sizes:
+
+```json
+{"run_id": "signup-2026-01-15-1", "views": [{"view": "signup", "states": ["populated", "loading", "error"], "schemes": ["light", "dark"]}]}
+```
+
+With Playwright, [capture_ui_review.mjs](../scripts/capture_ui_review.mjs) takes the project's own `page` and one setup callback and Ready when signal per state. It attaches diagnostics before navigation, applies the real theme toggle when one is given, waits for the signal and fonts, and saves one capture per cell with what the page showed; its header documents the call. Copy it next to the project's E2E setup or import it from the installed skill; it adds no dependency.
+
+Another browser runner writes `observed.json` as `{"run_id", "records": [...]}`, one record per capture: `run_id`, `view`, `state`, `viewport` `{width, height}`, `scheme`, `path` relative to the review directory, `sha256` of the file, `ready` `{signal, met}`, `observed` `{scheme, width}` as reported by the page, `overflow` `{scroll_width, client_width}` of the document, `failed_resources` (images and fonts), `out_of_bounds` controls, and `browser_errors`. Record URLs without query strings, and never credentials, personal data, or request payloads.
+
+Then check the evidence from the installed skill's `scripts/` directory:
+
+```bash
+python check_ui_review.py --expected local-docs/tmp/ui-review/expected.json --observed local-docs/tmp/ui-review/observed.json --root local-docs/tmp/ui-review
+```
+
+It prints a coverage matrix and exits 1 for a missing, duplicate, reused, misplaced, or stale capture (another run ID or changed bytes), a scheme or state mismatch, an unmet Ready when signal, horizontal page overflow, or a broken image or font. Controls outside the viewport and browser errors are listed for triage, not rejected: an intended scroll container or below-fold content is not a defect. A pass is mechanical only; open every capture and finish the inspection below.
+
 ## Inspection
 
 Open every capture beside the closest supplied reference, and inspect the running app in each state:
