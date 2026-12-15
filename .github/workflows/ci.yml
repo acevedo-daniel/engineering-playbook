@@ -123,7 +123,8 @@ jobs:
           git -C "$fixture/empty" add .gitignore
           git -C "$fixture/empty" -c user.name=ci -c user.email=ci@example.invalid commit -qm gitignore
           expect_exit 0 python "$check" "$fixture/empty" --plan-path local-docs/execution/first.md
-          expect_exit 0 python "$check" "$fixture/empty" --fix --plan-path local-docs/execution/first.md
+          expect_exit 2 python "$check" "$fixture/empty" --fix --plan-path local-docs/execution/first.md
+          test ! -e "$fixture/empty/local-docs"
           mkdir -p "$fixture/empty/local-docs/execution"
           printf '%s\n' '- **Plan status:** draft' > "$fixture/empty/local-docs/execution/first.md"
           test -z "$(git -C "$fixture/empty" status --short --untracked-files=all)"
@@ -145,43 +146,43 @@ jobs:
           git init -q --bare "$fixture/not-worktree"
           expect_exit 2 python "$check" "$fixture/not-worktree" --fix
 
-          # Control GitHub results at the process boundary; never query real issues.
+          # Control GitHub results at the process boundary; never query real PRs or issues.
           mkdir -p "$fixture/bin"
-          cat > "$fixture/bin/gh" <<'SH'
-          #!/usr/bin/env bash
-          if [ "$1" = pr ]; then
-            case "$*" in
-              *fail*) exit 1 ;;
-              *pending*) printf '[]\n' ;;
-              *) printf '[{"number": 1}]\n' ;;
-            esac
-          else
-            printf '[{"title": "Posted draft"}]\n'
-          fi
-          SH
+          cat > "$fixture/bin/fake_gh.py" <<'PY'
+          import json
+          import sys
+
+          args = sys.argv[1:]
+          if args[:3] == ["pr", "view", "1"]:
+              print(json.dumps({"number": 1, "state": "MERGED", "url": "https://github.com/acme/app/pull/1",
+                                "headRefName": "merged-branch", "headRefOid": "a" * 40, "baseRefName": "main"}))
+          elif args[:3] == ["issue", "view", "5"]:
+              print(json.dumps({"number": 5, "url": "https://github.com/acme/app/issues/5",
+                                "title": "Posted draft", "body": "Posted body", "projectItems": []}))
+          else:
+              sys.exit(1)
+          PY
+          printf '%s\n' '#!/bin/sh' 'exec python "$(dirname "$0")/fake_gh.py" "$@"' > "$fixture/bin/gh"
           chmod +x "$fixture/bin/gh"
           if [ "${OS:-}" = Windows_NT ]; then
-            cat > "$fixture/bin/gh.cmd" <<'CMD'
-          @echo off
-          if "%1"=="issue" (echo [{"title": "Posted draft"}] & exit /b 0)
-          if "%6"=="fail-branch" exit /b 1
-          if "%6"=="pending-branch" (echo [] & exit /b 0)
-          if "%6"=="pending-other" (echo [] & exit /b 0)
-          echo [{"number": 1}]
-          CMD
+            printf '%s\r\n' '@python "%~dp0fake_gh.py" %*' > "$fixture/bin/gh.cmd"
           fi
           export PATH="$fixture/bin:$PATH"
+          head_sha=$(printf 'a%.0s' $(seq 40))
           plan() {
             printf '%s\n' '- **Plan status:** done' '## Deliveries' \
-              '| Delivery | Branch | PR title | Tasks |' '| --- | --- | --- | --- |' \
-              "| 1 | \`$2\` | title | 1 |" > "$repo/local-docs/execution/$1.md"
+              '| Delivery | Branch | PR title | Tasks | PR identity |' '| --- | --- | --- | --- | --- |' \
+              "| 1 | \`merged-branch\` | title | 1 | acme/app#$2@$head_sha -> main |" > "$repo/local-docs/execution/$1.md"
           }
-          plan merged merged-branch
-          plan pending merged-branch
-          printf '%s\n' '| 2 | `pending-other` | title | 2 |' >> "$repo/local-docs/execution/pending.md"
-          plan failed fail-branch
-          printf '%s\n' '<!-- title: Posted draft -->' > "$repo/local-docs/issues/posted.md"
-          printf '%s\n' '<!-- title: Posted -->' > "$repo/local-docs/issues/unposted.md"
+          plan merged 1
+          plan pending 1
+          printf '%s\n' '| 2 | pending-other | title | 2 | |' >> "$repo/local-docs/execution/pending.md"
+          plan failed 3
+          printf '%s\n' '<!-- title: Posted draft -->' 'Posted body' > "$repo/local-docs/issues/posted.md"
+          digest=$(python "$check" --draft-digest "$repo/local-docs/issues/posted.md" | tr -d '\r')
+          printf '%s\n' '<!-- title: Posted draft -->' "<!-- issue: acme/app#5 sha256=$digest tracker=none -->" \
+            'Posted body' > "$repo/local-docs/issues/posted.md"
+          printf '%s\n' '<!-- title: Posted draft -->' 'New work that reuses an old title' > "$repo/local-docs/issues/unposted.md"
           printf 'invalid\n' > "$repo/local-docs/execution/body.txt"
           mkdir -p "$repo/local-docs/tmp/recent-child"
           printf 'fresh\n' > "$repo/local-docs/tmp/recent-child/new.txt"
@@ -200,6 +201,7 @@ jobs:
           fi
           expect_exit 1 python "$check" "$repo" --fix
           grep -F 'UNVERIFIED local-docs/execution/failed.md:' "$fixture/output.txt"
+          grep -F 'UNVERIFIED local-docs/execution/pending.md: no recorded PR identity for delivery 2' "$fixture/output.txt"
           test ! -e "$repo/local-docs/execution/merged.md"
           test ! -e "$repo/local-docs/issues/posted.md"
           test -f "$repo/local-docs/execution/pending.md"
@@ -223,13 +225,34 @@ jobs:
           playbook="$fixture/playbook"
           mkdir -p "$playbook"
           cp -R scripts .agents LICENSE "$playbook/"
+          printf 'tracked\n' > "$playbook/.agents/skills/write-tests/.tracked-dotfile"
           git -C "$playbook" init -q -b main
           git -C "$playbook" config core.autocrlf false
           git -C "$playbook" add -A
           git -C "$playbook" -c user.name=ci -c user.email=ci@example.invalid commit -qm fixture
           version=$(git -C "$playbook" rev-parse --short HEAD)
-          skills=$(cd "$playbook/.agents/skills" && for dir in */; do printf '%s\n' "${dir%/}"; done)
+          # Ignored source files must never reach an installation or the manifest.
+          printf '.env\ncache/\n/.agents/skills/fake-ignored-skill/\n' >> "$playbook/.git/info/exclude"
+          printf 'SECRET=dummy\n' > "$playbook/.agents/skills/write-tests/.env"
+          mkdir -p "$playbook/.agents/skills/write-tests/nested/cache" "$playbook/.agents/skills/fake-ignored-skill"
+          printf 'ignored\n' > "$playbook/.agents/skills/write-tests/nested/cache/data.txt"
+          printf -- '---\nname: fake-ignored-skill\n---\n' > "$playbook/.agents/skills/fake-ignored-skill/SKILL.md"
+          test -z "$(git -C "$playbook" status --porcelain --untracked-files=all)"
+          # Each runner stages under this directory and must remove only its own staging directory.
+          stage="$fixture/tmp"
+          mkdir -p "$stage"
+          printf 'keep\n' > "$stage/keep"
           sync() {
+            local status=0
+            TMPDIR="$stage" TEMP=$(native "$stage") TMP=$(native "$stage") run_sync "$@" || status=$?
+            if [ "$(ls -A "$stage")" != keep ]; then
+              ls -A "$stage"
+              echo "sync left staging files behind: $*"
+              exit 1
+            fi
+            return "$status"
+          }
+          run_sync() {
             local runner=$1 home=$2 mode=$3
             if [ "$runner" = bash ]; then
               case $mode in
@@ -254,13 +277,38 @@ jobs:
               return 1
             fi
           }
+          # Compare installations with the committed tree, obtained apart from the runners.
+          expected="$fixture/expected"
+          expected_tree() {
+            rm -rf "$expected"
+            mkdir -p "$expected"
+            git -C "$playbook" archive --format=tar HEAD -- .agents/skills LICENSE | tar -xf - -C "$expected"
+          }
+          shipped() {
+            git -C "$playbook" ls-tree -d --name-only HEAD:.agents/skills
+          }
+          expected_manifest() {
+            for skill in $(shipped); do
+              digest=$(cd "$expected/.agents/skills/$skill" && find . -type f -print0 | LC_ALL=C sort -z |
+                xargs -0 sha256sum | sed 's/^\([0-9a-f]\{64\}\) [ *]/\1  /' | sha256sum | cut -c1-64)
+              printf '%s\t%s\n' "$skill" "$digest"
+            done | LC_ALL=C sort
+          }
           installed() {
-            for skill in $skills; do
-              test -f "$1/.claude/skills/$skill/SKILL.md"
-              test -f "$1/.agents/skills/$skill/SKILL.md"
+            expected_tree
+            for destination in "$1/.claude/skills" "$1/.agents/skills"; do
+              for skill in $(shipped); do
+                diff -r "$expected/.agents/skills/$skill" "$destination/$skill"
+              done
+              cmp "$expected/LICENSE" "$destination/PLAYBOOK_LICENSE"
+              expected_manifest | cmp - "$destination/.playbook-sync-manifest"
+              test ! -e "$destination/fake-ignored-skill"
+              if [ -d "$destination/write-tests" ] && [ -e "$expected/.agents/skills/write-tests" ]; then
+                test -f "$destination/write-tests/.tracked-dotfile"
+                test ! -e "$destination/write-tests/.env"
+                test ! -e "$destination/write-tests/nested"
+              fi
             done
-            cmp "$playbook/LICENSE" "$1/.claude/skills/PLAYBOOK_LICENSE"
-            cmp "$playbook/LICENSE" "$1/.agents/skills/PLAYBOOK_LICENSE"
           }
           for runner in bash pwsh; do
             echo "--- $runner"
@@ -297,8 +345,13 @@ jobs:
             git -C "$playbook" switch -q main
             printf 'draft\n' > "$playbook/.agents/skills/uncommitted.md"
             expect_fail sync "$runner" "$home" machine
-            grep -F "uncommitted skill changes" "$fixture/output.txt"
+            grep -F "uncommitted skill or LICENSE changes" "$fixture/output.txt"
             rm "$playbook/.agents/skills/uncommitted.md"
+            printf 'edit\n' >> "$playbook/LICENSE"
+            expect_fail sync "$runner" "$home" machine
+            grep -F "uncommitted skill or LICENSE changes" "$fixture/output.txt"
+            git -C "$playbook" checkout -q -- LICENSE
+            installed "$home"
           done
 
           # Local skills survive; the shared manifest lets either runner update the other's install.
@@ -312,13 +365,7 @@ jobs:
           }
           matches_source() {
             test "$(cat "$1/.agents/skills/PLAYBOOK_VERSION")" = "$(git -C "$playbook" rev-parse --short HEAD)"
-            for dir in "$playbook"/.agents/skills/*/; do
-              skill=$(basename "$dir")
-              diff -r "$dir" "$1/.agents/skills/$skill"
-              diff -r "$dir" "$1/.claude/skills/$skill"
-            done
-            cmp "$playbook/LICENSE" "$1/.agents/skills/PLAYBOOK_LICENSE"
-            cmp "$playbook/LICENSE" "$1/.claude/skills/PLAYBOOK_LICENSE"
+            installed "$1"
             cmp "$1/.agents/skills/.playbook-sync-manifest" "$1/.claude/skills/.playbook-sync-manifest"
           }
           for pair in 'bash pwsh' 'pwsh bash'; do
@@ -329,7 +376,8 @@ jobs:
             agents="$project/.agents/skills"
             claude="$project/.claude/skills"
             mkdir -p "$agents/local-skill" "$claude/write-tests"
-            cp -R "$playbook/.agents/skills/." "$agents/"
+            expected_tree
+            cp -R "$expected/.agents/skills/." "$agents/"
             printf 'local\n' > "$agents/local-skill/SKILL.md"
             printf 'previous\n' > "$agents/PLAYBOOK_VERSION"
             printf 'custom\n' > "$claude/write-tests/SKILL.md"
@@ -345,7 +393,15 @@ jobs:
             rm -rf "$claude/write-tests"
             sync "$first" "$home" project "$project"
             matches_source "$project"
-            test "$(grep -c . "$agents/.playbook-sync-manifest")" = "$(echo "$skills" | grep -c .)"
+            test "$(grep -c . "$agents/.playbook-sync-manifest")" = "$(shipped | grep -c .)"
+
+            # Ignored-looking content added to an installation is still a local change.
+            printf 'SECRET=local\n' > "$claude/write-tests/.env"
+            before=$(snapshot "$project")
+            expect_fail sync "$second" "$home" project "$project"
+            grep -E '\.claude[\\/]skills[\\/]write-tests: has local changes' "$fixture/output.txt"
+            test "$(snapshot "$project")" = "$before"
+            rm "$claude/write-tests/.env"
 
             # Each runner updates the other's recorded install, including added and deleted files.
             printf 'update\n' >> "$playbook/.agents/skills/write-tests/SKILL.md"
@@ -387,6 +443,9 @@ jobs:
             # A repeated sync keeps managed skills identical and unrelated skills in place.
             sync "$first" "$home" project "$project"
             matches_source "$project"
+            before=$(snapshot "$project")
+            sync "$second" "$home" project "$project"
+            test "$(snapshot "$project")" = "$before"
             test "$(cat "$agents/local-skill/SKILL.md")" = local
 
             # A conflicting or non-file PLAYBOOK_LICENSE in the second destination leaves both targets unchanged.
@@ -408,6 +467,56 @@ jobs:
             test -d "$claude/PLAYBOOK_LICENSE"
             test "$(cat "$agents/PLAYBOOK_VERSION")" = sentinel
             git -C "$playbook" reset -q --hard "$base"
+          done
+
+          # An unsafe or incomplete commit fails before either destination or the stamp changes.
+          # Entries are committed without a checkout so the source worktree stays clean.
+          commit_entry() {
+            local mode=$1 path=$2 oid
+            if [ "$mode" = 160000 ]; then
+              oid=$base
+            else
+              oid=$(printf 'fixture\n' | git -C "$playbook" hash-object -w --stdin)
+            fi
+            git -C "$playbook" update-index --add --cacheinfo "$mode,$oid,$path"
+            git -C "$playbook" update-index --skip-worktree "$path"
+            git -C "$playbook" -c user.name=ci -c user.email=ci@example.invalid commit -qm "$path"
+          }
+          invalid_source() {
+            case $1 in
+              link) commit_entry 120000 .agents/skills/write-tests/link ;;
+              submodule) commit_entry 160000 .agents/skills/write-tests/module ;;
+              case)
+                commit_entry 100644 .agents/skills/write-tests/Notes.md
+                commit_entry 100644 .agents/skills/write-tests/notes.md
+                ;;
+              unsafe) commit_entry 100644 "$(printf '.agents/skills/write-tests/caf\303\251.md')" ;;
+              skill) commit_entry 100644 .agents/skills/no-skill-file/notes.md ;;
+              license)
+                printf '/LICENSE\n' >> "$playbook/.git/info/exclude"
+                git -C "$playbook" rm -q --cached LICENSE
+                git -C "$playbook" -c user.name=ci -c user.email=ci@example.invalid commit -qm license
+                ;;
+            esac
+          }
+          for runner in bash pwsh; do
+            echo "--- $runner invalid source"
+            project="$fixture/invalid-$runner"
+            sync "$runner" "$home" project "$project"
+            installed "$project"
+            printf 'sentinel\n' > "$project/.agents/skills/PLAYBOOK_VERSION"
+            for scenario in 'link:has a link' 'submodule:has a submodule' 'case:differ only by case' \
+              'unsafe:has an unsafe path' 'skill:has a skill without SKILL.md' 'license:has no regular LICENSE'; do
+              invalid_source "${scenario%%:*}"
+              test -z "$(git -C "$playbook" status --porcelain --untracked-files=all)"
+              before=$(snapshot "$project")
+              expect_fail sync "$runner" "$home" project "$project"
+              grep -F "${scenario#*:}" "$fixture/output.txt"
+              test "$(snapshot "$project")" = "$before"
+              sed -i '/^\/LICENSE$/d' "$playbook/.git/info/exclude"
+              git -C "$playbook" reset -q --hard "$base"
+            done
+            test "$(cat "$project/.agents/skills/PLAYBOOK_VERSION")" = sentinel
           done
 
   ci-gate:
