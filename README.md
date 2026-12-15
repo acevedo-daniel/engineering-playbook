@@ -48,7 +48,7 @@ In PowerShell:
 
 Machine installs go to `~/.agents/skills/` for Codex and `~/.claude/skills/` for Claude Code. Project installs use `.agents/skills/` and `.claude/skills/` inside the target project and record the playbook commit in `.agents/skills/PLAYBOOK_VERSION`.
 
-Run sync after pulling `main`. To try committed skills from another branch on your machine, pass `--allow-branch` in Bash or `-AllowBranch` in PowerShell. Sync stops when playbook skill changes are uncommitted or when a local skill would be overwritten. The message gives the conflicting path. Move that skill aside or reconcile its changes before retrying.
+Run sync after pulling `main`. To try committed skills from another branch on your machine, pass `--allow-branch` in Bash or `-AllowBranch` in PowerShell. Both scripts install the skills and LICENSE from a single snapshot of the checked-out commit, so ignored and untracked files in the playbook are never copied. Sync stops when playbook skill or LICENSE changes are uncommitted, when that commit holds links, submodules or unsafe paths, or when a local skill would be overwritten. The message gives the conflicting path. Move that skill aside or reconcile its changes before retrying.
 
 ## Skill catalog
 

@@ -19,15 +19,19 @@ else
 fi
 
 playbook=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
-source_dir="$playbook/.agents/skills"
-license_source="$playbook/LICENSE"
-if [[ -L $license_source || ! -f $license_source ]]; then
-  echo "Cannot sync: the playbook LICENSE is missing or not a regular file: $license_source" >&2
+source_prefix="$playbook/.agents/skills"
+# Install from one pinned commit: ignored and untracked source files never reach a target.
+if ! commit=$(git -C "$playbook" rev-parse --verify --quiet 'HEAD^{commit}') ||
+  [[ ! $commit =~ ^[0123456789abcdef]{40}([0123456789abcdef]{24})?$ ]]; then
+  echo 'Cannot sync: cannot resolve the playbook HEAD commit.' >&2
   exit 1
 fi
-changes=$(git -C "$playbook" status --porcelain --untracked-files=all -- .agents/skills/)
+if ! changes=$(git -C "$playbook" status --porcelain --untracked-files=all -- .agents/skills/ LICENSE); then
+  echo 'Cannot sync: cannot inspect the playbook Git status.' >&2
+  exit 1
+fi
 if [[ -n $changes ]]; then
-  echo 'Cannot sync: the playbook has uncommitted skill changes.' >&2
+  echo 'Cannot sync: the playbook has uncommitted skill or LICENSE changes.' >&2
   exit 1
 fi
 branch=$(git -C "$playbook" symbolic-ref --quiet --short HEAD || true)
@@ -41,7 +45,7 @@ if [[ $branch != main ]]; then
     exit 1
   fi
 fi
-version=$(git -C "$playbook" rev-parse --short HEAD)
+version=$(git -C "$playbook" rev-parse --short "$commit")
 
 # Add old playbook skill names here when retiring or renaming a skill.
 RETIRED_SKILLS=()
@@ -99,27 +103,134 @@ digest_of() {
   printf '%s\n' "$digest"
 }
 
+fail_snapshot() {
+  echo "Cannot sync: the playbook commit $version $1" >&2
+  exit 1
+}
+
+# Accepts printable ASCII names that every supported file system stores as written.
+safe_path() {
+  local part
+  case $1 in
+    '' | /* | */ | *//* | *[!ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789\ ._+@=,~#\&\(\)/-]*) return 1 ;;
+  esac
+  local IFS=/
+  for part in $1; do
+    case $part in
+      . | .. | *. | *' ' | .[Gg][Ii][Tt]) return 1 ;;
+    esac
+  done
+}
+
+lowercase() {
+  tr ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz
+}
+
+staging=$(mktemp -d "${TMPDIR:-/tmp}/playbook-sync.XXXXXX")
+if [[ -z $staging || -L $staging || ! -d $staging || ${staging##*/} != playbook-sync.* ]]; then
+  echo "Cannot sync: cannot create a private staging directory: $staging" >&2
+  exit 1
+fi
+cleanup() {
+  if [[ -n ${staging:-} && -d $staging && ! -L $staging && ${staging##*/} == playbook-sync.* ]]; then
+    rm -rf -- "$staging"
+  fi
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+
+# Validate the whole blob list before writing any file.
+tree_list=$staging/tree
+mkdir -- "$staging/skills"
+if ! git -C "$playbook" ls-tree -r -z --full-tree "$commit" -- .agents/skills LICENSE > "$tree_list"; then
+  fail_snapshot 'cannot be listed.'
+fi
+blob_paths=()
+blob_ids=()
+blob_modes=()
 skills=()
-source_digests=()
-for skill in "$source_dir"/*; do
-  [[ -d $skill ]] || continue
-  name=${skill##*/}
-  reason=$(unsafe_reason "$skill")
+license_id=''
+while IFS= read -r -d '' entry; do
+  meta=${entry%%$'\t'*}
+  path=${entry#*$'\t'}
+  read -r mode type oid <<< "$meta"
+  if [[ $entry != *$'\t'* ]] || ! safe_path "$path"; then
+    fail_snapshot "has an unsafe path: $path"
+  fi
+  case $mode in
+    100644 | 100755) ;;
+    120000) fail_snapshot "has a link: $path" ;;
+    160000) fail_snapshot "has a submodule: $path" ;;
+    *) fail_snapshot "has a special entry: $path" ;;
+  esac
+  if [[ $type != blob || ! $oid =~ ^[0123456789abcdef]{40}([0123456789abcdef]{24})?$ ]]; then
+    fail_snapshot "has an unreadable entry: $path"
+  fi
+  if [[ $path == LICENSE ]]; then
+    license_id=$oid
+    continue
+  fi
+  relative=${path#.agents/skills/}
+  if [[ $relative != */* ]]; then
+    continue # Loose files beside the skills are not installed.
+  fi
+  name=${relative%%/*}
   if [[ ! $name =~ $name_pattern ]]; then
-    reason='has an invalid name'
+    fail_snapshot "has a skill with an invalid name: $name"
   fi
-  if [[ -n $reason ]]; then
-    echo "Cannot sync: the playbook skill $reason: $skill" >&2
-    exit 1
+  if ! contains "$name" ${skills[@]+"${skills[@]}"}; then
+    skills+=("$name")
   fi
-  digest=$(digest_of "$skill")
-  skills+=("$name")
-  source_digests+=("$digest")
-done
+  blob_paths+=("$relative")
+  blob_ids+=("$oid")
+  blob_modes+=("$mode")
+done < "$tree_list"
+if [[ -z $license_id ]]; then
+  fail_snapshot 'has no regular LICENSE file.'
+fi
 if (( ${#skills[@]} == 0 )); then
   echo 'Cannot sync: the playbook has no skills.' >&2
   exit 1
 fi
+for name in "${skills[@]}"; do
+  if ! contains "$name/SKILL.md" "${blob_paths[@]}"; then
+    fail_snapshot "has a skill without SKILL.md: $name"
+  fi
+done
+collisions=$(
+  for relative in "${blob_paths[@]}"; do
+    while [[ $relative == */* ]]; do
+      printf '%s\n' "$relative"
+      relative=${relative%/*}
+    done
+    printf '%s\n' "$relative"
+  done | LC_ALL=C sort -u | lowercase | LC_ALL=C sort | uniq -d
+)
+if [[ -n $collisions ]]; then
+  fail_snapshot "has paths that differ only by case: ${collisions%%$'\n'*}"
+fi
+
+# Write each blob byte for byte; Git applies no checkout filters to cat-file blob.
+source_dir=$staging/skills
+for i in "${!blob_paths[@]}"; do
+  file=$source_dir/${blob_paths[$i]}
+  mkdir -p -- "${file%/*}"
+  if ! git -C "$playbook" cat-file blob "${blob_ids[$i]}" > "$file"; then
+    fail_snapshot "cannot be read: ${blob_paths[$i]}"
+  fi
+  if [[ ${blob_modes[$i]} == 100755 ]]; then
+    chmod +x -- "$file"
+  fi
+done
+license_source=$staging/LICENSE
+if ! git -C "$playbook" cat-file blob "$license_id" > "$license_source"; then
+  fail_snapshot 'cannot be read: LICENSE'
+fi
+
+source_digests=()
+for name in "${skills[@]}"; do
+  source_digests+=("$(digest_of "$source_dir/$name")")
+done
 for name in ${RETIRED_SKILLS[@]+"${RETIRED_SKILLS[@]}"}; do
   if [[ ! $name =~ $name_pattern ]] || contains "$name" "${skills[@]}"; then
     echo "Cannot sync: invalid retired skill name: $name" >&2
@@ -138,7 +249,7 @@ for index in "${!targets[@]}"; do
   mkdir -p -- "${targets[$index]}"
   targets[$index]=$(cd -- "${targets[$index]}" && pwd -P)
   case "${targets[$index]}/" in
-    "$source_dir/"*)
+    "$source_prefix/"*)
       echo "Cannot sync into the playbook skill source: ${targets[$index]}" >&2
       exit 1
       ;;
@@ -243,6 +354,11 @@ if [[ -n $project ]]; then
   if [[ -L $stamp || ( -e $stamp && ! -f $stamp ) ]]; then
     problems+=("$stamp: is not a regular file")
   fi
+fi
+
+# Apply the plan only while the playbook still points at the snapshot commit.
+if [[ $(git -C "$playbook" rev-parse --verify --quiet 'HEAD^{commit}') != "$commit" ]]; then
+  problems+=("$playbook: HEAD moved from $version while sync was running")
 fi
 
 for warning in ${warnings[@]+"${warnings[@]}"}; do
