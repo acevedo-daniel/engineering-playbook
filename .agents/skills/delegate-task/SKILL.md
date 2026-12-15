@@ -48,12 +48,20 @@ Save the draft to `local-docs/issues/<outcome-slug>.md` with the title as a firs
 
 When the user asks to create it:
 
-```bash
-gh issue create --title "<title>" --body-file local-docs/issues/<outcome-slug>.md [--assignee <login>]
-gh project item-add <number> --owner <owner> --url <issue-url>   # only when AGENTS.md sets a tracker
-```
+1. If the draft already has an `<!-- issue: ... -->` receipt, the issue exists: never create another. Resume the tracker and readback steps against that issue.
+2. Post the body without the local comment lines, then compute the body digest. Run the digest script from this skill's directory with the draft's absolute path:
 
-After the issue and its tracker metadata are verified, delete the draft; the issue is the record.
+   ```bash
+   tail -n +2 local-docs/issues/<outcome-slug>.md > local-docs/tmp/<outcome-slug>.body.md
+   gh issue create --title "<title>" --body-file local-docs/tmp/<outcome-slug>.body.md [--assignee <login>]
+   python ../apply-playbook/scripts/check_local_docs.py --draft-digest <project>/local-docs/issues/<outcome-slug>.md
+   ```
+
+3. Immediately insert the receipt as the draft's second line: `<!-- issue: <owner>/<repo>#<number> sha256=<digest> tracker=pending -->`, or `tracker=none` when `AGENTS.md` sets no tracker. The receipt stays local; never post it.
+4. When `AGENTS.md` sets a tracker, run `gh project item-add <number> --owner <owner> --url <issue-url>`, set its required fields, read the item back, and then change the receipt to `tracker=done`.
+5. Read the issue back (`gh issue view <number> --repo <owner>/<repo> --json title,body`). When its title and body match the draft, delete the draft and its `tmp/` body file; the issue is the record.
+
+If any step is incomplete, keep the draft with its receipt. The local-docs check preserves it, and the next attempt resumes against the recorded issue.
 
 When the issue came from a plan, set that task's Progress row to Status `delegated` with `#<issue>` in Commit.
 

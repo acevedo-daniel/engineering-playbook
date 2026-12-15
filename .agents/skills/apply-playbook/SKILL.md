@@ -18,7 +18,7 @@ Use this skill to bootstrap selected playbook documents into a new project, insp
 
 - **Bootstrap:** the user is starting a project and wants selected playbook documents materialized.
 - **Sync/audit:** the user wants an existing project checked or aligned with the playbook. Keep this mode read-only.
-- **Clean local-docs:** run `scripts/check_local_docs.py --fix <project>`, report what it deleted, and list remaining findings with a proposed destination (`keep/`, `tmp/`, or delete). Move or delete findings only after the user confirms.
+- **Clean local-docs:** run `scripts/check_local_docs.py --fix <project>`, report what it deleted, and list remaining findings with a proposed destination (`keep/`, `tmp/`, or delete). Move or delete findings only after the user confirms. The check deletes a `done` plan only when GitHub confirms every delivery's recorded PR identity merged at that head and base, and an issue draft only when its `delegate-task` receipt matches the posted issue. It keeps every `UNVERIFIED` file, including older plans without a PR identity, for manual review.
 
 Resolve script paths relative to this skill's directory and pass the project's absolute path. Run Python scripts with `python` (`python3` where `python` is unavailable).
 

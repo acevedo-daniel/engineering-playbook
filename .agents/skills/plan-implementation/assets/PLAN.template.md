@@ -1,6 +1,7 @@
 <!--
 TEMPLATE — implementation plan
-Place: local-docs/execution/<outcome-slug>.md (deleted by the local-docs check after its last PR merges)
+Place: local-docs/execution/<outcome-slug>.md (the local-docs check deletes it only after GitHub confirms
+every delivery's recorded PR identity merged)
 Written by: any planner (chat session, coding agent, or the plan-implementation skill).
 Read by: an executor agent that has never seen the planning conversation.
 
@@ -71,13 +72,15 @@ Rules for the planner:
 
 ## Deliveries
 
-| Delivery | Branch                      | PR title                | Tasks       |
-| -------- | --------------------------- | ----------------------- | ----------- |
-| 1        | `<FILL: type/outcome-slug>` | `<FILL: type: outcome>` | <FILL: 1-N> |
+<!-- The executor fills PR identity as `owner/repo#number@full-head-sha -> base` when it opens or updates the delivery's PR. -->
+
+| Delivery | Branch                      | PR title                | Tasks       | PR identity |
+| -------- | --------------------------- | ----------------------- | ----------- | ----------- |
+| 1        | `<FILL: type/outcome-slug>` | `<FILL: type: outcome>` | <FILL: 1-N> |             |
 
 ## Progress
 
-<!-- The executor edits only this table. Status: todo | done | blocked | delegated (Commit holds the issue `#N`). Verification: passed | failed | not run (reason). -->
+<!-- The executor edits only this table and the Deliveries PR identity cells. Status: todo | done | blocked | delegated (Commit holds the issue `#N`). Verification: passed | failed | not run (reason). -->
 
 | Task | Effort         | Status | Commit | Verification | Notes |
 | ---- | -------------- | ------ | ------ | ------------ | ----- |
@@ -107,6 +110,8 @@ Git actions follow the `git-delivery` skill: honor the user's commit choice for 
 pull request, or merge request never authorizes a new commit.
 
 When authorized to open a pull request, create or reuse one per requested delivery. A delivery row is planning information only. Stop at the last authorized action.
+
+After creating or updating a delivery's pull request, record its PR identity in that Deliveries row.
 
 Stop, mark the row `blocked`, explain in Notes, and report back when:
 

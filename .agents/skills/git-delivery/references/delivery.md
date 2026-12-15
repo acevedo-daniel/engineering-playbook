@@ -140,6 +140,7 @@ base branch
 - Each commit holds one cohesive task. Never fold a previous uncommitted task into a later narrow commit.
 - The user may commit between tasks. Compare their commit to the recorded work for that task, treat it as the task's commit, and keep their authorship.
 - A later agent may publish commits it did not create when the user asks; verify them first and add no new commit.
+- When an execution plan tracks the delivery, record the PR identity `owner/repo#number@full-head-sha -> base` in its Deliveries row's PR identity cell after creating or updating the PR. Older plans without that column use a Progress note: `Delivery N = owner/repo#number@full-head-sha -> base`. The local-docs check deletes the plan only after GitHub confirms each recorded PR merged at that head and base.
 
 ## Examples
 

@@ -72,7 +72,7 @@ For a small, obvious, low-risk outcome, a short in-chat plan is enough unless th
 
 ## Write the plan
 
-Resolve the final plan path `local-docs/execution/<outcome-slug>.md` first. Before saving, run `python ../apply-playbook/scripts/check_local_docs.py --fix --plan-path local-docs/execution/<outcome-slug>.md <project-root>` from this skill's directory (`python3` where `python` is unavailable). If the ignore preflight fails (exit 2), report the findings in chat and ask for the ignore rule to be set before saving the plan. Otherwise report deleted files and remaining findings in one line; do not resolve findings unasked.
+Resolve the final plan path `local-docs/execution/<outcome-slug>.md` first. If a file already exists there, choose another slug unless the user asked to update that plan. Before saving, run the read-only preflight `python ../apply-playbook/scripts/check_local_docs.py --plan-path local-docs/execution/<outcome-slug>.md <project-root>` from this skill's directory (`python3` where `python` is unavailable). It never deletes; cleanup stays in apply-playbook's Clean local-docs mode. If the ignore preflight fails (exit 2), report the findings in chat and ask for the ignore rule to be set before saving the plan. Otherwise report its findings in one line; do not resolve findings unasked.
 
 Fill [`PLAN.template.md`](assets/PLAN.template.md) from this skill's assets directory and save it at that path:
 
