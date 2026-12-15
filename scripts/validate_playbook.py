@@ -8,22 +8,24 @@ root = Path.cwd()
 errors = []
 
 placeholder_pattern = re.compile(r"<(?:FILL|OPTIONAL)(?!: )")
-template_files = {
-    path
-    for assets in (root / ".agents" / "skills").glob("*/assets")
-    for path in assets.rglob("*")
-    if path.is_file()
-}
-template_files.update(
-    path
-    for path in root.rglob("*.template.*")
-    if path.is_file() and ".git" not in path.relative_to(root).parts
-)
-for path in sorted(template_files):
-    relative = path.relative_to(root).as_posix()
+inline_template_header = re.compile(r"^[ \t]*<!--[ \t]*TEMPLATE[ \t]+")
+plain_optional_marker = re.compile(r"^[ \t]*OPTIONAL(?:[ \t]+|:)")
+template_paths = subprocess.run(
+    ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--",
+     ":(glob).agents/skills/*/assets/**", "*.template.*"],
+    check=True, capture_output=True,
+).stdout.split(b"\0")
+for relative in sorted(os.fsdecode(path) for path in template_paths if path):
+    path = root / relative
+    if not path.is_file():
+        continue
     for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if placeholder_pattern.search(line):
             errors.append(f"{relative}:{line_number}: non-canonical placeholder")
+        if inline_template_header.match(line):
+            errors.append(f"{relative}:{line_number}: non-canonical header; move TEMPLATE to its own line")
+        if plain_optional_marker.match(line):
+            errors.append(f"{relative}:{line_number}: non-canonical instruction; use <OPTIONAL: ...>")
 
 evidence_files = [root / "README.md", root / "AGENTS.md"]
 evidence_files.extend(sorted((root / ".agents" / "skills").glob("*/SKILL.md")))

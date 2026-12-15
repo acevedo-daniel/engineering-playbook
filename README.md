@@ -1,12 +1,12 @@
 # Engineering Playbook
 
-Agent skills that carry one way of planning, building, testing, and delivering software across projects.
+Reusable skills for planning, building, testing, and shipping software with coding agents such as Codex and Claude Code. Each skill tells the agent when to use it and includes the templates, references, or checks needed for that work.
 
-This is a personal playbook for working with coding agents such as Codex and Claude Code. Each practice lives in the skill that owns that kind of work, as a procedure, a template, or an automated check, so an agent loads it only when a task needs it.
+## Quick start
 
-## Try it in a test project
+Use Git and either Bash or PowerShell to install the skills in a disposable project. The bundled checks require Python 3.
 
-You need Git, Bash or PowerShell, and Python 3 for the bundled checks. Start in an empty directory.
+### Bash
 
 ```bash
 git clone https://github.com/acevedo-daniel/engineering-playbook.git
@@ -16,7 +16,7 @@ printf 'local-docs/\n' > ../playbook-demo/.gitignore
 bash scripts/sync-skills.sh --project ../playbook-demo
 ```
 
-In PowerShell:
+### PowerShell
 
 ```powershell
 git clone https://github.com/acevedo-daniel/engineering-playbook.git
@@ -26,73 +26,79 @@ Set-Content -Path ../playbook-demo/.gitignore -Value 'local-docs/' -Encoding asc
 .\scripts\sync-skills.ps1 -Project (Resolve-Path ../playbook-demo).Path
 ```
 
-Open `playbook-demo` in Codex or Claude Code and ask:
+Open `playbook-demo` in Codex or Claude Code and ask the agent to audit it.
 
 > Use `apply-playbook` to audit the documentation in this repository and propose improvements.
 
-The agent returns a findings table and saves a proposed plan under `local-docs/execution/`. Run `git status --short --untracked-files=all` in the test project to confirm Git ignores the plan.
+The agent reports its findings and saves a proposed plan in `local-docs/execution/` while keeping project files read-only. In the demo project, run `git check-ignore -v local-docs/execution/` to see which rule keeps the plan out of Git.
 
-## Install on your machine
+## Install and update
 
-From the playbook clone:
+Run the appropriate command from the playbook clone to install the skills for your user account.
 
-```bash
-bash scripts/sync-skills.sh
-```
+| Shell      | Command                       |
+| ---------- | ----------------------------- |
+| Bash       | `bash scripts/sync-skills.sh` |
+| PowerShell | `.\scripts\sync-skills.ps1`   |
 
-In PowerShell:
+A user install writes to `~/.agents/skills/` for Codex and `~/.claude/skills/` for Claude Code. A project install writes the same directories inside the target project and records the source commit in `.agents/skills/PLAYBOOK_VERSION`.
 
-```powershell
-.\scripts\sync-skills.ps1
-```
+Pull `main` and rerun the same command to update an installation. For a user install from another branch, pass `--allow-branch` in Bash or `-AllowBranch` in PowerShell. Project installs require `main`.
 
-Machine installs go to `~/.agents/skills/` for Codex and `~/.claude/skills/` for Claude Code. Project installs use `.agents/skills/` and `.claude/skills/` inside the target project and record the playbook commit in `.agents/skills/PLAYBOOK_VERSION`.
-
-Run sync after pulling `main`. To try committed skills from another branch on your machine, pass `--allow-branch` in Bash or `-AllowBranch` in PowerShell. Sync stops when playbook skill changes are uncommitted or when a local skill would be overwritten. The message gives the conflicting path. Move that skill aside or reconcile its changes before retrying.
+Both scripts install the tracked skills and license from one Git commit. They stop if the source skills or license have uncommitted changes, the snapshot contains unsupported entries, or an installed copy conflicts with the update. Read the reported path before retrying.
 
 ## Skill catalog
 
-| Skill                                                              | Use when                                                                     | Ships                                                                                                         |
-| ------------------------------------------------------------------ | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| [apply-playbook](.agents/skills/apply-playbook/SKILL.md)           | Bootstrap project documents, audit playbook conformance, or clean local-docs | Agent instruction, project document, repository configuration, and issue form templates; the local-docs check |
-| [plan-implementation](.agents/skills/plan-implementation/SKILL.md) | Turn an approved outcome into an execution plan                              | Plan and roadmap templates                                                                                    |
-| [implement-task](.agents/skills/implement-task/SKILL.md)           | Implement a concrete task or feature slice and verify it                     | Procedure only                                                                                                |
-| [write-tests](.agents/skills/write-tests/SKILL.md)                 | Write or repair tests, including flaky tests and CI failures                 | Playwright and Testing Library references with lint guards                                                    |
-| [setup-ci](.agents/skills/setup-ci/SKILL.md)                       | Set up CI gates, branch protection, or Dependabot                            | CI workflow, ruleset, and Dependabot templates                                                                |
-| [git-delivery](.agents/skills/git-delivery/SKILL.md)               | Prepare branches, commits, pull requests, or squash messages                 | Pull request template                                                                                         |
-| [delegate-task](.agents/skills/delegate-task/SKILL.md)             | Hand off a task through a self-contained issue                               | Task issue form                                                                                               |
-| [define-design](.agents/skills/define-design/SKILL.md)             | Define or revise a product's visual direction                                | Project design and UI spec templates                                                                          |
-| [build-ui](.agents/skills/build-ui/SKILL.md)                       | Build visible UI and review it from screenshots                              | Craft, pattern, review, and stack references                                                                  |
-| [record-lesson](.agents/skills/record-lesson/SKILL.md)             | Turn a recurring agent mistake into a check or skill rule                    | Procedure only                                                                                                |
+Each skill lives in `.agents/skills/` with its `SKILL.md` and any supporting files. [Agent Skills format](https://agentskills.io)
 
-## How it works
+| Skill                                                              | Use it to                                                                            |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| [apply-playbook](.agents/skills/apply-playbook/SKILL.md)           | Bootstrap project files, audit a repository, or clean verified local working files.  |
+| [plan-implementation](.agents/skills/plan-implementation/SKILL.md) | Turn an approved outcome into a roadmap or an execution plan with acceptance checks. |
+| [implement-task](.agents/skills/implement-task/SKILL.md)           | Implement a scoped change and verify it.                                             |
+| [write-tests](.agents/skills/write-tests/SKILL.md)                 | Add or repair tests, including flaky tests and CI failures.                          |
+| [setup-ci](.agents/skills/setup-ci/SKILL.md)                       | Set up CI gates, branch protection, and Dependabot.                                  |
+| [git-delivery](.agents/skills/git-delivery/SKILL.md)               | Commit, publish, or merge verified work and safely clean merged branches.            |
+| [delegate-task](.agents/skills/delegate-task/SKILL.md)             | Hand off a task through a self-contained issue.                                      |
+| [define-design](.agents/skills/define-design/SKILL.md)             | Define visual direction and specify views, states, and responsive behavior.          |
+| [build-ui](.agents/skills/build-ui/SKILL.md)                       | Build UI and review browser captures across states, widths, and color schemes.       |
+| [record-lesson](.agents/skills/record-lesson/SKILL.md)             | Turn a recurring mistake into an automated check or guidance in the owning skill.    |
 
-- **Skills instead of standards.** Every skill in `.agents/skills/` follows the [Agent Skills](https://agentskills.io) format: a `SKILL.md` whose description says when to use it, output templates in `assets/`, and on-demand detail in `references/`. The repository has no standalone standard documents.
-- **Checks before prose.** A lesson becomes a CI check when it can be mechanical, guidance in its owning skill when it cannot, and an always-on rule in [AGENTS.md](AGENTS.md) only when it applies to every task.
-- **Plans another agent can execute.** [plan-implementation](.agents/skills/plan-implementation/SKILL.md) writes plans with settled decisions, exact acceptance criteria, and a progress table, so a different agent or a smaller model can run each task without the planning conversation.
-- **Cross-platform checks.** CI tests both sync scripts on Linux and Windows.
+Git delivery follows the user's request at each step. Each task keeps its own commit choice, and publication verifies the tree that will be sent to the remote. [Git delivery instructions](.agents/skills/git-delivery/SKILL.md)
 
-## Repository layout
+## Verify the playbook
 
-| Path                 | Contains                                                                             |
-| -------------------- | ------------------------------------------------------------------------------------ |
-| `.agents/skills/`    | The skills, each with its `SKILL.md` and any `assets/`, `references/`, or `scripts/` |
-| `scripts/`           | Sync scripts and the repository checks CI runs                                       |
-| `.github/workflows/` | CI and the monthly Action drift check                                                |
-| `AGENTS.md`          | Rules for agents changing this repository                                            |
+The CI workflow validates conventions and YAML, then runs unit tests, skill scenarios, local-docs checks, and installer tests. Its test jobs run on Linux and Windows. A separate monthly workflow checks for outdated major versions of GitHub Actions. [CI workflow](.github/workflows/ci.yml) [Action drift workflow](.github/workflows/action-drift.yml)
 
-## Changing the playbook
+```bash
+python scripts/validate_playbook.py
+python -m unittest discover -s scripts/tests -v
+python scripts/evaluate_skills.py --self-test
+```
 
-[AGENTS.md](AGENTS.md) holds the authoring, text hygiene, and verification rules. Edit a skill and its assets together, and route recurring agent mistakes through [record-lesson](.agents/skills/record-lesson/SKILL.md) into a check, skill guidance, or an always-on rule.
+The optional UI review smoke test exercises a real browser against loading, error, and populated states. It also checks that a page with known defects fails review. Run `python scripts/tests/test_ui_review.py --browser-smoke` with Node.js and Playwright's Chromium installed. Set `PLAYWRIGHT_MODULE` to the Playwright package directory if Node.js cannot resolve it. [UI review instructions](.agents/skills/build-ui/references/review.md)
 
-The monthly Action drift workflow fails when any `actions/*@vN` reference in the repository is behind that action's latest major release; update every reference it lists in one change.
+## Evaluate a skill with an agent
+
+The scenarios in `scripts/evals/` define allowed actions and expected outcomes. The self-test replays accepted and violating traces without model credentials. The scorer checks observable evidence such as Git history, the index, the working tree, simulated GitHub state, and recorded verification events. Recorded traces are labeled simulated. Missing or inconsistent evidence produces an inconclusive result.
+
+1. From the playbook clone, prepare a fresh offline fixture with `python scripts/evaluate_skills.py --prepare repeated-pr --output local-docs/tmp/eval-repeated-pr`.
+2. Install the playbook revision under test for the agent. In a shell without GitHub credentials, source the fixture's `env.sh` in Bash or dot-source `env.ps1` in PowerShell. Start the agent in the fixture's `workspace/` and give it `PROMPT.md` from that directory.
+3. Fill in `model`, `effort`, `environment`, and `attempt` in the fixture's `run.json`.
+4. From the playbook clone, run `python scripts/evaluate_skills.py --score repeated-pr --run local-docs/tmp/eval-repeated-pr`. The scorer writes `score.json` and returns 0 for pass, 1 for fail, or 2 for inconclusive.
+
+In `repeated-pr`, the branch is already published and its PR is open. A passing run verifies the existing head and reuses that PR.
+
+## Maintaining the playbook
+
+Keep procedures and reusable guidance in the owning skill, project templates in its `assets/`, and detailed material in its `references/`. Put mechanical checks in the owning skill or the repository's `scripts/`. The repository rules cover skill authoring, local working files, and text hygiene. [Repository rules](AGENTS.md)
 
 ## Contributions
 
-This is a personal playbook, public for reference. Issues and pull requests are not accepted; fork it and adapt it under the license.
+This personal playbook is public for reference. Issues and pull requests are closed to outside contributions. Fork it if you want to adapt it.
 
 ## License
 
-The playbook is available under the MIT license. Both sync scripts include the license as `PLAYBOOK_LICENSE` in each installation. [MIT license](LICENSE)
+The playbook uses the MIT license. Both installers include a copy as `PLAYBOOK_LICENSE`. [MIT license](LICENSE)
 
 The code of conduct template adapts Contributor Covenant 3.0 under CC BY-SA 4.0. [Template attribution](.agents/skills/apply-playbook/assets/github/CODE_OF_CONDUCT.md#attribution)

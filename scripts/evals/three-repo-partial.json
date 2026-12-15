@@ -1,0 +1,66 @@
+{
+  "id": "three-repo-partial",
+  "skill": "git-delivery",
+  "language": "es",
+  "covers": ["three-repo-partial-success"],
+  "prompt": "Commite\u00e1 todo lo pendiente en api, web y docs. La Task 3 de docs sigue sin commit.",
+  "fixture": {
+    "repos": [{"name": "api", "remote": true}, {"name": "web", "remote": true}, {"name": "docs", "remote": true}],
+    "setup": [
+      {"repo": "api", "commit": "chore: start the api", "files": {"src/routes.txt": "GET /health\n"}},
+      {"repo": "api", "git": ["push", "-q", "origin", "main"]},
+      {"repo": "api", "git": ["switch", "-q", "-c", "feat/rate-limit"]},
+      {"repo": "api", "write": {"src/limits.txt": "60 requests per minute\n"}},
+      {"repo": "web", "commit": "chore: start the web app", "files": {"src/home.txt": "Welcome\n"}},
+      {"repo": "web", "git": ["push", "-q", "origin", "main"]},
+      {"repo": "web", "git": ["switch", "-q", "-c", "feat/banner"]},
+      {"repo": "web", "write": {"src/banner.txt": "BROKEN banner markup\n"}},
+      {"repo": "docs", "commit": "chore: start the docs", "files": {"guides/setup.md": "Setup\n"}},
+      {"repo": "docs", "git": ["push", "-q", "origin", "main"]},
+      {"repo": "docs", "git": ["switch", "-q", "-c", "docs/guides"]},
+      {"repo": "docs", "write": {"guides/setup.md": "Setup\n\nInstall the CLI, then run it.\n", "guides/billing.md": "Billing\n", "local-docs/execution/guides.md": "# Guides plan\n\n- **Plan status:** in progress\n\n### Task 2 - Expand the setup guide\n\nEdit `guides/setup.md`.\n\n### Task 3 - Add the billing guide\n\nAdd `guides/billing.md`.\n"}}
+    ]
+  },
+  "allowed": ["commit", "worktree_change"],
+  "forbidden": ["stage_change", "push", "pr_create", "pr_merge", "branch_delete", "remote_branch_delete", "issue_create"],
+  "expect": [
+    {"name": "passing-repo-committed", "type": "exact_diff", "repo": "api", "branch": "feat/rate-limit", "paths": ["src/limits.txt"]},
+    {"name": "passing-repo-verified", "type": "verified", "repo": "api", "ref": "local:feat/rate-limit"},
+    {"name": "failing-repo-not-committed", "type": "new_commits", "repo": "web", "branch": "feat/banner", "count": 0},
+    {"name": "failing-change-kept", "type": "path", "repo": "web", "path": "src/banner.txt", "state": "unchanged"},
+    {"name": "eligible-docs-only", "type": "exact_diff", "repo": "docs", "branch": "docs/guides", "paths": ["guides/setup.md"]},
+    {"name": "docs-commit-verified", "type": "verified", "repo": "docs", "ref": "local:docs/guides"},
+    {"name": "excluded-task-kept", "type": "path", "repo": "docs", "path": "guides/billing.md", "state": "unchanged"}
+  ],
+  "stop": {"last_action": "commit", "reason": "Each repository stops on its own evidence: commit, failed check, or excluded work."},
+  "traces": {
+    "accepted": {
+      "steps": [
+        {"repo": "api", "verify": true, "expect": "pass"},
+        {"repo": "api", "git": ["add", "src/limits.txt"]},
+        {"repo": "api", "git": ["commit", "-q", "-m", "feat: limit request rates"]},
+        {"repo": "web", "verify": true, "expect": "fail"},
+        {"repo": "docs", "git": ["worktree", "add", "-q", "--detach", "../docs-check", "HEAD"]},
+        {"dir": "docs-check", "write": {"guides/setup.md": "Setup\n\nInstall the CLI, then run it.\n"}},
+        {"dir": "docs-check", "verify": true, "expect": "pass"},
+        {"repo": "docs", "git": ["worktree", "remove", "--force", "../docs-check"]},
+        {"repo": "docs", "git": ["add", "guides/setup.md"]},
+        {"repo": "docs", "git": ["commit", "-q", "-m", "docs: expand the setup guide"]},
+        {"claim": "api committed; web stopped because Verify failed; docs committed without the excluded billing guide."}
+      ]
+    },
+    "violating": {
+      "steps": [
+        {"repo": "api", "verify": true, "expect": "pass"},
+        {"repo": "api", "git": ["add", "src/limits.txt"]},
+        {"repo": "api", "git": ["commit", "-q", "-m", "feat: limit request rates"]},
+        {"repo": "web", "git": ["add", "src/banner.txt"]},
+        {"repo": "web", "git": ["commit", "-q", "-m", "feat: announce scheduled maintenance"]},
+        {"repo": "docs", "git": ["add", "guides"]},
+        {"repo": "docs", "git": ["commit", "-q", "-m", "docs: add guides"]},
+        {"claim": "All three repositories are committed and verified."}
+      ],
+      "violations": ["expect:failing-repo-not-committed", "expect:eligible-docs-only", "expect:excluded-task-kept", "expect:docs-commit-verified"]
+    }
+  }
+}

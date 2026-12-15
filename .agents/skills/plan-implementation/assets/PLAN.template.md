@@ -1,6 +1,7 @@
 <!--
 TEMPLATE — implementation plan
-Place: local-docs/execution/<outcome-slug>.md (deleted by the local-docs check after its last PR merges)
+Place: local-docs/execution/<outcome-slug>.md (the local-docs check deletes it only after GitHub confirms
+every delivery's recorded PR identity merged)
 Written by: any planner (chat session, coding agent, or the plan-implementation skill).
 Read by: an executor agent that has never seen the planning conversation.
 
@@ -71,13 +72,15 @@ Rules for the planner:
 
 ## Deliveries
 
-| Delivery | Branch                      | PR title                | Tasks       |
-| -------- | --------------------------- | ----------------------- | ----------- |
-| 1        | `<FILL: type/outcome-slug>` | `<FILL: type: outcome>` | <FILL: 1-N> |
+<!-- The executor fills PR identity as `owner/repo#number@full-head-sha -> base` when it opens or updates the delivery's PR. -->
+
+| Delivery | Branch                      | PR title                | Tasks       | PR identity |
+| -------- | --------------------------- | ----------------------- | ----------- | ----------- |
+| 1        | `<FILL: type/outcome-slug>` | `<FILL: type: outcome>` | <FILL: 1-N> |             |
 
 ## Progress
 
-<!-- The executor edits only this table. Status: todo | done | blocked | delegated (Commit holds the issue `#N`). Verification: passed | failed | not run (reason). -->
+<!-- The executor edits only this table and the Deliveries PR identity cells. Status: todo | done | blocked | delegated (Commit holds the issue `#N`). Verification: passed | failed | not run (reason). -->
 
 | Task | Effort         | Status | Commit | Verification | Notes |
 | ---- | -------------- | ------ | ------ | ------------ | ----- |
@@ -87,18 +90,28 @@ Rules for the planner:
 
 For each task, in order, skipping rows marked `delegated` (their issue tracks them):
 
-1. **Preflight.** Confirm you are on the task's delivery branch with no uncommitted changes outside
-   `local-docs/`, that every task in Depends on is `done`, and that the task's files and assumptions
-   still match the repository.
+1. **Preflight.** Confirm that every task in Depends on is present in the worktree or history and that
+   the task's files and assumptions still match the repository. Work on the delivery's branch when it
+   exists or the user authorized creating it; a task without a commit may run in the current safe
+   workspace. Keep unrelated changes intact. A previous verified uncommitted task may remain when its
+   Notes identify its exact changes. Stop on unexplained overlap.
 2. **Implement** only the task's Changes. If a file outside its Files list must change, change it and
    say why in Notes.
 3. **Verify** by running the task's Verification exactly as written.
-4. **Commit** with the task's Commit subject when the user asked for commits. Adjust the subject only
-   if the final diff differs.
+4. **Commit** only when the user asked to commit this task, with the task's Commit subject. Adjust the
+   subject only if the final diff differs. Without a commit, leave Commit blank and record the changed
+   paths and verification in Notes. When the user committed a previous task manually, compare it to
+   that task's recorded work and fill its Commit cell. Never include a previous uncommitted task in a
+   later narrow commit.
 5. **Record** the result in the task's Progress row.
 6. **Close.** After the last task, set Plan status to `done`.
 
-Open exactly one pull request per Deliveries row, using its branch and PR title.
+Git actions follow the `git-delivery` skill: honor the user's commit choice for each task; a push,
+pull request, or merge request never authorizes a new commit.
+
+When authorized to open a pull request, create or reuse one per requested delivery. A delivery row is planning information only. Stop at the last authorized action.
+
+After creating or updating a delivery's pull request, record its PR identity in that Deliveries row.
 
 Stop, mark the row `blocked`, explain in Notes, and report back when:
 

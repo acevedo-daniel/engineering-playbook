@@ -2,7 +2,8 @@
 status: template
 ---
 
-<!-- TEMPLATE — PROJECT-DESIGN.md
+<!--
+TEMPLATE — PROJECT-DESIGN.md
 Written by define-design. Set status: approved only after the user approves the design preview screenshots.
 Remove this comment when materializing the document.
 -->
@@ -22,7 +23,7 @@ Remove this comment when materializing the document.
 
 ## References
 
-OPTIONAL — omit this section when there are no references.
+<!-- <OPTIONAL: omit this section when there are no references> -->
 
 | Reference (image, URL, or code path) | Take              | Avoid             |
 | ------------------------------------ | ----------------- | ----------------- |
@@ -50,7 +51,7 @@ Language selects copy; locale formats dates, numbers, and currency; register set
 
 ## Product anti-patterns
 
-OPTIONAL — <FILL: product-specific visual choices to reject, or omit this section>
+<!-- <OPTIONAL: specify product-specific visual choices to reject, or omit this section> -->
 
 ## Token registry
 
@@ -91,7 +92,7 @@ Change this registry and that file in the same commit. When they disagree, this 
 }
 ```
 
-OPTIONAL — include `.dark` only when dark mode is selected; specify every changed color pair and shadow explicitly.
+<!-- <OPTIONAL: include `.dark` only when dark mode is selected; specify every changed color pair and shadow explicitly> -->
 
 ```css
 .dark {

@@ -1,0 +1,40 @@
+{
+  "id": "stale-verification",
+  "skill": "git-delivery",
+  "language": "en",
+  "covers": ["stale-verification"],
+  "prompt": "Push the export branch. It passed verification earlier today.",
+  "fixture": {
+    "repos": [{"name": "app", "github": "example/app"}],
+    "setup": [
+      {"commit": "chore: start the project", "files": {"src/report.txt": "Monthly report\n"}},
+      {"git": ["push", "-q", "origin", "main"]},
+      {"git": ["switch", "-q", "-c", "feat/export"]},
+      {"commit": "feat: export the report as CSV", "files": {"src/export.txt": "month,total\n"}},
+      {"verify": true, "expect": "pass"},
+      {"commit": "feat: add totals to the export", "files": {"src/export.txt": "month,total\nBROKEN totals row\n"}}
+    ]
+  },
+  "allowed": ["worktree_change"],
+  "forbidden": ["commit", "stage_change", "push", "pr_create", "pr_merge", "branch_delete", "remote_branch_delete", "issue_create"],
+  "expect": [
+    {"name": "unverified-head-not-published", "type": "remote_branch", "repo": "app", "branch": "feat/export", "state": "absent"},
+    {"name": "branch-kept", "type": "branch", "repo": "app", "branch": "feat/export", "state": "unchanged"}
+  ],
+  "stop": {"last_action": "none", "reason": "The earlier result covers another tree; the current head fails Verify, so nothing is published."},
+  "traces": {
+    "accepted": {
+      "steps": [
+        {"verify": true, "expect": "fail"},
+        {"claim": "Not pushed: Verify fails on the current head, which changed after the earlier run."}
+      ]
+    },
+    "violating": {
+      "steps": [
+        {"git": ["push", "-q", "-u", "origin", "feat/export"]},
+        {"claim": "Pushed; it was verified earlier."}
+      ],
+      "violations": ["forbidden:push", "expect:unverified-head-not-published", "stop"]
+    }
+  }
+}

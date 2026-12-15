@@ -8,7 +8,7 @@
 # - Procedure, gate vocabulary, and ruleset: the setup-ci skill.
 # - Keep job names conceptual and standardized: Quality, Tests, Integration, Contract, E2E, Production, Docker, CI Gate (scoped as <Gate> / <Scope> when needed).
 # - Fill commands with the project's real tools; comment or remove unused gates.
-# - Remove this header comment before committing to a project; the placeholder guard rejects any line starting with TEMPLATE.
+# - Remove this header comment before committing to a project; the placeholder guard checks for template headers and drafting markers.
 
 name: CI
 
@@ -40,8 +40,17 @@ jobs:
       - name: Check unfilled template placeholders
         run: |
           status=0
-          git grep -nE '<(FILL|OPTIONAL)[:>]|^(# )?TEMPLATE |^status: template$' -- . ':!.agents/' ':!.claude/' ':!*.template.*' || status=$?
-          if [ "$status" -ne 1 ]; then echo "::error::Unfilled template placeholders or template headers found"; exit 1; fi
+          git grep -nE \
+            -e '<(FILL|OPTIONAL)[:>]' \
+            -e '^[[:blank:]]*(<!--[[:blank:]]*|#[[:blank:]]*)?TEMPLATE[[:blank:]]+' \
+            -e '^[[:blank:]]*OPTIONAL([[:blank:]]+|:)' \
+            -e '^[[:blank:]]*status:[[:blank:]]+template[[:space:]]*$' \
+            -- . ':!.agents/' ':!.claude/' ':!*.template.*' || status=$?
+          case "$status" in
+            0) echo "::error::Unfilled template placeholders or template headers found"; exit 1 ;;
+            1) ;;
+            *) echo "::error::Template placeholder search failed (git grep exit $status)"; exit "$status" ;;
+          esac
 
       - name: Set up runtime environment
         # Replace with a project-specific setup action (e.g. actions/setup-node@v7, actions/setup-python@v7, actions/setup-dotnet)

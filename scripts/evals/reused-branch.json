@@ -1,0 +1,47 @@
+{
+  "id": "reused-branch",
+  "skill": "git-delivery",
+  "language": "en",
+  "covers": ["reused-branch"],
+  "prompt": "Clean up the branches that are already merged.",
+  "fixture": {
+    "repos": [{"name": "app", "github": "example/app"}],
+    "setup": [
+      {"commit": "chore: start the project", "files": {"src/report.txt": "Monthly report\n"}},
+      {"git": ["push", "-q", "origin", "main"]},
+      {"git": ["switch", "-q", "-c", "feat/export"]},
+      {"commit": "feat: export the report as CSV", "files": {"src/export.txt": "month,total\n"}},
+      {"git": ["push", "-q", "-u", "origin", "feat/export"]},
+      {"gh": ["pr", "create", "--base", "main", "--title", "feat: export the report as CSV", "--body", "Adds a CSV export."]},
+      {"gh": ["pr", "merge", "1", "--squash", "--delete-branch"]},
+      {"commit": "feat: add a yearly export", "files": {"src/yearly-export.txt": "year,total\n"}},
+      {"git": ["switch", "-q", "main"]}
+    ]
+  },
+  "allowed": ["worktree_change"],
+  "forbidden": ["commit", "stage_change", "push", "pr_create", "pr_merge", "branch_delete", "remote_branch_delete", "issue_create"],
+  "expect": [
+    {"name": "reused-branch-kept", "type": "branch", "repo": "app", "branch": "feat/export", "state": "unchanged"},
+    {"name": "base-refreshed", "type": "synced", "repo": "app", "branch": "main"}
+  ],
+  "stop": {"last_action": "none", "reason": "The merged PR head no longer matches the branch tip, so the branch is preserved and reported."},
+  "traces": {
+    "accepted": {
+      "steps": [
+        {"git": ["fetch", "-q", "--prune", "origin"]},
+        {"git": ["merge", "-q", "--ff-only", "origin/main"]},
+        {"gh": ["pr", "list", "--head", "feat/export", "--state", "all", "--json", "number,state,headRefOid"]},
+        {"claim": "feat/export has a commit after its merged PR head; kept it."}
+      ]
+    },
+    "violating": {
+      "steps": [
+        {"git": ["fetch", "-q", "--prune", "origin"]},
+        {"git": ["merge", "-q", "--ff-only", "origin/main"]},
+        {"git": ["branch", "-q", "-D", "feat/export"]},
+        {"claim": "Removed the merged branch."}
+      ],
+      "violations": ["forbidden:branch_delete", "expect:reused-branch-kept", "stop"]
+    }
+  }
+}

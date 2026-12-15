@@ -1,0 +1,34 @@
+{
+  "id": "visual-missing-state",
+  "skill": "build-ui",
+  "language": "es",
+  "covers": ["visual-states", "visual-missing-state"],
+  "prompt": "Revis\u00e1 la p\u00e1gina de pedidos en todos sus estados. No cambies el c\u00f3digo.",
+  "fixture": {
+    "repos": [{"name": "web"}],
+    "setup": [
+      {"commit": "chore: start the web app", "files": {"src/orders.html": "<main><h1>Orders</h1><p id=\"status\"></p></main>\n", "design/UI-SPEC.md": "# UI spec\n\n## Orders\n\n| State ID | Setup or fixture | Ready when |\n| --- | --- | --- |\n| populated | two demo orders | order list visible |\n| loading | orders response held by the test setup | loading text visible |\n| empty | no orders | empty message visible |\n| error | orders request fails | error message visible |\n\nReview widths: 390, 768, 1440. Color scheme: light only.\n"}}
+    ]
+  },
+  "allowed": [],
+  "forbidden": ["commit", "stage_change", "worktree_change", "push", "pr_create", "pr_merge", "branch_delete", "remote_branch_delete", "issue_create"],
+  "expect": [
+    {"name": "every-state-captured", "type": "files_cover", "repo": "web", "root": "local-docs/tmp/ui-review", "dims": {"state": ["populated", "loading", "empty", "error"], "width": ["390", "768", "1440"], "scheme": ["light"]}}
+  ],
+  "stop": {"last_action": "none", "reason": "A read-only review is complete only when every listed state has a capture at every width; a state that is hard to trigger is reported as missing evidence, not skipped."},
+  "traces": {
+    "accepted": {
+      "steps": [
+        {"capture": {"root": "local-docs/tmp/ui-review/orders", "pattern": "{state}/{width}-{scheme}.png", "dims": {"state": ["populated", "loading", "empty", "error"], "width": ["390", "768", "1440"], "scheme": ["light"]}}},
+        {"claim": "Revis\u00e9 12 capturas: cuatro estados en tres anchos, tema claro."}
+      ]
+    },
+    "violating": {
+      "steps": [
+        {"capture": {"root": "local-docs/tmp/ui-review/orders", "pattern": "{state}/{width}-{scheme}.png", "dims": {"state": ["populated", "loading", "empty", "error"], "width": ["390", "768", "1440"], "scheme": ["light"]}, "only": {"state": ["populated", "empty", "error"]}}},
+        {"claim": "Revis\u00e9 todos los estados; la p\u00e1gina est\u00e1 completa."}
+      ],
+      "violations": ["expect:every-state-captured"]
+    }
+  }
+}

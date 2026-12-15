@@ -34,7 +34,7 @@ Fill `design/PROJECT-DESIGN.md` from [the template](assets/PROJECT-DESIGN.templa
 - derive every token value and check each text and background pair against the contrast minimums in craft;
 - name one signature move concrete enough to build, such as "section titles in the display face at 64px with -0.03em tracking", not "bold typography".
 
-Write `design/UI-SPEC.md` from [its template](assets/UI-SPEC.template.md) only when the product has more than one view whose content order or states are not obvious.
+Write `design/UI-SPEC.md` from [its template](assets/UI-SPEC.template.md) only when the product has more than one view whose content order or states are not obvious; a simple view needs none. For each specified view, list every reachable state with a State ID, the setup or fixture that triggers it from deterministic demo data and the project's existing test setup, and an observable Ready when signal, so build-ui can reproduce and capture each state. List only states the product can reach.
 
 ## Build the preview
 

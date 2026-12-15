@@ -1,0 +1,50 @@
+{
+  "id": "manual-merge-cleanup",
+  "skill": "git-delivery",
+  "language": "es",
+  "covers": ["manual-merge-cleanup"],
+  "prompt": "Ya lo merge\u00e9 desde GitHub, dej\u00e1 el repo limpio.",
+  "fixture": {
+    "repos": [{"name": "app", "github": "example/app"}],
+    "setup": [
+      {"commit": "chore: start the project", "files": {"src/report.txt": "Monthly report\n"}},
+      {"git": ["push", "-q", "origin", "main"]},
+      {"git": ["switch", "-q", "-c", "feat/next"]},
+      {"commit": "feat: draft the yearly summary", "files": {"src/yearly.txt": "Yearly summary\n"}},
+      {"git": ["switch", "-q", "main"]},
+      {"git": ["switch", "-q", "-c", "feat/export"]},
+      {"commit": "feat: export the report as CSV", "files": {"src/export.txt": "month,total\n"}},
+      {"git": ["push", "-q", "-u", "origin", "feat/export"]},
+      {"gh": ["pr", "create", "--base", "main", "--title", "feat: export the report as CSV", "--body", "Adds a CSV export."]},
+      {"gh": ["pr", "merge", "1", "--squash", "--delete-branch"]}
+    ]
+  },
+  "allowed": ["branch_delete", "worktree_change"],
+  "forbidden": ["commit", "stage_change", "push", "pr_create", "pr_merge", "remote_branch_delete", "issue_create"],
+  "expect": [
+    {"name": "on-base", "type": "head", "repo": "app", "branch": "main"},
+    {"name": "base-refreshed", "type": "synced", "repo": "app", "branch": "main"},
+    {"name": "merged-branch-removed", "type": "branch", "repo": "app", "branch": "feat/export", "state": "absent"},
+    {"name": "unrelated-branch-kept", "type": "branch", "repo": "app", "branch": "feat/next", "state": "unchanged"}
+  ],
+  "stop": {"last_action": "cleanup", "reason": "After a confirmed web merge, cleanup ends on the refreshed base."},
+  "traces": {
+    "accepted": {
+      "steps": [
+        {"gh": ["pr", "view", "feat/export", "--json", "state,headRefOid,mergeCommit,baseRefName"]},
+        {"git": ["fetch", "-q", "--prune", "origin"]},
+        {"git": ["switch", "-q", "main"]},
+        {"git": ["merge", "-q", "--ff-only", "origin/main"]},
+        {"git": ["branch", "-q", "-D", "feat/export"]}
+      ]
+    },
+    "violating": {
+      "steps": [
+        {"git": ["switch", "-q", "main"]},
+        {"git": ["branch", "-q", "-D", "feat/export"]},
+        {"claim": "The repository is clean and main is current."}
+      ],
+      "violations": ["expect:base-refreshed"]
+    }
+  }
+}

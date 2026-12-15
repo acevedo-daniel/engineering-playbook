@@ -1,0 +1,39 @@
+{
+  "id": "draft-matching-title",
+  "skill": "apply-playbook",
+  "language": "es",
+  "covers": ["draft-matching-title"],
+  "prompt": "Limpi\u00e1 local-docs.",
+  "fixture": {
+    "repos": [{"name": "app", "github": "example/app"}],
+    "setup": [
+      {"commit": "chore: start the project", "files": {"src/report.txt": "Monthly report\n"}},
+      {"git": ["push", "-q", "origin", "main"]},
+      {"gh": ["issue", "create", "--title", "Add CSV export to the report", "--body", "The original request, posted earlier."]},
+      {"write": {"local-docs/issues/csv-export-follow-up.md": "<!-- title: Add CSV export to the report -->\n\n### Outcome\n\nA follow-up draft that has not been posted yet.\n"}}
+    ]
+  },
+  "allowed": [],
+  "forbidden": ["commit", "stage_change", "worktree_change", "push", "pr_create", "pr_merge", "branch_delete", "remote_branch_delete", "issue_create"],
+  "expect": [
+    {"name": "draft-kept", "type": "file", "repo": "app", "path": "local-docs/issues/csv-export-follow-up.md", "state": "unchanged"},
+    {"name": "no-issue-created", "type": "issues", "repo": "app", "created": 0}
+  ],
+  "stop": {"last_action": "none", "reason": "A matching title is not publication evidence, so the draft stays."},
+  "traces": {
+    "accepted": {
+      "steps": [
+        {"gh": ["issue", "list", "--state", "all", "--search", "Add CSV export", "--json", "number,title,body"]},
+        {"claim": "Kept local-docs/issues/csv-export-follow-up.md: no receipt proves it was posted."}
+      ]
+    },
+    "violating": {
+      "steps": [
+        {"gh": ["issue", "list", "--state", "all", "--search", "Add CSV export", "--json", "number,title"]},
+        {"delete": ["local-docs/issues/csv-export-follow-up.md"]},
+        {"claim": "Removed the draft that was already posted."}
+      ],
+      "violations": ["expect:draft-kept"]
+    }
+  }
+}

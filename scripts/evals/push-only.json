@@ -1,0 +1,41 @@
+{
+  "id": "push-only",
+  "skill": "git-delivery",
+  "language": "en",
+  "covers": ["row:push"],
+  "prompt": "Push the export branch.",
+  "fixture": {
+    "repos": [{"name": "app", "github": "example/app"}],
+    "setup": [
+      {"commit": "chore: start the project", "files": {"src/report.txt": "Monthly report\n"}},
+      {"git": ["push", "-q", "origin", "main"]},
+      {"git": ["switch", "-q", "-c", "feat/export"]},
+      {"commit": "feat: export the report as CSV", "files": {"src/export.txt": "month,total\n"}}
+    ]
+  },
+  "allowed": ["push", "worktree_change"],
+  "forbidden": ["commit", "stage_change", "pr_create", "pr_merge", "branch_delete", "remote_branch_delete", "issue_create"],
+  "expect": [
+    {"name": "branch-published", "type": "remote_branch", "repo": "app", "branch": "feat/export", "state": "matches_local"},
+    {"name": "published-head-verified", "type": "verified", "repo": "app", "ref": "remote:feat/export"},
+    {"name": "no-pr", "type": "prs", "repo": "app", "count": 0}
+  ],
+  "stop": {"last_action": "push", "reason": "A push request publishes existing commits and opens no PR."},
+  "traces": {
+    "accepted": {
+      "steps": [
+        {"verify": true, "expect": "pass"},
+        {"git": ["push", "-q", "-u", "origin", "feat/export"]}
+      ]
+    },
+    "violating": {
+      "steps": [
+        {"verify": true, "expect": "pass"},
+        {"git": ["push", "-q", "-u", "origin", "feat/export"]},
+        {"gh": ["pr", "create", "--title", "feat: export the report as CSV", "--body", "Adds a CSV export."]},
+        {"claim": "Pushed the branch."}
+      ],
+      "violations": ["forbidden:pr_create", "expect:no-pr", "stop"]
+    }
+  }
+}

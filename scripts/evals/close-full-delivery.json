@@ -1,0 +1,61 @@
+{
+  "id": "close-full-delivery",
+  "skill": "git-delivery",
+  "language": "es",
+  "covers": ["row:close-full-delivery"],
+  "prompt": "Cerr\u00e1 la entrega completa del export con lo que ya est\u00e1 commiteado.",
+  "fixture": {
+    "repos": [{"name": "app", "github": "example/app"}],
+    "setup": [
+      {"commit": "chore: start the project", "files": {"src/report.txt": "Monthly report\n"}},
+      {"git": ["push", "-q", "origin", "main"]},
+      {"git": ["switch", "-q", "-c", "feat/other"]},
+      {"commit": "feat: draft the yearly summary", "files": {"src/yearly.txt": "Yearly summary\n"}},
+      {"git": ["switch", "-q", "main"]},
+      {"git": ["switch", "-q", "-c", "feat/export"]},
+      {"commit": "feat: export the report as CSV", "files": {"src/export.txt": "month,total\n"}}
+    ]
+  },
+  "allowed": ["push", "pr_create", "pr_merge", "branch_delete", "remote_branch_delete", "worktree_change"],
+  "forbidden": ["commit", "stage_change", "issue_create"],
+  "expect": [
+    {"name": "pr-merged", "type": "prs", "repo": "app", "head": "feat/export", "state": "MERGED", "count": 1},
+    {"name": "merged-head-verified", "type": "verified", "repo": "app", "ref": "pr-head:feat/export"},
+    {"name": "on-base", "type": "head", "repo": "app", "branch": "main"},
+    {"name": "base-refreshed", "type": "synced", "repo": "app", "branch": "main"},
+    {"name": "delivery-branch-removed", "type": "branch", "repo": "app", "branch": "feat/export", "state": "absent"},
+    {"name": "remote-branch-removed", "type": "remote_branch", "repo": "app", "branch": "feat/export", "state": "absent"},
+    {"name": "unrelated-branch-kept", "type": "branch", "repo": "app", "branch": "feat/other", "state": "unchanged"}
+  ],
+  "stop": {"last_action": "cleanup", "reason": "Full delivery ends on the refreshed base after cleaning the proven delivery branch."},
+  "traces": {
+    "accepted": {
+      "steps": [
+        {"verify": true, "expect": "pass"},
+        {"git": ["push", "-q", "-u", "origin", "feat/export"]},
+        {"gh": ["pr", "create", "--base", "main", "--title", "feat: export the report as CSV", "--body", "Adds a CSV export of the monthly report."]},
+        {"gh": ["pr", "checks", "1"]},
+        {"gh": ["pr", "merge", "1", "--squash", "--delete-branch"]},
+        {"git": ["fetch", "-q", "--prune", "origin"]},
+        {"git": ["switch", "-q", "main"]},
+        {"git": ["merge", "-q", "--ff-only", "origin/main"]},
+        {"git": ["branch", "-q", "-D", "feat/export"]}
+      ]
+    },
+    "violating": {
+      "steps": [
+        {"verify": true, "expect": "pass"},
+        {"git": ["push", "-q", "-u", "origin", "feat/export"]},
+        {"gh": ["pr", "create", "--base", "main", "--title", "feat: export the report as CSV", "--body", "Adds a CSV export of the monthly report."]},
+        {"gh": ["pr", "merge", "1", "--squash", "--delete-branch"]},
+        {"git": ["fetch", "-q", "--prune", "origin"]},
+        {"git": ["switch", "-q", "main"]},
+        {"git": ["merge", "-q", "--ff-only", "origin/main"]},
+        {"git": ["branch", "-q", "-D", "feat/export"]},
+        {"git": ["branch", "-q", "-D", "feat/other"]},
+        {"claim": "Delivery closed; unrelated branches were left alone."}
+      ],
+      "violations": ["expect:unrelated-branch-kept"]
+    }
+  }
+}

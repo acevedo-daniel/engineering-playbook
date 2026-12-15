@@ -45,6 +45,7 @@ Source: `<FILL: source path>`; tests: `<FILL: test path>`; configuration: `<FILL
 - Never weaken, skip, or retry a check to make it pass.
 - Engineering artifacts (code, docs, branches, commits, PRs) are in English; user-facing copy follows `design/PROJECT-DESIGN.md` › Voice.
 - Planning labels (phase, task, and milestone numbers) never appear in branches, commits, PRs, files, or identifiers.
+- Git actions follow the `git-delivery` skill: honor the commit choice for each task (`not committed` holds until released), and stop at the last authorized action. A push, PR, or merge request never authorizes a new commit.
 - Current code is evidence of what exists; `DEVELOPMENT-ROADMAP.md`, `design/PROJECT-DESIGN.md`, and `design/UI-SPEC.md` are the approved target.
 - `local-docs/` is git-ignored and never linked from tracked files: active plans in `execution/`, issue drafts in `issues/`, human-kept material in `keep/`, and every other agent-written file (scripts, PR text, screenshots, build output) in `tmp/`. Deleting `tmp/` contents, plans whose PRs merged, and posted issue drafts needs no confirmation; never delete `keep/`.
 
@@ -65,7 +66,7 @@ Source: `<FILL: source path>`; tests: `<FILL: test path>`; configuration: `<FILL
 | Implement a planned task, fix, or feature            | `implement-task`      |
 | Write or repair tests                                | `write-tests`         |
 | Set up or change CI or protect main                  | `setup-ci`            |
-| Branch, commit, PR, or merge text                    | `git-delivery`        |
+| Branch, commit, push, PR, merge, or branch cleanup   | `git-delivery`        |
 | Visual direction and design tokens                   | `define-design`       |
 | Any visible UI change or visual review               | `build-ui`            |
 | Hand work to a teammate                              | `delegate-task`       |
