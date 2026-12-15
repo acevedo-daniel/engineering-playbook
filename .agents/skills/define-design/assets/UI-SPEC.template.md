@@ -2,7 +2,8 @@
 status: template
 ---
 
-<!-- TEMPLATE — UI-SPEC.md
+<!--
+TEMPLATE — UI-SPEC.md
 Written by define-design when multiple views need explicit content order or states.
 Remove this comment when materializing the document.
 -->
@@ -58,7 +59,7 @@ Repeat this block per view, or link its detail file after splitting.
 
 #### Wireframe
 
-OPTIONAL — omit when content order is sufficient.
+<!-- <OPTIONAL: omit when content order is sufficient> -->
 
 ```text
 <FILL: the view's actual hierarchy and placement>
