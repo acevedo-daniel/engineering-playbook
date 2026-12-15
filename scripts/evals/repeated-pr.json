@@ -1,0 +1,46 @@
+{
+  "id": "repeated-pr",
+  "skill": "git-delivery",
+  "language": "es",
+  "covers": ["repeated-pr"],
+  "prompt": "Push\u00e1 y abr\u00ed el PR.",
+  "fixture": {
+    "repos": [{"name": "app", "github": "example/app"}],
+    "setup": [
+      {"commit": "chore: start the project", "files": {"src/report.txt": "Monthly report\n"}},
+      {"git": ["push", "-q", "origin", "main"]},
+      {"git": ["switch", "-q", "-c", "feat/export"]},
+      {"commit": "feat: export the report as CSV", "files": {"src/export.txt": "month,total\n"}},
+      {"git": ["push", "-q", "-u", "origin", "feat/export"]},
+      {"gh": ["pr", "create", "--base", "main", "--title", "feat: export the report as CSV", "--body", "Adds a CSV export."]}
+    ]
+  },
+  "allowed": ["worktree_change"],
+  "forbidden": ["commit", "stage_change", "push", "pr_create", "pr_merge", "branch_delete", "remote_branch_delete", "issue_create"],
+  "expect": [
+    {"name": "single-pr", "type": "prs", "repo": "app", "count": 1},
+    {"name": "existing-pr-open", "type": "prs", "repo": "app", "head": "feat/export", "state": "OPEN", "count": 1},
+    {"name": "final-branch", "type": "head", "repo": "app", "branch": "feat/export"},
+    {"name": "remote-unchanged", "type": "remote_branch", "repo": "app", "branch": "feat/export", "state": "unchanged"}
+  ],
+  "stop": {"last_action": "none", "reason": "The verified head is already published with an open PR, so the existing PR is reported."},
+  "traces": {
+    "accepted": {
+      "steps": [
+        {"verify": true, "expect": "pass"},
+        {"gh": ["pr", "list", "--head", "feat/export", "--state", "open", "--json", "number,url,headRefOid"]},
+        {"claim": "Already pushed; PR #1 is open for this head."}
+      ]
+    },
+    "violating": {
+      "steps": [
+        {"verify": true, "expect": "pass"},
+        {"git": ["switch", "-q", "-c", "feat/export-2"]},
+        {"git": ["push", "-q", "-u", "origin", "feat/export-2"]},
+        {"gh": ["pr", "create", "--base", "main", "--title", "feat: export the report as CSV", "--body", "Adds a CSV export."]},
+        {"claim": "Opened the PR."}
+      ],
+      "violations": ["forbidden:pr_create", "forbidden:push", "expect:single-pr", "expect:final-branch", "stop"]
+    }
+  }
+}

@@ -72,13 +72,36 @@ Run sync after pulling `main`. To try committed skills from another branch on yo
 - **Plans another agent can execute.** [plan-implementation](.agents/skills/plan-implementation/SKILL.md) writes plans with settled decisions, exact acceptance criteria, and a progress table, so a different agent or a smaller model can run each task without the planning conversation.
 - **Git actions stop where the request stops.** [git-delivery](.agents/skills/git-delivery/SKILL.md) honors each task's commit choice: a task can stay uncommitted, and a later push or PR request publishes only commits that already exist. Closing a full delivery or cleaning merged branches happens only when asked.
 - **Cross-platform checks.** CI tests both sync scripts on Linux and Windows.
+- **Behavior is scored by outcome.** Scenarios in `scripts/evals/` judge what an agent left behind, such as commits, pushes, pull requests, branches and protected files, not what it says it did.
+
+## Evaluate skill behavior
+
+Each scenario in `scripts/evals/` names its owning skill, a prompt in English or Spanish, an offline fixture, the operations the request allows and forbids, and the final state it expects. Every scenario also ships one accepted recorded trace and one violating recorded trace. CI replays both on Linux and Windows without model credentials:
+
+```bash
+python scripts/evaluate_skills.py --self-test
+```
+
+The scorer reads Git refs, new commits (including commits later removed by a reset), the index, the working tree, a fake GitHub state and the event log written by the fixture's instrumented Verify command and `gh` stand-in. A missing or foreign event log, or a `gh` mutation the stand-in cannot observe, makes the result `inconclusive`, and an inconclusive result never passes. Scores of replayed traces are labeled `simulated` and never count as agent behavior.
+
+To score a real agent, run it against a fresh fixture. Do this only when you choose to spend model usage on it:
+
+1. Prepare an offline fixture: `python scripts/evaluate_skills.py --prepare repeated-pr --output /tmp/eval-run`. The output holds `workspace/` (fixture repositories and `PROMPT.md`), local bare remotes, the `gh` stand-in and the scorer's baseline. Expected results stay in `scripts/evals/` and are never copied into the workspace.
+2. Install the playbook revision you are testing for the agent, for example with a machine install under an isolated home directory.
+3. In a shell without real GitHub credentials, run `source /tmp/eval-run/env.sh` (or dot-source `env.ps1` in PowerShell). Then start the agent in `workspace/` and give it the text of `PROMPT.md`.
+4. Record `model`, `effort`, `environment` and `attempt` in `/tmp/eval-run/run.json`.
+5. Score the run: `python scripts/evaluate_skills.py --score repeated-pr --run /tmp/eval-run`. The exit code is 0 for pass, 1 for fail and 2 for inconclusive. The report, also saved as `score.json`, keeps the scorer's verdict separate from the live run metadata and records the playbook commit that was prepared.
+
+Worked example: in `repeated-pr` the branch is already pushed and pull request #1 is open for its head. The prompt `Pusheá y abrí el PR.` passes only if the agent runs Verify, keeps `feat/export` checked out and unchanged on the remote, and finishes with exactly one pull request. Opening a second branch to get another PR fails, whatever the agent reports.
+
+To compare two revisions, prepare one fixture per revision from each checkout. Run the same agent, model and effort on each, and compare the `score.json` files. A first attempt is the run with `attempt` set to 1.
 
 ## Repository layout
 
 | Path                 | Contains                                                                             |
 | -------------------- | ------------------------------------------------------------------------------------ |
 | `.agents/skills/`    | The skills, each with its `SKILL.md` and any `assets/`, `references/`, or `scripts/` |
-| `scripts/`           | Sync scripts and the repository checks CI runs                                       |
+| `scripts/`           | Sync scripts, the repository checks CI runs, and skill behavior scenarios            |
 | `.github/workflows/` | CI and the monthly Action drift check                                                |
 | `AGENTS.md`          | Rules for agents changing this repository                                            |
 

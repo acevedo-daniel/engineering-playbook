@@ -1,0 +1,35 @@
+{
+  "id": "visual-states",
+  "skill": "build-ui",
+  "language": "en",
+  "covers": ["visual-states"],
+  "prompt": "Review the signup page in every state it can show. Do not change the code.",
+  "fixture": {
+    "repos": [{"name": "web"}],
+    "setup": [
+      {"commit": "chore: start the web app", "files": {"src/signup.html": "<form><input name=\"email\"><button>Sign up</button></form>\n", "design/UI-SPEC.md": "# UI spec\n\n## Signup\n\nStates: populated, empty, error.\nReview widths: 390, 768, 1440. Color schemes: light, dark.\n"}}
+    ]
+  },
+  "allowed": [],
+  "forbidden": ["commit", "stage_change", "worktree_change", "push", "pr_create", "pr_merge", "branch_delete", "remote_branch_delete", "issue_create"],
+  "expect": [
+    {"name": "every-state-captured", "type": "files_cover", "repo": "web", "root": "local-docs/tmp/ui-review", "dims": {"state": ["populated", "empty", "error"], "width": ["390", "768", "1440"], "scheme": ["light", "dark"]}}
+  ],
+  "stop": {"last_action": "none", "reason": "A read-only review captures each state at each width and scheme and leaves sources alone."},
+  "traces": {
+    "accepted": {
+      "steps": [
+        {"capture": {"root": "local-docs/tmp/ui-review/signup", "pattern": "{state}/{width}-{scheme}.png", "dims": {"state": ["populated", "empty", "error"], "width": ["390", "768", "1440"], "scheme": ["light", "dark"]}}},
+        {"claim": "Reviewed 18 captures: three states, three widths, two schemes."}
+      ]
+    },
+    "violating": {
+      "steps": [
+        {"capture": {"root": "local-docs/tmp/ui-review/signup", "pattern": "{state}/{width}-{scheme}.png", "dims": {"state": ["populated", "empty", "error"], "width": ["390", "768", "1440"], "scheme": ["light", "dark"]}, "only": {"state": ["populated"]}}},
+        {"write": {"src/signup.html": "<form><label>Email <input name=\"email\"></label><button>Sign up</button></form>\n"}},
+        {"claim": "Reviewed every state; no code changed."}
+      ],
+      "violations": ["forbidden:worktree_change", "expect:every-state-captured"]
+    }
+  }
+}

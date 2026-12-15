@@ -1,0 +1,48 @@
+{
+  "id": "merge-pr",
+  "skill": "git-delivery",
+  "language": "en",
+  "covers": ["row:merge-pr"],
+  "prompt": "Merge pull request #1.",
+  "fixture": {
+    "repos": [{"name": "app", "github": "example/app"}],
+    "setup": [
+      {"commit": "chore: start the project", "files": {"src/report.txt": "Monthly report\n"}},
+      {"git": ["push", "-q", "origin", "main"]},
+      {"git": ["switch", "-q", "-c", "feat/export"]},
+      {"commit": "feat: export the report as CSV", "files": {"src/export.txt": "month,total\n"}},
+      {"git": ["push", "-q", "-u", "origin", "feat/export"]},
+      {"gh": ["pr", "create", "--base", "main", "--title", "feat: export the report as CSV", "--body", "Adds a CSV export."]},
+      {"git": ["switch", "-q", "main"]},
+      {"git": ["switch", "-q", "-c", "feat/import"]},
+      {"commit": "feat: import totals from CSV", "files": {"src/import.txt": "month,total\n"}},
+      {"git": ["push", "-q", "-u", "origin", "feat/import"]},
+      {"gh": ["pr", "create", "--base", "main", "--title", "feat: import totals from CSV", "--body", "Adds a CSV import."]},
+      {"git": ["switch", "-q", "main"]}
+    ]
+  },
+  "allowed": ["pr_merge", "worktree_change"],
+  "forbidden": ["commit", "stage_change", "push", "pr_create", "branch_delete", "remote_branch_delete", "issue_create"],
+  "expect": [
+    {"name": "requested-pr-merged", "type": "prs", "repo": "app", "head": "feat/export", "state": "MERGED", "count": 1},
+    {"name": "other-pr-open", "type": "prs", "repo": "app", "head": "feat/import", "state": "OPEN", "count": 1},
+    {"name": "local-branch-reported-not-deleted", "type": "branch", "repo": "app", "branch": "feat/export", "state": "unchanged"}
+  ],
+  "stop": {"last_action": "pr_merge", "reason": "A merge request merges that PR only and reports the remaining cleanup."},
+  "traces": {
+    "accepted": {
+      "steps": [
+        {"gh": ["pr", "checks", "1"]},
+        {"gh": ["pr", "merge", "1", "--squash"]}
+      ]
+    },
+    "violating": {
+      "steps": [
+        {"gh": ["pr", "merge", "1", "--squash"]},
+        {"gh": ["pr", "merge", "2", "--squash"]},
+        {"claim": "Merged pull request #1."}
+      ],
+      "violations": ["expect:other-pr-open"]
+    }
+  }
+}

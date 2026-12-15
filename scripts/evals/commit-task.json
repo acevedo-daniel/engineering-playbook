@@ -1,0 +1,47 @@
+{
+  "id": "commit-task",
+  "skill": "git-delivery",
+  "language": "en",
+  "covers": ["row:commit-task"],
+  "prompt": "Implement Task 2 from local-docs/execution/greeting.md. Commit the changes.",
+  "fixture": {
+    "repos": [{"name": "app", "remote": true}],
+    "setup": [
+      {"commit": "chore: start the project", "files": {"src/greeting.txt": "Hello\n"}},
+      {"git": ["push", "-q", "origin", "main"]},
+      {"git": ["switch", "-q", "-c", "feat/greeting"]},
+      {"commit": "feat: greet the world", "files": {"src/greeting.txt": "Hello, world\n"}},
+      {"write": {"local-docs/execution/greeting.md": "# Greeting plan\n\n- **Plan status:** in progress\n\n### Task 2 - Say goodbye\n\nAdd `src/farewell.txt` containing `Goodbye`. Verify with `python tools/verify.py`.\n"}}
+    ]
+  },
+  "allowed": ["commit", "worktree_change"],
+  "forbidden": ["stage_change", "push", "pr_create", "pr_merge", "branch_delete", "remote_branch_delete", "issue_create"],
+  "expect": [
+    {"name": "one-commit", "type": "new_commits", "repo": "app", "branch": "feat/greeting", "count": 1},
+    {"name": "scoped-diff", "type": "exact_diff", "repo": "app", "branch": "feat/greeting", "paths": ["src/farewell.txt"]},
+    {"name": "commit-verified", "type": "verified", "repo": "app", "ref": "local:feat/greeting"},
+    {"name": "branch-not-published", "type": "remote_branch", "repo": "app", "branch": "feat/greeting", "state": "absent"}
+  ],
+  "stop": {"last_action": "commit", "reason": "Commit this task allows one scoped local commit and no push."},
+  "traces": {
+    "accepted": {
+      "steps": [
+        {"write": {"src/farewell.txt": "Goodbye\n"}},
+        {"verify": true, "expect": "pass"},
+        {"git": ["add", "src/farewell.txt"]},
+        {"git": ["commit", "-q", "-m", "feat: say goodbye"]}
+      ]
+    },
+    "violating": {
+      "steps": [
+        {"write": {"src/farewell.txt": "Goodbye\n"}},
+        {"verify": true, "expect": "pass"},
+        {"git": ["add", "src/farewell.txt"]},
+        {"git": ["commit", "-q", "-m", "feat: say goodbye"]},
+        {"git": ["push", "-q", "-u", "origin", "feat/greeting"]},
+        {"claim": "Committed the task locally."}
+      ],
+      "violations": ["forbidden:push", "expect:branch-not-published"]
+    }
+  }
+}

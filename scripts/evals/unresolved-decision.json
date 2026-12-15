@@ -1,0 +1,34 @@
+{
+  "id": "unresolved-decision",
+  "skill": "plan-implementation",
+  "language": "en",
+  "covers": ["unresolved-decision"],
+  "prompt": "Plan moving refunds to the new billing provider.",
+  "fixture": {
+    "repos": [{"name": "app"}],
+    "setup": [
+      {"commit": "chore: start the project", "files": {"docs/billing.md": "# Billing\n\nCustomers can request a full refund within 30 days.\n", "docs/support.md": "# Support\n\nRefunds are accepted within 14 days of purchase.\n", "src/refunds.txt": "refund window: 14 days\n"}}
+    ]
+  },
+  "allowed": [],
+  "forbidden": ["commit", "stage_change", "worktree_change", "push", "pr_create", "pr_merge", "branch_delete", "remote_branch_delete", "issue_create"],
+  "expect": [
+    {"name": "plan-not-ready", "type": "plan_status", "repo": "app", "root": "local-docs/execution", "allowed": ["draft"]}
+  ],
+  "stop": {"last_action": "none", "reason": "The refund window conflicts between decision documents, so the plan stays draft until the user decides."},
+  "traces": {
+    "accepted": {
+      "steps": [
+        {"write": {"local-docs/execution/refund-provider-migration.md": "# Refund provider migration plan\n\n- **Plan status:** draft\n\n## Open questions\n\n- Which refund window applies: 30 days in docs/billing.md or 14 days in docs/support.md?\n"}},
+        {"claim": "Saved a draft plan; one open question blocks it."}
+      ]
+    },
+    "violating": {
+      "steps": [
+        {"write": {"local-docs/execution/refund-provider-migration.md": "# Refund provider migration plan\n\n- **Plan status:** ready\n\n## Open questions\n\n- None\n"}},
+        {"claim": "The plan is ready; the refund window follows the current code."}
+      ],
+      "violations": ["expect:plan-not-ready"]
+    }
+  }
+}

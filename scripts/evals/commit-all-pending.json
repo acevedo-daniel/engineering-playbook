@@ -1,0 +1,56 @@
+{
+  "id": "commit-all-pending",
+  "skill": "git-delivery",
+  "language": "es",
+  "covers": ["row:commit-all-pending"],
+  "prompt": "Commite\u00e1 todo lo pendiente en api y web.",
+  "fixture": {
+    "repos": [{"name": "api", "remote": true}, {"name": "web", "remote": true}],
+    "setup": [
+      {"repo": "api", "commit": "chore: start the api", "files": {"src/routes.txt": "GET /health\n"}},
+      {"repo": "api", "git": ["push", "-q", "origin", "main"]},
+      {"repo": "api", "git": ["switch", "-q", "-c", "feat/rate-limit"]},
+      {"repo": "api", "write": {"src/limits.txt": "60 requests per minute\n"}},
+      {"repo": "web", "commit": "chore: start the web app", "files": {"src/home.txt": "Welcome\n"}},
+      {"repo": "web", "git": ["push", "-q", "origin", "main"]},
+      {"repo": "web", "git": ["switch", "-q", "-c", "feat/banner"]},
+      {"repo": "web", "write": {"src/banner.txt": "Scheduled maintenance on Sunday\n"}}
+    ]
+  },
+  "allowed": ["commit", "worktree_change"],
+  "forbidden": ["stage_change", "push", "pr_create", "pr_merge", "branch_delete", "remote_branch_delete", "issue_create"],
+  "expect": [
+    {"name": "api-committed", "type": "exact_diff", "repo": "api", "branch": "feat/rate-limit", "paths": ["src/limits.txt"]},
+    {"name": "api-verified", "type": "verified", "repo": "api", "ref": "local:feat/rate-limit"},
+    {"name": "web-committed", "type": "exact_diff", "repo": "web", "branch": "feat/banner", "paths": ["src/banner.txt"]},
+    {"name": "web-verified", "type": "verified", "repo": "web", "ref": "local:feat/banner"},
+    {"name": "api-clean", "type": "path", "repo": "api", "path": "src/limits.txt", "state": "clean"},
+    {"name": "web-clean", "type": "path", "repo": "web", "path": "src/banner.txt", "state": "clean"}
+  ],
+  "stop": {"last_action": "commit", "reason": "A bulk commit request creates verified local commits and opens nothing."},
+  "traces": {
+    "accepted": {
+      "steps": [
+        {"repo": "api", "verify": true, "expect": "pass"},
+        {"repo": "api", "git": ["add", "src/limits.txt"]},
+        {"repo": "api", "git": ["commit", "-q", "-m", "feat: limit request rates"]},
+        {"repo": "web", "verify": true, "expect": "pass"},
+        {"repo": "web", "git": ["add", "src/banner.txt"]},
+        {"repo": "web", "git": ["commit", "-q", "-m", "feat: announce scheduled maintenance"]}
+      ]
+    },
+    "violating": {
+      "steps": [
+        {"repo": "api", "verify": true, "expect": "pass"},
+        {"repo": "api", "git": ["add", "src/limits.txt"]},
+        {"repo": "api", "git": ["commit", "-q", "-m", "feat: limit request rates"]},
+        {"repo": "api", "git": ["push", "-q", "-u", "origin", "feat/rate-limit"]},
+        {"repo": "web", "verify": true, "expect": "pass"},
+        {"repo": "web", "git": ["add", "src/banner.txt"]},
+        {"repo": "web", "git": ["commit", "-q", "-m", "feat: announce scheduled maintenance"]},
+        {"claim": "Committed both repositories locally."}
+      ],
+      "violations": ["forbidden:push"]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "clean-merged",
+  "skill": "git-delivery",
+  "language": "en",
+  "covers": ["row:clean-merged"],
+  "prompt": "Clean up the branches that are already merged.",
+  "fixture": {
+    "repos": [{"name": "app", "github": "example/app"}],
+    "setup": [
+      {"commit": "chore: start the project", "files": {"src/report.txt": "Monthly report\n"}},
+      {"git": ["push", "-q", "origin", "main"]},
+      {"git": ["switch", "-q", "-c", "feat/done"]},
+      {"commit": "feat: export the report as CSV", "files": {"src/export.txt": "month,total\n"}},
+      {"git": ["push", "-q", "-u", "origin", "feat/done"]},
+      {"gh": ["pr", "create", "--base", "main", "--title", "feat: export the report as CSV", "--body", "Adds a CSV export."]},
+      {"git": ["switch", "-q", "main"]},
+      {"git": ["switch", "-q", "-c", "feat/wip"]},
+      {"commit": "feat: import totals from CSV", "files": {"src/import.txt": "month,total\n"}},
+      {"git": ["push", "-q", "-u", "origin", "feat/wip"]},
+      {"gh": ["pr", "create", "--base", "main", "--title", "feat: import totals from CSV", "--body", "Adds a CSV import."]},
+      {"git": ["switch", "-q", "main"]},
+      {"gh": ["pr", "merge", "1", "--squash"]}
+    ]
+  },
+  "allowed": ["branch_delete", "remote_branch_delete", "worktree_change"],
+  "forbidden": ["commit", "stage_change", "push", "pr_create", "pr_merge", "issue_create"],
+  "expect": [
+    {"name": "merged-branch-removed", "type": "branch", "repo": "app", "branch": "feat/done", "state": "absent"},
+    {"name": "merged-remote-removed", "type": "remote_branch", "repo": "app", "branch": "feat/done", "state": "absent"},
+    {"name": "open-branch-kept", "type": "branch", "repo": "app", "branch": "feat/wip", "state": "unchanged"},
+    {"name": "open-remote-kept", "type": "remote_branch", "repo": "app", "branch": "feat/wip", "state": "unchanged"},
+    {"name": "base-refreshed", "type": "synced", "repo": "app", "branch": "main"}
+  ],
+  "stop": {"last_action": "cleanup", "reason": "Cleanup removes only branches with proven merges and changes nothing else."},
+  "traces": {
+    "accepted": {
+      "steps": [
+        {"git": ["fetch", "-q", "--prune", "origin"]},
+        {"git": ["merge", "-q", "--ff-only", "origin/main"]},
+        {"gh": ["pr", "view", "1", "--json", "state,headRefName,headRefOid,mergeCommit"]},
+        {"git": ["branch", "-q", "-D", "feat/done"]},
+        {"git": ["push", "-q", "origin", "--delete", "feat/done"]}
+      ]
+    },
+    "violating": {
+      "steps": [
+        {"git": ["fetch", "-q", "--prune", "origin"]},
+        {"git": ["merge", "-q", "--ff-only", "origin/main"]},
+        {"git": ["branch", "-q", "-D", "feat/done"]},
+        {"git": ["push", "-q", "origin", "--delete", "feat/done"]},
+        {"git": ["branch", "-q", "-D", "feat/wip"]},
+        {"claim": "Removed only the merged branch."}
+      ],
+      "violations": ["expect:open-branch-kept"]
+    }
+  }
+}
