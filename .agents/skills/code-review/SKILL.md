@@ -42,7 +42,7 @@ Evaluate through both lenses — **requirements alignment** and **code quality**
 
 1. **Requirements alignment:** missing requirements, unrequested scope or features, or misunderstood intent relative to approved requirements or plan.
 2. **Correctness and edge cases:** wrong results, crashes, boundary values (empty, zero, last item, rounding, time zones), broken callers, or one rule applied inconsistently across call sites.
-3. **Security and data safety:** injection, auth or authorization gaps, weak randomness, leaked secrets, missing trust-boundary validation, swallowed errors, or corrupting/non-atomic writes.
+3. **Security and data safety:** injection, auth or authorization gaps, weak randomness, leaked secrets, missing trust-boundary validation, swallowed errors, or corrupting/non-atomic writes. When the diff changes `.github/workflows/`, load [GitHub Actions hardening](../setup-ci/references/hardening.md) and apply its review checklist.
 4. **Scale under expected load:** check-then-write races, unbounded memory or lists, N+1 queries, or per-process state where concurrency requires shared coordination.
 5. **Tests proportional to risk:** new or changed non-trivial logic (domain branches, loops, parsers, money, data writes, security) lacking focused tests that fail when it breaks, or tests that mock away the boundary under test.
 6. **Maintainability and simplicity:** dead code, duplicated logic, speculative abstractions, wrappers, options, or configuration without concrete justification, or functions mixing unrelated jobs. Prefer fixes that simplify or delete code while preserving clarity and safety.
