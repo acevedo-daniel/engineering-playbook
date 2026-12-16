@@ -86,6 +86,7 @@ Before editing, verify:
 - referenced paths and APIs still exist;
 - assumptions in the plan remain true;
 - the requested behavior is not already implemented;
+- affected callers, fixtures, configuration, exports, and data or contract breakage risks are traced before changing shared behavior;
 - dependencies and generated artifacts are understood;
 - version-sensitive external APIs match the installed version per [external documentation](references/external-docs.md) when local sources are not enough;
 - the intended verification boundary exists.
@@ -98,9 +99,11 @@ If authoritative product rules conflict materially, surface the conflict rather 
 
 - Prefer a coherent vertical change over file-by-file work.
 - Follow existing repository architecture unless the approved outcome requires changing it.
-- Validate inputs at real boundaries.
-- Preserve type safety and established error handling.
-- Add dependencies only when the implementation genuinely needs them.
+- Choose the simplest solution that preserves clarity, maintainability, and approved requirements, not merely the fewest lines: reuse existing repository helpers, components, or patterns first, then standard library or native platform capabilities unless the project has its own convention or component, then already-installed dependencies, and write new code only when those do not cleanly fit.
+- Justify abstractions, wrappers, options, and configuration by concrete current requirements, approved architecture, or expected load rather than speculative future use.
+- Preserve validation and error handling when moving or merging code, and among equally clear options prefer the one that handles edge cases correctly.
+- Validate inputs at real boundaries, preserve type safety and established error handling, and never cut trust-boundary validation, data-loss protection, security, accessibility, or requested behavior to make a change smaller.
+- Add dependencies only when the implementation genuinely needs them, not for behavior a few clear lines or the platform can own.
 - Do not edit generated files manually; use the repository's generator when applicable.
 - Keep user-facing copy in the product's intended language while keeping engineering artifacts in English.
 
@@ -111,14 +114,14 @@ A flaky or timing-out test is a bug: follow the `write-tests` skill's flake prot
 For a bug fix:
 
 1. Reproduce the bug with a test at the lowest boundary that shows it, and confirm the test fails for the reported reason.
-2. Fix the cause, not the symptom.
+2. Inspect affected callers before editing and fix the root cause once in shared code rather than patching a symptom in one caller.
 3. Confirm the test passes and keep it.
 
 If the bug cannot be reproduced, stop and report what you tried instead of guessing a fix.
 
 ## Verification
 
-When adding, changing, or repairing tests, follow the `write-tests` skill.
+When adding, changing, or repairing tests, follow the `write-tests` skill. Keep test coverage proportional to risk: add focused tests for new or changed non-trivial logic (domain branches, loops, parsers, money, data writes, or security) without adding ceremonial tests for trivial changes.
 
 Verify from narrow to broad:
 
@@ -139,7 +142,7 @@ Apply the repeated-failure rule in the project's `AGENTS.md`.
 Before completion or commit, inspect the resulting change for:
 
 - scope creep;
-- duplicated abstractions;
+- duplicated or speculative abstractions, and unused options or configuration;
 - accidental generated or temporary files;
 - stale comments or docs;
 - secrets or personal data;
@@ -170,6 +173,6 @@ Return a concise completion report containing:
 - commit created when explicitly requested, or the uncommitted paths left local;
 - PR opened when explicitly requested, and the last Git action reached;
 - for a request spanning several repositories, the per-repository table from the `git-delivery` skill;
-- any genuine blocker or follow-up.
+- any known risk, deliberate limit, genuine blocker, or follow-up.
 
 Do not add unrequested branch, PR, squash, or merge text.

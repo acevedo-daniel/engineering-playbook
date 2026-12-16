@@ -42,11 +42,11 @@ Do not load broad research or unrelated docs when narrower approved specificatio
 
 Before planning tasks, determine:
 
-- what already exists;
+- what already exists, including helpers, components, patterns, standard-library or native platform capabilities, and installed dependencies that can satisfy the need;
 - what is missing;
 - what must be changed rather than added;
 - dependencies and ordering constraints;
-- relevant tests and verification gates;
+- relevant tests and verification gates proportional to risk;
 - documentation that must become true after implementation.
 
 If current code contradicts an approved target, plan the transformation explicitly.
@@ -97,7 +97,8 @@ Each task should:
 - have clear acceptance criteria;
 - be independently verifiable;
 - form a coherent implementation/delivery unit;
-- avoid unrelated cleanup.
+- avoid unrelated cleanup;
+- favor the simplest maintainable design that meets approved requirements, justifying new layers, abstractions, or flexibility by concrete requirements, `ARCHITECTURE.md`, or expected load rather than speculation.
 
 Do not split work merely by file count.
 
@@ -149,6 +150,6 @@ Before finalizing the plan, verify:
 - every task is executable from a later queued prompt without re-planning;
 - task boundaries map cleanly to cohesive commits and each task's Effort follows the template's classification test;
 - no task depends on a `Delegable` task;
-- no unrelated scope was added;
+- no unrelated scope or unjustified speculative abstraction was added;
 - planning identifiers did not leak into generated delivery names;
 - the plan does not duplicate an existing source of truth.
