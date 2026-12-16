@@ -51,6 +51,8 @@ Before planning tasks, determine:
 
 If current code contradicts an approved target, plan the transformation explicitly.
 
+If a critical architectural or integration unknown cannot be resolved by reading code and docs, do not guess through it and do not mark a broad plan `ready`. Propose a small, time-boxed spike instead: one concrete decision question, the time box, and the exit artifact (a measurement, a throwaway prototype result, or a written answer) that settles it.
+
 If authoritative documents conflict with each other in a way that changes product behavior or data safety, surface the conflict instead of silently choosing a new rule.
 
 ## Decide whether a written plan is useful
@@ -102,6 +104,8 @@ Each task should:
 - at high-consequence boundaries (auth, permissions, money, destructive deletes, state transitions, migrations), make invalid states and parameter mix-ups unrepresentable (typed shapes, exhaustive handling, atomic transactions, idempotency) rather than relying on comments or caller discipline, and keep low-risk paths free of such structure.
 
 Do not split work merely by file count.
+
+Sequence a multi-file refactor so each task leaves the tree working: contracts and types first, then implementations, then callers, then tests, then removal of the old path. Give each risky step a rollback or recovery note.
 
 When `AGENTS.md` has a Delegation section, mark `Delegable: yes` on tasks a teammate can finish without the owner and that no other task depends on: manual checks of finished user-facing work, docs that became true, research or data gathering, and small bounded fixes. Delegable tasks are `mechanical` or `standard` Effort. When a task bundles such work with core work, split it out. When the plan changes user-facing behavior, end it with a delegable manual check task. Without a Delegation section, do not mark tasks.
 
