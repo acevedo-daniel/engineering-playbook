@@ -66,6 +66,7 @@ Source: `<FILL: source path>`; tests: `<FILL: test path>`; configuration: `<FILL
 | Plan a feature, phase, or refactor                   | `plan-implementation` |
 | Implement a planned task, fix, or feature            | `implement-task`      |
 | Write or repair tests                                | `write-tests`         |
+| Review changes or address review feedback            | `code-review`         |
 | Set up or change CI or protect main                  | `setup-ci`            |
 | Branch, commit, push, PR, merge, or branch cleanup   | `git-delivery`        |
 | Visual direction and design tokens                   | `define-design`       |

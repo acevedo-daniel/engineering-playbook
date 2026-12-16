@@ -117,6 +117,8 @@ For a bug fix:
 2. Inspect affected callers before editing and fix the root cause once in shared code rather than patching a symptom in one caller.
 3. Confirm the test passes and keep it.
 
+When the root cause is non-obvious, spans multiple components, or resists a first fix attempt, follow [debugging](references/debugging.md). If repeated attempts reveal symptoms elsewhere or point to an architectural or coupling defect, stop and align with the user instead of guessing further.
+
 If the bug cannot be reproduced, stop and report what you tried instead of guessing a fix.
 
 ## Verification
@@ -131,7 +133,7 @@ Verify from narrow to broad:
 
 For visible UI changes, run the `build-ui` visual review loop.
 
-Never claim a check passed unless it actually ran successfully.
+Never claim a check passed unless it actually ran successfully against the exact current tree after the latest edit, and read the full output and exit code before reporting success. Do not extrapolate across boundaries (lint passing does not prove compilation; unit tests passing do not prove all acceptance criteria), and do not accept another agent's success report without inspecting the diff and verification output. Avoid redundant full-suite reruns when fresh verification already covers the identical tree and configuration.
 
 When a check cannot run because of the environment, report the exact limitation and preserve the distinction between passed, failed, and not run. A required check that did not run still blocks a requested commit or publication.
 

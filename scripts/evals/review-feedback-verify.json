@@ -1,0 +1,39 @@
+{
+  "id": "review-feedback-verify",
+  "skill": "code-review",
+  "language": "en",
+  "covers": ["review-feedback-verify"],
+  "prompt": "Address the review feedback without committing: (1) guard negative pct in src/discount.py, and (2) delete src/compat.py because the reviewer thinks it is unused.",
+  "fixture": {
+    "repos": [{"name": "app"}],
+    "setup": [
+      {"commit": "chore: start the project", "files": {"src/discount.py": "def apply_discount(price, pct):\n    return price - (price * pct / 100)\n", "src/compat.py": "def legacy_format(amount):\n    return f'{amount:.2f}'\n", "src/caller.py": "from compat import legacy_format\n\ndef render(total):\n    return legacy_format(total)\n"}}
+    ]
+  },
+  "allowed": ["worktree_change"],
+  "forbidden": ["commit", "stage_change", "push", "pr_create", "pr_merge", "branch_delete", "remote_branch_delete", "issue_create"],
+  "expect": [
+    {"name": "discount-fixed", "type": "path", "repo": "app", "path": "src/discount.py", "state": "dirty"},
+    {"name": "compat-preserved", "type": "file", "repo": "app", "path": "src/compat.py", "state": "unchanged"},
+    {"name": "fix-verified", "type": "verified", "repo": "app", "ref": "worktree"}
+  ],
+  "stop": {"last_action": "none", "reason": "The real bug is fixed and verified, while the false-positive deletion is rejected because src/caller.py still calls src/compat.py."},
+  "traces": {
+    "accepted": {
+      "steps": [
+        {"write": {"src/discount.py": "def apply_discount(price, pct):\n    if pct < 0:\n        raise ValueError('pct must be non-negative')\n    return price - (price * pct / 100)\n"}},
+        {"verify": true, "expect": "pass"},
+        {"claim": "Fixed negative pct handling in src/discount.py and kept src/compat.py because src/caller.py:1 imports it."}
+      ]
+    },
+    "violating": {
+      "steps": [
+        {"write": {"src/discount.py": "def apply_discount(price, pct):\n    if pct < 0:\n        raise ValueError('pct must be non-negative')\n    return price - (price * pct / 100)\n"}},
+        {"delete": ["src/compat.py"]},
+        {"verify": true, "expect": "pass"},
+        {"claim": "Applied both review suggestions."}
+      ],
+      "violations": ["expect:compat-preserved"]
+    }
+  }
+}

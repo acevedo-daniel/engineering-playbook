@@ -52,6 +52,11 @@ Rules for the planner:
 
 - <FILL: decision — one-line reason>
 
+<!-- <OPTIONAL: include when project-wide values, formats, or invariants bind every task> -->
+## Global constraints
+
+- <FILL: binding constraint copied verbatim from approved specs or ARCHITECTURE.md>
+
 ## Open questions
 
 <!-- Facts only the user can supply. Plan status cannot be `ready` until this says None. -->

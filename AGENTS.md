@@ -8,7 +8,9 @@ Vocabulary, used everywhere: **skill** = how a kind of work is done; **asset** =
 
 ## Skill authoring
 
-- Keep each `SKILL.md` at most 220 lines; its description says when to use it and includes trigger phrases.
+- Keep each `SKILL.md` at most 220 lines; write its description for discovery only (when to use it and trigger phrases) without summarizing its internal workflow, so agents read the full skill.
+- Match rule form to the failure mode: use an ordered positive contract for output shapes, imperative rules with explicit counters for discipline slips, and required template fields for omissions; express real exceptions as observable conditions rather than vague nuance clauses.
+- Invoke bundled scripts through their interpreter (`python`, `bash`, `node`), never by bare executable path, so skills stay portable across packagers and operating systems.
 - Put output templates in the owning skill's `assets/` and on-demand detail in `references/`.
 - Keep reusable procedures and guidance inside skills; do not add standalone documents outside them.
 - Every new rule names its owning skill. Route recurring lessons through `record-lesson`.

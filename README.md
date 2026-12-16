@@ -57,6 +57,7 @@ Each skill lives in `.agents/skills/` with its `SKILL.md` and any supporting fil
 | [plan-implementation](.agents/skills/plan-implementation/SKILL.md) | Turn an approved outcome into a roadmap or an execution plan with acceptance checks. |
 | [implement-task](.agents/skills/implement-task/SKILL.md)           | Implement a scoped change and verify it.                                             |
 | [write-tests](.agents/skills/write-tests/SKILL.md)                 | Add or repair tests, including flaky tests and CI failures.                          |
+| [code-review](.agents/skills/code-review/SKILL.md)                 | Review changes read-only or verify and address review feedback.                      |
 | [setup-ci](.agents/skills/setup-ci/SKILL.md)                       | Set up CI gates, branch protection, and Dependabot.                                  |
 | [git-delivery](.agents/skills/git-delivery/SKILL.md)               | Commit, publish, or merge verified work and safely clean merged branches.            |
 | [delegate-task](.agents/skills/delegate-task/SKILL.md)             | Hand off a task through a self-contained issue.                                      |
