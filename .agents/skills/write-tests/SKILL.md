@@ -16,6 +16,8 @@ Use this skill for test authoring and flake repair across stacks.
 - Assert user-observable outcomes or public contracts rather than internal call sequences.
 - Preserve project authorization and scope; this skill does not authorize data or dependency changes.
 - Do not invent a passing verification result or report a retried pass as stable.
+- For bug fixes and regression tests, confirm the test fails for the reported reason before the fix (or against unfixed code) and passes after, proving it guards the defect.
+- Read the full test output and exit code on the exact current code before claiming pass; never extrapolate from a prior run or partial filter.
 - Browser tests interact only after the project's application-readiness signal named in TESTING.md.
 
 ## Establish the boundary

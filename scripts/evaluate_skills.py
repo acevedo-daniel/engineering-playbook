@@ -41,7 +41,7 @@ REQUIRED_COVERAGE = (
     "row:push-and-pr", "row:merge-pr", "row:close-full-delivery", "row:clean-merged",
     "three-repo-partial-success", "stale-verification", "repeated-pr", "manual-merge-cleanup",
     "reused-branch", "draft-matching-title", "unresolved-decision", "visual-states",
-    "flaky-timeout", "draft-only-delegation",
+    "flaky-timeout", "draft-only-delegation", "review-readonly", "review-feedback-verify",
 )
 CASE_KEYS = {
     "id", "skill", "language", "covers", "prompt", "fixture", "allowed", "forbidden",

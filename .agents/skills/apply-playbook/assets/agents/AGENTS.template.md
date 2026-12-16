@@ -47,6 +47,7 @@ Source: `<FILL: source path>`; tests: `<FILL: test path>`; configuration: `<FILL
 - Planning labels (phase, task, and milestone numbers) never appear in branches, commits, PRs, files, or identifiers.
 - Git actions follow the `git-delivery` skill: honor the commit choice for each task (`not committed` holds until released), and stop at the last authorized action. A push, PR, or merge request never authorizes a new commit.
 - Current code is evidence of what exists; `DEVELOPMENT-ROADMAP.md`, `design/PROJECT-DESIGN.md`, and `design/UI-SPEC.md` are the approved target.
+- For version-sensitive or fast-moving external libraries, check the installed version in lockfiles/manifests and local sources first; when external docs are needed, use Context7 if available in the session or official documentation for that version, and never send secrets, proprietary code, internal identifiers, or personal data in external queries.
 - `local-docs/` is git-ignored and never linked from tracked files: active plans in `execution/`, issue drafts in `issues/`, human-kept material in `keep/`, and every other agent-written file (scripts, PR text, screenshots, build output) in `tmp/`. Deleting `tmp/` contents, plans whose PRs merged, and posted issue drafts needs no confirmation; never delete `keep/`.
 
 ## Ask before
@@ -65,6 +66,7 @@ Source: `<FILL: source path>`; tests: `<FILL: test path>`; configuration: `<FILL
 | Plan a feature, phase, or refactor                   | `plan-implementation` |
 | Implement a planned task, fix, or feature            | `implement-task`      |
 | Write or repair tests                                | `write-tests`         |
+| Review changes or address review feedback            | `code-review`         |
 | Set up or change CI or protect main                  | `setup-ci`            |
 | Branch, commit, push, PR, merge, or branch cleanup   | `git-delivery`        |
 | Visual direction and design tokens                   | `define-design`       |
