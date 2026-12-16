@@ -98,7 +98,8 @@ Each task should:
 - be independently verifiable;
 - form a coherent implementation/delivery unit;
 - avoid unrelated cleanup;
-- favor the simplest maintainable design that meets approved requirements, justifying new layers, abstractions, or flexibility by concrete requirements, `ARCHITECTURE.md`, or expected load rather than speculation.
+- favor the simplest maintainable design that meets approved requirements, justifying new layers, abstractions, or flexibility by concrete requirements, `ARCHITECTURE.md`, or expected load rather than speculation;
+- at high-consequence boundaries (auth, permissions, money, destructive deletes, state transitions, migrations), make invalid states and parameter mix-ups unrepresentable (typed shapes, exhaustive handling, atomic transactions, idempotency) rather than relying on comments or caller discipline, and keep low-risk paths free of such structure.
 
 Do not split work merely by file count.
 

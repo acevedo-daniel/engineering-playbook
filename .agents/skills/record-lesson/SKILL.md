@@ -11,6 +11,8 @@ Use this skill to turn an observed, recurring mistake into a durable playbook ch
 
 - One lesson, one owner: the skill whose work produced the mistake. Never create a standalone document.
 - Prefer a mechanical check (a CI step, lint rule, or template guard), then a line in the owning skill, then an `AGENTS.md` Always rule only when it applies to every task.
+- Rank each fix on the prevention ladder, highest practical rung first: **Control** (the invalid action cannot be expressed: types, constraints, schemas, permissions, required template fields) > **Warning** (a linter, validator, CI check, or runtime assertion rejects it) > **Detection** (tests, review, or logging catch it afterward) > **Rung 0** (prose: a skill line, comment, or reminder).
+- When closing a recurring failure, name the device (the concrete mechanism) and the rung it reaches. When the fix stops at Detection or Rung 0 because Control is impractical, state that limit and why instead of calling it prevention.
 - Record only what was observed. Cite the project and the file, PR, or session where it happened.
 - Write the lesson in the form that matches the failure mode: a positive ordered contract for output shapes, an imperative testable rule for discipline slips, or a required template field for omissions; express real exceptions as observable conditions rather than vague nuance clauses.
 - When a recurring failure can be verified against repository, index, or GitHub state, add or update an evaluation scenario in `scripts/evals/` alongside the skill edit.
@@ -19,7 +21,7 @@ Use this skill to turn an observed, recurring mistake into a durable playbook ch
 ## Steps
 
 1. Ask for the playbook path when it is unknown; never guess it.
-2. State the mistake, where it happened, and the rule that would have prevented it. Confirm this with the user before editing.
+2. State the mistake, where it happened, the device that would have prevented it, and its rung on the prevention ladder. Confirm this with the user before editing.
 3. Find the owning skill in the playbook README's skill catalog. When none fits, stop and propose a new skill or owner instead of forcing the lesson somewhere.
 4. Search the owner for a line that already covers the case. Tighten that line instead of adding a second one.
 5. Make the change. For a check, edit the owning skill's asset or reference. For a rule, add a line under `## Gotchas` at the end of the owning SKILL.md, creating that section if it is missing. When the failure is behaviorally verifiable in the offline evaluator, add or update a case in `scripts/evals/` and run `python scripts/evaluate_skills.py --self-test`.
