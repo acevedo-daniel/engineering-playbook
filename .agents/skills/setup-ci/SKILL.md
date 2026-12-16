@@ -57,6 +57,15 @@ Interpret failures at the failing boundary:
 - E2E: user workflow regression or test instability; follow write-tests to diagnose.
 - Build: production artifact regression.
 
+When a required check fails, triage it with [references/ci-triage.md](references/ci-triage.md) before changing code, re-running, or editing the workflow.
+
+## Efficiency
+
+- Measure before optimizing: name the slow or wasteful jobs from recent runs (`gh run list --workflow <workflow>`, `gh run view <run-id>`) before changing caching, triggers, matrices, or job layout.
+- Never trade away required validation for speed: keep migration, schema, shared-library, and release checks on every change that can affect them.
+- Report PR wall-clock latency and total runner minutes separately; a change can improve one while worsening the other.
+- Keep repository YAML changes separate from organization or account settings such as runner sizes, spending limits, or allowed actions, and ask before applying the latter.
+
 ## Steps
 
 1. Inspect the stack, manifests, lockfiles, test boundaries, services, current workflow, and repository settings.

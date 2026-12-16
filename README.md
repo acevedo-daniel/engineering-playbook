@@ -100,7 +100,7 @@ This personal playbook is public for reference. Issues and pull requests are clo
 
 ## Acknowledgments
 
-The playbook draws on Context7, Ponytail, Superpowers, and Contributor Covenant, with GitHub Awesome Copilot as an optional reference. [Sources and attribution](SOURCES.md)
+The playbook draws on Context7, Ponytail, Superpowers, GitHub Awesome Copilot, and Contributor Covenant. [Sources and attribution](SOURCES.md)
 
 ## License
 

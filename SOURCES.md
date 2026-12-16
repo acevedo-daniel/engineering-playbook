@@ -5,7 +5,7 @@
 | [Context7](#context7)                                | MIT              | External tool integration + Conceptual inspiration | Unrecorded at initial integration                     |
 | [Ponytail](#ponytail)                                | MIT              | Conceptual inspiration                             | Unrecorded at initial integration                     |
 | [Superpowers](#superpowers)                          | MIT              | Conceptual inspiration + Adaptation                | `v7.1.0` / `522986dabe61efd8bee711a6ffe30df679cf6195` |
-| [GitHub Awesome Copilot](#github-awesome-copilot)    | MIT              | Optional external references                       | `main@09282f29d6d8c7d54a4b503fb9aa02b606f49cf4`       |
+| [GitHub Awesome Copilot](#github-awesome-copilot)    | MIT              | Conceptual inspiration + Optional references       | `main@09282f29d6d8c7d54a4b503fb9aa02b606f49cf4`       |
 | [Contributor Covenant 3.0](#contributor-covenant-30) | CC BY-SA 4.0     | Adaptation                                         | `3.0`                                                 |
 
 ## Context7
@@ -36,7 +36,13 @@ Superpowers informed read-only review, evidence-based handling of review feedbac
 
 ## GitHub Awesome Copilot
 
-The catalog serves as an optional reference for threat modeling, incident review, and documentation modernization. [Upstream repository](https://github.com/github/awesome-copilot) [MIT license at the recorded revision](https://github.com/github/awesome-copilot/blob/09282f29d6d8c7d54a4b503fb9aa02b606f49cf4/LICENSE)
+The catalog inspired the playbook's GitHub Actions hardening review, CI failure triage, and evidence-based CI efficiency guidance, rewritten in the playbook's own words and grounded in GitHub's documentation. It also serves as an optional reference for threat modeling, incident review, and documentation modernization. [Upstream repository](https://github.com/github/awesome-copilot) [MIT license at the recorded revision](https://github.com/github/awesome-copilot/blob/09282f29d6d8c7d54a4b503fb9aa02b606f49cf4/LICENSE)
+
+- [`github-actions-hardening`](https://github.com/github/awesome-copilot/tree/09282f29d6d8c7d54a4b503fb9aa02b606f49cf4/skills/github-actions-hardening): [hardening reference](.agents/skills/setup-ci/references/hardening.md), [setup-ci skill](.agents/skills/setup-ci/SKILL.md), and [code review skill](.agents/skills/code-review/SKILL.md)
+- [`diagnose-ci-gate`](https://github.com/github/awesome-copilot/tree/09282f29d6d8c7d54a4b503fb9aa02b606f49cf4/skills/diagnose-ci-gate): [CI failure triage reference](.agents/skills/setup-ci/references/ci-triage.md) and [debugging reference](.agents/skills/implement-task/references/debugging.md)
+- [`github-actions-efficiency`](https://github.com/github/awesome-copilot/tree/09282f29d6d8c7d54a4b503fb9aa02b606f49cf4/skills/github-actions-efficiency): [setup-ci skill](.agents/skills/setup-ci/SKILL.md#efficiency)
+
+Optional external references:
 
 - [`threat-model-analyst`](https://github.com/github/awesome-copilot/tree/09282f29d6d8c7d54a4b503fb9aa02b606f49cf4/skills/threat-model-analyst)
 - [`incident-postmortem`](https://github.com/github/awesome-copilot/tree/09282f29d6d8c7d54a4b503fb9aa02b606f49cf4/skills/incident-postmortem)
