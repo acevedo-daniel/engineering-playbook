@@ -1,6 +1,6 @@
 ---
 name: record-lesson
-description: Use when the user says an agent keeps making the same mistake, asks to "add this to the playbook", "remember this for every project", or "agregalo al playbook", or when a fix reveals a rule every project should follow. Records the lesson in the playbook skill that owns that work, as a check when it can be mechanical, and prepares a pull request to the playbook.
+description: Use when the user says an agent keeps making the same mistake, asks to "add this to the playbook", "remember this for every project", or "agregalo al playbook", or when a fix reveals a rule every project should follow. Also use when evaluating, adopting, or retiring practices from an external repository, skill catalog, or tool. Records the lesson in the playbook skill that owns that work, as a check when it can be mechanical, and prepares a pull request to the playbook.
 ---
 
 # Record Lesson
@@ -14,6 +14,7 @@ Use this skill to turn an observed, recurring mistake into a durable playbook ch
 - Record only what was observed. Cite the project and the file, PR, or session where it happened.
 - Write the lesson in the form that matches the failure mode: a positive ordered contract for output shapes, an imperative testable rule for discipline slips, or a required template field for omissions; express real exceptions as observable conditions rather than vague nuance clauses.
 - When a recurring failure can be verified against repository, index, or GitHub state, add or update an evaluation scenario in `scripts/evals/` alongside the skill edit.
+- When a practice comes from an external repository, skill catalog, or tool, evaluate, adopt, update, or retire it with [references/external-sources.md](references/external-sources.md).
 
 ## Steps
 
