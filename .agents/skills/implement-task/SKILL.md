@@ -141,9 +141,9 @@ Apply the repeated-failure rule in the project's `AGENTS.md`.
 
 ## Diff review
 
-Before completion or commit, inspect the resulting change for:
+Before completion or commit, read all pending state with `git status --short --untracked-files=all`, `git diff`, and `git diff --cached`, so files inside new untracked directories are not missed. Then inspect the resulting change for:
 
-- scope creep;
+- scope creep, checked per hunk: split mixed hunks into their logical changes and keep each only when the stated outcome, an acceptance check, or a required security or validation constraint needs it; revert your own unrelated edits, and report unrelated changes you did not make instead of discarding them;
 - duplicated or speculative abstractions, and unused options or configuration;
 - accidental generated or temporary files;
 - stale comments or docs;

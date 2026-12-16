@@ -6,6 +6,7 @@ Load this reference from `implement-task` when a bug is non-obvious, crosses mul
 
 - Read full error messages, exit codes, and stack traces without skimming.
 - Reproduce reliably at the smallest boundary; inspect recent diffs, dependency changes, configuration, and environment differences.
+- When a check passes locally but fails in CI, triage it with the [CI failure triage reference](../../setup-ci/references/ci-triage.md) before changing code or re-running it.
 - **Instrument multi-component boundaries:** when failures span layers or processes (for example CI -> build -> runtime, or API -> service -> database), inspect or log inputs, outputs, and configuration at each boundary once to identify *which* boundary fails before changing logic.
 - **Trace bad values backward:** when an error surfaces deep in the call stack, trace invalid values or unexpected state up the call chain to their origin instead of patching only at the failure site.
 

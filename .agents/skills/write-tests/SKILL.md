@@ -38,6 +38,15 @@ Use E2E tests for critical workflows that need an actual browser or full system.
 Do not move a test higher merely to avoid understanding a lower-level failure.
 Do not mock away the boundary whose behavior the test claims to verify.
 
+## Coverage audit
+
+When asked which tests a PR, feature, or repository is missing:
+
+1. List the behaviors and risks in scope: happy paths, failure paths, edge cases, auth and data boundaries, and past regressions.
+2. Map each to the existing test that observes it, citing `test path:line`, or mark it uncovered.
+3. Report each gap as confirmed (no test exercises the behavior) or inferred (a test exists but may not observe it), with the lowest reliable boundary that would cover it.
+4. Rank gaps by consequence, not by line-coverage percentage; never propose an E2E test where a lower boundary observes the behavior.
+
 ## Determinism rules
 
 - Wait on observable conditions; never insert fixed sleeps to synchronize work.

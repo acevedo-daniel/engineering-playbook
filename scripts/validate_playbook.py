@@ -27,7 +27,7 @@ for relative in sorted(os.fsdecode(path) for path in template_paths if path):
         if plain_optional_marker.match(line):
             errors.append(f"{relative}:{line_number}: non-canonical instruction; use <OPTIONAL: ...>")
 
-evidence_files = [root / "README.md", root / "AGENTS.md"]
+evidence_files = [root / "README.md", root / "AGENTS.md", root / "SOURCES.md"]
 evidence_files.extend(sorted((root / ".agents" / "skills").glob("*/SKILL.md")))
 evidence_files.extend(sorted((root / ".agents" / "skills").glob("*/references/*.md")))
 link_pattern = re.compile(r"\[[^\]]+\]\((?P<target><[^>]+>|[^)\s]+)")
@@ -223,6 +223,142 @@ for raw_path in tracked_paths:
         for quote in forbidden_quotes:
             if quote in line:
                 errors.append(f"{relative_text}:{line_number}: forbidden curly quote U+{ord(quote):04X}")
+
+# Skill and script risk checks. Scope, on tracked files only:
+# 1. Deceptive Unicode (always blocking) in every tracked text file under
+#    .agents/skills/ and scripts/, plus AGENTS.md, README.md, and SOURCES.md:
+#    bidi overrides and isolates, zero-width characters, and a BOM after
+#    byte 0. Other Unicode, such as em dashes and accented trigger phrases,
+#    is allowed.
+# 2. Bundled scripts (.py, .sh, .ps1, .mjs, .js under .agents/skills/*/scripts/):
+#    remote pipe-to-shell, unpinned auto-installing package runners, floating
+#    @latest/@next tags, and personal host paths. A runner is pinned when its
+#    package names an exact version (pkg@1.2.3, pkg==1.2.3). Shebangs such as
+#    #!/usr/bin/env bash never match.
+# 3. Shell fences (bash, sh, zsh, shell, console, powershell, pwsh, ps1, cmd,
+#    bat) in .agents/skills/*/SKILL.md and .agents/skills/*/references/*.md:
+#    remote pipe-to-shell and personal host paths. A fence is skipped as a
+#    negative example when the nearest non-blank line before it, or a comment
+#    inside it, says BAD, Vulnerable, Unsafe, or Invalid.
+# scripts/tests/ is outside scans 2 and 3, so its fixtures can build negative
+# inputs; it still gets the Unicode scan, so fixtures use \uXXXX escapes.
+deceptive_characters = {
+    **{code: "bidi control" for code in range(0x202A, 0x202F)},
+    **{code: "bidi control" for code in range(0x2066, 0x206A)},
+    **{code: "zero-width character" for code in (0x200B, 0x200C, 0x200D, 0x2060)},
+    0xFEFF: "byte order mark after the start of the file",
+}
+pipe_to_shell = re.compile(
+    r"\b(?:curl|wget)\b[^|\n]*\|\s*(?:sudo\s+)?(?:ba|z|da|k)?sh\b"
+    r"|\b(?:iwr|irm|Invoke-WebRequest|Invoke-RestMethod)\b[^|\n]*\|\s*(?:iex|Invoke-Expression)\b"
+    r"|\b(?:iex|Invoke-Expression)\b[^\n]*\b(?:DownloadString|iwr|irm|Invoke-WebRequest|Invoke-RestMethod)\b",
+    re.IGNORECASE,
+)
+host_path = re.compile(
+    r"(?<![\w.~$/-])/(?:Users|home)/[A-Za-z0-9._-]+|(?<![\w])[A-Za-z]:[\\/]+Users[\\/]+[A-Za-z0-9._-]+"
+)
+package_runner = re.compile(r"\b(?P<runner>npx|bunx|pnpm\s+dlx|yarn\s+dlx|uvx|pipx\s+run)\b(?P<rest>.*)")
+runner_token = re.compile(r"[^\s'\",\[\]()`;]+")
+pinned_package = re.compile(r"^(?:@[^/@\s]+/)?[^@=\s]+(?:@|==)v?\d+(?:\.\d+)*$")
+floating_tag = re.compile(r"@(?:latest|next)$")
+shell_fence_languages = {"bash", "sh", "zsh", "shell", "console", "powershell", "pwsh", "ps1", "cmd", "bat"}
+negative_marker = re.compile(r"\b(?:BAD|Vulnerable|Unsafe|Invalid)\b")
+negative_comment = re.compile(r"(?:#|//|::|\bREM\b).*\b(?:BAD|Vulnerable|Unsafe|Invalid)\b", re.IGNORECASE)
+script_suffixes = {".py", ".sh", ".ps1", ".mjs", ".js"}
+
+
+def package_runner_problem(line):
+    match = package_runner.search(line)
+    if not match:
+        return None
+    runner = match.group("runner").split()[0]
+    tokens = runner_token.findall(match.group("rest"))
+    auto_yes = runner in {"uvx", "pipx"}
+    package = None
+    index = 0
+    while index < len(tokens):
+        token = tokens[index]
+        if token in {"-y", "--yes"}:
+            auto_yes = True
+        elif token in {"-p", "--package", "--from"} and index + 1 < len(tokens):
+            package = package or tokens[index + 1]
+            index += 1
+        elif token.startswith(("--package=", "--from=")):
+            package = package or token.split("=", 1)[1]
+        elif not token.startswith("-") and package is None:
+            package = token
+            break
+        index += 1
+    if package is None:
+        return None
+    if floating_tag.search(package):
+        return f"floating package tag in {runner} {package}"
+    if auto_yes and not pinned_package.match(package):
+        return f"unpinned auto-installing {runner} {package}"
+    return None
+
+
+def scan_command_line(relative_text, line_number, line, *, packages):
+    if pipe_to_shell.search(line):
+        errors.append(f"{relative_text}:{line_number}: remote download piped to a shell")
+    path_match = host_path.search(line)
+    if path_match:
+        errors.append(f"{relative_text}:{line_number}: personal host path {path_match.group()}")
+    if packages:
+        problem = package_runner_problem(line)
+        if problem:
+            errors.append(f"{relative_text}:{line_number}: {problem}")
+
+
+def scan_shell_fences(relative_text, text):
+    lines = text.splitlines()
+    index = 0
+    while index < len(lines):
+        fence = re.match(r"^\s*(`{3,}|~{3,})\s*([^\s`]*)", lines[index])
+        if not fence:
+            index += 1
+            continue
+        marker = fence.group(1)
+        language = fence.group(2).lower()
+        previous = next((line for line in reversed(lines[:index]) if line.strip()), "")
+        end = index + 1
+        while end < len(lines):
+            closing = re.match(r"^\s*(`{3,}|~{3,})\s*$", lines[end])
+            if closing and closing.group(1)[0] == marker[0] and len(closing.group(1)) >= len(marker):
+                break
+            end += 1
+        body = lines[index + 1:end]
+        negative = negative_marker.search(previous) or any(negative_comment.search(line) for line in body)
+        if language in shell_fence_languages and not negative:
+            for offset, line in enumerate(body, index + 2):
+                scan_command_line(relative_text, offset, line, packages=False)
+        index = end + 1
+
+
+unicode_roots = (".agents/skills/", "scripts/")
+unicode_files = {"AGENTS.md", "README.md", "SOURCES.md"}
+fence_pattern = re.compile(r"^\.agents/skills/[^/]+/(?:SKILL\.md|references/[^/]+\.md)$")
+script_pattern = re.compile(r"^\.agents/skills/[^/]+/scripts/")
+for raw_path in tracked_paths:
+    if not raw_path:
+        continue
+    relative_text = Path(os.fsdecode(raw_path)).as_posix()
+    if not (relative_text.startswith(unicode_roots) or relative_text in unicode_files):
+        continue
+    try:
+        text = (root / relative_text).read_bytes().decode("utf-8")
+    except UnicodeDecodeError:
+        continue
+    for line_number, line in enumerate(text.splitlines(), 1):
+        for column, character in enumerate(line, 1):
+            label = deceptive_characters.get(ord(character))
+            if label and not (line_number == 1 and column == 1 and character == "\ufeff"):
+                errors.append(f"{relative_text}:{line_number}:{column}: {label} U+{ord(character):04X}")
+    if script_pattern.match(relative_text) and Path(relative_text).suffix in script_suffixes:
+        for line_number, line in enumerate(text.splitlines(), 1):
+            scan_command_line(relative_text, line_number, line, packages=True)
+    if fence_pattern.match(relative_text):
+        scan_shell_fences(relative_text, text)
 
 if errors:
     print("\n".join(errors), file=sys.stderr)
