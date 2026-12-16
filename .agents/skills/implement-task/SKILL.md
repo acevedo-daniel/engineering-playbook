@@ -87,6 +87,7 @@ Before editing, verify:
 - assumptions in the plan remain true;
 - the requested behavior is not already implemented;
 - dependencies and generated artifacts are understood;
+- version-sensitive external APIs match the installed version per [external documentation](references/external-docs.md) when local sources are not enough;
 - the intended verification boundary exists.
 
 If the plan is stale but the durable outcome is still clear, adapt the implementation to current repository reality without preserving obsolete file-level instructions.

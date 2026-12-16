@@ -36,7 +36,7 @@ Read when relevant:
 - `DEVELOPMENT.md` for current development conventions;
 - deployment or integration documentation when the outcome touches those boundaries.
 
-Do not load broad research or unrelated docs when narrower approved specifications are available.
+Do not load broad research or unrelated docs when narrower approved specifications are available; when a plan depends on version-sensitive external APIs, upgrades, or new integrations, verify them against the installed or target version per [external documentation](../implement-task/references/external-docs.md).
 
 ## Reconcile target with reality
 
