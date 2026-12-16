@@ -1,0 +1,51 @@
+# Sources and attribution
+
+| Source                                               | Upstream license | Adoption mode                                      | Upstream revision                                     |
+| ---------------------------------------------------- | ---------------- | -------------------------------------------------- | ----------------------------------------------------- |
+| [Context7](#context7)                                | MIT              | External tool integration + Conceptual inspiration | Unrecorded at initial integration                     |
+| [Ponytail](#ponytail)                                | MIT              | Conceptual inspiration                             | Unrecorded at initial integration                     |
+| [Superpowers](#superpowers)                          | MIT              | Conceptual inspiration + Adaptation                | `v7.1.0` / `522986dabe61efd8bee711a6ffe30df679cf6195` |
+| [GitHub Awesome Copilot](#github-awesome-copilot)    | MIT              | Optional external references                       | `main@09282f29d6d8c7d54a4b503fb9aa02b606f49cf4`       |
+| [Contributor Covenant 3.0](#contributor-covenant-30) | CC BY-SA 4.0     | Adaptation                                         | `3.0`                                                 |
+
+## Context7
+
+Context7 is an optional source of version-specific documentation. It informed the playbook's guidance for verifying external APIs during planning and implementation. [Upstream repository](https://github.com/upstash/context7) [MIT license](https://github.com/upstash/context7/blob/master/LICENSE)
+
+- [External documentation protocol](.agents/skills/implement-task/references/external-docs.md)
+- [Implementation skill](.agents/skills/implement-task/SKILL.md)
+- [Planning skill](.agents/skills/plan-implementation/SKILL.md)
+- [Project agent instructions template](.agents/skills/apply-playbook/assets/agents/AGENTS.template.md)
+
+## Ponytail
+
+Ponytail inspired the guidance on reusing existing behavior and choosing the simplest implementation that meets the requirements. [Upstream repository](https://github.com/DietrichGebert/ponytail) [MIT license](https://github.com/DietrichGebert/ponytail/blob/main/LICENSE)
+
+- [Planning skill](.agents/skills/plan-implementation/SKILL.md)
+- [Implementation skill](.agents/skills/implement-task/SKILL.md)
+
+## Superpowers
+
+Superpowers informed read-only review, evidence-based handling of review feedback, systematic debugging, and verification before claiming completion. It also informed how the playbook records lessons and writes testable instructions. [Upstream repository](https://github.com/obra/superpowers) [MIT license at the recorded revision](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE)
+
+- [Code review skill](.agents/skills/code-review/SKILL.md) and [reviewer prompt](.agents/skills/code-review/references/subagent-reviewer.md)
+- [Debugging reference](.agents/skills/implement-task/references/debugging.md)
+- [Lesson recording skill](.agents/skills/record-lesson/SKILL.md) and [repository rules](AGENTS.md)
+- [Test writing skill](.agents/skills/write-tests/SKILL.md) and [execution plan template](.agents/skills/plan-implementation/assets/PLAN.template.md)
+- [Read-only review scenario](scripts/evals/review-readonly.json) and [review feedback verification scenario](scripts/evals/review-feedback-verify.json)
+
+## GitHub Awesome Copilot
+
+The catalog serves as an optional reference for threat modeling, incident review, and documentation modernization. [Upstream repository](https://github.com/github/awesome-copilot) [MIT license at the recorded revision](https://github.com/github/awesome-copilot/blob/09282f29d6d8c7d54a4b503fb9aa02b606f49cf4/LICENSE)
+
+- [`threat-model-analyst`](https://github.com/github/awesome-copilot/tree/09282f29d6d8c7d54a4b503fb9aa02b606f49cf4/skills/threat-model-analyst)
+- [`incident-postmortem`](https://github.com/github/awesome-copilot/tree/09282f29d6d8c7d54a4b503fb9aa02b606f49cf4/skills/incident-postmortem)
+- [`doc-and-modernize`](https://github.com/github/awesome-copilot/tree/09282f29d6d8c7d54a4b503fb9aa02b606f49cf4/skills/doc-and-modernize)
+
+## Contributor Covenant 3.0
+
+The Code of Conduct template adapts Contributor Covenant 3.0 under CC BY-SA 4.0. [Upstream text](https://www.contributor-covenant.org/version/3/0/code_of_conduct/) [Template attribution](.agents/skills/apply-playbook/assets/github/CODE_OF_CONDUCT.md#attribution)
+
+## Third-party notices
+
+The playbook evaluates license obligations for the material actually reused. When it copies or substantially adapts third-party text, templates, or code, it preserves the upstream copyright and license notices.

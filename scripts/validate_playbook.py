@@ -27,7 +27,7 @@ for relative in sorted(os.fsdecode(path) for path in template_paths if path):
         if plain_optional_marker.match(line):
             errors.append(f"{relative}:{line_number}: non-canonical instruction; use <OPTIONAL: ...>")
 
-evidence_files = [root / "README.md", root / "AGENTS.md"]
+evidence_files = [root / "README.md", root / "AGENTS.md", root / "SOURCES.md"]
 evidence_files.extend(sorted((root / ".agents" / "skills").glob("*/SKILL.md")))
 evidence_files.extend(sorted((root / ".agents" / "skills").glob("*/references/*.md")))
 link_pattern = re.compile(r"\[[^\]]+\]\((?P<target><[^>]+>|[^)\s]+)")

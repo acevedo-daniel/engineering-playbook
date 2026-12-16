@@ -98,6 +98,10 @@ Keep procedures and reusable guidance in the owning skill, project templates in 
 
 This personal playbook is public for reference. Issues and pull requests are closed to outside contributions. Fork it if you want to adapt it.
 
+## Acknowledgments
+
+The playbook draws on Context7, Ponytail, Superpowers, and Contributor Covenant, with GitHub Awesome Copilot as an optional reference. [Sources and attribution](SOURCES.md)
+
 ## License
 
 The playbook uses the MIT license. Both installers include a copy as `PLAYBOOK_LICENSE`. [MIT license](LICENSE)

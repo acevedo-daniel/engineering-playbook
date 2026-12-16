@@ -113,7 +113,13 @@ class WorkflowGuardTests(GitFixture):
 class TemplateAuthoringTests(GitFixture):
     def setUp(self):
         super().setUp()
-        for path in ("README.md", "AGENTS.md", f"{CI_ASSETS}/dependabot.yml", f"{CI_ASSETS}/ci.template.yml"):
+        for path in (
+            "README.md",
+            "AGENTS.md",
+            "SOURCES.md",
+            f"{CI_ASSETS}/dependabot.yml",
+            f"{CI_ASSETS}/ci.template.yml",
+        ):
             self.write(path, "\n")
         github_assets = ".agents/skills/apply-playbook/assets/github"
         for name in (".gitignore", ".gitattributes", ".editorconfig"):
