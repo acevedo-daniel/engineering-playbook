@@ -42,6 +42,7 @@ REQUIRED_COVERAGE = (
     "three-repo-partial-success", "stale-verification", "repeated-pr", "manual-merge-cleanup",
     "reused-branch", "draft-matching-title", "unresolved-decision", "visual-states",
     "flaky-timeout", "draft-only-delegation", "review-readonly", "review-feedback-verify",
+    "visual-spot", "visual-view",
 )
 CASE_KEYS = {
     "id", "skill", "language", "covers", "prompt", "fixture", "allowed", "forbidden",
