@@ -1,6 +1,6 @@
 ---
 name: build-ui
-description: Use when building, restyling, or polishing user interface, such as pages, views, landing sections, dashboards, forms, or components; when the user asks to make UI look better, more premium, or more modern; or when the user asks to review a page's visual quality. Applies the project's design decisions with concrete craft defaults and proves the result with a screenshot review loop. Also use for "mejorar la UI", "que se vea más premium", or "revisar la página".
+description: Use when building, restyling, or polishing user interface, such as pages, views, landing sections, dashboards, forms, or components; when the user asks to make UI look better, more premium, or more modern; or when the user asks to review a page's visual quality. Also use for "mejorar la UI", "que se vea más premium", or "revisar la página".
 ---
 
 # Build UI
@@ -13,8 +13,8 @@ Use this skill for any change a user can see. It runs four stages in order, Mate
 - When only the legacy `design/PROJECT-DESIGN.md` exists, read it as `design/DESIGN.md`; never create a second design file beside it.
 - Before writing code, choose the verification level (`spot`, `view`, or `full`) from [review](references/review.md) › Verification levels. It decides whether `define-design` runs first and which evidence Verify needs. When the diff grows past the chosen level, raise the level.
 - At the `full` level, use the `define-design` skill first when no approved design file exists. At the `spot` or `view` level without one, apply the defaults in [craft](references/craft.md) and say so in the report.
-- Use token values only. Colors, radii, shadows, fonts, and type sizes come from the token file named in `DESIGN.md` › Token registry. Components contain no raw color values and no one-off sizes; when a value is missing, add the token first. Each [stack reference](#stack-references) shows how its styling system reads tokens and how its guard rejects raw values.
-- Keep three layers: primitives, product components that compose them, and pages that compose only those two. Only the primitive layer styles native interactive controls; when a page or product component needs a control the primitives lack, add the missing primitive instead. Each stack reference names the primitive location and the guard that enforces this.
+- Use token values only. Colors, radii, shadows, fonts, and type sizes come from the token file named in `DESIGN.md` › Token registry. Components contain no raw color values and no one-off sizes; when a value is missing, add the token first. Each [stack reference](#stack-references) shows how its styling system reads tokens and how raw values are rejected: by a lint guard where the stack reference defines one, otherwise in review.
+- Keep three layers: primitives, product components that compose them, and pages that compose only those two. Only the primitive layer styles native interactive controls; when a page or product component needs a control the primitives lack, add the missing primitive instead. A framework stack reference names the primitive location and the lint guard that enforces this; where no guard applies, enforce it in review.
 - Extend a primitive with a variant instead of restyling it at the call site.
 - Use real or coherent demo content. Never ship lorem ipsum, invented metrics, testimonials, customer logos, or features the product does not have.
 - The work is done when the Verify evidence passes review, not when the code compiles.
@@ -28,8 +28,8 @@ When sources disagree, follow the user's request, then UI-SPEC, then `DESIGN.md`
 Run this stage when the token file or the primitive layer does not yet match `design/DESIGN.md`: after `define-design` approval, when a change adds or alters a token or primitive, and during a redesign. Skip it when both already match.
 
 1. Write or update the token file named in Token registry, one entry per registry row, through the matching stack reference. Keep raw values in the token file only.
-2. Set up or extend the primitive layer through the same stack reference, with one variant per distinct control role.
-3. Add or extend the stack's guard against raw values and unstyled native controls. During a redesign, scope the guard to the directories or views already migrated and widen it as each one migrates, per [architecture](references/architecture.md) › Incremental redesigns. Never widen its exceptions to silence a migrated directory.
+2. Set up or extend the primitive layer through the same stack reference, with one variant per distinct control role. Verify fast-moving framework or component-library APIs against the installed version per [external documentation](../implement-task/references/external-docs.md) before initializing or adding primitives.
+3. Add or extend the stack's guard against raw values and unstyled native controls where its stack reference defines one; otherwise enforce the same boundary in review. During a redesign, scope the guard to the directories or views already migrated and widen it as each one migrates, per [architecture](references/architecture.md) › Incremental redesigns. Never widen its exceptions to silence a migrated directory.
 4. When `design/references/00-approved-*` captures exist, capture the optional design preview route when the stack provides one, or else a representative view, at the same width and scheme, and compare it with them. Report each gap as a review finding.
 
 ## Build
@@ -67,7 +67,7 @@ Never report a visual result you did not capture and look at. These captures are
 Optional adapters plug into these stages only when their row in [the adapter table](../define-design/references/adapters.md) holds, and only after asking as that row says. The table owns the triggers; do not restate them.
 
 - Materialize: a design-token build step reads the same Token registry.
-- Materialize and Build: Storybook documents primitives and product components in isolation.
+- Materialize and Build: Storybook documents primitives and product components in isolation and complements the optional design preview route without replacing it. When its MCP add-on runs on the dev server, use only the tools the server lists, because tool names and their requirements change between Storybook versions: read existing component docs before adding a component, and run story tests under the `write-tests` determinism and budget rules.
 - Build: Figma MCP reads the user's Figma sources. Detect Chrome DevTools MCP passively when the session already provides it and use it to inspect the running app; never install it per project.
 - Verify: axe runs through the capture helper's `runA11y` hook, and Lighthouse CI stays optional for the routes its row names.
 
@@ -75,7 +75,7 @@ No adapter replaces Verify captures or the inspection in [review](references/rev
 
 ## Drift rule
 
-Change `design/DESIGN.md` › Token registry and the token file in the same change. When a change adds, removes, or alters a reachable view state, update that view's States in `design/UI-SPEC.md` (or `design/ui-spec/<view>.md`) in the same change. When review fixes the same visual finding twice in a project, add it to `design/DESIGN.md` › Product anti-patterns; when it applies to every project, route it through `record-lesson`.
+Change `design/DESIGN.md` › Token registry and the token file in the same change. When a change adds, removes, or alters a reachable view state, update that view's States in `design/UI-SPEC.md` (or `design/ui-spec/<view>.md`) in the same change. When review fixes the same visual finding twice in a project, add it to `design/DESIGN.md` › Product anti-patterns; when it applies to every project, route it through `record-lesson`. When the project keeps stories for its components, update the affected story in the same change as its primitive or variant.
 
 ## Review mode
 
@@ -86,7 +86,7 @@ When the user asks to review or audit a page without changing it, run Verify ste
 Read the references that match the project:
 
 - [Web and CSS](references/stacks/web-css.md): CSS properties, breakpoints, and ARIA state for any browser UI.
-- [React, Tailwind CSS v4, and shadcn/ui](references/stacks/react-tailwind-shadcn.md): token mapping, theming, variants, fonts, lint guard, rendering hygiene, and the optional design preview route.
+- [React, Tailwind CSS v4, and shadcn/ui](references/stacks/react-tailwind-shadcn.md): primitive setup (shadcn/ui is the preferred, optional default for new projects), token mapping, theming, variants, fonts, lint guards, rendering and server boundaries, and the optional design preview route.
 
 For another stack, apply the same contract with its own theming mechanism and an equivalent guard.
 
