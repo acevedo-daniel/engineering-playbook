@@ -77,7 +77,7 @@ python -m unittest discover -s scripts/tests -v
 python scripts/evaluate_skills.py --self-test
 ```
 
-The optional UI review smoke test exercises a real browser against loading, error, and populated states. It also checks that a page with known defects fails review. Run `python scripts/tests/test_ui_review.py --browser-smoke` with Node.js and Playwright's Chromium installed. Set `PLAYWRIGHT_MODULE` to the Playwright package directory if Node.js cannot resolve it. [UI review instructions](.agents/skills/build-ui/references/review.md)
+The optional UI review smoke test exercises a real browser against loading, error, and populated states. It also checks that a page with known defects fails review. Run `python scripts/tests/test_ui_review.py --browser-smoke` with Node.js and Playwright's Chromium installed. Set `PLAYWRIGHT_MODULE` to the Playwright package directory if Node.js cannot resolve it. CI runs it as `UI Review Smoke` on Linux when a pull request changes the build-ui review scripts, the smoke test, or `ci.yml`, and on every manual run. [UI review instructions](.agents/skills/build-ui/references/review.md)
 
 ## Evaluate a skill with an agent
 

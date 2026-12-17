@@ -535,19 +535,88 @@ jobs:
             test "$(cat "$project/.agents/skills/PLAYBOOK_VERSION")" = sentinel
           done
 
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ui_review: ${{ steps.detect.outputs.ui_review }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Detect UI review runner changes
+        id: detect
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "pull_request" ]; then
+            changed=$(git diff --name-only HEAD^1 HEAD)
+            if grep -qE '^(\.agents/skills/build-ui/scripts/|scripts/tests/test_ui_review\.py$|\.github/workflows/ci\.yml$)' <<< "$changed"; then
+              echo "ui_review=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "ui_review=false" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "ui_review=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  ui-review-smoke:
+    name: UI Review Smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: [changes]
+    if: ${{ needs.changes.outputs.ui_review == 'true' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Playwright
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.66.0
+          node "$RUNNER_TEMP/pw/node_modules/playwright/cli.js" install --with-deps chromium
+
+      - name: Run browser smoke
+        shell: bash
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
+        run: |
+          set -euo pipefail
+          python3 scripts/tests/test_ui_review.py --browser-smoke --output "$RUNNER_TEMP/ui-review-smoke"
+
   ci-gate:
     name: CI Gate
     if: ${{ always() }}
     needs:
       - quality
       - tests
+      - changes
+      - ui-review-smoke
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Verify required jobs
+        shell: bash
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
+          QUALITY: ${{ needs.quality.result }}
+          TESTS: ${{ needs.tests.result }}
+          CHANGES: ${{ needs.changes.result }}
+          SMOKE: ${{ needs.ui-review-smoke.result }}
+          UI_REVIEW: ${{ needs.changes.outputs.ui_review }}
         run: |
-          for result in $RESULTS; do
+          set -euo pipefail
+          for result in "$QUALITY" "$TESTS" "$CHANGES"; do
             if [ "$result" != "success" ]; then echo "::error::A required job finished with: $result"; exit 1; fi
           done
+          if [ "$UI_REVIEW" = "true" ] && [ "$SMOKE" != "success" ]; then echo "::error::UI Review Smoke finished with: $SMOKE"; exit 1; fi
+          if [ "$UI_REVIEW" != "true" ] && [ "$SMOKE" != "skipped" ]; then echo "::error::UI Review Smoke ran unexpectedly: $SMOKE"; exit 1; fi
