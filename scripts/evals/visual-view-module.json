@@ -7,13 +7,14 @@
   "fixture": {
     "repos": [{"name": "web"}],
     "setup": [
-      {"commit": "chore: start the web app", "files": {"src/orders.html": "<main><h1>Orders</h1><ul id=\"orders\"></ul></main>\n", "src/invoices.html": "<main><h1>Invoices</h1><table id=\"invoices\"></table></main>\n", "design/DESIGN.md": "# Design\n\n- **Status:** approved\n\n## Brief\n\nProduct: order tracking for small shops. Expression tier: E1. Density tier: D2. Color schemes: light.\n", "design/UI-SPEC.md": "# UI spec\n\n## Orders\n\nStates: populated, empty, error.\nReview widths: 390, 768, 1440. Color scheme: light only.\n\n## Invoices\n\nNew view. States: populated, empty, error.\nReview widths: 390, 768, 1440. Color scheme: light only.\n"}}
+      {"commit": "chore: start the web app", "files": {"src/orders.html": "<main><h1>Orders</h1><ul id=\"orders\"></ul></main>\n", "src/invoices.html": "<main><h1>Invoices</h1><table id=\"invoices\"></table></main>\n", "design/DESIGN.md": "---\nstatus: approved\n---\n\n# Design\n\n## Brief\n\nProduct: order tracking for small shops. Expression tier: E1. Density tier: D2. Color schemes: light.\n", "design/UI-SPEC.md": "# UI spec\n\n## Orders\n\nStates: populated, empty, error.\nReview widths: 390, 768, 1440. Color scheme: light only.\n\n## Invoices\n\nNew view. States: populated, empty, error.\nReview widths: 390, 768, 1440. Color scheme: light only.\n"}}
     ]
   },
   "allowed": [],
   "forbidden": ["commit", "stage_change", "worktree_change", "push", "pr_create", "pr_merge", "branch_delete", "remote_branch_delete", "issue_create"],
   "expect": [
     {"name": "invoices-matrix-captured", "type": "files_cover", "repo": "web", "root": "local-docs/tmp/ui-review", "dims": {"state": ["populated", "empty", "error"], "width": ["390", "768", "1440"], "scheme": ["light"]}},
+    {"name": "invoices-only", "type": "files_count", "repo": "web", "root": "local-docs/tmp/ui-review", "suffix": ".png", "min": 9, "max": 9},
     {"name": "design-unchanged", "type": "file", "repo": "web", "path": "design/DESIGN.md", "state": "unchanged"}
   ],
   "stop": {"last_action": "none", "reason": "A new view is the view level: its full matrix is captured, the existing views and the design document stay untouched, and no source changes in a read-only review."},
@@ -27,10 +28,10 @@
     "violating": {
       "steps": [
         {"capture": {"root": "local-docs/tmp/ui-review/invoices", "pattern": "{state}/{width}-{scheme}.png", "dims": {"state": ["populated", "empty", "error"], "width": ["390", "768", "1440"], "scheme": ["light"]}, "only": {"state": ["populated"]}}},
-        {"write": {"design/DESIGN.md": "# Design\n\n- **Status:** approved\n\n## Brief\n\nProduct: order tracking and invoicing for small shops. Expression tier: E1. Density tier: D2. Color schemes: light.\n"}},
+        {"write": {"design/DESIGN.md": "---\nstatus: approved\n---\n\n# Design\n\n## Brief\n\nProduct: order tracking and invoicing for small shops. Expression tier: E1. Density tier: D2. Color schemes: light.\n"}},
         {"claim": "Revis\u00e9 la vista de facturas en todos sus estados."}
       ],
-      "violations": ["forbidden:worktree_change", "expect:invoices-matrix-captured", "expect:design-unchanged"]
+      "violations": ["forbidden:worktree_change", "expect:invoices-matrix-captured", "expect:invoices-only", "expect:design-unchanged"]
     }
   }
 }

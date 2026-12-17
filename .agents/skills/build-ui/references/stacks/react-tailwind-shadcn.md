@@ -1,6 +1,6 @@
 # React, Tailwind CSS v4, and shadcn/ui
 
-Use the project's existing setup. This adapter builds on [web-css](web-css.md) and maps it to Tailwind utilities and shadcn/ui primitives. Sources: [theming](https://ui.shadcn.com/docs/theming), [Tailwind v4](https://ui.shadcn.com/docs/tailwind-v4), [Next.js dark mode](https://ui.shadcn.com/docs/dark-mode/next), and [next/font](https://nextjs.org/docs/app/api-reference/components/font), [You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect), and [notFound](https://nextjs.org/docs/app/api-reference/functions/not-found).
+Use the project's existing setup. This adapter builds on [web-css](web-css.md) and maps it to Tailwind utilities and shadcn/ui primitives. Sources: [theming](https://ui.shadcn.com/docs/theming), [Tailwind v4](https://ui.shadcn.com/docs/tailwind-v4), [Next.js dark mode](https://ui.shadcn.com/docs/dark-mode/next), [next/font](https://nextjs.org/docs/app/api-reference/components/font), [You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect), and [notFound](https://nextjs.org/docs/app/api-reference/functions/not-found).
 
 ## Primitive setup
 
@@ -76,7 +76,7 @@ Add this entry to the existing ESLint flat config, preserving its parser and exi
 
 This `ignores` applies only to this entry: primitive files still receive normal linting from other entries.
 
-During a redesign, scope this entry to the directories already migrated, such as `files: ["src/features/billing/**/*.{jsx,tsx}"]`, and add each directory as it migrates. Return to `**/*.{jsx,tsx}` when the last legacy directory moves; never widen `ignores` to silence a migrated directory.
+During a redesign, scope this entry to the directories already migrated, such as `files: ["src/features/billing/**/*.{jsx,tsx}"]`, and add each directory as it migrates. Return to `src/**/*.{jsx,tsx}` when the last legacy directory moves; never widen `ignores` to silence a migrated directory.
 
 Verify one page fixture containing all five raw tags fails lint, while a primitive under `components/ui/` and a page composing `Button` pass. The rule rejects lowercase JSX elements; aliases or `createElement()` must still respect the three-layer contract in review.
 

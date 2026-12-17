@@ -48,7 +48,7 @@ Evaluate through both lenses — **requirements alignment** and **code quality**
 4. **Scale under expected load:** check-then-write races, unbounded memory or lists, N+1 queries, or per-process state where concurrency requires shared coordination.
 5. **Tests proportional to risk:** new or changed non-trivial logic (domain branches, loops, parsers, money, data writes, security) lacking focused tests that fail when it breaks, or tests that mock away the boundary under test.
 6. **Maintainability and simplicity:** dead code, duplicated logic, speculative abstractions, wrappers, options, or configuration without concrete justification, or functions mixing unrelated jobs. Prefer fixes that simplify or delete code while preserving clarity and safety.
-7. **Design drift.** Flag token value changes that omit the corresponding update to `design/DESIGN.md` › Token registry. Flag changes to reachable view states that omit the corresponding States update in `design/UI-SPEC.md` or `design/ui-spec/<view>.md` in the same diff. Check that UI evidence matches the applicable level (`spot`, `view`, or `full`) in build-ui [review](../build-ui/references/review.md) › Verification levels.
+7. **Design drift:** flag token value changes that omit the corresponding update to `design/DESIGN.md` › Token registry. Flag changes to reachable view states that omit the corresponding States update in `design/UI-SPEC.md` or `design/ui-spec/<view>.md` in the same diff. When the author reports UI evidence, check that its level and cells match the applicable level (`spot`, `view`, or `full`) in build-ui [review](../build-ui/references/review.md) › Verification levels.
 
 ### 5. Report format
 
