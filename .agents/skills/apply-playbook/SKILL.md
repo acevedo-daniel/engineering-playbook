@@ -37,8 +37,8 @@ Create only documents with a distinct responsibility; use an existing document w
 | TESTING             | Strategy, layers, data/dependencies, commands                               | Product scope, testing theory                          |
 | DEPLOYMENT          | Topology, configuration, release flow, migrations                           | Generic cloud advice, hypothetical hosting             |
 | DEVELOPMENT-ROADMAP | Direction, phase sequencing, scope boundaries, exit criteria                | Implementation details, issue tracking, changelog      |
-| DESIGN              | Product visual direction, color/type/geometry tokens                        | View-level specs, component implementation             |
-| UI-SPEC             | View specs, states, responsive rules, component behavior                    | Visual direction, global principles                    |
+| DESIGN              | Visual direction, voice, checkable visual rules, token registry             | View-level specs, component implementation             |
+| UI-SPEC             | Routes, critical flows, view specs, states, responsive exceptions           | Visual direction, tokens                               |
 | ADR                 | Significant, durable, costly-to-reverse decision; options, consequences     | Routine choices, system overview, planning status      |
 
 ## Evidence and decisions

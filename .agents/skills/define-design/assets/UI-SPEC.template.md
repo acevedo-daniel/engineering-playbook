@@ -5,13 +5,13 @@ status: template
 <!--
 TEMPLATE — UI-SPEC.md
 Place: /design/UI-SPEC.md
-When: multiple views need explicit content order, states, or responsive behavior.
+When: The product has more than one view whose content order or states are not obvious, or the project is greenfield or a redesign with a multi-step flow or more than one route.
 Remove this comment when materializing the document.
 -->
 
 # UI Specification
 
-This document owns view structure and behavior. Inherit visual decisions and Voice from `DESIGN.md`. Specify only states the product can actually reach.
+This document owns routes, critical flows, view structure, states, and copy. Inherit visual decisions and Voice from `DESIGN.md`. Specify only states the product can actually reach.
 
 ## Global interface rules
 
@@ -26,7 +26,9 @@ This document owns view structure and behavior. Inherit visual decisions and Voi
 
 ## System states
 
-| State               | Presentation and behavior                                                      |
+These are the global defaults for every view. A view's States table records only how it differs from them.
+
+| State               | Default presentation and behavior                                              |
 | ------------------- | ------------------------------------------------------------------------------ |
 | Default / populated | <FILL: normal content and available actions>                                   |
 | Loading             | <FILL: pending content and interaction availability>                           |
@@ -42,7 +44,17 @@ This document owns view structure and behavior. Inherit visual decisions and Voi
 
 The README screenshot column lists only views shown in README. When a listed view changes, regenerate its screenshot with the project's Screenshots command in the same change.
 
-Beyond about eight views, split view details into `design/ui-spec/<view>.md` and link them from this document. Keep global rules, system states, and route inventory here.
+Beyond about eight views, split view details into `design/ui-spec/<view>.md` and link them from this document. Keep global rules, system states, route inventory, and critical flows here.
+
+## Critical flows
+
+<!-- <OPTIONAL: required for greenfield projects and redesigns with a multi-step flow or more than one route; otherwise omit> -->
+
+List one or two flows whose failure would make the product unusable.
+
+| Flow         | Entry route   | Steps (view -> action)                | Success signal               | Failure and recovery                         |
+| ------------ | ------------- | ------------------------------------- | ---------------------------- | -------------------------------------------- |
+| <FILL: name> | <FILL: route> | <FILL: ordered view and action pairs> | <FILL: observable end state> | <FILL: what fails and how the user recovers> |
 
 ## Views
 
@@ -76,13 +88,13 @@ Repeat this block per view, or link its detail file after splitting.
 
 Each row must be reproducible at every review width and color scheme as `<view>/<state>/<width>-<scheme>.png`. Trigger a state with deterministic demo data and the project's existing test setup, and give an observable Ready when signal, never a fixed delay.
 
-| State ID   | Setup or fixture                                                  | Ready when                                     | Expected behavior                                  | Recovery                           |
-| ---------- | ----------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------- | ---------------------------------- |
-| populated  | <FILL: demo data or test fixture that fills the view>             | <FILL: element or text visible when complete>  | <FILL: content and available actions>              | None                               |
-| loading    | <FILL: request held by the test setup until capture is complete>  | <FILL: pending indicator visible>              | <FILL: pending content and interaction limits>     | None                               |
-| empty      | <FILL: fixture with no records>                                   | <FILL: empty message visible>                  | <FILL: explanation and next action>                | <FILL: action that adds content>   |
-| error      | <FILL: test setup that fails the request>                         | <FILL: error message visible>                  | <FILL: message, preserved input, differences>      | <FILL: retry or recovery action>   |
-| validation | <FILL: invalid input submitted through the form>                  | <FILL: field error associated with its input>  | <FILL: inline errors and preserved values>         | <FILL: correction path>            |
+| State ID   | Setup or fixture                                                 | Ready when                                    | Differs from System states                         | Recovery                         |
+| ---------- | ---------------------------------------------------------------- | --------------------------------------------- | -------------------------------------------------- | -------------------------------- |
+| populated  | <FILL: demo data or test fixture that fills the view>            | <FILL: element or text visible when complete> | <FILL: view-specific content and actions, or None> | None                             |
+| loading    | <FILL: request held by the test setup until capture is complete> | <FILL: pending indicator visible>             | <FILL: view-specific pending content, or None>     | None                             |
+| empty      | <FILL: fixture with no records>                                  | <FILL: empty message visible>                 | <FILL: view-specific next action, or None>         | <FILL: action that adds content> |
+| error      | <FILL: test setup that fails the request>                        | <FILL: error message visible>                 | <FILL: preserved input and differences, or None>   | <FILL: retry or recovery action> |
+| validation | <FILL: invalid input submitted through the form>                 | <FILL: field error associated with its input> | <FILL: inline errors and preserved values>         | <FILL: correction path>          |
 
 #### Copy
 
