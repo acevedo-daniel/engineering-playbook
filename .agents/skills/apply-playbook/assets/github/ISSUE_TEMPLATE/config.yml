@@ -1,3 +1,11 @@
+# TEMPLATE - config.yml
+# Place: /.github/ISSUE_TEMPLATE/config.yml
+# When: The repository configures the GitHub issue chooser.
+# Rules: Set blank_issues_enabled to false when the repository requires an issue form for every accepted issue type.
+# Keep the security advisory entry only when GitHub Private Vulnerability Reporting is confirmed enabled.
+# Remove contact_links if there are no entries left.
+# Remove this header comment before committing to a project.
+
 blank_issues_enabled: true
 contact_links:
   - name: Report a security vulnerability

@@ -1,3 +1,9 @@
+# TEMPLATE - bug_report.yml
+# Place: /.github/ISSUE_TEMPLATE/bug_report.yml
+# When: The repository accepts bug reports through GitHub issues.
+# Rules: Use a label and environment examples that match the project.
+# Remove this header comment before committing to a project.
+
 name: Bug report
 description: Report behavior that is wrong or broken
 labels:
@@ -26,6 +32,7 @@ body:
       label: Environment
       description: Only what is relevant to the bug.
       placeholder: |
+        Version / commit: <version or commit SHA>
         OS: Windows 11
         Runtime: Node 24
         Browser: Chrome

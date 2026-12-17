@@ -1,7 +1,7 @@
 <!--
 TEMPLATE — PROJECT.md
 Place: /docs/PROJECT.md
-When: product/domain scope needs a durable source of truth beyond the README.
+When: product/domain scope needs a durable source of truth beyond the README. For small libraries, CLIs, and tools, keep purpose and scope in the README when it covers both fully.
 Rules:
 - State business rules, not their technical implementation.
 - Do not duplicate architecture, setup, or deployment detail.
@@ -33,6 +33,11 @@ Rules:
 - <FILL: explicit non-goal or deferred capability>
 - <FILL: explicit non-goal or deferred capability>
 
+<!-- <OPTIONAL: include when distinct user roles or permissions shape product behavior> -->
+## Actors and roles
+
+- **<FILL: actor or role>** — <FILL: responsibilities and permissions that affect product behavior>
+
 <!-- <OPTIONAL: include when end-to-end flows clarify product behavior> -->
 ## Core workflows
 
@@ -57,7 +62,14 @@ Rules:
 
 <FILL: concise project origin, ownership, or historical context>
 
+<!-- <OPTIONAL: include when domain terminology could be ambiguous across code, docs, or users> -->
+## Glossary
+
+| Term                | Definition                                  |
+| ------------------- | ------------------------------------------- |
+| <FILL: domain term> | <FILL: what the term means in this project> |
+
+<!-- <OPTIONAL: include when related documents exist; list only those> -->
 ## Related documentation
 
-<!-- List only documents that actually exist. -->
 - [<FILL: Document Name>](<FILL: relative path>)

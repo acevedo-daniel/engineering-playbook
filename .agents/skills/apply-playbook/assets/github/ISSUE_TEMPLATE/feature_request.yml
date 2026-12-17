@@ -1,3 +1,9 @@
+# TEMPLATE - feature_request.yml
+# Place: /.github/ISSUE_TEMPLATE/feature_request.yml
+# When: The repository accepts feature proposals through GitHub issues.
+# Rules: Use a label that exists in the repository.
+# Remove this header comment before committing to a project.
+
 name: Feature request
 description: Suggest a capability or improvement
 labels:

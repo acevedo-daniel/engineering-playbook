@@ -4,9 +4,10 @@ Place: /docs/TESTING.md
 When: testing has multiple meaningful layers, special data, or release gates.
 Rules:
 - Prefer the lowest reliable testing boundary: Unit → Integration → E2E.
-- Include only test layers the repository actually has.
+- Include only test layers the repository actually runs.
 - Do not invent target percentages or describe mocks as real-stack tests.
 - Local test commands must reproduce CI validation checks.
+- Use test commands from the project's manifests or scripts. Link to the test commands listed in AGENTS.md and list the rest here directly.
 - Delete sections that do not apply.
 - Remove this comment before use.
 -->
@@ -19,15 +20,14 @@ Rules:
 
 <FILL: what the project verifies, how confidence is distributed across test boundaries, and what isolation guarantees each layer provides.>
 
-Use **Unit → Integration → E2E** as the preferred boundary order, not as a required percentage distribution or fixed shape.
-
 ## Test layers
 
-| Layer       | Purpose                                                                          | Tool / location                                          |
-| ----------- | -------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| Unit        | <FILL: domain logic, rules, pure services without external infrastructure>       | `<FILL: runner and path, e.g. vitest tests/unit>`        |
-| Integration | <FILL: queries, transactions, repository implementations, framework boundaries>  | `<FILL: runner and path, e.g. vitest tests/integration>` |
-| E2E         | <FILL: critical user journeys and browser flows through the running application> | `<FILL: runner and path, e.g. playwright tests/e2e>`     |
+| Layer          | Purpose                                                                                     | Tool / location                |
+| -------------- | ------------------------------------------------------------------------------------------- | ------------------------------ |
+| Unit           | <FILL: isolated logic or behavior this layer verifies>                                      | `<FILL: runner and test path>` |
+| Integration    | <OPTIONAL: describe real integration boundaries covered and delete this row if absent>      | `<FILL: runner and test path>` |
+| Contract / CLI | <OPTIONAL: describe interface or CLI contracts checked and delete this row if absent>       | `<FILL: runner and test path>` |
+| E2E            | <OPTIONAL: describe workflows tested through the full system and delete this row if absent> | `<FILL: runner and test path>` |
 
 <!-- <OPTIONAL: include when tests require fixtures, databases, or non-obvious setup> -->
 ## Test data and dependencies
@@ -38,9 +38,16 @@ Use **Unit → Integration → E2E** as the preferred boundary order, not as a r
 
 ## Run tests
 
-Run the Test and E2E commands in [AGENTS.md › Commands](../AGENTS.md#commands).
+<!-- <OPTIONAL: include when tests need extra setup> -->
+<FILL: setup steps needed before running the tests, such as starting a test database>
 
-<FILL: setup a run needs beyond those commands, such as starting a test database; delete this line if none>
+<!-- <OPTIONAL: include when AGENTS.md lists test commands> -->
+Use the test commands in [AGENTS.md › Commands](../AGENTS.md#commands).
+
+<!-- <OPTIONAL: include for test commands without an entry in AGENTS.md, including projects without AGENTS.md> -->
+```bash
+<FILL: test commands from the project's manifests or scripts>
+```
 
 <!-- <OPTIONAL: include when browser or full-system flows require explanation> -->
 ## End-to-end verification
@@ -63,7 +70,7 @@ Run the Test and E2E commands in [AGENTS.md › Commands](../AGENTS.md#commands)
 
 <FILL: pipeline jobs (Quality, Tests, Integration, Contract, E2E, Production, Docker; or scoped <Gate> / <Scope>) and the required CI Gate merge contract protecting main>
 
+<!-- <OPTIONAL: include when related documents exist; list only those> -->
 ## Related documentation
 
-<!-- List only documents that actually exist. -->
 - [<FILL: Document Name>](<FILL: relative path>)

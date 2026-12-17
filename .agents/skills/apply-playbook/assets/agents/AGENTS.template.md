@@ -4,7 +4,7 @@ Place: /AGENTS.md
 When: the repository is maintained with coding agents.
 Rules:
 - Keep commands aligned with the project's actual manifests and scripts.
-- Delete optional rows or sections that do not apply and remove this comment before use.
+- Delete optional rows, lines, sentences, or sections that do not apply. Remove all template markers and this comment before use.
 -->
 
 # <FILL: Project Name> - Agent Instructions
@@ -18,14 +18,14 @@ Rules:
 | Task                     | Command                                                                                                                         |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
 | Verify (mirrors CI Gate) | `<FILL: one command that runs every CI Gate check locally>`                                                                     |
-| Install                  | `<FILL: install command>`                                                                                                       |
-| Dev                      | `<FILL: development command>`                                                                                                   |
+| Install                  | `<OPTIONAL: install command; delete the row if none>`                                                                           |
+| Dev                      | `<OPTIONAL: development command; delete the row if none>`                                                                       |
 | Format check             | `<OPTIONAL: format check command; delete the row if none>`                                                                      |
-| Lint                     | `<FILL: lint command>`                                                                                                          |
-| Type check               | `<FILL: type-check command>`                                                                                                    |
-| Test                     | `<FILL: test command>`                                                                                                          |
+| Lint                     | `<OPTIONAL: lint command; delete the row if none>`                                                                              |
+| Type check               | `<OPTIONAL: type-check command; delete the row if none>`                                                                        |
+| Test                     | `<OPTIONAL: test command; delete the row if none>`                                                                              |
 | E2E                      | `<OPTIONAL: E2E command; delete the row if none>`                                                                               |
-| Build                    | `<FILL: build command>`                                                                                                         |
+| Build                    | `<OPTIONAL: build command; delete the row if none>`                                                                             |
 | Screenshots              | `<OPTIONAL: command that regenerates README screenshots from deterministic demo data; delete the row if the project has no UI>` |
 
 ## Key paths
@@ -35,7 +35,7 @@ Source: `<FILL: source path>`; tests: `<FILL: test path>`; configuration: `<FILL
 ## Technology
 
 - **Language / Runtime:** <FILL: language and runtime version>
-- **Framework:** <FILL: framework>
+- **Framework:** <OPTIONAL: framework; delete this line if none>
 - **Persistence:** <OPTIONAL: persistence technology; delete this line if none>
 - **Package / Build tooling:** <FILL: package manager and build tool>
 - **Key boundaries:** <OPTIONAL: short architecture or directory map; delete this line if unnecessary>
@@ -52,7 +52,7 @@ Source: `<FILL: source path>`; tests: `<FILL: test path>`; configuration: `<FILL
 - Run the Verify command before reporting work as done; never claim a check passed unless it ran.
 - If the same check fails after two fix attempts, stop and report the command, the output, and your hypothesis.
 - Never weaken, skip, or retry a check to make it pass.
-- Engineering artifacts (code, docs, branches, commits, PRs) are in English; user-facing copy follows `design/PROJECT-DESIGN.md` › Voice.
+- Engineering artifacts (code, docs, branches, commits, PRs) are in English.<OPTIONAL: User-facing copy follows design/PROJECT-DESIGN.md › Voice; delete this sentence if the project has no UI.>
 - Planning labels (phase, task, and milestone numbers) never appear in branches, commits, PRs, files, or identifiers.
 - Git actions follow the `git-delivery` skill: honor the commit choice for each task (`not committed` holds until released), and stop at the last authorized action. A push, PR, or merge request never authorizes a new commit.
 - Current code is evidence of what exists. `docs/DEVELOPMENT-ROADMAP.md`, `design/PROJECT-DESIGN.md`, and `design/UI-SPEC.md` are the approved target.
@@ -83,6 +83,7 @@ Source: `<FILL: source path>`; tests: `<FILL: test path>`; configuration: `<FILL
 | Hand work to a teammate                              | `delegate-task`       |
 | Bootstrap or audit this project against the playbook | `apply-playbook`      |
 | Record a recurring agent mistake                     | `record-lesson`       |
+
 <!-- <OPTIONAL: include when teammates receive tasks as GitHub issues> -->
 ## Delegation
 

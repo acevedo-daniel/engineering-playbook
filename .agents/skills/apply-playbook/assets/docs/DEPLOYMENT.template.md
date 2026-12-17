@@ -1,9 +1,10 @@
 <!--
 TEMPLATE — DEPLOYMENT.md
 Place: /docs/DEPLOYMENT.md
-When: the project has a real deployment with non-trivial configuration, sequencing, or migrations.
+When: the project operates hosted infrastructure with non-trivial configuration, sequencing, or migrations. Libraries, CLIs, and tools use this guide only when they operate hosted infrastructure.
 Rules:
 - Describe the deployment that exists, not hypothetical alternatives.
+- Use one Components section and repeat its subsection for each hosted component.
 - Never include secret values.
 - Delete sections that do not apply.
 - Remove this comment before use.
@@ -35,8 +36,10 @@ Rules:
 
 <FILL: how to return to the previous release, how long it takes, and what cannot be rolled back, such as applied migrations>
 
-<!-- <OPTIONAL: include once per hosted component> -->
-## <FILL: Component Name>
+<!-- <OPTIONAL: include per hosted component> -->
+## Components
+
+### <FILL: Component Name>
 
 - **Config:** `<FILL: manifest / dockerfile / config path>`
 - **Build:** `<FILL: build command>`
@@ -68,7 +71,12 @@ Safety rules:
 
 <FILL: what the validation proves>
 
+<!-- <OPTIONAL: include when logs, metrics, health checks, or alert channels are configured in production> -->
+## Observability and health
+
+<FILL: what production signals are available, where operators find them, and where any alerts are routed>
+
+<!-- <OPTIONAL: include when related documents exist; list only those> -->
 ## Related documentation
 
-<!-- List only documents that actually exist. -->
 - [<FILL: Document Name>](<FILL: relative path>)
