@@ -1,12 +1,19 @@
 # Sources and attribution
 
-| Source                                               | Upstream license | Adoption mode                                      | Upstream revision                                     |
-| ---------------------------------------------------- | ---------------- | -------------------------------------------------- | ----------------------------------------------------- |
-| [Context7](#context7)                                | MIT              | External tool integration + Conceptual inspiration | Unrecorded at initial integration                     |
-| [Ponytail](#ponytail)                                | MIT              | Conceptual inspiration                             | Unrecorded at initial integration                     |
-| [Superpowers](#superpowers)                          | MIT              | Conceptual inspiration + Adaptation                | `v7.1.0` / `522986dabe61efd8bee711a6ffe30df679cf6195` |
-| [GitHub Awesome Copilot](#github-awesome-copilot)    | MIT              | Conceptual inspiration + Optional references       | `main@09282f29d6d8c7d54a4b503fb9aa02b606f49cf4`       |
-| [Contributor Covenant 3.0](#contributor-covenant-30) | CC BY-SA 4.0     | Adaptation                                         | `3.0`                                                 |
+| Source                                                                      | Upstream license | Adoption mode                                      | Upstream revision                                     |
+| --------------------------------------------------------------------------- | ---------------- | -------------------------------------------------- | ----------------------------------------------------- |
+| [Context7](#context7)                                                       | MIT              | External tool integration + Conceptual inspiration | Unrecorded at initial integration                     |
+| [Ponytail](#ponytail)                                                       | MIT              | Conceptual inspiration                             | Unrecorded at initial integration                     |
+| [Superpowers](#superpowers)                                                 | MIT              | Conceptual inspiration + Adaptation                | `v7.1.0` / `522986dabe61efd8bee711a6ffe30df679cf6195` |
+| [GitHub Awesome Copilot](#github-awesome-copilot)                           | MIT              | Conceptual inspiration + Optional references       | `main@09282f29d6d8c7d54a4b503fb9aa02b606f49cf4`       |
+| [Contributor Covenant 3.0](#contributor-covenant-30)                        | CC BY-SA 4.0     | Adaptation                                         | `3.0`                                                 |
+| [Keep a Changelog](#keep-a-changelog)                                       | MIT              | Conceptual inspiration + Adaptation                | `v1.1.0`                                              |
+| [Diataxis](#diataxis)                                                       | CC BY-SA 4.0     | Conceptual inspiration                             | Unrecorded                                            |
+| [Google Technical Writing](#google-technical-writing)                       | CC BY 4.0        | Conceptual inspiration                             | Unrecorded                                            |
+| [C4 Model](#c4-model)                                                       | CC BY 4.0        | Conceptual inspiration                             | Unrecorded                                            |
+| [Architecture Decision Records (MADR)](#architecture-decision-records-madr) | MIT OR CC0-1.0   | Conceptual inspiration                             | `4.0.0`                                               |
+| [GitHub Docs](#github-docs)                                                 | CC BY 4.0 / MIT  | Conceptual inspiration                             | Unrecorded                                            |
+| [awesome-readme](#awesome-readme)                                           | CC0-1.0          | Conceptual inspiration                             | `e7c642ba46cbce49f8fe40a508b2da25082bd9f0`            |
 
 ## Context7
 
@@ -59,6 +66,56 @@ Optional external references:
 ## Contributor Covenant 3.0
 
 The Code of Conduct template adapts Contributor Covenant 3.0 under CC BY-SA 4.0. [Upstream text](https://www.contributor-covenant.org/version/3/0/code_of_conduct/) [Template attribution](.agents/skills/apply-playbook/assets/github/CODE_OF_CONDUCT.md#attribution)
+
+## Keep a Changelog
+
+Olivier Lacan's guide informed the version ordering and change categories. The playbook adapts the example format with project-specific release labels and optional categories. [Upstream guide](https://keepachangelog.com/en/1.1.0/) [MIT license at v1.1.0](https://github.com/olivierlacan/keep-a-changelog/blob/v1.1.0/LICENSE)
+
+- [Changelog template](.agents/skills/apply-playbook/assets/github/CHANGELOG.md)
+
+## Diataxis
+
+Daniele Procida's framework inspired the guidance on choosing content and structure based on what the reader needs to do. The playbook expresses these ideas entirely in its own words. [Upstream guide](https://diataxis.fr/) [CC BY-SA 4.0 license](https://github.com/evildmp/diataxis-documentation-framework/blob/main/LICENSE.rst)
+
+- [Documentation standards](.agents/skills/apply-playbook/references/doc-standards.md)
+- [Apply Playbook skill](.agents/skills/apply-playbook/SKILL.md)
+
+## Google Technical Writing
+
+Google's courses inspired the guidance on stating the audience and prerequisites, putting the working path first, and organizing instructions around the reader's goal. [Upstream courses](https://developers.google.com/tech-writing) [CC BY 4.0 notice](https://developers.google.com/tech-writing/one)
+
+- [Documentation standards](.agents/skills/apply-playbook/references/doc-standards.md)
+- [Development guide template](.agents/skills/apply-playbook/assets/docs/DEVELOPMENT.template.md)
+- [Project documentation template](.agents/skills/apply-playbook/assets/docs/PROJECT.template.md)
+
+## C4 Model
+
+Simon Brown's model inspired the context, container, and component views. The playbook selects the views that help readers understand the system and uses diagrams where they clarify relationships. [Upstream model and CC BY 4.0 notice](https://c4model.com/)
+
+- [Architecture template](.agents/skills/apply-playbook/assets/docs/ARCHITECTURE.template.md)
+- [Documentation standards](.agents/skills/apply-playbook/references/doc-standards.md)
+
+## Architecture Decision Records (MADR)
+
+Markdown Architectural Decision Records inspired the template's treatment of context, alternatives, rationale, and consequences. [Upstream template at 4.0.0](https://github.com/adr/madr/blob/4.0.0/template/adr-template.md) [MIT or CC0-1.0 license at 4.0.0](https://github.com/adr/madr/blob/4.0.0/LICENSE)
+
+- [ADR template](.agents/skills/apply-playbook/assets/docs/ADR.template.md)
+- [Architecture template](.agents/skills/apply-playbook/assets/docs/ARCHITECTURE.template.md)
+
+## GitHub Docs
+
+GitHub's guidance informed README discoverability, architecture content that renders on GitHub, and the placement and use of community files and issue forms. The upstream documentation uses CC BY 4.0 and the code uses MIT. [Upstream documentation](https://docs.github.com/) [Upstream licenses](https://github.com/github/docs/blob/main/LICENSE)
+
+- [README template](.agents/skills/apply-playbook/assets/docs/README.template.md)
+- [Architecture template](.agents/skills/apply-playbook/assets/docs/ARCHITECTURE.template.md)
+- [GitHub community and issue templates](.agents/skills/apply-playbook/assets/github/)
+
+## awesome-readme
+
+Matias Singers's collection inspired the guidance on clear project introductions, visual examples, and short paths to installation and usage. [Upstream collection at the recorded revision](https://github.com/matiassingers/awesome-readme/blob/e7c642ba46cbce49f8fe40a508b2da25082bd9f0/readme.md) [CC0-1.0 notice](https://github.com/matiassingers/awesome-readme/blob/e7c642ba46cbce49f8fe40a508b2da25082bd9f0/readme.md#license)
+
+- [README template](.agents/skills/apply-playbook/assets/docs/README.template.md)
+- [Documentation standards](.agents/skills/apply-playbook/references/doc-standards.md)
 
 ## Third-party notices
 
