@@ -1,9 +1,11 @@
 <!--
 TEMPLATE — SECURITY.md
 Place: /SECURITY.md or /.github/SECURITY.md
-When: the project needs a vulnerability disclosure policy.
+When: the project needs a vulnerability disclosure policy and has a verified private reporting channel.
 Rules:
+- Before committing SECURITY.md, verify that at least one active private reporting channel remains. Keep the GitHub Private Vulnerability Reporting link only when that feature is confirmed enabled for the repository. Otherwise a maintained private email or security contact channel is required. If neither is available, do not materialize SECURITY.md.
 - Do not invent email addresses, bug bounties, or compliance claims.
+- Remove optional channels that do not apply and delete all template markers before use.
 - Remove this comment before use.
 -->
 
@@ -13,10 +15,12 @@ Rules:
 
 **Do not** open a public issue for security vulnerabilities.
 
-Instead, please use a private channel. When enabled for this repository, GitHub Private Vulnerability Reporting is the preferred channel:
+Use one of the private reporting channels below.
 
+<!-- <OPTIONAL: keep only when GitHub Private Vulnerability Reporting is confirmed enabled on the repository> -->
 - **GitHub:** [Report via GitHub Private Vulnerability Reporting](https://github.com/<FILL: owner>/<FILL: repo>/security/advisories/new)
-- **Email (optional):** <FILL: security contact email, if maintained>
+<!-- <OPTIONAL: keep when a maintained security contact email or private channel exists; required if GitHub PVR is not enabled> -->
+- **Private contact:** <FILL: maintained security email address or private reporting link>
 
 ### What to include
 

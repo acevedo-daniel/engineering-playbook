@@ -1,3 +1,9 @@
+# TEMPLATE - task.yml
+# Place: /.github/ISSUE_TEMPLATE/task.yml
+# When: AGENTS.md defines a Delegation section for handing tasks to teammates as GitHub issues.
+# Rules: Keep each task focused on one outcome with observable completion criteria.
+# Remove this header comment before committing to a project.
+
 name: Task
 description: Work handed to a teammate
 body:
