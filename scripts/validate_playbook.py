@@ -70,7 +70,7 @@ for relative in sorted(os.fsdecode(path) for path in template_paths if path):
 
 evidence_files = [root / "README.md", root / "AGENTS.md", root / "SOURCES.md"]
 evidence_files.extend(sorted((root / ".agents" / "skills").glob("*/SKILL.md")))
-evidence_files.extend(sorted((root / ".agents" / "skills").glob("*/references/*.md")))
+evidence_files.extend(sorted((root / ".agents" / "skills").glob("*/references/**/*.md")))
 link_pattern = re.compile(r"\[[^\]]+\]\((?P<target><[^>]+>|[^)\s]+)")
 for source in evidence_files:
     text = source.read_text(encoding="utf-8")
@@ -277,7 +277,7 @@ for raw_path in tracked_paths:
 #    package names an exact version (pkg@1.2.3, pkg==1.2.3). Shebangs such as
 #    #!/usr/bin/env bash never match.
 # 3. Shell fences (bash, sh, zsh, shell, console, powershell, pwsh, ps1, cmd,
-#    bat) in .agents/skills/*/SKILL.md and .agents/skills/*/references/*.md:
+#    bat) in .agents/skills/*/SKILL.md and .agents/skills/*/references/**/*.md:
 #    remote pipe-to-shell and personal host paths. A fence is skipped as a
 #    negative example when the nearest non-blank line before it, or a comment
 #    inside it, says BAD, Vulnerable, Unsafe, or Invalid.
@@ -378,7 +378,7 @@ def scan_shell_fences(relative_text, text):
 
 unicode_roots = (".agents/skills/", "scripts/")
 unicode_files = {"AGENTS.md", "README.md", "SOURCES.md"}
-fence_pattern = re.compile(r"^\.agents/skills/[^/]+/(?:SKILL\.md|references/[^/]+\.md)$")
+fence_pattern = re.compile(r"^\.agents/skills/[^/]+/(?:SKILL\.md|references/.+\.md)$")
 script_pattern = re.compile(r"^\.agents/skills/[^/]+/scripts/")
 for raw_path in tracked_paths:
     if not raw_path:
