@@ -31,7 +31,7 @@ Read when relevant:
 
 - `docs/PROJECT.md` for product boundaries;
 - `docs/ARCHITECTURE.md` for system boundaries and invariants;
-- `design/PROJECT-DESIGN.md` and `design/UI-SPEC.md` for UI work;
+- `design/DESIGN.md` (or the legacy `design/PROJECT-DESIGN.md`) and `design/UI-SPEC.md` for UI work;
 - `docs/TESTING.md` and CI for verification work;
 - `docs/DEVELOPMENT.md` for current development conventions;
 - deployment or integration documentation when the outcome touches those boundaries.

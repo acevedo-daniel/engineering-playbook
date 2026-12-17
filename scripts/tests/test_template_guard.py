@@ -45,9 +45,13 @@ class WorkflowGuardTests(GitFixture):
         return self.run_command(shutil.which("bash"), "-e", "-c", GUARD, env=env)
 
     def test_historical_design_documents_with_filled_fields(self):
+        references = (
+            "## References\n\nOPTIONAL \u2014 omit this section when there are no references.\n\n"
+            "Use the existing account overview as the reference.\n"
+        )
         examples = {
-            "PROJECT-DESIGN.md": "## References\n\nOPTIONAL \u2014 omit this section when there are no references.\n\n"
-                                 "Use the existing account overview as the reference.\n",
+            "PROJECT-DESIGN.md": references,
+            "DESIGN.md": references,
             "UI-SPEC.md": "## Wireframe\n\nOPTIONAL \u2014 omit when content order is sufficient.\n\n"
                           "Place account details above recent activity.\n",
         }
@@ -85,9 +89,12 @@ class WorkflowGuardTests(GitFixture):
                 self.assertIn(f"project.md:1:{marker}", result.stdout)
 
     def test_rendered_project_passes_with_vendored_and_source_templates(self):
-        self.write("design/PROJECT-DESIGN.md", "---\nstatus: approved\n---\n\n# Design\n\n"
-                                                "Optional notifications can be disabled.\n"
-                                                "The TEMPLATE and OPTIONAL labels are reserved.\n")
+        self.write(
+            "design/DESIGN.md",
+            "---\nstatus: approved\n---\n\n# Design\n\n"
+            "Optional notifications can be disabled.\n"
+            "The TEMPLATE and OPTIONAL labels are reserved.\n",
+        )
         self.write(
             ".github/workflows/ci.yml",
             "name: CI\n\njobs:\n  quality:\n    runs-on: ubuntu-latest\n    steps:\n"

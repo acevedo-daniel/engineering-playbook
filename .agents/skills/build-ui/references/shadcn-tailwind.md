@@ -41,7 +41,7 @@ Store full `oklch()` colors in `:root` and override the same tokens in `.dark`. 
 }
 ```
 
-Retain the generated mappings for card, popover, secondary, muted, accent, destructive, border, input, ring, and any chart/sidebar tokens used by the project. Set `--radius` and contrast-checked `--success`, `--warning`, `--info` plus their `-foreground` pairs in both schemes; values come from PROJECT-DESIGN, not this snippet.
+Retain the generated mappings for card, popover, secondary, muted, accent, destructive, border, input, ring, and any chart/sidebar tokens used by the project. Set `--radius` and contrast-checked `--success`, `--warning`, `--info` plus their `-foreground` pairs in both schemes. Use the values from `DESIGN.md`.
 
 Use `next/font` to load approved families with `variable: "--font-ui"` and `variable: "--font-heading"`; attach their `.variable` classes on the root layout. Use local fonts when brand files are supplied. For a single family, map both roles to its variable.
 

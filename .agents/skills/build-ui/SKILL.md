@@ -9,9 +9,10 @@ Use this skill for any change a user can see.
 
 ## Core contract
 
-- Before writing UI, read `design/PROJECT-DESIGN.md`, the view's section in `design/UI-SPEC.md` when it exists, and the references PROJECT-DESIGN lists: images for direction, code or URLs for execution.
-- When `design/PROJECT-DESIGN.md` is missing, use the `define-design` skill first. For a small fix, apply the defaults in [craft](references/craft.md) and say so in the report.
-- Use token values only. Colors, radii, shadows, fonts, and type sizes come from the token file named in PROJECT-DESIGN › Token registry. Components contain no raw hex, rgb, or oklch values and no arbitrary Tailwind values such as `bg-[#1a1a1a]` or `text-[13px]`.
+- Before writing UI, read `design/DESIGN.md`, the view's section in `design/UI-SPEC.md` when it exists, and the references `DESIGN.md` lists. Use images for direction and code or URLs for execution.
+- When only the legacy `design/PROJECT-DESIGN.md` exists, read it as `design/DESIGN.md`; never create a second design file beside it.
+- When neither design file exists, use the `define-design` skill first. For a small fix, apply the defaults in [craft](references/craft.md) and say so in the report.
+- Use token values only. Colors, radii, shadows, fonts, and type sizes come from the token file named in `DESIGN.md` › Token registry. Components contain no raw hex, rgb, or oklch values and no arbitrary Tailwind values such as `bg-[#1a1a1a]` or `text-[13px]`.
 - Keep three layers: primitives in `components/ui/`, product components that compose them, and pages that compose only those two. Never write a raw `button`, `input`, `select`, `textarea`, or `dialog` outside `components/ui/`; add the missing primitive instead.
 - Extend a primitive with a variant instead of restyling it at the call site.
 - Use real or coherent demo content. Never ship lorem ipsum, invented metrics, testimonials, customer logos, or features the product does not have.
@@ -19,7 +20,7 @@ Use this skill for any change a user can see.
 
 ## Precedence
 
-When sources disagree, follow the user's request, then UI-SPEC, then PROJECT-DESIGN, then the references, then [craft](references/craft.md). The accessibility minimums in craft are never overridden.
+When sources disagree, follow the user's request, then UI-SPEC, then `DESIGN.md`, then the references, then [craft](references/craft.md). The accessibility minimums in craft are never overridden.
 
 ## Build
 

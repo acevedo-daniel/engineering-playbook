@@ -50,7 +50,7 @@ Use these defaults unless approved product decisions specify other values; acces
 - Display is 40-72px with tracking -0.02 to -0.03em and line height 1.05-1.15; reflow display text before reducing below 40px.
 - Body line height is 1.5-1.6 and prose measure is 60-75ch; keep prose within its layout container.
 - Use `tabular-nums` for comparable numbers, sentence case for UI labels, and `text-wrap: balance` on headings.
-- Use at most two font families; assign each a named role in PROJECT-DESIGN rather than mixing families within one role.
+- Use at most two font families and assign each a distinct named role in `DESIGN.md`.
 
 ## Spacing and layout
 

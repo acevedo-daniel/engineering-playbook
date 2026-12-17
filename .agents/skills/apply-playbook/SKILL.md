@@ -37,7 +37,7 @@ Create only documents with a distinct responsibility; use an existing document w
 | TESTING             | Strategy, layers, data/dependencies, commands                               | Product scope, testing theory                          |
 | DEPLOYMENT          | Topology, configuration, release flow, migrations                           | Generic cloud advice, hypothetical hosting             |
 | DEVELOPMENT-ROADMAP | Direction, phase sequencing, scope boundaries, exit criteria                | Implementation details, issue tracking, changelog      |
-| PROJECT-DESIGN      | Product visual direction, color/type/geometry tokens                        | View-level specs, component implementation             |
+| DESIGN              | Product visual direction, color/type/geometry tokens                        | View-level specs, component implementation             |
 | UI-SPEC             | View specs, states, responsive rules, component behavior                    | Visual direction, global principles                    |
 | ADR                 | Significant, durable, costly-to-reverse decision; options, consequences     | Routine choices, system overview, planning status      |
 
@@ -60,7 +60,7 @@ Create only documents with a distinct responsibility; use an existing document w
 
 ## Bootstrap a new project
 
-1. Identify the repository archetype from observable signals and select only the documents its row in [documentation standards](references/doc-standards.md) requires or whose triggers the project shows, from this skill's `assets/` folder. PROJECT-DESIGN and UI-SPEC are created only through `define-design`, and DEVELOPMENT-ROADMAP and PLAN only through `plan-implementation`; route those documents to their skills instead of copying their templates. When changes go through GitHub pull requests, install `../git-delivery/assets/PULL_REQUEST_TEMPLATE.md` as `.github/pull_request_template.md`. Only when `AGENTS.md` defines `Delegation`, install `../delegate-task/assets/task.yml` as `.github/ISSUE_TEMPLATE/task.yml`.
+1. Identify the repository archetype from observable signals and select only the documents its row in [documentation standards](references/doc-standards.md) requires or whose triggers the project shows, from this skill's `assets/` folder. Route DESIGN and UI-SPEC to `define-design` and DEVELOPMENT-ROADMAP and PLAN to `plan-implementation`. Those skills own their creation. When changes go through GitHub pull requests, install `../git-delivery/assets/PULL_REQUEST_TEMPLATE.md` as `.github/pull_request_template.md`. Only when `AGENTS.md` defines `Delegation`, install `../delegate-task/assets/task.yml` as `.github/ISSUE_TEMPLATE/task.yml`.
 2. Inspect the target project's requirements, source, manifests, tests, CI, and deployment configuration for facts needed by the selected documents.
 3. Copy each selected template to its destination and adapt its content in place.
 4. Follow the Evidence and decisions contract above for each selected document.
@@ -79,6 +79,7 @@ Preserve valid documentation in place as **RETAIN** or **UPDATE**, including doc
 
 Check these conformance points when they apply:
 
+- A legacy `design/PROJECT-DESIGN.md` is **UPDATE**: propose renaming it to `design/DESIGN.md`, because the playbook skills read that path (a broken contract); never rename it automatically.
 - Compare project documents with their corresponding playbook templates. For `AGENTS.md`, compare the section headings and order with `assets/agents/AGENTS.template.md`, preserving valid project-specific instructions.
 - Resolve the final audit plan path `local-docs/execution/<slug>.md` first and run `scripts/check_local_docs.py --plan-path local-docs/execution/<slug>.md <project>` in report mode before saving. Turn each FINDING into a fix task: durable material moves to `keep/`, and the task also updates tracked paths that referenced the old location (grep for them); disposable material moves to `tmp/` or is deleted with the user's confirmation. Flag an `AGENTS.md` whose `local-docs/` rule differs from the template.
 - Inspect `.github/workflows/ci.yml` for a placeholder guard that rejects unfilled `<FILL: ...>` and `<OPTIONAL: ...>` markers and template headers left in the project.

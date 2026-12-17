@@ -1,6 +1,6 @@
 ---
 name: define-design
-description: Use when starting a product's visual design, creating or revising design/PROJECT-DESIGN.md, design/UI-SPEC.md, or design tokens, choosing a visual direction or style for a website or app, or when UI work starts in a project without design/PROJECT-DESIGN.md. Turns the user's references and product facts into tokens in code, a design preview page, and screenshots the user approves. Also use for "definir el diseño", "elegir el estilo visual", or "tokens de diseño".
+description: Use when starting a product's visual design, creating or revising design/DESIGN.md, design/UI-SPEC.md, or design tokens, choosing a visual direction or style for a website or app, or when UI work starts in a project without design/DESIGN.md. Also use for "definir el diseño", "elegir el estilo visual", or "tokens de diseño".
 ---
 
 # Define Design
@@ -11,7 +11,7 @@ Use this skill once per product, and again when its visual direction changes.
 
 - The user approves what they see, not prose. The outcome is tokens in code, a design preview page, and its screenshots.
 - Ask for facts and taste; decide the craft. Never invent the audience, brand assets, or product scope.
-- Keep `design/PROJECT-DESIGN.md` short and concrete. Every rule in it must be checkable in a screenshot or in the code.
+- Keep `design/DESIGN.md` short and concrete. Every rule in it must be checkable in a screenshot or in the code.
 - Product language, locale, and writing register are separate decisions; never infer register, pronouns, or regional style from a locale.
 
 ## Gather
@@ -28,7 +28,9 @@ When the user has no references, propose three directions in one sentence each, 
 
 ## Decide
 
-Fill `design/PROJECT-DESIGN.md` from [the template](assets/PROJECT-DESIGN.template.md):
+When the project has only the legacy `design/PROJECT-DESIGN.md`, ask before renaming it to `design/DESIGN.md` with `git mv`, then revise it there.
+
+Fill `design/DESIGN.md` from [the template](assets/DESIGN.template.md):
 
 - choose one Expression tier and one Density tier from [craft](../build-ui/references/craft.md) › Expression and density;
 - derive every token value and check each text and background pair against the contrast minimums in craft;
@@ -46,4 +48,4 @@ Write `design/UI-SPEC.md` from [its template](assets/UI-SPEC.template.md) only w
 
 ## Approve
 
-Show the user the final screenshots and the PROJECT-DESIGN diff. Set `status: approved` in PROJECT-DESIGN, and in UI-SPEC when it was written, only after the user accepts them. To change direction later, edit PROJECT-DESIGN and the token file together and capture the preview again.
+Show the user the final screenshots and the `DESIGN.md` diff. Set `status: approved` in `DESIGN.md`, and in UI-SPEC when it was written, only after the user accepts them. To change direction later, edit `DESIGN.md` and the token file together and capture the preview again.

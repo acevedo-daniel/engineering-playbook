@@ -11,7 +11,7 @@ Remove this comment when materializing the document.
 
 # UI Specification
 
-This document owns view structure and behavior. Inherit visual decisions and Voice from PROJECT-DESIGN.md; specify only states the product can actually reach.
+This document owns view structure and behavior. Inherit visual decisions and Voice from `DESIGN.md`. Specify only states the product can actually reach.
 
 ## Global interface rules
 
@@ -68,7 +68,7 @@ Repeat this block per view, or link its detail file after splitting.
 
 #### Responsive exceptions
 
-<FILL: only where this view departs from PROJECT-DESIGN.md › Breakpoints and layout modes, or None>
+<FILL: only where this view departs from DESIGN.md › Breakpoints and layout modes, or None>
 
 #### States
 

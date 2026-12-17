@@ -3,14 +3,14 @@ status: template
 ---
 
 <!--
-TEMPLATE — PROJECT-DESIGN.md
-Place: /design/PROJECT-DESIGN.md
+TEMPLATE — DESIGN.md
+Place: /design/DESIGN.md
 When: the product has a visual user interface.
 Written by define-design. Set status: approved only after the user approves the design preview screenshots.
 Remove this comment when materializing the document.
 -->
 
-# Project Design
+# Design
 
 ## Brief
 

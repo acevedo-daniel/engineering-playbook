@@ -10,7 +10,7 @@ New projects use these locations:
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Root          | `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, `CODE_OF_CONDUCT.md`, `LICENSE` |
 | `docs/`       | `PROJECT.md`, `ARCHITECTURE.md`, `DEVELOPMENT.md`, `TESTING.md`, `DEPLOYMENT.md`, `DEVELOPMENT-ROADMAP.md`, `adr/NNNN-<slug>.md`      |
-| `design/`     | `PROJECT-DESIGN.md`, `UI-SPEC.md`, `ui-spec/<view>.md`                                                                                |
+| `design/`     | `DESIGN.md`, `UI-SPEC.md`, `ui-spec/<view>.md`                                                                                        |
 | `.github/`    | `pull_request_template.md`, `ISSUE_TEMPLATE/*`                                                                                        |
 | `local-docs/` | Git-ignored working files: plans, issue drafts, kept notes, and scratch output; never linked from tracked files                       |
 
@@ -55,7 +55,7 @@ A repository that combines archetypes (for example, a monorepo with an API and a
 | `docs/DEPLOYMENT.md`                               | Conditional      | Conditional | N/A           | N/A         | N/A         | Hosted infrastructure with non-trivial configuration, sequencing, or migrations |
 | `docs/DEVELOPMENT-ROADMAP.md`                      | Conditional      | Conditional | Conditional   | Conditional | Conditional | Multi-phase direction needs sequencing and exit criteria                        |
 | `docs/adr/NNNN-<slug>.md`                          | Conditional      | Conditional | Conditional   | Conditional | Conditional | A decision is significant, durable, and costly or risky to reverse              |
-| `design/PROJECT-DESIGN.md`                         | Required         | N/A         | N/A           | Conditional | N/A         | The product has a visual user interface, including a full-screen terminal UI    |
+| `design/DESIGN.md`                                 | Required         | N/A         | N/A           | Conditional | N/A         | The product has a visual user interface, including a full-screen terminal UI    |
 | `design/UI-SPEC.md`                                | Conditional      | N/A         | N/A           | Conditional | N/A         | Several views need explicit content order, states, or responsive behavior       |
 | `.github/pull_request_template.md`                 | Conditional      | Conditional | Conditional   | Conditional | Conditional | Changes are delivered through GitHub pull requests                              |
 | `.github/ISSUE_TEMPLATE/` bug, feature, and config | Conditional      | Conditional | Conditional   | Conditional | Conditional | The repository accepts issues from people outside the maintainers               |

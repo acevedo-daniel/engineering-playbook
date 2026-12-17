@@ -40,7 +40,7 @@ TEMPLATES = {
     ".github/ISSUE_TEMPLATE/bug_report.yml": f"{GITHUB}/ISSUE_TEMPLATE/bug_report.yml",
     ".github/ISSUE_TEMPLATE/config.yml": f"{GITHUB}/ISSUE_TEMPLATE/config.yml",
     ".github/pull_request_template.md": "git-delivery/assets/PULL_REQUEST_TEMPLATE.md",
-    "design/PROJECT-DESIGN.md": "define-design/assets/PROJECT-DESIGN.template.md",
+    "design/DESIGN.md": "define-design/assets/DESIGN.template.md",
     "design/UI-SPEC.md": "define-design/assets/UI-SPEC.template.md",
 }
 ADR_TEMPLATE = f"{DOCS}/ADR.template.md"
@@ -262,7 +262,7 @@ def agents(name, summary, commands, key_paths, technology, voice=False):
     always = [
         "Run the Verify command before reporting work as done; never claim a check passed unless it ran.",
         "Engineering artifacts (code, docs, branches, commits, PRs) are in English."
-        + (" User-facing copy follows design/PROJECT-DESIGN.md \u203a Voice." if voice else ""),
+        + (" User-facing copy follows design/DESIGN.md \u203a Voice." if voice else ""),
     ]
     return doc(
         f"# {name} - Agent Instructions",
@@ -406,7 +406,7 @@ def web_portfolio():
             "[Project](docs/PROJECT.md) - product scope.",
             "[Testing](docs/TESTING.md) - test layers.",
             "[Deployment](docs/DEPLOYMENT.md) - production topology.",
-            "[Design](design/PROJECT-DESIGN.md) - visual direction.",
+            "[Design](design/DESIGN.md) - visual direction.",
             "[UI specification](design/UI-SPEC.md) - views and states.",
         ),
         "## Contributing", "External contributions are closed; report vulnerabilities through [SECURITY.md](SECURITY.md).",
@@ -467,9 +467,9 @@ def web_portfolio():
             "merge to main -> CI Gate -> deploy", "Promote the previous deployment in each platform.",
             "Secrets live in each platform's environment settings.",
         ),
-        "design/PROJECT-DESIGN.md": doc(
+        "design/DESIGN.md": doc(
             "---\nstatus: approved\n---",
-            "# Project Design",
+            "# Design",
             "## Brief", bullets("Product: reading tracker", "Must feel: calm, quick, personal"),
             "## Voice", bullets("Language and BCP 47 locale: English, en-US", "Register: friendly, second person"),
             "## Visual rules", bullets("Accent usage: `--accent` on primary actions only"),
@@ -497,7 +497,7 @@ def web_portfolio():
         "required": {
             "README.md": [".webp", "<picture>", "## Engineering highlights"],
             "design/UI-SPEC.md": ["status: approved", "docs/screenshots/library.webp"],
-            "design/PROJECT-DESIGN.md": ["status: approved"],
+            "design/DESIGN.md": ["status: approved"],
         },
         "forbidden": {"README.md": [".png"], "design/UI-SPEC.md": [".png"]},
         "absent": [],
@@ -582,7 +582,7 @@ def backend_api():
     expectations = {
         "required": {"docs/ARCHITECTURE.md": ["adr/0001-use-idempotent-webhook-keys.md"]},
         "forbidden": {"AGENTS.md": ["| Screenshots", "Voice", "| E2E "], "README.md": ["## Screenshots"]},
-        "absent": ["design/PROJECT-DESIGN.md", "design/UI-SPEC.md"],
+        "absent": ["design/DESIGN.md", "design/UI-SPEC.md"],
     }
     return files, expectations
 
@@ -663,7 +663,7 @@ def library_sdk():
             "CONTRIBUTING.md": ["DEVELOPMENT.md"],
         },
         "absent": ["docs/PROJECT.md", "docs/DEPLOYMENT.md", "docs/DEVELOPMENT.md",
-                   "design/PROJECT-DESIGN.md", "design/UI-SPEC.md"],
+                   "design/DESIGN.md", "design/UI-SPEC.md"],
     }
     return files, expectations
 
@@ -759,7 +759,7 @@ def cli_tool():
             "AGENTS.md": ["| Dev ", "| Screenshots"],
             "docs/DEVELOPMENT.md": ["localhost", "## Local services and state", "database"],
         },
-        "absent": ["docs/DEPLOYMENT.md", "design/PROJECT-DESIGN.md", "design/UI-SPEC.md"],
+        "absent": ["docs/DEPLOYMENT.md", "design/DESIGN.md", "design/UI-SPEC.md"],
     }
     return files, expectations
 
@@ -798,7 +798,7 @@ def knowledge_repository():
         "required": {"README.md": ["## Quick start", "](guides/release-checklist.md)"]},
         "forbidden": {"AGENTS.md": ["Framework", "| Build ", "| Type check "]},
         "absent": ["docs/PROJECT.md", "docs/ARCHITECTURE.md", "docs/DEPLOYMENT.md",
-                   "design/PROJECT-DESIGN.md", "design/UI-SPEC.md"],
+                   "design/DESIGN.md", "design/UI-SPEC.md"],
     }
     return files, expectations
 
