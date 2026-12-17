@@ -27,6 +27,47 @@ for relative in sorted(os.fsdecode(path) for path in template_paths if path):
         if plain_optional_marker.match(line):
             errors.append(f"{relative}:{line_number}: non-canonical instruction; use <OPTIONAL: ...>")
 
+# Template metadata headers and cross-template invariants, on the same asset list.
+# Assets installed verbatim or without a strip-before-use header are excluded.
+header_exempt_names = {
+    "PULL_REQUEST_TEMPLATE.md", "LICENSE-MIT", ".editorconfig", ".gitattributes",
+    "dependabot.yml", "ruleset.json", "ci.template.yml",
+}
+asset_pattern = re.compile(r"^\.agents/skills/[^/]+/assets/")
+header_title = re.compile(r"^(?:# )?TEMPLATE (?:\u2014|-) \S")
+header_place = re.compile(r"^(?:# )?Place: \S")
+asset_png_screenshot = re.compile(r"docs/screenshots/\S*\.png")
+for relative in sorted(os.fsdecode(path) for path in template_paths if path):
+    relative = Path(relative).as_posix()
+    path = root / relative
+    if not asset_pattern.match(relative) or not path.is_file():
+        continue
+    name = path.name
+    text = path.read_text(encoding="utf-8")
+    lines = text.splitlines()
+    needs_header = name.endswith(".md") or name == "task.yml" or (
+        path.parent.name == "ISSUE_TEMPLATE" and name.endswith(".yml")
+    )
+    if needs_header and name not in header_exempt_names:
+        head = lines[:20]
+        if not any(header_title.match(line) for line in head):
+            errors.append(f"{relative}: missing TEMPLATE header line in the first 20 lines")
+        if not any(header_place.match(line) for line in head):
+            errors.append(f"{relative}: missing Place: header line in the first 20 lines")
+    if lines and lines[0] == "---":
+        closing = next((index for index in range(1, len(lines)) if lines[index] == "---"), len(lines))
+        for line_number, line in enumerate(lines[1:closing], 2):
+            if re.match(r"^mode:\s*decision\s*$", line):
+                errors.append(f"{relative}:{line_number}: mode: decision frontmatter is retired; keep only status")
+    if name == "UI-SPEC.template.md":
+        for line_number, line in enumerate(lines, 1):
+            if asset_png_screenshot.search(line):
+                errors.append(f"{relative}:{line_number}: README screenshots are .webp, not .png")
+    if name == "ARCHITECTURE.template.md":
+        for line_number, line in enumerate(lines, 1):
+            if re.match(r"^#{2,6} Hosted topology\s*$", line):
+                errors.append(f"{relative}:{line_number}: Hosted topology belongs in DEPLOYMENT.template.md")
+
 evidence_files = [root / "README.md", root / "AGENTS.md", root / "SOURCES.md"]
 evidence_files.extend(sorted((root / ".agents" / "skills").glob("*/SKILL.md")))
 evidence_files.extend(sorted((root / ".agents" / "skills").glob("*/references/*.md")))

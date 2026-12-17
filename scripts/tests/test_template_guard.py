@@ -139,12 +139,63 @@ class TemplateAuthoringTests(GitFixture):
 
     def test_canonical_assets_pass_and_ignored_scratch_is_skipped(self):
         self.write(".agents/skills/example/assets/PROJECT.md", "---\nstatus: template\n---\n\n"
-                   "<!--\nTEMPLATE \u2014 PROJECT.md\n-->\n\n# Project\n\n"
+                   "<!--\nTEMPLATE \u2014 PROJECT.md\nPlace: /docs/PROJECT.md\n-->\n\n# Project\n\n"
                    "<!-- <OPTIONAL: include when needed> -->\n<FILL: name>\n"
                    "Optional choices are described here.\n")
         self.write("local-docs/tmp/draft.template.md", "<FILL>\n", tracked=False)
-        result = self.run_command(sys.executable, str(ROOT / "scripts/validate_playbook.py"))
+        result = self.validate()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def validate(self):
+        return self.run_command(sys.executable, str(ROOT / "scripts/validate_playbook.py"))
+
+    def test_assets_missing_template_or_place_header_are_rejected(self):
+        cases = {
+            ".agents/skills/example/assets/PROJECT.md": (
+                "<!--\nPlace: /docs/PROJECT.md\n-->\n\n# Project\n", "missing TEMPLATE header"),
+            ".agents/skills/example/assets/ARCHITECTURE.template.md": (
+                "<!--\nTEMPLATE \u2014 ARCHITECTURE.md\n-->\n\n# Architecture\n", "missing Place: header"),
+            ".agents/skills/example/assets/ISSUE_TEMPLATE/bug_report.yml": (
+                "# Place: /.github/ISSUE_TEMPLATE/bug_report.yml\nname: Bug\n", "missing TEMPLATE header"),
+            ".agents/skills/example/assets/task.yml": (
+                "# TEMPLATE - task.yml\nname: Task\n", "missing Place: header"),
+        }
+        for path, (content, message) in cases.items():
+            with self.subTest(path=path):
+                self.write(path, content)
+                result = self.validate()
+                (self.repo / path).unlink()
+                self.run_command("git", "add", "--", path).check_returncode()
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn(f"{path}: {message}", result.stderr)
+
+    def test_excluded_assets_pass_without_template_header(self):
+        self.write(".agents/skills/example/assets/PULL_REQUEST_TEMPLATE.md", "## Summary\n\n- Change.\n")
+        self.write(".agents/skills/example/assets/ruleset.json", "{}\n")
+        result = self.validate()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_cross_template_regressions_are_rejected(self):
+        header = "<!--\nTEMPLATE \u2014 {0}\nPlace: /{0}\n-->\n\n# Title\n\n"
+        cases = {
+            ".agents/skills/example/assets/DEVELOPMENT-ROADMAP.template.md": (
+                "---\nmode: decision\nstatus: template\n---\n\n" + header.format("ROADMAP.md"),
+                ":2: mode: decision frontmatter is retired"),
+            ".agents/skills/example/assets/UI-SPEC.template.md": (
+                header.format("UI-SPEC.md") + "| <FILL: docs/screenshots/name.png, or None> |\n",
+                ":8: README screenshots are .webp, not .png"),
+            ".agents/skills/example/assets/ARCHITECTURE.template.md": (
+                header.format("ARCHITECTURE.md") + "## Hosted topology\n",
+                ":8: Hosted topology belongs in DEPLOYMENT.template.md"),
+        }
+        for path, (content, message) in cases.items():
+            with self.subTest(path=path):
+                self.write(path, content)
+                result = self.validate()
+                (self.repo / path).unlink()
+                self.run_command("git", "add", "--", path).check_returncode()
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn(f"{path}{message}", result.stderr)
 
 
 if __name__ == "__main__":
