@@ -583,7 +583,7 @@ jobs:
         run: |
           set -euo pipefail
           node --version
-          npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.66.0
+          npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund --ignore-scripts playwright@1.66.0
           node "$RUNNER_TEMP/pw/node_modules/playwright/cli.js" install --with-deps chromium
 
       - name: Run browser smoke

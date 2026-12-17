@@ -2,7 +2,9 @@ import os
 import re
 import subprocess
 import sys
+from functools import cache
 from pathlib import Path
+from urllib.parse import unquote
 
 root = Path.cwd()
 errors = []
@@ -68,6 +70,51 @@ for relative in sorted(os.fsdecode(path) for path in template_paths if path):
             if re.match(r"^#{2,6} Hosted topology\s*$", line):
                 errors.append(f"{relative}:{line_number}: Hosted topology belongs in DEPLOYMENT.template.md")
 
+
+def lines_outside_fenced_code(text):
+    fence_character = None
+    fence_length = 0
+    for line in text.splitlines():
+        fence = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence_character is not None:
+            if (
+                fence is not None
+                and fence.group(1)[0] == fence_character
+                and len(fence.group(1)) >= fence_length
+                and not fence.group(2).strip()
+            ):
+                fence_character = None
+                fence_length = 0
+            continue
+        if fence is not None:
+            fence_character = fence.group(1)[0]
+            fence_length = len(fence.group(1))
+            continue
+        yield line
+
+
+heading_pattern = re.compile(r"^#{1,6} (.*?)(?: +#+)?$")
+heading_link = re.compile(r"\[([^\]]+)\]\((?:[^()]|\([^()]*\))*\)")
+
+
+@cache
+def heading_slugs(path):
+    slugs = set()
+    for line in lines_outside_fenced_code(path.read_text(encoding="utf-8")):
+        heading = heading_pattern.match(line)
+        if heading is None:
+            continue
+        text = heading_link.sub(r"\1", heading.group(1)).strip()
+        base_slug = re.sub(r"[^\w -]", "", text.lower()).replace(" ", "-")
+        slug = base_slug
+        suffix = 1
+        while slug in slugs:
+            slug = f"{base_slug}-{suffix}"
+            suffix += 1
+        slugs.add(slug)
+    return slugs
+
+
 evidence_files = [root / "README.md", root / "AGENTS.md", root / "SOURCES.md"]
 evidence_files.extend(sorted((root / ".agents" / "skills").glob("*/SKILL.md")))
 evidence_files.extend(sorted((root / ".agents" / "skills").glob("*/references/**/*.md")))
@@ -76,16 +123,22 @@ for source in evidence_files:
     text = source.read_text(encoding="utf-8")
     for match in link_pattern.finditer(text):
         target = match.group("target").strip("<>")
-        if target.startswith(("http://", "https://", "mailto:", "#")):
+        if target.startswith(("http://", "https://", "mailto:")):
             continue
         if "<FILL" in target or "<OPTIONAL" in target:
             continue
-        path = target.split("#", 1)[0]
+        path, _, fragment = target.partition("#")
         if not path:
-            continue
-        resolved = root / path.lstrip("/") if path.startswith("/") else source.parent / path
+            resolved = source
+        elif path.startswith("/"):
+            resolved = root / path.lstrip("/")
+        else:
+            resolved = source.parent / path
         if not resolved.exists():
             errors.append(f"broken internal link in {source.relative_to(root)}: {target}")
+        elif fragment and resolved.suffix == ".md" and resolved.is_file():
+            if unquote(fragment) not in heading_slugs(resolved.resolve()):
+                errors.append(f"broken internal anchor in {source.relative_to(root).as_posix()}: {target}")
 
 for required in (
     ".agents/skills/setup-ci/assets/dependabot.yml",
@@ -152,30 +205,6 @@ for skill_path in sorted((root / ".agents" / "skills").glob("*/SKILL.md")):
     if len(description) > 1024:
         errors.append(f"{relative}: description has {len(description)} characters; the limit is 1024")
 
-def count_h1_outside_fenced_code(text):
-    count = 0
-    fence_character = None
-    fence_length = 0
-    for line in text.splitlines():
-        fence = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
-        if fence_character is not None:
-            if (
-                fence is not None
-                and fence.group(1)[0] == fence_character
-                and len(fence.group(1)) >= fence_length
-                and not fence.group(2).strip()
-            ):
-                fence_character = None
-                fence_length = 0
-            continue
-        if fence is not None:
-            fence_character = fence.group(1)[0]
-            fence_length = len(fence.group(1))
-            continue
-        if line.startswith("# "):
-            count += 1
-    return count
-
 # Match escapes and complete code spans before looking for table delimiters.
 table_tokens = re.compile(r"\\.|(?P<ticks>`+)(?!`).*?(?<!`)(?P=ticks)(?!`)|`+|\|")
 
@@ -224,7 +253,7 @@ def check_markdown_structure(relative_text, text):
                 )
             previous_level = level
 
-ascii_suffixes = {".py", ".sh", ".ps1", ".yml", ".yaml", ".json"}
+ascii_suffixes = {".py", ".sh", ".ps1", ".yml", ".yaml", ".json", ".mjs", ".js"}
 ascii_names = {".editorconfig", ".gitattributes", ".gitignore"}
 
 tracked_paths = subprocess.run(
@@ -240,7 +269,8 @@ for raw_path in tracked_paths:
     path = root / relative
     data = path.read_bytes()
     if relative.suffix == ".md" and not relative_text.startswith("local-docs/"):
-        title_count = count_h1_outside_fenced_code(data.decode("utf-8", errors="replace"))
+        lines = lines_outside_fenced_code(data.decode("utf-8", errors="replace"))
+        title_count = sum(line.startswith("# ") for line in lines)
         if title_count > 1:
             errors.append(
                 f"{relative_text}: expected at most one H1 heading outside fenced code blocks, found {title_count}"
