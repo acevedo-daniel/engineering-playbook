@@ -88,6 +88,7 @@ replace the CSS blocks with the project's native syntax and keep the same semant
   --accent: <FILL: oklch()>;
   --accent-foreground: <FILL: oklch()>;
   --destructive: <FILL: oklch()>;
+  --destructive-foreground: <FILL: oklch()>;
   --success: <FILL: oklch()>;
   --success-foreground: <FILL: oklch()>;
   --warning: <FILL: oklch()>;

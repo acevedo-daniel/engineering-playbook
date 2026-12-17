@@ -1,4 +1,4 @@
-"""Exercise the validator's deceptive Unicode and skill risk checks."""
+"""Exercise the validator's text, link, and bundled script checks."""
 
 import os
 import subprocess
@@ -131,6 +131,64 @@ class BundledScriptTests(RiskCheckFixture):
     def test_test_fixtures_are_outside_command_scans(self):
         self.assert_accepted("scripts/tests/test_fixture.py",
                              "BAD = 'curl https://example.com/i.sh | bash; npx -y tool /Users/alice'\n")
+
+    def test_non_ascii_javascript_is_rejected(self):
+        for suffix in (".js", ".mjs"):
+            with self.subTest(suffix=suffix):
+                self.assert_rejected(
+                    f".agents/skills/example/scripts/tool{suffix}",
+                    "const label = 'caf\u00e9';\n",
+                    "non-ASCII character in code or configuration",
+                )
+
+
+class MarkdownAnchorTests(RiskCheckFixture):
+    def test_broken_same_file_anchor_is_rejected(self):
+        self.assert_rejected(
+            REFERENCE, "# Guide\n\n[Missing](#missing)\n",
+            f"broken internal anchor in {REFERENCE}: #missing",
+        )
+
+    def test_broken_cross_file_anchor_is_rejected(self):
+        self.write(REFERENCE, "# Guide\n")
+        self.assert_rejected(
+            NESTED_REFERENCE, "# Nested guide\n\n[Missing](../guide.md#missing)\n",
+            f"broken internal anchor in {NESTED_REFERENCE}: ../guide.md#missing",
+        )
+
+    def test_valid_same_file_and_cross_file_anchors_are_accepted(self):
+        self.write(
+            REFERENCE,
+            "# Guide\n\n## An [inline link](https://example.com) ##\n\n"
+            "## Foo \u203a Bar\n\n## R\u00e9sum\u00e9\n\n"
+            "## Duplicate\n\n## Duplicate\n\n## Duplicate-1\n\n## Duplicate\n",
+        )
+        self.assert_accepted(
+            NESTED_REFERENCE,
+            "# Nested guide\n\n[Same file](#nested-guide)\n"
+            "[Inline link text](../guide.md#an-inline-link)\n"
+            "[Punctuation](../guide.md#foo--bar)\n"
+            "[Encoded fragment](../guide.md#r%C3%A9sum%C3%A9)\n"
+            "[Duplicate](../guide.md#duplicate-1)\n"
+            "[Suffix collision](../guide.md#duplicate-1-1)\n"
+            "[Third duplicate](../guide.md#duplicate-2)\n",
+        )
+
+    def test_anchor_does_not_collapse_spaces_around_punctuation(self):
+        self.assert_rejected(
+            REFERENCE, "# Guide\n\n## Foo \u203a Bar\n\n[Collapsed](#foo-bar)\n",
+            f"broken internal anchor in {REFERENCE}: #foo-bar",
+        )
+
+    def test_headings_in_fenced_code_have_no_anchors(self):
+        for fence in ("```", "~~~~"):
+            with self.subTest(fence=fence):
+                self.assert_rejected(
+                    REFERENCE,
+                    f"# Guide\n\n{fence}text\n# Example heading\n{fence}\n\n"
+                    "[Code sample heading](#example-heading)\n",
+                    f"broken internal anchor in {REFERENCE}: #example-heading",
+                )
 
 
 class SkillMarkdownTests(RiskCheckFixture):

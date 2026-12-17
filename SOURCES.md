@@ -139,13 +139,18 @@ External tool integration for exploring visual direction. The user runs Stitch w
 Conceptual inspiration for sharing tokens across platforms or repositories. The Format module of the `2025.10` Final Community Group Report uses the W3C Software and Document License. The verified source revision is `882ebd6716abef9a46d8ef5fb12e82009d6cee2e`. [Format report](https://www.designtokens.org/TR/2025.10/format/) [License at the recorded revision](https://github.com/design-tokens/community-group/blob/882ebd6716abef9a46d8ef5fb12e82009d6cee2e/LICENSE.md)
 
 - [Frontend adapter triggers](.agents/skills/define-design/references/adapters.md)
-- [UI token materialization guidance](.agents/skills/build-ui/SKILL.md#materialize)
+- [UI token adapter guidance](.agents/skills/build-ui/SKILL.md#adapter-ports)
+- [Design template](.agents/skills/define-design/assets/DESIGN.template.md)
 
 ## Vercel frontend and React guidance
 
-Conceptual inspiration for component composition and avoiding data-fetching waterfalls. Vercel declares MIT in the README and skill metadata at `18e8440f8e9eebe072fe1617bf19af957e942a97`. [React best practices](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices) [Composition patterns](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns)
+Conceptual inspiration for component composition, server and bundle boundaries, avoiding data-fetching waterfalls, and web interface ergonomics. Vercel Agent Skills declares MIT at `18e8440f8e9eebe072fe1617bf19af957e942a97`. [React best practices](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices) [Composition patterns](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns) [Web design guidelines](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines)
+
+The web design guidelines skill bundles Web Interface Guidelines at `434b7f91364665f2f733b310ec54809bf8f37937`. The guidelines repository declares MIT. [Web Interface Guidelines at the recorded revision](https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md) [MIT license](https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/LICENSE)
 
 - [Frontend architecture guidance](.agents/skills/build-ui/references/architecture.md)
+- [UI patterns](.agents/skills/build-ui/references/patterns.md)
+- [Web and CSS stack reference](.agents/skills/build-ui/references/stacks/web-css.md)
 - [React, Tailwind, and shadcn/ui stack reference](.agents/skills/build-ui/references/stacks/react-tailwind-shadcn.md)
 
 ## axe-core and @axe-core/playwright
@@ -163,8 +168,10 @@ External tool integration for browser testing, UI review captures, and the playb
 
 - [Frontend adapter triggers](.agents/skills/define-design/references/adapters.md)
 - [Playwright test guidance](.agents/skills/write-tests/references/playwright.md)
+- [UI build verification guidance](.agents/skills/build-ui/SKILL.md#verify)
 - [UI review evidence contract](.agents/skills/build-ui/references/review.md#automated-evidence)
 - [UI review capture helper](.agents/skills/build-ui/scripts/capture_ui_review.mjs)
+- [UI review evidence and smoke tests](scripts/tests/test_ui_review.py)
 - [Browser smoke CI workflow](.github/workflows/ci.yml)
 
 ## Chrome DevTools MCP
@@ -172,7 +179,7 @@ External tool integration for browser testing, UI review captures, and the playb
 External tool integration for inspecting the running app when Chrome DevTools MCP is available in the session. The verified release `chrome-devtools-mcp-v1.16.0` (`8c6159ed34145b0010343e89996c508dbfbdabec`) uses Apache-2.0. [Chrome DevTools MCP at the recorded revision](https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/8c6159ed34145b0010343e89996c508dbfbdabec)
 
 - [Frontend adapter triggers](.agents/skills/define-design/references/adapters.md)
-- [UI build guidance](.agents/skills/build-ui/SKILL.md#build)
+- [UI build adapter guidance](.agents/skills/build-ui/SKILL.md#adapter-ports)
 
 ## Storybook @storybook/addon-mcp
 
@@ -186,14 +193,14 @@ External tool integration for documenting and inspecting UI components in isolat
 External tool integration for public routes with SEO or Core Web Vitals requirements. The verified release `v0.17.0` (`13c132defd4109f1c226154b94467f9fb0db6eca`) uses Apache-2.0. [Lighthouse CI at v0.17.0](https://github.com/GoogleChrome/lighthouse-ci/tree/v0.17.0)
 
 - [Frontend adapter triggers](.agents/skills/define-design/references/adapters.md)
+- [UI build adapter guidance](.agents/skills/build-ui/SKILL.md#adapter-ports)
 
 ## Figma MCP
 
 External tool integration for reading user-provided Figma designs when the session provides the server. The hosted server revision is unrecorded. The proprietary service is governed by Figma's Developer Terms effective 2026-05-05. The guide was verified at `e148867014aba9505c83f8f44c6567a729f77ef6`. [Figma Developer Terms](https://www.figma.com/legal/developer-terms/) [Guide at the recorded revision](https://github.com/figma/mcp-server-guide/tree/e148867014aba9505c83f8f44c6567a729f77ef6)
 
 - [Frontend adapter triggers](.agents/skills/define-design/references/adapters.md)
-- [Design direction guidance](.agents/skills/define-design/SKILL.md#direction)
-- [UI build guidance](.agents/skills/build-ui/SKILL.md#build)
+- [UI build adapter guidance](.agents/skills/build-ui/SKILL.md#adapter-ports)
 
 ## Third-party notices
 
