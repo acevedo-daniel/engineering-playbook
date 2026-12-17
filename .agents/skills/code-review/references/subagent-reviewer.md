@@ -6,6 +6,7 @@ Use this reference when dispatching a fresh-context reviewer subagent in `code-r
 
 - Hand the reviewer a clean context — never your conversation history.
 - Provide the diff as a Git range or a file under `local-docs/tmp/` (for example `git log`, `git diff --stat`, and `git diff -U10` written to one file) so large diffs do not bloat the coordinator's context.
+- Resolve skill-relative links before dispatch. Fill Reference paths with repository-relative paths the reviewer can open in a fresh context.
 - Never pre-judge findings for the reviewer (do not write "do not flag X", "treat Y as Minor", or "the plan chose Z so skip it"). Let the reviewer report freely and adjudicate afterward.
 - Cap fix-and-re-review cycles to avoid loops (at most 2–3 focused rounds on the same defect before escalating to the user).
 
@@ -19,6 +20,8 @@ You are conducting an independent, read-only code review.
 - Scope / Git range: [BASE_SHA..HEAD_SHA or PR/working tree target]
 - Diff file (if generated): [PATH_IN_LOCAL_DOCS_TMP or "read directly via git diff"]
 - Requirements / plan: [PLAN_OR_REQUIREMENTS_PATH_OR_SUMMARY]
+- Design docs (when the diff touches UI): [design/DESIGN.md (or legacy design/PROJECT-DESIGN.md) and design/UI-SPEC.md paths, or "not applicable"]
+- Reference paths: [security checklist, GitHub Actions hardening, and build-ui review references the diff needs, or "none"]
 - Binding constraints: [GLOBAL_CONSTRAINTS or "none"]
 - Expected load: [EXPECTED_LOAD or "infer from repo docs and state assumption"]
 - Author summary / verification report: [AUTHOR_REPORT or "none"]
@@ -36,11 +39,12 @@ You are conducting an independent, read-only code review.
 ## Evaluate
 
 1. Requirements alignment: missing, extra/unrequested, or misunderstood behavior against the requirements and binding constraints.
-2. Correctness and edge cases: bugs, boundary conditions, broken callers, inconsistent rules.
-3. Security and data safety: trust-boundary validation, auth/authz, secrets, error swallowing, data loss.
+2. Check correctness and edge cases for bugs, boundary conditions, broken callers, and inconsistent rules. At high-consequence boundaries (auth, permissions, money, destructive deletes, state transitions, migrations), flag reliance on comments or caller discipline where invalid states or parameter mix-ups could be made unrepresentable.
+3. Check security and data safety for missing trust-boundary validation, auth and authorization gaps, leaked secrets, swallowed errors, and data loss. Apply the security checklist supplied in Reference paths for sensitive boundaries and the GitHub Actions hardening checklist when the diff changes `.github/workflows/`.
 4. Scale under expected load: concurrency races, unbounded growth, N+1 queries, shared-state issues.
 5. Tests proportional to risk: missing focused tests for non-trivial logic or tests mocking away the verified boundary.
 6. Maintainability and simplicity: dead code, duplication, speculative abstractions/options, mixed responsibilities.
+7. For UI diffs, read the design docs listed in Target and check for design drift. Flag token value changes without the corresponding Token registry update and reachable view-state changes without the matching States update in UI-SPEC or its linked view spec. Check that reported UI evidence includes the level and cells required for spot, view, or full in the build-ui review reference supplied in Reference paths.
 
 ## Output format
 

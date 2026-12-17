@@ -80,7 +80,7 @@ Preserve valid documentation in place as **RETAIN** or **UPDATE**, including doc
 
 Check these conformance points when they apply:
 
-- A legacy `design/PROJECT-DESIGN.md` is **UPDATE**: propose renaming it to `design/DESIGN.md`, because the playbook skills read that path (a broken contract); never rename it automatically.
+- Classify a legacy `design/PROJECT-DESIGN.md` as **RETAIN** while the skills still read it through their fallback. Propose renaming it to `design/DESIGN.md` (**UPDATE**) only for concrete drift, such as both files existing or a tracked link, script, or CI step expecting `design/DESIGN.md`, or on explicit user request. Keep the rename a proposal during the audit.
 - Compare project documents with their corresponding playbook templates. For `AGENTS.md`, compare the section headings and order with `assets/agents/AGENTS.template.md`, preserving valid project-specific instructions.
 - Resolve the final audit plan path `local-docs/execution/<slug>.md` first and run `scripts/check_local_docs.py --plan-path local-docs/execution/<slug>.md <project>` in report mode before saving. Turn each FINDING into a fix task: durable material moves to `keep/`, and the task also updates tracked paths that referenced the old location (grep for them); disposable material moves to `tmp/` or is deleted with the user's confirmation. Flag an `AGENTS.md` whose `local-docs/` rule differs from the template.
 - Inspect `.github/workflows/ci.yml` for a placeholder guard that rejects unfilled `<FILL: ...>` and `<OPTIONAL: ...>` markers and template headers left in the project.
@@ -95,8 +95,8 @@ Check these conformance points when they apply:
 
 Check that documented claims still match the code. This check is read-only and uses no script.
 
-1. Survey every doc surface first: `README.md`, `DEVELOPMENT.md`, `TESTING.md`, `ARCHITECTURE.md`, `DEPLOYMENT.md`, CLI or API guides, and config examples. Rank them by risk, so that setup, commands, configuration, and public interfaces come before prose.
-2. Pair each claim in a surface with its authoritative source: manifests, package scripts, Makefiles, CLI entrypoints, routes, schemas, and environment validation. Inspect environment variables by name only, and never open or quote secret values.
+1. Survey every doc surface first. Include `README.md`, `DEVELOPMENT.md`, `TESTING.md`, `ARCHITECTURE.md`, `DEPLOYMENT.md`, CLI or API guides, and config examples. When present, include `design/DESIGN.md` (or the legacy `design/PROJECT-DESIGN.md`) and `design/UI-SPEC.md` with its linked view specs. Rank the surfaces by risk, so that setup, commands, configuration, and public interfaces come before prose.
+2. Pair each claim with its authoritative source in manifests, package scripts, Makefiles, CLI entrypoints, routes, schemas, or environment validation. Check Token registry against the token file it names, Route inventory against implemented routes, README screenshot entries against the screenshots in README, and States against reachable view states. Inspect only the names of environment variables to keep secret values out of the audit.
 3. Ground each drift finding on both sides of the mismatch, `code-or-config path:line` against `doc path:line`. Mark it **confirmed** when you read both sides and **inferred** otherwise. Rank user-impacting inaccuracies, such as a wrong command, a missing environment key, or a changed route or flag, above cosmetic wording.
 4. For a generated doc, name its generator and source file, and aim the fix at the source. Report any generated output that this audit did not regenerate as residual risk.
 5. Inspect the highest-risk surfaces deeply first. When an audit covers the whole repository but not every surface gets a deep inspection, list the rest under **Surveyed but not deeply inspected**.
