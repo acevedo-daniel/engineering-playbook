@@ -56,9 +56,10 @@ When the user asks to review or audit a page without changing it, run steps 1-3 
 
 ## Stack references
 
-Read only the reference that matches the project:
+Read the references that match the project:
 
-- [shadcn/ui and Tailwind CSS v4](references/shadcn-tailwind.md): token mapping, theming, variants, and fonts.
+- [Web and CSS](references/stacks/web-css.md): CSS properties, breakpoints, and ARIA state for any browser UI.
+- [React, Tailwind CSS v4, and shadcn/ui](references/stacks/react-tailwind-shadcn.md): token mapping, theming, variants, fonts, lint guard, rendering hygiene, and the optional design preview route.
 
 For another stack, apply the same contract with its own theming mechanism.
 

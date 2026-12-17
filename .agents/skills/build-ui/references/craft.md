@@ -1,14 +1,14 @@
 # Craft defaults
 
-Use these defaults unless approved product decisions specify other values; accessibility minimums always apply. Register chosen values in the token file, then use tokens in components.
+Use these defaults unless approved product decisions specify other values; accessibility minimums always apply. Register chosen values in the token file, then use tokens in components. Sizes are logical pixels; the matching stack reference in `stacks/` maps each default to its platform's units and properties.
 
 ## Accessibility minimums
 
 - Text contrast is at least 4.5:1; large text (24px regular or 18.66px bold) and meaningful UI/graphics reach 3:1 against adjacent surfaces.
-- Focus uses a 2px ring with a 2px offset on `--ring`; check contrast on each scheme and ensure sticky content never obscures focus.
-- Pointer targets are at least 24x24 CSS px; use 44-48px for touch controls and check adjacent controls do not overlap.
+- Focus uses a 2px ring with a 2px offset in the registered focus-ring color token; check contrast on each scheme and ensure sticky content never obscures focus.
+- Pointer targets are at least 24x24px; use 44-48px for touch controls and check adjacent controls do not overlap.
 - Never communicate status, error, or selection with color alone; add text, an icon, or a visible marker.
-- Prefer semantic headings, labels, links, buttons, tables, and lists before ARIA; every control has an accessible name and logical keyboard order.
+- Prefer the platform's native semantic headings, labels, links, buttons, tables, and lists before custom accessibility roles; every control has an accessible name and logical keyboard order.
 - Dialogs have an accessible name, focus entry into the modal, focus containment while open, Escape or a visible dismiss control, and focus return to the trigger.
 - Reduced motion removes translation, scale, and animated scrolling; use immediate state changes or opacity-only feedback without depending on animation for meaning.
 
@@ -48,13 +48,13 @@ Use these defaults unless approved product decisions specify other values; acces
 - Labels are 12-14px; every label still passes text contrast and remains distinct from placeholder text.
 - Section titles are 18-20px semibold; page titles are 24-32px.
 - Display is 40-72px with tracking -0.02 to -0.03em and line height 1.05-1.15; reflow display text before reducing below 40px.
-- Body line height is 1.5-1.6 and prose measure is 60-75ch; keep prose within its layout container.
-- Use `tabular-nums` for comparable numbers, sentence case for UI labels, and `text-wrap: balance` on headings.
+- Body line height is 1.5-1.6 and prose measure is 60-75 characters; keep prose within its layout container.
+- Use tabular (fixed-width) numerals for comparable numbers, sentence case for UI labels, and balanced line breaks on multi-line headings.
 - Use at most two font families and assign each a distinct named role in `DESIGN.md`.
 
 ## Spacing and layout
 
-- Use a 4px base spacing scale; distances come from registered tokens or matching scale utilities.
+- Use a 4px base spacing scale; every distance comes from a registered spacing token.
 - Gutters are 24-32px desktop and 16px mobile; align headers, sections, and footers to the same grid edge.
 - Card padding is 12-16px for dense UI and 24-32px for marketing; equal-role surfaces share padding.
 - Marketing sections use 96-128px vertical spacing desktop and 64px mobile; any exception must have a documented content reason.
@@ -72,26 +72,26 @@ Use these defaults unless approved product decisions specify other values; acces
 - Radius defaults: tables 0-4px, controls 6-10px, cards 8-14px, dialogs 12-18px, marketing surfaces 16-28px.
 - Enforce `controls <= cards < dialogs` within the product's registered radius scale.
 - Pills are reserved for status, filters, and chips; standard buttons and every container must not become pills.
-- Static surfaces use a border and no shadow; controls use a border plus a token for `0 1px 2px rgb(0 0 0 / 0.05)`.
+- Static surfaces use a border and no shadow; controls use a border plus one subtle control-shadow token (1px vertical offset, 2px blur, about 5% black).
 - Reserve floating elevation for real menus, popovers, sheets, tooltips, and dialogs; reject stacked shadows on static nested surfaces.
 
 ## Motion
 
 - Durations: 120-180ms micro feedback, 180-240ms overlays, 240-320ms panels; app UI never exceeds 350ms.
-- Enter easing is `cubic-bezier(0.16, 1, 0.3, 1)`; use no bounce or overshooting spring.
-- Press feedback uses `scale(0.98)` and leaves the hit target fixed.
-- Hover lift uses `translateY(-1px)` only for clickable cards in D0-D2; dense rows and static cards never lift.
+- Enter easing is a strong ease-out: fast start, long settle; use no bounce or overshooting spring.
+- Press feedback shrinks the control to 98% and leaves the hit target fixed.
+- Hover lift moves a clickable card 1px up, only in D0-D2; dense rows and static cards never lift.
 - Reduced-motion mode keeps the same state information with opacity or immediate feedback.
 
 ## Responsive
 
-- Validate Compact at 390px, Medium at 768px, and Wide at 1440px; default layout breakpoints are 768px and 1024px unless the registry says otherwise.
+- Validate Compact at 390px, Medium at 768px, and Wide at 1440px; layout modes switch at the boundaries in `DESIGN.md` › Breakpoints and layout modes, else at the stack reference's defaults.
 - Preserve essential meaning and the primary action; keep their reading order when the layout changes.
 - Reflow columns into a single reading sequence; marketing stacks copy, CTA/proof, then media.
 - Collapse secondary navigation into a menu/sheet; keep its trigger reachable by keyboard and touch.
 - Replace tables with priority lists or expandable records, drawers with full-height sheets, and filter toolbars with a focused filter sheet.
 - Hide only truly secondary content; never hide required actions, error text, or the only access to record detail.
-- At 390px there is no horizontal scroll or clipped content; use `min-width: 0` and wrapping where flex/grid children overflow.
+- At 390px there is no horizontal scroll or clipped content; let row and grid children shrink below their content size and wrap long text instead of overflowing.
 - Keep forms/settings in one column on Compact, use correct input keyboards, and retain 44-48px touch targets.
 
 ## Generic-output tells

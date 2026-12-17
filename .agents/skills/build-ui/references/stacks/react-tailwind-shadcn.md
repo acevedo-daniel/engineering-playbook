@@ -1,6 +1,6 @@
-# shadcn/ui and Tailwind CSS v4
+# React, Tailwind CSS v4, and shadcn/ui
 
-Use the project's existing setup. Sources: [theming](https://ui.shadcn.com/docs/theming), [Tailwind v4](https://ui.shadcn.com/docs/tailwind-v4), [Next.js dark mode](https://ui.shadcn.com/docs/dark-mode/next), and [next/font](https://nextjs.org/docs/app/api-reference/components/font).
+Use the project's existing setup. This adapter builds on [web-css](web-css.md) and maps it to Tailwind utilities and shadcn/ui primitives. Sources: [theming](https://ui.shadcn.com/docs/theming), [Tailwind v4](https://ui.shadcn.com/docs/tailwind-v4), [Next.js dark mode](https://ui.shadcn.com/docs/dark-mode/next), and [next/font](https://nextjs.org/docs/app/api-reference/components/font), [You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect), and [notFound](https://nextjs.org/docs/app/api-reference/functions/not-found).
 
 ## Primitive setup
 
@@ -76,4 +76,56 @@ Add this entry to the existing ESLint flat config, preserving its parser and exi
 
 This `ignores` applies only to this entry: primitive files still receive normal linting from other entries.
 
+During a redesign, scope this entry to the directories already migrated, such as `files: ["src/features/billing/**/*.{jsx,tsx}"]`, and add each directory as it migrates. Return to `**/*.{jsx,tsx}` when the last legacy directory moves; never widen `ignores` to silence a migrated directory.
+
 Verify one page fixture containing all five raw tags fails lint, while a primitive under `components/ui/` and a page composing `Button` pass. The rule rejects lowercase JSX elements; aliases or `createElement()` must still respect the three-layer contract in review.
+
+## Rendering and effects
+
+- Compute derived values during render; do not copy props or state into new state and sync it with an effect.
+- Use effects only to synchronize with an external system, such as a subscription, a timer, or a browser API, and return a cleanup for each.
+- Handle user-triggered work in event handlers, not in effects that watch state.
+- Load route data in Server Components or the project's data layer and start independent requests together; never chain fetches through nested effects.
+- Key list items by stable record IDs, never by array index for reorderable or filterable lists.
+- Declare components at module level; a component defined inside another remounts on every render.
+- Add memoization only where a measured render cost justifies it.
+
+## Optional design preview route
+
+A dev-only route renders the real tokens and primitives in one page. It is the capture target for cross-cutting changes at the `full` verification level, compared with the approved captures in `design/references/00-approved-specimen-<scheme>.png` and `design/references/00-approved-key-screen-<scheme>.png`. Add it only when the project wants it.
+
+```tsx
+// src/app/design-preview/page.tsx
+import { notFound } from "next/navigation";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+const swatches = ["background", "foreground", "primary", "muted", "success", "warning", "info"];
+
+export default function DesignPreviewPage() {
+  if (process.env.NODE_ENV === "production") {
+    notFound();
+  }
+
+  return (
+    <main className="mx-auto grid max-w-5xl gap-12 p-8">
+      <section className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        {swatches.map((name) => (
+          <div key={name} className="rounded-lg border p-4" style={{ background: `var(--${name})` }}>
+            <span className="text-sm">{name}</span>
+          </div>
+        ))}
+      </section>
+      <section className="flex flex-wrap items-center gap-4">
+        <Button>Primary</Button>
+        <Button variant="outline">Secondary</Button>
+        <Input aria-label="Email" aria-invalid placeholder="name@example.com" />
+        <Badge>Active</Badge>
+      </section>
+    </main>
+  );
+}
+```
+
+Extend it with the type scale, a card, table rows, an empty state, and the signature move from `DESIGN.md`, all composed from the project's primitives.

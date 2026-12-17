@@ -1,12 +1,12 @@
 # UI patterns
 
-Use only the recipe that fits the view; every interactive element is a primitive or a product component composing primitives. Apply the values in [craft](craft.md).
+Use only the recipe that fits the view; every interactive element is a primitive or a product component composing primitives. Apply the values in [craft](craft.md) and the platform mappings in the matching stack reference, such as [web-css](stacks/web-css.md).
 
 ## App shell
 
 - Order sidebar content as brand/workspace, optional search, primary navigation, secondary groups, then settings/support/profile.
 - Keep the topbar to global workspace, search, create, notifications, or account; do not duplicate page actions there.
-- Give the active destination one readable selected surface and `aria-current`; icon-only navigation needs names.
+- Give the active destination one readable selected surface and expose it as the current page to assistive technology; icon-only navigation needs names.
 - Replace deep navigation with a menu/sheet on Compact; a bottom bar fits only 3-5 frequent destinations.
 
 ## Page header
@@ -19,7 +19,7 @@ Use only the recipe that fits the view; every interactive element is a primitive
 ## Data table
 
 - Use a table when comparing columns matters; integrate it into the page with muted headers and stronger data.
-- Right-align comparable numeric values with `tabular-nums`; align text and action columns consistently.
+- Right-align comparable numeric values with tabular numerals; align text and action columns consistently.
 - Show status with a label plus dot, icon, or restrained badge; selection uses a subtle row surface.
 - Keep sorting, selection, pagination, and row actions keyboard accessible and named.
 - Implement loading, empty, no-results, and error separately; preserve filter state during recovery.
