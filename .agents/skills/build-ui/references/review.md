@@ -1,8 +1,20 @@
 # Visual review
 
-Capture each reachable state at every supported review width and color scheme. Record the state trigger and observable readiness condition. Treat missing evidence as incomplete review.
+Capture each state, width, and color scheme the verification level requires. Record the state trigger and observable readiness condition. Treat missing evidence as incomplete review.
+
+## Verification levels
+
+Choose the level from what the diff changes. When a diff matches more than one level, use the highest; when unsure, use the higher level.
+
+| Level  | Applies when                                                                                                                                                                        | Evidence                                                                                                                                                                                                                                                                                                                                                 |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `spot` | Only copy, accessibility attributes, an icon, or one-off spacing inside existing components of at most one view; no layout or breakpoint, token, shared primitive, or state change. | A non-visual change, such as an `aria-label`, needs no capture when a test or an accessibility-tree check covers it. A visible change needs the touched state at 390 and 1440 in the default scheme: declare only that state and `viewports: [[390, 844], [1440, 900]]` in `expected.json`.                                                              |
+| `view` | A new or changed view, state, variant, local layout, or interaction within the existing tokens and shell.                                                                           | The full matrix of each affected view. When the change is isolated to one state, `populated` plus that state at every review width and scheme.                                                                                                                                                                                                           |
+| `full` | A change to `design/DESIGN.md` or tokens, a shared primitive, or the global shell or layout; or a new project or redesign.                                                          | Use `define-design` first when no approved `design/DESIGN.md` exists. Capture every new or redesigned view's full matrix. For a cross-cutting change (shared primitive or shell), capture the optional `design-preview` route when it exists plus a representative set, each at its full matrix: at least one dense view and one form or marketing view. |
 
 ## Evidence matrix
+
+The verification level decides which states, widths, and schemes are required; a view's full matrix is every row below. A required cell without a capture is missing evidence.
 
 - States: the view's rows in UI-SPEC › States. Without a UI-SPEC, use populated plus loading, empty, and error for each data request the view makes, and validation where it takes input. Never invent a business scenario to fill the matrix.
 - Widths: 390x844, 768x1024, and 1440x900.
@@ -92,7 +104,7 @@ Use one row per finding; identify the control/region and the value or condition 
 - Horizontal scroll or clipped content, especially at 390px.
 - Text/UI contrast below craft's minimums; confirm actual token pairs or computed colors.
 - A control that cannot be reached or operated by keyboard, or focus that is invisible or obscured.
-- Missing evidence: a reachable state, width, or scheme without a capture or observed readiness; never infer a state from the happy path.
+- Missing evidence: a state, width, or scheme the level requires without a capture or observed readiness; never infer a state from the happy path.
 - Placeholder or invented content, including metrics, features, customer logos, or testimonials.
 - A broken image or unloaded/wrong font; verify network/font readiness before capturing again.
 
