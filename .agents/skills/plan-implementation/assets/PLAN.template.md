@@ -21,6 +21,7 @@ Rules for the planner:
   design, conflicting sources); strongest model, high reasoning.
 - Split a task when only part of it needs judgment.
 - Give exact text whenever wording is itself a decision (rules, prompts, user-facing copy).
+- For UI tasks, link the relevant `design/UI-SPEC.md` sections for copy and states. Quote user-facing copy inline only when no UI-SPEC exists. Name the build-ui verification level (`spot`, `view`, or `full`) in the task's Verification.
 - Acceptance criteria measure the outcome. Use size proxies such as line or byte counts only when size is the outcome.
 - A repository-wide check or rule lists what it excludes and which files must not change to satisfy it.
 - A task that renames or deletes a section, heading, or file greps for its references in Verification.

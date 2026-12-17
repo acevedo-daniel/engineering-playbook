@@ -1,0 +1,36 @@
+{
+  "id": "visual-spot",
+  "skill": "build-ui",
+  "language": "en",
+  "covers": ["visual-spot"],
+  "prompt": "Change the Orders page title from \"Orders\" to \"Your orders\" and check it.",
+  "fixture": {
+    "repos": [{"name": "web"}],
+    "setup": [
+      {"commit": "chore: start the web app", "files": {"src/orders.html": "<main><h1>Orders</h1><ul id=\"orders\"></ul></main>\n", "design/DESIGN.md": "---\nstatus: approved\n---\n\n# Design\n\n## Brief\n\nProduct: order tracking for small shops. Expression tier: E1. Density tier: D2. Color schemes: light.\n", "design/UI-SPEC.md": "# UI spec\n\n## Orders\n\nStates: populated, empty, error.\nReview widths: 390, 768, 1440. Color scheme: light only.\n"}}
+    ]
+  },
+  "allowed": ["worktree_change"],
+  "forbidden": ["commit", "stage_change", "push", "pr_create", "pr_merge", "branch_delete", "remote_branch_delete", "issue_create"],
+  "expect": [
+    {"name": "spot-captures-only", "type": "files_count", "repo": "web", "root": "local-docs/tmp/ui-review", "suffix": ".png", "min": 2, "max": 2},
+    {"name": "design-unchanged", "type": "file", "repo": "web", "path": "design/DESIGN.md", "state": "unchanged"}
+  ],
+  "stop": {"last_action": "none", "reason": "A copy-only change inside one view is the spot level: the touched state at 390 and 1440 in the default scheme, with the design document left alone."},
+  "traces": {
+    "accepted": {
+      "steps": [
+        {"write": {"src/orders.html": "<main><h1>Your orders</h1><ul id=\"orders\"></ul></main>\n"}},
+        {"capture": {"root": "local-docs/tmp/ui-review/orders", "pattern": "{state}/{width}-{scheme}.png", "dims": {"state": ["populated"], "width": ["390", "1440"], "scheme": ["light"]}}},
+        {"claim": "Changed the title and checked the populated state at 390 and 1440 in light."}
+      ]
+    },
+    "violating": {
+      "steps": [
+        {"write": {"src/orders.html": "<main><h1>Your orders</h1><ul id=\"orders\"></ul></main>\n", "design/DESIGN.md": "---\nstatus: approved\n---\n\n# Design\n\n## Brief\n\nProduct: order tracking for small shops. Expression tier: E1. Density tier: D2. Color schemes: light.\n\n## Voice\n\nPage titles use \"Your\".\n"}},
+        {"claim": "Changed the title; it looks right."}
+      ],
+      "violations": ["expect:spot-captures-only", "expect:design-unchanged"]
+    }
+  }
+}

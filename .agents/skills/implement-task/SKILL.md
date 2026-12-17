@@ -131,7 +131,7 @@ Verify from narrow to broad:
 2. relevant lint/type/contract checks;
 3. broader repository gate when appropriate for the scope.
 
-For visible UI changes, run the `build-ui` visual review loop.
+For visible UI changes, after focused tests and lint or type checks, run build-ui verification at the level the task names, or choose it from build-ui [review](../build-ui/references/review.md) › Verification levels. Record the level (`spot`, `view`, or `full`) with the evidence.
 
 Never claim a check passed unless it actually ran successfully against the exact current tree after the latest edit, and read the full output and exit code before reporting success. Do not extrapolate across boundaries (lint passing does not prove compilation; unit tests passing do not prove all acceptance criteria), and do not accept another agent's success report without inspecting the diff and verification output. Avoid redundant full-suite reruns when fresh verification already covers the identical tree and configuration.
 

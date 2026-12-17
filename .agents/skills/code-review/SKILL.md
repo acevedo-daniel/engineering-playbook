@@ -25,6 +25,7 @@ Use this skill to review code changes read-only or to evaluate and address incom
 
 - Resolve what the user asked to review: uncommitted changes, staged changes, a commit range, a branch diff against its base, or a pull request. If unnamed, review uncommitted changes, or the latest commit when the working tree is clean.
 - Read the relevant requirements, execution plan, or approved decision documents before judging the diff. Use `docs/PROJECT.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT-ROADMAP.md`, their equivalents in the project, or the task packet as applicable.
+- Read `design/DESIGN.md` (or the legacy `design/PROJECT-DESIGN.md`) and `design/UI-SPEC.md` when the diff touches UI.
 - Determine the expected runtime load from repository docs or deployment config (for example, single-user CLI vs. concurrent multi-user service) and state the assumed load when judging scale.
 
 ### 2. Choose execution mode
@@ -47,6 +48,7 @@ Evaluate through both lenses — **requirements alignment** and **code quality**
 4. **Scale under expected load:** check-then-write races, unbounded memory or lists, N+1 queries, or per-process state where concurrency requires shared coordination.
 5. **Tests proportional to risk:** new or changed non-trivial logic (domain branches, loops, parsers, money, data writes, security) lacking focused tests that fail when it breaks, or tests that mock away the boundary under test.
 6. **Maintainability and simplicity:** dead code, duplicated logic, speculative abstractions, wrappers, options, or configuration without concrete justification, or functions mixing unrelated jobs. Prefer fixes that simplify or delete code while preserving clarity and safety.
+7. **Design drift:** flag token value changes that omit the corresponding update to `design/DESIGN.md` › Token registry. Flag changes to reachable view states that omit the corresponding States update in `design/UI-SPEC.md` or `design/ui-spec/<view>.md` in the same diff. When the author reports UI evidence, check that its level and cells match the applicable level (`spot`, `view`, or `full`) in build-ui [review](../build-ui/references/review.md) › Verification levels.
 
 ### 5. Report format
 

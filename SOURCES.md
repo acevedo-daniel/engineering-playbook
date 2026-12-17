@@ -1,19 +1,28 @@
 # Sources and attribution
 
-| Source                                                                      | Upstream license | Adoption mode                                      | Upstream revision                                     |
-| --------------------------------------------------------------------------- | ---------------- | -------------------------------------------------- | ----------------------------------------------------- |
-| [Context7](#context7)                                                       | MIT              | External tool integration + Conceptual inspiration | Unrecorded at initial integration                     |
-| [Ponytail](#ponytail)                                                       | MIT              | Conceptual inspiration                             | Unrecorded at initial integration                     |
-| [Superpowers](#superpowers)                                                 | MIT              | Conceptual inspiration + Adaptation                | `v7.1.0` / `522986dabe61efd8bee711a6ffe30df679cf6195` |
-| [GitHub Awesome Copilot](#github-awesome-copilot)                           | MIT              | Conceptual inspiration + Optional references       | `main@09282f29d6d8c7d54a4b503fb9aa02b606f49cf4`       |
-| [Contributor Covenant 3.0](#contributor-covenant-30)                        | CC BY-SA 4.0     | Adaptation                                         | `3.0`                                                 |
-| [Keep a Changelog](#keep-a-changelog)                                       | MIT              | Conceptual inspiration + Adaptation                | `v1.1.0`                                              |
-| [Diataxis](#diataxis)                                                       | CC BY-SA 4.0     | Conceptual inspiration                             | Unrecorded                                            |
-| [Google Technical Writing](#google-technical-writing)                       | CC BY 4.0        | Conceptual inspiration                             | Unrecorded                                            |
-| [C4 Model](#c4-model)                                                       | CC BY 4.0        | Conceptual inspiration                             | Unrecorded                                            |
-| [Architecture Decision Records (MADR)](#architecture-decision-records-madr) | MIT OR CC0-1.0   | Conceptual inspiration                             | `4.0.0`                                               |
-| [GitHub Docs](#github-docs)                                                 | CC BY 4.0 / MIT  | Conceptual inspiration                             | Unrecorded                                            |
-| [awesome-readme](#awesome-readme)                                           | CC0-1.0          | Conceptual inspiration                             | `e7c642ba46cbce49f8fe40a508b2da25082bd9f0`            |
+| Source                                                                      | Upstream license                     | Adoption mode                                      | Upstream revision                                     |
+| --------------------------------------------------------------------------- | ------------------------------------ | -------------------------------------------------- | ----------------------------------------------------- |
+| [Context7](#context7)                                                       | MIT                                  | External tool integration + Conceptual inspiration | Unrecorded at initial integration                     |
+| [Ponytail](#ponytail)                                                       | MIT                                  | Conceptual inspiration                             | Unrecorded at initial integration                     |
+| [Superpowers](#superpowers)                                                 | MIT                                  | Conceptual inspiration + Adaptation                | `v7.1.0` / `522986dabe61efd8bee711a6ffe30df679cf6195` |
+| [GitHub Awesome Copilot](#github-awesome-copilot)                           | MIT                                  | Conceptual inspiration + Optional references       | `main@09282f29d6d8c7d54a4b503fb9aa02b606f49cf4`       |
+| [Contributor Covenant 3.0](#contributor-covenant-30)                        | CC BY-SA 4.0                         | Adaptation                                         | `3.0`                                                 |
+| [Keep a Changelog](#keep-a-changelog)                                       | MIT                                  | Conceptual inspiration + Adaptation                | `v1.1.0`                                              |
+| [Diataxis](#diataxis)                                                       | CC BY-SA 4.0                         | Conceptual inspiration                             | Unrecorded                                            |
+| [Google Technical Writing](#google-technical-writing)                       | CC BY 4.0                            | Conceptual inspiration                             | Unrecorded                                            |
+| [C4 Model](#c4-model)                                                       | CC BY 4.0                            | Conceptual inspiration                             | Unrecorded                                            |
+| [Architecture Decision Records (MADR)](#architecture-decision-records-madr) | MIT OR CC0-1.0                       | Conceptual inspiration                             | `4.0.0`                                               |
+| [GitHub Docs](#github-docs)                                                 | CC BY 4.0 / MIT                      | Conceptual inspiration                             | Unrecorded                                            |
+| [awesome-readme](#awesome-readme)                                           | CC0-1.0                              | Conceptual inspiration                             | `e7c642ba46cbce49f8fe40a508b2da25082bd9f0`            |
+| [Google Stitch](#google-stitch)                                             | Hosted service / Apache-2.0 (format) | External tool integration                          | Unrecorded (service) / `0.5.0` (format)               |
+| [W3C Design Tokens Community Group](#w3c-design-tokens-community-group)     | W3C Software and Document License    | Conceptual inspiration                             | `2025.10` (Format report)                             |
+| [Vercel frontend and React guidance](#vercel-frontend-and-react-guidance)   | MIT (declared)                       | Conceptual inspiration                             | `18e8440f8e9eebe072fe1617bf19af957e942a97`            |
+| [axe-core and @axe-core/playwright](#axe-core-and-axe-coreplaywright)       | MPL-2.0                              | External tool integration                          | `v4.14.1` (both)                                      |
+| [Playwright](#playwright)                                                   | Apache-2.0                           | External tool integration                          | `v1.66.0`                                             |
+| [Chrome DevTools MCP](#chrome-devtools-mcp)                                 | Apache-2.0                           | External tool integration                          | `chrome-devtools-mcp-v1.16.0`                         |
+| [Storybook @storybook/addon-mcp](#storybook-storybookaddon-mcp)             | MIT                                  | External tool integration                          | `v11.0.7`                                             |
+| [Lighthouse CI](#lighthouse-ci)                                             | Apache-2.0                           | External tool integration                          | `v0.17.0`                                             |
+| [Figma MCP](#figma-mcp)                                                     | Figma Developer Terms                | External tool integration                          | Unrecorded (server)                                   |
 
 ## Context7
 
@@ -116,6 +125,75 @@ Matias Singers's collection inspired the guidance on clear project introductions
 
 - [README template](.agents/skills/apply-playbook/assets/docs/README.template.md)
 - [Documentation standards](.agents/skills/apply-playbook/references/doc-standards.md)
+
+## Google Stitch
+
+External tool integration for exploring visual direction. The user runs Stitch with a playbook prompt and supplies the export. Stitch is a hosted service with an unrecorded product revision. The open `DESIGN.md` format is Apache-2.0 at `0.5.0` (`326ec860e51fce0241ce4d750df0fe880a374759`). [Stitch](https://stitch.google.com/) [Format at 0.5.0](https://github.com/google-labs-code/design.md/tree/0.5.0)
+
+- [Design direction and Stitch imports](.agents/skills/define-design/SKILL.md#direction)
+- [Stitch prompt template](.agents/skills/define-design/assets/STITCH-PROMPT.template.md)
+- [Frontend adapter triggers](.agents/skills/define-design/references/adapters.md)
+
+## W3C Design Tokens Community Group
+
+Conceptual inspiration for sharing tokens across platforms or repositories. The Format module of the `2025.10` Final Community Group Report uses the W3C Software and Document License. The verified source revision is `882ebd6716abef9a46d8ef5fb12e82009d6cee2e`. [Format report](https://www.designtokens.org/TR/2025.10/format/) [License at the recorded revision](https://github.com/design-tokens/community-group/blob/882ebd6716abef9a46d8ef5fb12e82009d6cee2e/LICENSE.md)
+
+- [Frontend adapter triggers](.agents/skills/define-design/references/adapters.md)
+- [UI token materialization guidance](.agents/skills/build-ui/SKILL.md#materialize)
+
+## Vercel frontend and React guidance
+
+Conceptual inspiration for component composition and avoiding data-fetching waterfalls. Vercel declares MIT in the README and skill metadata at `18e8440f8e9eebe072fe1617bf19af957e942a97`. [React best practices](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices) [Composition patterns](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns)
+
+- [Frontend architecture guidance](.agents/skills/build-ui/references/architecture.md)
+- [React, Tailwind, and shadcn/ui stack reference](.agents/skills/build-ui/references/stacks/react-tailwind-shadcn.md)
+
+## axe-core and @axe-core/playwright
+
+External tool integration for accessibility scans through the capture helper's `runA11y` hook. Both packages use MPL-2.0. The verified `v4.14.1` revisions are `c3f48c6357ceafa6677492091adbf89a72cad527` for `axe-core` and `722c21c130c574ad0aa52b27dc8eef12f03c89cd` for `@axe-core/playwright`. [axe-core at the recorded revision](https://github.com/dequelabs/axe-core/tree/c3f48c6357ceafa6677492091adbf89a72cad527) [Playwright adapter at the recorded revision](https://github.com/dequelabs/axe-core-npm/tree/722c21c130c574ad0aa52b27dc8eef12f03c89cd/packages/playwright)
+
+- [Frontend adapter triggers](.agents/skills/define-design/references/adapters.md)
+- [UI review evidence contract](.agents/skills/build-ui/references/review.md#automated-evidence)
+- [UI review capture helper](.agents/skills/build-ui/scripts/capture_ui_review.mjs)
+- [UI review checker](.agents/skills/build-ui/scripts/check_ui_review.py)
+
+## Playwright
+
+External tool integration for browser testing, UI review captures, and the playbook's browser smoke check. The verified release is `v1.66.0` (`3c14ce782706e0a5c474a7034e5eafbd4fe0b7a4`) under Apache-2.0. [Playwright at v1.66.0](https://github.com/microsoft/playwright/tree/v1.66.0)
+
+- [Frontend adapter triggers](.agents/skills/define-design/references/adapters.md)
+- [Playwright test guidance](.agents/skills/write-tests/references/playwright.md)
+- [UI review evidence contract](.agents/skills/build-ui/references/review.md#automated-evidence)
+- [UI review capture helper](.agents/skills/build-ui/scripts/capture_ui_review.mjs)
+- [Browser smoke CI workflow](.github/workflows/ci.yml)
+
+## Chrome DevTools MCP
+
+External tool integration for inspecting the running app when Chrome DevTools MCP is available in the session. The verified release `chrome-devtools-mcp-v1.16.0` (`8c6159ed34145b0010343e89996c508dbfbdabec`) uses Apache-2.0. [Chrome DevTools MCP at the recorded revision](https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/8c6159ed34145b0010343e89996c508dbfbdabec)
+
+- [Frontend adapter triggers](.agents/skills/define-design/references/adapters.md)
+- [UI build guidance](.agents/skills/build-ui/SKILL.md#build)
+
+## Storybook @storybook/addon-mcp
+
+External tool integration for documenting and inspecting UI components in isolation. The verified release `v11.0.7` (`d8b372ae20f34043f4aebb174244af3333f38243`) uses MIT. [Storybook MCP add-on at v11.0.7](https://github.com/storybookjs/storybook/tree/v11.0.7/code/addons/mcp)
+
+- [Frontend adapter triggers](.agents/skills/define-design/references/adapters.md)
+- [UI build adapter guidance](.agents/skills/build-ui/SKILL.md#adapter-ports)
+
+## Lighthouse CI
+
+External tool integration for public routes with SEO or Core Web Vitals requirements. The verified release `v0.17.0` (`13c132defd4109f1c226154b94467f9fb0db6eca`) uses Apache-2.0. [Lighthouse CI at v0.17.0](https://github.com/GoogleChrome/lighthouse-ci/tree/v0.17.0)
+
+- [Frontend adapter triggers](.agents/skills/define-design/references/adapters.md)
+
+## Figma MCP
+
+External tool integration for reading user-provided Figma designs when the session provides the server. The hosted server revision is unrecorded. The proprietary service is governed by Figma's Developer Terms effective 2026-05-05. The guide was verified at `e148867014aba9505c83f8f44c6567a729f77ef6`. [Figma Developer Terms](https://www.figma.com/legal/developer-terms/) [Guide at the recorded revision](https://github.com/figma/mcp-server-guide/tree/e148867014aba9505c83f8f44c6567a729f77ef6)
+
+- [Frontend adapter triggers](.agents/skills/define-design/references/adapters.md)
+- [Design direction guidance](.agents/skills/define-design/SKILL.md#direction)
+- [UI build guidance](.agents/skills/build-ui/SKILL.md#build)
 
 ## Third-party notices
 

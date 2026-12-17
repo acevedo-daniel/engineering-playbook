@@ -61,8 +61,8 @@ Each skill lives in `.agents/skills/` with its `SKILL.md` and any supporting fil
 | [setup-ci](.agents/skills/setup-ci/SKILL.md)                       | Set up CI gates, branch protection, and Dependabot.                                  |
 | [git-delivery](.agents/skills/git-delivery/SKILL.md)               | Commit, publish, or merge verified work and safely clean merged branches.            |
 | [delegate-task](.agents/skills/delegate-task/SKILL.md)             | Hand off a task through a self-contained issue.                                      |
-| [define-design](.agents/skills/define-design/SKILL.md)             | Define visual direction and specify views, states, and responsive behavior.          |
-| [build-ui](.agents/skills/build-ui/SKILL.md)                       | Build UI and review browser captures across states, widths, and color schemes.       |
+| [define-design](.agents/skills/define-design/SKILL.md)             | Define visual direction from a zero-scaffold preview, design tokens, and view specs. |
+| [build-ui](.agents/skills/build-ui/SKILL.md)                       | Build stack-agnostic UI and verify it at the spot, view, or full level.              |
 | [record-lesson](.agents/skills/record-lesson/SKILL.md)             | Turn a recurring mistake into an automated check or guidance in the owning skill.    |
 
 Git delivery follows the user's request at each step. Each task keeps its own commit choice, and publication verifies the tree that will be sent to the remote. [Git delivery instructions](.agents/skills/git-delivery/SKILL.md)

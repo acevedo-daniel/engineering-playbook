@@ -99,11 +99,16 @@ shared mocks, teardown, or execution order may be implicated.
 
 ## Lint guards without new plugins
 
-Scope these ESLint selectors to component-test files and merge with existing rules:
+Merge these selectors into the existing ESLint flat configuration. Scope this
+guard to `**/*.{test,spec}.*` outside `tests/e2e/**`. The
+[Playwright guard](playwright.md#lint-guards-without-new-plugins) owns `tests/e2e/**`.
+Scope the UI guard to `src/**` with `**/*.{test,spec}.*` excluded. Adapt the roots
+and extensions together so the three guards apply to separate files:
 
 ```js
 {
   files: ["**/*.{test,spec}.{ts,tsx,js,jsx}"],
+  ignores: ["tests/e2e/**"],
   rules: {
     "no-restricted-syntax": ["error",
       {

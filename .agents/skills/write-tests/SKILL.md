@@ -147,7 +147,7 @@ Honor the project's verification stop conditions; report the remaining failure a
 
 Read only the reference matching the project's tools before authoring tests:
 
-- [Playwright](references/playwright.md): readiness fixture, configured budgets, browser assertions, and lint guards.
+- [Playwright](references/playwright.md) covers the readiness fixture and budgets shared with build-ui, browser assertions, and lint guards. For UI capture evidence, follow the applicable level (`spot`, `view`, or `full`) in build-ui [review](../build-ui/references/review.md) › Verification levels.
 - [Testing Library](references/testing-library.md): asynchronous queries, user interaction, timers, and lint guards.
 
 For another runner, apply the same contracts using its existing project configuration.

@@ -10,7 +10,7 @@ New projects use these locations:
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Root          | `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, `CODE_OF_CONDUCT.md`, `LICENSE` |
 | `docs/`       | `PROJECT.md`, `ARCHITECTURE.md`, `DEVELOPMENT.md`, `TESTING.md`, `DEPLOYMENT.md`, `DEVELOPMENT-ROADMAP.md`, `adr/NNNN-<slug>.md`      |
-| `design/`     | `PROJECT-DESIGN.md`, `UI-SPEC.md`, `ui-spec/<view>.md`                                                                                |
+| `design/`     | `DESIGN.md`, `UI-SPEC.md`, `ui-spec/<view>.md`, `references/NN-<name>.png`                                                            |
 | `.github/`    | `pull_request_template.md`, `ISSUE_TEMPLATE/*`                                                                                        |
 | `local-docs/` | Git-ignored working files: plans, issue drafts, kept notes, and scratch output; never linked from tracked files                       |
 
@@ -39,27 +39,27 @@ A repository that combines archetypes (for example, a monorepo with an API and a
 - **Optional:** create it only when the owner asks or an existing document cannot hold the content.
 - **N/A:** the typical project of that archetype has no trigger. When a specific project does show the trigger (for example, a CLI that also runs a hosted service), treat the cell as Conditional.
 
-| Document                                           | Web / full-stack | Backend API | Library / SDK | CLI / tool  | Knowledge   | Conditional trigger                                                             |
-| -------------------------------------------------- | ---------------- | ----------- | ------------- | ----------- | ----------- | ------------------------------------------------------------------------------- |
-| `README.md`                                        | Required         | Required    | Required      | Required    | Required    | -                                                                               |
-| `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`              | Conditional      | Conditional | Conditional   | Conditional | Conditional | Coding agents maintain the repository; agent files only for agents in use       |
-| `LICENSE`                                          | Conditional      | Conditional | Required      | Conditional | Conditional | The code or content is public or distributed to others                          |
-| `CONTRIBUTING.md`                                  | Conditional      | Conditional | Conditional   | Conditional | Conditional | The repository accepts external contributions                                   |
-| `SECURITY.md`                                      | Conditional      | Conditional | Conditional   | Conditional | Optional    | Public or distributed code and a verified private reporting channel exists      |
-| `CHANGELOG.md`                                     | Optional         | Conditional | Conditional   | Conditional | Optional    | Versions or releases are published for consumers                                |
-| `CODE_OF_CONDUCT.md`                               | Conditional      | Conditional | Conditional   | Conditional | Conditional | The repository is public and welcomes community participation                   |
-| `docs/PROJECT.md`                                  | Conditional      | Conditional | Optional      | Optional    | N/A         | Product or domain rules outgrow the README                                      |
-| `docs/ARCHITECTURE.md`                             | Conditional      | Conditional | Conditional   | Conditional | Optional    | Component boundaries, public surface, data flow, or invariants are not obvious  |
-| `docs/DEVELOPMENT.md`                              | Conditional      | Conditional | Conditional   | Conditional | Optional    | Local setup or workflow is too detailed for the README                          |
-| `docs/TESTING.md`                                  | Conditional      | Conditional | Conditional   | Conditional | Optional    | Several test layers, special test data, or release gates exist                  |
-| `docs/DEPLOYMENT.md`                               | Conditional      | Conditional | N/A           | N/A         | N/A         | Hosted infrastructure with non-trivial configuration, sequencing, or migrations |
-| `docs/DEVELOPMENT-ROADMAP.md`                      | Conditional      | Conditional | Conditional   | Conditional | Conditional | Multi-phase direction needs sequencing and exit criteria                        |
-| `docs/adr/NNNN-<slug>.md`                          | Conditional      | Conditional | Conditional   | Conditional | Conditional | A decision is significant, durable, and costly or risky to reverse              |
-| `design/PROJECT-DESIGN.md`                         | Required         | N/A         | N/A           | Conditional | N/A         | The product has a visual user interface, including a full-screen terminal UI    |
-| `design/UI-SPEC.md`                                | Conditional      | N/A         | N/A           | Conditional | N/A         | Several views need explicit content order, states, or responsive behavior       |
-| `.github/pull_request_template.md`                 | Conditional      | Conditional | Conditional   | Conditional | Conditional | Changes are delivered through GitHub pull requests                              |
-| `.github/ISSUE_TEMPLATE/` bug, feature, and config | Conditional      | Conditional | Conditional   | Conditional | Conditional | The repository accepts issues from people outside the maintainers               |
-| `.github/ISSUE_TEMPLATE/task.yml`                  | Conditional      | Conditional | Conditional   | Conditional | Conditional | `AGENTS.md` defines a `Delegation` section                                      |
+| Document                                           | Web / full-stack | Backend API | Library / SDK | CLI / tool  | Knowledge   | Conditional trigger                                                                                                                                                        |
+| -------------------------------------------------- | ---------------- | ----------- | ------------- | ----------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `README.md`                                        | Required         | Required    | Required      | Required    | Required    | -                                                                                                                                                                          |
+| `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`              | Conditional      | Conditional | Conditional   | Conditional | Conditional | Coding agents maintain the repository; agent files only for agents in use                                                                                                  |
+| `LICENSE`                                          | Conditional      | Conditional | Required      | Conditional | Conditional | The code or content is public or distributed to others                                                                                                                     |
+| `CONTRIBUTING.md`                                  | Conditional      | Conditional | Conditional   | Conditional | Conditional | The repository accepts external contributions                                                                                                                              |
+| `SECURITY.md`                                      | Conditional      | Conditional | Conditional   | Conditional | Optional    | Public or distributed code and a verified private reporting channel exists                                                                                                 |
+| `CHANGELOG.md`                                     | Optional         | Conditional | Conditional   | Conditional | Optional    | Versions or releases are published for consumers                                                                                                                           |
+| `CODE_OF_CONDUCT.md`                               | Conditional      | Conditional | Conditional   | Conditional | Conditional | The repository is public and welcomes community participation                                                                                                              |
+| `docs/PROJECT.md`                                  | Conditional      | Conditional | Optional      | Optional    | N/A         | Product or domain rules outgrow the README                                                                                                                                 |
+| `docs/ARCHITECTURE.md`                             | Conditional      | Conditional | Conditional   | Conditional | Optional    | Component boundaries, public surface, data flow, or invariants are not obvious                                                                                             |
+| `docs/DEVELOPMENT.md`                              | Conditional      | Conditional | Conditional   | Conditional | Optional    | Local setup or workflow is too detailed for the README                                                                                                                     |
+| `docs/TESTING.md`                                  | Conditional      | Conditional | Conditional   | Conditional | Optional    | Several test layers, special test data, or release gates exist                                                                                                             |
+| `docs/DEPLOYMENT.md`                               | Conditional      | Conditional | N/A           | N/A         | N/A         | Hosted infrastructure with non-trivial configuration, sequencing, or migrations                                                                                            |
+| `docs/DEVELOPMENT-ROADMAP.md`                      | Conditional      | Conditional | Conditional   | Conditional | Conditional | Multi-phase direction needs sequencing and exit criteria                                                                                                                   |
+| `docs/adr/NNNN-<slug>.md`                          | Conditional      | Conditional | Conditional   | Conditional | Conditional | A decision is significant, durable, and costly or risky to reverse                                                                                                         |
+| `design/DESIGN.md`                                 | Required         | N/A         | N/A           | Conditional | N/A         | The product has a visual user interface, including a full-screen terminal UI                                                                                               |
+| `design/UI-SPEC.md`                                | Conditional      | N/A         | N/A           | Conditional | N/A         | The product has more than one view whose content order or states are not obvious, or the project is greenfield or a redesign with a multi-step flow or more than one route |
+| `.github/pull_request_template.md`                 | Conditional      | Conditional | Conditional   | Conditional | Conditional | Changes are delivered through GitHub pull requests                                                                                                                         |
+| `.github/ISSUE_TEMPLATE/` bug, feature, and config | Conditional      | Conditional | Conditional   | Conditional | Conditional | The repository accepts issues from people outside the maintainers                                                                                                          |
+| `.github/ISSUE_TEMPLATE/task.yml`                  | Conditional      | Conditional | Conditional   | Conditional | Conditional | `AGENTS.md` defines a `Delegation` section                                                                                                                                 |
 
 An ADR answers decision significance, not decision count. Write one when a choice shapes the system for a long time and undoing it would cost real migration work or risk; keep routine or easily reversed trade-offs inline in `docs/ARCHITECTURE.md`. Never require a minimum or maximum number of ADRs.
 
@@ -67,12 +67,12 @@ An ADR answers decision significance, not decision count. Write one when a choic
 
 Each document serves one dominant reader need. Use this to decide where content belongs and how it is written:
 
-| Reader need                    | Documents                                   | Writing style                                                 |
-| ------------------------------ | ------------------------------------------- | ------------------------------------------------------------- |
-| Get oriented and start quickly | `README`                                    | Outcome first, shortest working path, links onward            |
-| Complete a specific task       | `DEVELOPMENT`, `DEPLOYMENT`                 | Ordered steps with real commands and a visible success signal |
-| Look up an exact fact          | `AGENTS`, `TESTING`, `CHANGELOG`, `UI-SPEC` | Tables and lists, consistent structure, no narrative          |
-| Understand why it is this way  | `PROJECT`, `ARCHITECTURE`, ADRs             | Context, constraints, alternatives, and consequences          |
+| Reader need                    | Documents                                             | Writing style                                                 |
+| ------------------------------ | ----------------------------------------------------- | ------------------------------------------------------------- |
+| Get oriented and start quickly | `README`                                              | Outcome first, shortest working path, links onward            |
+| Complete a specific task       | `DEVELOPMENT`, `DEPLOYMENT`                           | Ordered steps with real commands and a visible success signal |
+| Look up an exact fact          | `AGENTS`, `TESTING`, `CHANGELOG`, `DESIGN`, `UI-SPEC` | Tables and lists, consistent structure, no narrative          |
+| Understand why it is this way  | `PROJECT`, `ARCHITECTURE`, ADRs                       | Context, constraints, alternatives, and consequences          |
 
 - Keep each section in one mode: a how-to step does not stop to explain design history, and an explanation does not hide setup commands.
 - Do not split a small repository into separate tutorial, how-to, reference, and explanation folders. Split a document only when it serves two different readers and has outgrown one file.
