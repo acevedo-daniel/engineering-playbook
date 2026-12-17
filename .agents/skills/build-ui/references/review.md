@@ -24,12 +24,27 @@ A state that cannot be triggered, a Ready when signal that never appears, or a m
 Before capturing, declare the matrix in `local-docs/tmp/ui-review/expected.json` with a new run ID for each capture run; `viewports` defaults to the three review sizes:
 
 ```json
-{"run_id": "signup-2026-01-15-1", "views": [{"view": "signup", "states": ["populated", "loading", "error"], "schemes": ["light", "dark"]}]}
+{"run_id": "signup-2026-01-15-1", "views": [{"view": "signup", "states": ["populated", "loading", "error"], "schemes": ["light", "dark"], "allowed_console_errors": {"error": ["status of 503"]}}]}
 ```
 
-With Playwright, [capture_ui_review.mjs](../scripts/capture_ui_review.mjs) takes the project's own `page` and one setup callback and Ready when signal per state. It attaches diagnostics before navigation, applies the real theme toggle when one is given, waits for the signal and fonts, and saves one capture per cell with what the page showed; its header documents the call. Copy it next to the project's E2E setup or import it from the installed skill; it adds no dependency.
+`allowed_console_errors` is optional. Each key is a declared state, or `"*"` for every state of the view, and each value lists specific substrings of a known console message, such as the browser's report of an intended 503 response. Never use broad patterns such as `"Error"` or `"Warning"`; every match stays listed in triage.
 
-Another browser runner writes `observed.json` as `{"run_id", "records": [...]}`, one record per capture: `run_id`, `view`, `state`, `viewport` `{width, height}`, `scheme`, `path` relative to the review directory, `sha256` of the file, `ready` `{signal, met}`, `observed` `{scheme, width}` as reported by the page, `overflow` `{scroll_width, client_width}` of the document, `failed_resources` (images and fonts), `out_of_bounds` controls, and `browser_errors`. Record URLs without query strings, and never credentials, personal data, or request payloads.
+With Playwright, [capture_ui_review.mjs](../scripts/capture_ui_review.mjs) takes the project's own `page` and one setup callback and Ready when signal per state. It attaches diagnostics before navigation and detaches them when it returns, applies the real theme toggle when one is given, waits for the signal and fonts, and saves one capture per cell with what the page showed; its header documents the call. Copy it next to the project's E2E setup or import it from the installed skill; it adds no dependency.
+
+- `ready` is a CSS selector string (waited for on its first match), a Playwright Locator, or an async callback. A Locator must resolve to exactly one element: the helper never adds `.first()` to it, so strict mode still rejects a duplicated render.
+- A callback receives `(page, { signal })` and passes `signal` to the waits it starts.
+- `maxWait` (milliseconds, default 15000, per call or per state) bounds each cell's readiness; when it expires, the wait is aborted and the cell records an unmet signal. The helper never passes a timeout to Playwright, so the config's `actionTimeout` still applies.
+- Under `@playwright/test`, run capture in a dedicated `ui-review` project in `playwright.config.ts` whose `timeout` is at least the number of cells times (`maxWait` + 5000 ms). Set it in the config, never at a call site.
+- `runA11y(page)` is optional and runs in each ready cell after the screenshot. The helper never imports an accessibility engine; the project passes its own:
+
+```javascript
+import { AxeBuilder } from "@axe-core/playwright";
+const runA11y = (page) => new AxeBuilder({ page }).analyze();
+```
+
+Add `@axe-core/playwright` as a dev dependency only after asking.
+
+Another browser runner writes `observed.json` as `{"run_id", "records": [...]}`, one record per capture: `run_id`, `view`, `state`, `viewport` `{width, height}`, `scheme`, `path` relative to the review directory, `sha256` of the file, `ready` `{signal, met}`, `observed` `{scheme, width}` as reported by the page, `overflow` `{scroll_width, client_width}` of the document, `failed_resources` (images and fonts), `out_of_bounds` controls, `images_without_dimensions` `{count, examples}`, `page_errors` (uncaught exceptions), `browser_errors` (console errors only), and `a11y` `{status, violations}`. `status` is `ran`, `skipped`, or `error`, and each violation keeps only its `id`, `impact`, short `help`, and node count, never node HTML. Record URLs without query strings, and never credentials, personal data, or request payloads.
 
 Then check the evidence from the installed skill's `scripts/` directory:
 
@@ -37,7 +52,22 @@ Then check the evidence from the installed skill's `scripts/` directory:
 python check_ui_review.py --expected local-docs/tmp/ui-review/expected.json --observed local-docs/tmp/ui-review/observed.json --root local-docs/tmp/ui-review
 ```
 
-It prints a coverage matrix and exits 1 for a missing, duplicate, reused, misplaced, or stale capture (another run ID or changed bytes), a scheme or state mismatch, an unmet Ready when signal, horizontal page overflow, or a broken image or font. Controls outside the viewport and browser errors are listed for triage, not rejected: an intended scroll container or below-fold content is not a defect. A pass is mechanical only; open every capture and finish the inspection below.
+It prints a coverage matrix and exits 1 when anything is blocking:
+
+- a missing, duplicate, reused, misplaced, or stale capture (another run ID, changed bytes, or the same image bytes as another capture), a scheme or state mismatch, an unmet Ready when signal, horizontal page overflow, or a broken image or font;
+- any page error;
+- a console error not matched by the view's `allowed_console_errors` for that state or `"*"`;
+- a `critical` or `serious` accessibility violation, or a failed accessibility scan.
+
+It lists for triage, without rejecting:
+
+- every allowed console error;
+- `moderate` and `minor` accessibility violations;
+- a skipped or absent accessibility scan, and absent page errors, once per view;
+- images without `width` or `height` attributes;
+- controls outside the viewport: an intended scroll container or below-fold content is not a defect.
+
+A pass is mechanical only; open every capture and finish the inspection below.
 
 ## Inspection
 

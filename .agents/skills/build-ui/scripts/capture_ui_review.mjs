@@ -9,12 +9,27 @@
 //   const records = await captureUiReview({ page, expected, view: "signup", root, states });
 //   await writeObserved({ file, runId: expected.run_id, records });
 //
-// Each state is { setup, ready, timeout? }:
+// Each state is { setup, ready, maxWait? }:
 //   setup({ page, state, width, height, scheme }) navigates and triggers the state
 //     with the project's existing test setup. It may return a cleanup function,
 //     called after the capture: use it to release a response held for loading.
-//   ready is a CSS selector that must be visible, or async (page) => void that
-//     resolves when the state's observable signal is present. Never a fixed delay.
+//   ready is the state's observable signal, never a fixed delay, in one of three forms:
+//     - a CSS selector string, waited for visible on its first match;
+//     - a Playwright Locator, waited for visible as given: it must resolve to exactly
+//       one element, so strict mode still rejects duplicated renders;
+//     - async (page, { signal }) => void, which resolves when the signal is present
+//       and should pass signal to the waits it starts.
+// maxWait (milliseconds, default 15000, per call or per state) bounds each cell's
+// readiness: when it expires, the wait is aborted and the cell records met: false.
+// The helper never passes a timeout to Playwright, so the config's actionTimeout
+// still applies. Under @playwright/test, run capture in a dedicated ui-review
+// project whose timeout covers every cell times (maxWait + 5000 ms).
+// runA11y(page) is optional: it runs in each ready cell after the screenshot and
+// before cleanup, and returns { violations: [{ id, impact, help, nodes }] }. Only
+// the id, impact, short help and node count are recorded. The helper never imports
+// an accessibility engine; the project passes its own, for example:
+//   import { AxeBuilder } from "@axe-core/playwright";
+//   const runA11y = (page) => new AxeBuilder({ page }).analyze();
 // Options: theme({ page, scheme }) switches the product's real theme toggle;
 // readScheme(page) reports the scheme the page shows. Without them, the system
 // color scheme is emulated and read back through matchMedia.
@@ -43,41 +58,98 @@ function safeUrl(raw) {
   }
 }
 
+// Register named handlers so detach() removes exactly what this capture added.
 function attachDiagnostics(page) {
-  const sink = { errors: [], failed: [] };
-  page.on("console", (message) => {
-    if (message.type() === "error") sink.errors.push(short(message.text()));
-  });
-  page.on("pageerror", (error) => sink.errors.push(short(error.message)));
-  page.on("requestfailed", (request) => {
-    const type = request.resourceType();
-    if (type === "image" || type === "font") {
-      sink.failed.push({ type, url: safeUrl(request.url()), reason: short(request.failure()?.errorText ?? "failed") });
-    }
-  });
-  page.on("response", (response) => {
-    const type = response.request().resourceType();
-    if ((type === "image" || type === "font") && response.status() >= 400) {
-      sink.failed.push({ type, url: safeUrl(response.url()), reason: `HTTP ${response.status()}` });
-    }
-  });
-  return sink;
+  const sink = { consoleErrors: [], pageErrors: [], failed: [] };
+  const handlers = {
+    console: (message) => {
+      if (message.type() === "error") sink.consoleErrors.push(short(message.text()));
+    },
+    pageerror: (error) => sink.pageErrors.push(short(error?.message ?? error)),
+    requestfailed: (request) => {
+      const type = request.resourceType();
+      if (type === "image" || type === "font") {
+        sink.failed.push({ type, url: safeUrl(request.url()), reason: short(request.failure()?.errorText ?? "failed") });
+      }
+    },
+    response: (response) => {
+      const type = response.request().resourceType();
+      if ((type === "image" || type === "font") && response.status() >= 400) {
+        sink.failed.push({ type, url: safeUrl(response.url()), reason: `HTTP ${response.status()}` });
+      }
+    },
+  };
+  for (const [event, handler] of Object.entries(handlers)) page.on(event, handler);
+  const detach = () => {
+    for (const [event, handler] of Object.entries(handlers)) page.off(event, handler);
+  };
+  return { sink, detach };
 }
 
-async function waitReady(page, ready, timeout) {
-  const signal = typeof ready === "string" ? ready : ready?.name || "custom readiness callback";
+function isLocator(ready) {
+  return ready !== null && typeof ready === "object" && typeof ready.waitFor === "function";
+}
+
+function readyLabel(ready) {
+  if (typeof ready === "string") return ready;
+  if (isLocator(ready)) {
+    const text = String(ready);
+    return text === "[object Object]" ? "locator" : short(text);
+  }
+  if (typeof ready === "function") return ready.name || "custom readiness callback";
+  return "undeclared";
+}
+
+async function waitReady(page, ready, maxWait) {
+  const signal = readyLabel(ready);
+  const controller = new AbortController();
+  let wait;
+  if (typeof ready === "string") {
+    wait = () => page.locator(ready).first().waitFor({ state: "visible", signal: controller.signal });
+  } else if (isLocator(ready)) {
+    wait = () => ready.waitFor({ state: "visible", signal: controller.signal });
+  } else if (typeof ready === "function") {
+    wait = () => ready(page, { signal: controller.signal });
+  } else {
+    return { signal, met: false, error: "no readiness signal declared" };
+  }
+  let timer;
+  const expired = new Promise((resolve) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      resolve(false);
+    }, maxWait);
+  });
+  const observed = Promise.resolve()
+    .then(wait)
+    .then(() => page.evaluate(() => document.fonts.ready.then(() => undefined)))
+    .then(() => true);
+  observed.catch(() => {}); // after an abort, the late rejection is expected and ignored
   try {
-    if (typeof ready === "string") {
-      await page.locator(ready).first().waitFor({ state: "visible", timeout });
-    } else if (typeof ready === "function") {
-      await ready(page);
-    } else {
-      throw new Error("no readiness signal declared");
-    }
-    await page.evaluate(() => document.fonts.ready.then(() => undefined));
-    return { signal, met: true };
+    if (await Promise.race([observed, expired])) return { signal, met: true };
+    return { signal, met: false, error: `readiness not observed within maxWait ${maxWait}ms` };
   } catch (error) {
     return { signal, met: false, error: short(error?.message ?? error) };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function scanA11y(runA11y, page) {
+  try {
+    const result = await runA11y(page);
+    const violations = Array.isArray(result?.violations) ? result.violations : [];
+    return {
+      status: "ran",
+      violations: violations.map((violation) => ({
+        id: short(violation?.id ?? "unknown"),
+        impact: violation?.impact ?? null,
+        help: short(violation?.help ?? ""),
+        nodes: Array.isArray(violation?.nodes) ? violation.nodes.length : 0,
+      })),
+    };
+  } catch (error) {
+    return { status: "error", error: short(error?.message ?? error), violations: [] };
   }
 }
 
@@ -109,12 +181,16 @@ async function measure(page, selector) {
       .filter((image) => image.complete && image.naturalWidth === 0 && image.currentSrc)
       .map((image) => image.currentSrc);
     const brokenFonts = [...document.fonts].filter((font) => font.status === "error").map((font) => font.family);
+    const unsizedImages = [...document.images]
+      .filter((image) => !(image.hasAttribute("width") && image.hasAttribute("height")))
+      .map((image) => image.currentSrc || image.src);
     return {
       overflow: { scroll_width: root.scrollWidth, client_width: clientWidth },
       width: window.innerWidth,
       outOfBounds,
       brokenImages,
       brokenFonts,
+      unsizedImages,
     };
   }, selector);
 }
@@ -126,66 +202,80 @@ function cellsFor(expected, view) {
   return { states: entry.states, schemes: entry.schemes, viewports: entry.viewports ?? DEFAULT_VIEWPORTS };
 }
 
-export async function captureUiReview({ page, expected, view, root, states, theme, readScheme, timeout = 10000 }) {
+export async function captureUiReview({
+  page, expected, view, root, states, theme, readScheme, runA11y, maxWait = 15000,
+}) {
   const runId = expected?.run_id;
   if (!runId) throw new Error("the expected matrix needs a run_id");
   const matrix = cellsFor(expected, view);
-  const sink = attachDiagnostics(page); // before any navigation
+  const { sink, detach } = attachDiagnostics(page); // before any navigation
   const records = [];
-  for (const state of matrix.states) {
-    const spec = states[state];
-    if (!spec) {
-      console.warn(`capture_ui_review: no setup for state ${state}; it stays missing evidence`);
-      continue;
-    }
-    for (const [width, height] of matrix.viewports) {
-      for (const scheme of matrix.schemes) {
-        sink.errors.length = 0;
-        sink.failed.length = 0;
-        await page.setViewportSize({ width, height });
-        await page.emulateMedia({ colorScheme: scheme });
-        let cleanup;
-        let ready;
-        try {
-          cleanup = await spec.setup({ page, state, width, height, scheme });
-          if (theme) await theme({ page, scheme });
-          ready = await waitReady(page, spec.ready, spec.timeout ?? timeout);
-        } catch (error) {
-          ready = { signal: typeof spec.ready === "string" ? spec.ready : "setup", met: false, error: short(error?.message ?? error) };
+  try {
+    for (const state of matrix.states) {
+      const spec = states[state];
+      if (!spec) {
+        console.warn(`capture_ui_review: no setup for state ${state}; it stays missing evidence`);
+        continue;
+      }
+      for (const [width, height] of matrix.viewports) {
+        for (const scheme of matrix.schemes) {
+          sink.consoleErrors.length = 0;
+          sink.pageErrors.length = 0;
+          sink.failed.length = 0;
+          await page.setViewportSize({ width, height });
+          await page.emulateMedia({ colorScheme: scheme });
+          let cleanup;
+          let ready;
+          try {
+            cleanup = await spec.setup({ page, state, width, height, scheme });
+            if (theme) await theme({ page, scheme });
+            ready = await waitReady(page, spec.ready, spec.maxWait ?? maxWait);
+          } catch (error) {
+            ready = { signal: readyLabel(spec.ready), met: false, error: short(error?.message ?? error) };
+          }
+          const path = `${view}/${state}/${width}-${scheme}.png`;
+          const file = join(root, ...path.split("/"));
+          await mkdir(dirname(file), { recursive: true });
+          const image = await page.screenshot({ path: file, fullPage: true });
+          const observed = await measure(page, CONTROLS);
+          const shown = readScheme
+            ? await readScheme(page)
+            : await page.evaluate(() => (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+          const a11y = runA11y && ready.met ? await scanA11y(runA11y, page) : { status: "skipped", violations: [] };
+          if (typeof cleanup === "function") await cleanup();
+          const failed = [
+            ...sink.failed,
+            ...observed.brokenImages.map((url) => ({ type: "image", url: safeUrl(url), reason: "not decoded" })),
+            ...observed.brokenFonts.map((family) => ({ type: "font", url: short(family), reason: "font failed to load" })),
+          ];
+          records.push({
+            run_id: runId,
+            view,
+            state,
+            viewport: { width, height },
+            scheme,
+            path,
+            sha256: createHash("sha256").update(image).digest("hex"),
+            ready,
+            observed: { scheme: shown, width: observed.width },
+            overflow: observed.overflow,
+            failed_resources: failed.filter(
+              (item, index) => failed.findIndex((other) => other.type === item.type && other.url === item.url) === index,
+            ),
+            out_of_bounds: observed.outOfBounds,
+            images_without_dimensions: {
+              count: observed.unsizedImages.length,
+              examples: observed.unsizedImages.slice(0, 10).map(safeUrl),
+            },
+            page_errors: [...sink.pageErrors],
+            browser_errors: [...sink.consoleErrors],
+            a11y,
+          });
         }
-        const path = `${view}/${state}/${width}-${scheme}.png`;
-        const file = join(root, ...path.split("/"));
-        await mkdir(dirname(file), { recursive: true });
-        const image = await page.screenshot({ path: file, fullPage: true });
-        const observed = await measure(page, CONTROLS);
-        const shown = readScheme
-          ? await readScheme(page)
-          : await page.evaluate(() => (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-        if (typeof cleanup === "function") await cleanup();
-        const failed = [
-          ...sink.failed,
-          ...observed.brokenImages.map((url) => ({ type: "image", url: safeUrl(url), reason: "not decoded" })),
-          ...observed.brokenFonts.map((family) => ({ type: "font", url: short(family), reason: "font failed to load" })),
-        ];
-        records.push({
-          run_id: runId,
-          view,
-          state,
-          viewport: { width, height },
-          scheme,
-          path,
-          sha256: createHash("sha256").update(image).digest("hex"),
-          ready,
-          observed: { scheme: shown, width: observed.width },
-          overflow: observed.overflow,
-          failed_resources: failed.filter(
-            (item, index) => failed.findIndex((other) => other.type === item.type && other.url === item.url) === index,
-          ),
-          out_of_bounds: observed.outOfBounds,
-          browser_errors: [...sink.errors],
-        });
       }
     }
+  } finally {
+    detach();
   }
   return records;
 }

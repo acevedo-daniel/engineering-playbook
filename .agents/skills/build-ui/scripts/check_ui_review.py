@@ -8,8 +8,9 @@ and never changes a file.
   python check_ui_review.py --expected expected.json --observed observed.json --root REVIEW_DIR
 
 Exit 0 when every expected cell has one valid, current, ready capture without
-confirmed overflow or broken resources; 1 when evidence is missing or rejected;
-2 when the inputs cannot be read. A pass is mechanical only: visual judgment
+confirmed overflow, broken resources, page errors, unexpected console errors, or
+serious accessibility violations; 1 when evidence is missing or rejected; 2 when
+the inputs cannot be read. A pass is mechanical only: visual judgment
 stays with the review.
 """
 
@@ -28,6 +29,8 @@ RUN_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,99}")
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 TEXT_LIMIT = 200
 OVERFLOW_TOLERANCE = 1
+BLOCKING_IMPACTS = ("critical", "serious")
+ALL_STATES = "*"
 
 
 class InputError(Exception):
@@ -57,7 +60,7 @@ def load_expected(data):
     views = data.get("views")
     if not isinstance(views, list) or not views:
         raise InputError("expected: views must be a non-empty list")
-    cells, seen_views = [], set()
+    cells, seen_views, allowances = [], set(), {}
     for index, view in enumerate(views):
         where = f"expected views[{index}]"
         if not isinstance(view, dict) or not isinstance(view.get("view"), str) or not SLUG.fullmatch(view["view"]):
@@ -77,11 +80,19 @@ def load_expected(data):
                 isinstance(size, list) and len(size) == 2 and all(isinstance(n, int) and n > 0 for n in size)
                 for size in viewports) or len({size[0] for size in viewports}) != len(viewports):
             raise InputError(f"{where}: viewports must be [width, height] pairs with distinct widths")
+        allowed = view.get("allowed_console_errors", {})
+        if not isinstance(allowed, dict) or not all(
+                (key == ALL_STATES or key in states) and isinstance(patterns, list) and patterns
+                and all(isinstance(pattern, str) and pattern for pattern in patterns)
+                for key, patterns in allowed.items()):
+            raise InputError(f"{where}: allowed_console_errors must map '*' or a declared state "
+                             "to a non-empty list of non-empty strings")
+        allowances[view["view"]] = allowed
         for state in states:
             for width, height in viewports:
                 for scheme in schemes:
                     cells.append((view["view"], state, width, height, scheme))
-    return data["run_id"], cells
+    return data["run_id"], cells, allowances
 
 
 def load_observed(data):
@@ -90,17 +101,57 @@ def load_observed(data):
     return data.get("run_id"), data["records"]
 
 
-def record_problems(record, root, run_id):
-    """Return (rejections, triage, cell, path) for one observed record."""
+def console_problems(record, state, allowed):
+    """Split console errors into rejections and allowed triage lines."""
     rejections, triage = [], []
+    patterns = allowed.get(state, []) + allowed.get(ALL_STATES, [])
+    for message in record.get("browser_errors") or []:
+        if any(pattern in str(message) for pattern in patterns):
+            triage.append(f"allowed console error: {short(message)}")
+        else:
+            rejections.append(f"console error: {short(message)}")
+    return rejections, triage
+
+
+def a11y_problems(record):
+    """Return (rejections, triage, scanned) for the record's accessibility scan."""
+    rejections, triage = [], []
+    a11y = record.get("a11y")
+    if a11y is None and "a11y" not in record:
+        return rejections, triage, False
+    status = a11y.get("status") if isinstance(a11y, dict) else None
+    if status == "skipped":
+        return rejections, triage, False
+    if status == "error":
+        rejections.append(f"accessibility scan failed: {short(a11y.get('error', 'unknown error'))}")
+    elif status == "ran" and isinstance(a11y.get("violations"), list):
+        for violation in a11y["violations"]:
+            violation = violation if isinstance(violation, dict) else {"id": violation}
+            impact = violation.get("impact") or "unknown"
+            nodes = violation.get("nodes")
+            text = (f"accessibility {short(impact)}: {short(violation.get('id', '?'))} "
+                    f"({nodes if is_number(nodes) else '?'} nodes)")
+            (rejections if impact in BLOCKING_IMPACTS else triage).append(text)
+    else:
+        rejections.append("a11y not recorded as ran with a violations list, skipped, or error")
+    return rejections, triage, True
+
+
+def record_problems(record, root, run_id, allowances=None):
+    """Return (rejections, triage, cell, path, gaps) for one observed record.
+
+    gaps names the diagnostics the record did not provide; check() reports them
+    once per view.
+    """
+    rejections, triage, gaps = [], [], []
     if not isinstance(record, dict):
-        return ["record is not an object"], [], None, None
+        return ["record is not an object"], [], None, None, gaps
     view, state, scheme = record.get("view"), record.get("state"), record.get("scheme")
     viewport = record.get("viewport") if isinstance(record.get("viewport"), dict) else {}
     width, height = viewport.get("width"), viewport.get("height")
     if not (isinstance(view, str) and SLUG.fullmatch(view) and isinstance(state, str) and SLUG.fullmatch(state)
             and scheme in SCHEMES and isinstance(width, int) and isinstance(height, int)):
-        return ["invalid record: needs view, state, viewport {width, height} and scheme"], [], None, None
+        return ["invalid record: needs view, state, viewport {width, height} and scheme"], [], None, None, gaps
     cell = (view, state, width, height, scheme)
     if record.get("run_id") != run_id:
         rejections.append(f"stale: run {record.get('run_id')!r} is not the declared run {run_id!r}")
@@ -155,13 +206,30 @@ def record_problems(record, root, run_id):
         control = control if isinstance(control, dict) else {"control": control}
         triage.append(f"control outside the viewport: {short(control.get('control', '?'))} "
                       f"at {short(control.get('left', '?'))}..{short(control.get('right', '?'))}px")
-    for message in record.get("browser_errors") or []:
-        triage.append(f"browser error: {short(message)}")
-    return rejections, triage, cell, path
+    images = record.get("images_without_dimensions")
+    if isinstance(images, dict) and is_number(images.get("count")) and images["count"] > 0:
+        examples = images.get("examples") if isinstance(images.get("examples"), list) else []
+        listed = f" ({', '.join(short(example) for example in examples[:3])})" if examples else ""
+        triage.append(f"images without width or height: {images['count']}{listed}")
+    if "page_errors" not in record:
+        gaps.append("page_errors")
+    elif not isinstance(record["page_errors"], list):
+        rejections.append("page_errors is not a list")
+    else:
+        rejections.extend(f"page error: {short(message)}" for message in record["page_errors"])
+    console_rejections, console_triage = console_problems(record, state, (allowances or {}).get(view, {}))
+    rejections += console_rejections
+    triage += console_triage
+    a11y_rejections, a11y_triage, scanned = a11y_problems(record)
+    rejections += a11y_rejections
+    triage += a11y_triage
+    if not scanned:
+        gaps.append("a11y")
+    return rejections, triage, cell, path, gaps
 
 
 def check(expected_data, observed_data, root):
-    run_id, cells = load_expected(expected_data)
+    run_id, cells, allowances = load_expected(expected_data)
     observed_run, records = load_observed(observed_data)
     root = Path(root)
     if not root.is_dir():
@@ -172,8 +240,12 @@ def check(expected_data, observed_data, root):
     by_cell, by_path, by_hash = {}, {}, {}
     expected_cells = set(cells)
     status = {cell: "missing" for cell in cells}
+    gap_counts = {}
     for index, record in enumerate(records):
-        rejections, notes, cell, path = record_problems(record, root, run_id)
+        rejections, notes, cell, path, gaps = record_problems(record, root, run_id, allowances)
+        for gap in gaps:
+            counts = gap_counts.setdefault(cell[0], {})
+            counts[gap] = counts.get(gap, 0) + 1
         label = f"record {index}" + (f" {cell[0]}/{cell[1]}/{cell[2]}-{cell[4]}" if cell else "")
         if cell is not None and cell not in expected_cells:
             rejections.append("unexpected cell: not in the declared matrix")
@@ -194,6 +266,12 @@ def check(expected_data, observed_data, root):
         triage.extend(f"{label}: {text}" for text in notes)
         if cell in status:
             status[cell] = "rejected" if rejections or status[cell] != "missing" else "ok"
+    for view, counts in gap_counts.items():
+        if counts.get("page_errors"):
+            triage.append(f"page errors not recorded for {counts['page_errors']} captures of {view}")
+        if counts.get("a11y"):
+            triage.append(f"accessibility scan not run for {counts['a11y']} captures of {view}: "
+                          "check contrast and semantics manually")
     for cell, value in status.items():
         if value == "missing":
             problems.append(f"missing: {cell[0]}/{cell[1]}/{cell[2]}-{cell[4]}.png has no record")
