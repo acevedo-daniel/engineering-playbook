@@ -43,7 +43,7 @@ Language selects copy; locale formats dates, numbers, and currency; register set
 
 ## Visual rules
 
-- Typography roles: <FILL: role-to-font mapping and scale classes>
+- Typography roles: <FILL: when to use each role and which uses to avoid. Define exact values in Token registry.>
 - Accent usage: <FILL: named tokens, allowed elements, and limits>
 - Shape character: <FILL: radius values or classes by role>
 - Depth: <FILL: shadow tokens or classes and where each applies>
@@ -60,6 +60,12 @@ Language selects copy; locale formats dates, numbers, and currency; register set
 Implemented in: <FILL: exact token file path>
 
 Change this registry and that file in the same commit. When they disagree, this registry wins and the code is corrected.
+
+<!--
+The CSS :root and oklch() examples are the default for web projects, including Tailwind.
+For a native mobile, desktop, or terminal UI with a different token format,
+replace the CSS blocks with the project's native syntax and keep the same semantic roles.
+-->
 
 ```css
 :root {
@@ -111,9 +117,10 @@ Change this registry and that file in the same commit. When they disagree, this 
 | UI        | <FILL: family and fallback> | <FILL: weights> | <FILL: --font-ui / class>      |
 | Heading   | <FILL: family and fallback> | <FILL: weights> | <FILL: --font-heading / class> |
 
+<!-- <OPTIONAL: include for responsive multi-width UIs; adapt defaults when not using Tailwind> -->
 ## Breakpoints and layout modes
 
-Default to Tailwind `md` at 768px and `lg` at 1024px; record any deliberate overrides here and in code.
+<!-- The example uses Tailwind md at 768px and lg at 1024px. Match the widths and modes to the project and record deliberate overrides here and in code. -->
 
 | Mode    | Width             | Layout                                     |
 | ------- | ----------------- | ------------------------------------------ |
