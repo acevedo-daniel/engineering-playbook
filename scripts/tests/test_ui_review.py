@@ -45,8 +45,8 @@ class Evidence:
         self.records = []
         self.views = []
 
-    def declare(self, view, states, schemes):
-        self.views.append({"view": view, "states": states, "schemes": schemes})
+    def declare(self, view, states, schemes, **extra):
+        self.views.append({"view": view, "states": states, "schemes": schemes, **extra})
 
     def capture(self, view, state, width, height, scheme, **overrides):
         path = f"{view}/{state}/{width}-{scheme}.png"
@@ -62,6 +62,7 @@ class Evidence:
             "observed": {"scheme": scheme, "width": width},
             "overflow": {"scroll_width": width, "client_width": width},
             "failed_resources": [], "out_of_bounds": [], "browser_errors": [],
+            "page_errors": [], "a11y": {"status": "ran", "violations": []},
         }
         record.update(overrides)
         self.records.append(record)
@@ -194,13 +195,91 @@ class CheckerTests(unittest.TestCase):
         self.evidence.capture("signup", "success", 390, 844, "light")
         self.assert_rejected("unexpected cell")
 
-    def test_controls_and_console_errors_are_triage_not_failures(self):
+    def triage(self):
+        return self.evidence.check()[4]
+
+    def test_unexpected_console_error_is_rejected_and_allowed_one_is_triaged(self):
+        self.evidence.declare("signup", FORM_STATES, ["light", "dark"],
+                              allowed_console_errors={"error": ["status of 503"]})
+        self.evidence.capture_all()
+        error = next(r for r in self.evidence.records if r["state"] == "error")
+        error["browser_errors"] = ["Failed to load resource: the server responded with a status of 503"]
+        self.assertEqual(self.problems(), [])
+        self.assertEqual(sum("allowed console error: Failed to load resource" in line for line in self.triage()), 1)
+        populated = self.evidence.records[0]
+        populated["browser_errors"] = ["Failed to load resource: the server responded with a status of 503"]
+        self.assert_rejected("console error: Failed to load resource")
+
+    def test_star_pattern_allows_a_console_error_in_every_state_and_keeps_it_listed(self):
+        self.evidence.declare("signup", FORM_STATES, ["light"], allowed_console_errors={"*": ["analytics blocked"]})
+        self.evidence.capture_all()
+        for record in self.evidence.records:
+            record["browser_errors"] = ["analytics blocked by client"]
+        self.assertEqual(self.problems(), [])
+        self.assertEqual(sum("allowed console error" in line for line in self.triage()), len(self.evidence.records))
+
+    def test_invalid_allowed_console_errors_exit_2(self):
+        for allowed in ({"success": ["503"]}, {"error": []}, {"error": [""]}, ["503"]):
+            with self.subTest(allowed=allowed):
+                evidence = Evidence(self.root)
+                evidence.declare("signup", FORM_STATES, ["light"], allowed_console_errors=allowed)
+                with self.assertRaises(checker.InputError):
+                    evidence.check()
+                expected = self.root / "expected-invalid.json"
+                observed = self.root / "observed-invalid.json"
+                expected.write_text(json.dumps(evidence.expected()), encoding="utf-8")
+                observed.write_text(json.dumps(evidence.observed()), encoding="utf-8")
+                result = subprocess.run([sys.executable, str(CHECKER), "--expected", str(expected), "--observed",
+                                         str(observed), "--root", str(self.root)], capture_output=True,
+                                        encoding="utf-8")
+                self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+
+    def test_page_errors_are_rejected_and_absent_ones_are_triaged_once_per_view(self):
         self.form()
-        self.evidence.records[0]["out_of_bounds"] = [{"control": "button \"Next\"", "left": 380, "right": 420}]
-        self.evidence.records[0]["browser_errors"] = ["Failed to load analytics script"]
-        _, _, _, problems, triage = self.evidence.check()
+        self.evidence.records[0]["page_errors"] = ["TypeError: x is undefined"]
+        self.assert_rejected("page error: TypeError: x is undefined")
+        self.evidence.records[0]["page_errors"] = "TypeError"
+        self.assert_rejected("page_errors is not a list")
+        self.evidence.records[0]["page_errors"] = []
+        for record in self.evidence.records[:4]:
+            del record["page_errors"]
+        self.assertEqual(self.problems(), [])
+        self.assertEqual([line for line in self.triage() if "page errors not recorded" in line],
+                         ["page errors not recorded for 4 captures of signup"])
+
+    def test_accessibility_impacts_errors_and_missing_scans(self):
+        self.form()
+        records = self.evidence.records
+        records[0]["a11y"] = {"status": "ran", "violations": [
+            {"id": "color-contrast", "impact": "serious", "help": "Contrast", "nodes": 3},
+            {"id": "button-name", "impact": "critical", "help": "Name", "nodes": 1},
+            {"id": "region", "impact": "moderate", "help": "Landmarks", "nodes": 2},
+            {"id": "list", "impact": "minor", "help": "Lists", "nodes": 1}]}
+        records[1]["a11y"] = {"status": "error", "error": "axe failed to inject", "violations": []}
+        records[2]["a11y"] = {"status": "skipped", "violations": []}
+        del records[3]["a11y"]
+        records[4]["a11y"] = {"status": "unknown"}
+        problems, triage = self.problems(), self.triage()
+        for fragment in ("accessibility serious: color-contrast (3 nodes)", "accessibility critical: button-name (1 nodes)",
+                         "accessibility scan failed: axe failed to inject", "a11y not recorded"):
+            self.assertTrue(any(fragment in line for line in problems), (fragment, problems))
+        for fragment in ("moderate", "minor"):
+            self.assertFalse(any(f"accessibility {fragment}" in line for line in problems), problems)
+            self.assertTrue(any(f"accessibility {fragment}" in line for line in triage), triage)
+        self.assertEqual([line for line in triage if "accessibility scan not run" in line],
+                         ["accessibility scan not run for 2 captures of signup: check contrast and semantics manually"])
+
+    def test_image_dimensions_and_out_of_bounds_controls_are_triage(self):
+        self.form()
+        self.evidence.records[0]["images_without_dimensions"] = {
+            "count": 2, "examples": ["http://127.0.0.1/hero.png", "http://127.0.0.1/logo.svg"]}
+        self.evidence.records[1]["out_of_bounds"] = [{"control": "button \"Next\"", "left": 380, "right": 420}]
+        self.assertTrue(all("images_without_dimensions" not in record for record in self.evidence.records[2:]))
+        problems, triage = self.problems(), self.triage()
         self.assertEqual(problems, [])
-        self.assertEqual(len(triage), 2)
+        self.assertEqual(len(triage), 2, triage)
+        self.assertIn("images without width or height: 2", triage[0])
+        self.assertIn("control outside the viewport", triage[1])
 
     def test_command_line_exit_codes_and_report(self):
         self.form()
@@ -238,6 +317,7 @@ SMOKE_PAGE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orders</title>
+<link rel="icon" href="data:,">
 <style>
   :root { --bg: #ffffff; --fg: #1f2328; --muted: #f3f4f6; --danger: #b42318; }
   [data-theme=dark] { --bg: #16181d; --fg: #e6e8eb; --muted: #23262d; --danger: #ff8a80; }
@@ -291,6 +371,8 @@ SMOKE_DEFECTS = """<!doctype html>
 <img src="/missing.png" alt="Missing product photo" width="120" height="80">
 <div style="width: 600px; background: #ddd">Fixed-width banner wider than a phone</div>
 <button type="button" style="margin-left: 420px">Next</button>
+<img src="/logo.svg" alt="Logo without size">
+<script>throw new Error("smoke defect: uncaught")</script>
 </body>
 </html>
 """
@@ -323,6 +405,21 @@ try {
   process.exit(3);
 }
 const page = await browser.newPage();
+const EVENTS = ["console", "pageerror", "requestfailed", "response"];
+if (typeof page.listenerCount !== "function") {
+  console.error("page.listenerCount is not available in this Playwright");
+  process.exit(4);
+}
+const counts = () => EVENTS.map((event) => page.listenerCount(event)).join(",");
+const baseline = counts();
+const assertDetached = (label) => {
+  if (counts() !== baseline) {
+    console.error(`listeners leaked after ${label}: ${baseline} before, ${counts()} after`);
+    process.exit(1);
+  }
+};
+// Deterministic stub, not axe-core: it proves the hook runs and its result is recorded.
+const a11yStub = (violations) => async () => ({ violations });
 const orders = (route) => route.fulfill({ json: ["A-1001 Ana Ruiz 42.00", "A-1002 Leo Park 18.50"] });
 const open = async (handler) => {
   await page.unrouteAll({ behavior: "ignoreErrors" });
@@ -330,7 +427,7 @@ const open = async (handler) => {
   await page.goto(url, { waitUntil: "domcontentloaded" });
 };
 const states = {
-  populated: { setup: () => open(orders), ready: "#orders li" },
+  populated: { setup: () => open(orders), ready: page.getByRole("list") },
   loading: {
     // Hold the orders response until the capture is saved, then release it.
     setup: async () => {
@@ -349,22 +446,26 @@ const records = await captureUiReview({
     if ((await current.locator("html").getAttribute("data-theme")) !== scheme) await current.click("#theme");
   },
   readScheme: (current) => current.locator("html").getAttribute("data-theme"),
+  runA11y: a11yStub([]),
 });
+assertDetached("orders");
 await writeObserved({ file: observedPath, runId: expected.run_id, records });
-// Known defects: the same helper must record page overflow, a broken image and an escaping control.
+// Known defects: the same helper must record each defect the checker rejects or triages.
+const openDefects = async () => {
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+  await page.goto(new URL("defects.html", url).href, { waitUntil: "load" });
+};
 const defectsExpected = JSON.parse(await readFile(defectsExpectedPath, "utf8"));
 const defects = await captureUiReview({
   page, expected: defectsExpected, view: "defects", root,
   states: {
-    broken: {
-      setup: async () => {
-        await page.unrouteAll({ behavior: "ignoreErrors" });
-        await page.goto(new URL("defects.html", url).href, { waitUntil: "load" });
-      },
-      ready: "#ready",
-    },
+    broken: { setup: openDefects, ready: "#ready" },
+    stuck: { setup: openDefects, ready: "#never-present" },
   },
+  runA11y: a11yStub([{ id: "color-contrast", impact: "serious", help: "Smoke stub", nodes: [{}] }]),
+  maxWait: 1500,
 });
+assertDetached("defects");
 await writeObserved({ file: defectsObservedPath, runId: defectsExpected.run_id, records: defects });
 await browser.close();
 console.log(`captured ${records.length} cells`);
@@ -390,12 +491,13 @@ def browser_smoke(output):
     defects_expected = output / "defects-expected.json"
     defects_observed = output / "defects-observed.json"
     defects_expected.write_text(json.dumps({"run_id": run_id + "-defects", "views": [
-        {"view": "defects", "states": ["broken"], "schemes": ["light"], "viewports": [[390, 844]]}]}),
+        {"view": "defects", "states": ["broken", "stuck"], "schemes": ["light"], "viewports": [[390, 844]]}]}),
         encoding="utf-8")
     runner = output / "run_smoke.mjs"
     runner.write_text(SMOKE_RUNNER, encoding="utf-8", newline="\n")
     expected.write_text(json.dumps({"run_id": run_id, "views": [
-        {"view": "orders", "states": ["populated", "loading", "error"], "schemes": ["light", "dark"]}]}, indent=2),
+        {"view": "orders", "states": ["populated", "loading", "error"], "schemes": ["light", "dark"],
+         "allowed_console_errors": {"error": ["status of 503"]}}]}, indent=2),
         encoding="utf-8")
     handler = functools.partial(QuietHandler, directory=str(site))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
@@ -411,6 +513,10 @@ def browser_smoke(output):
         server.server_close()
     sys.stdout.write(result.stdout)
     sys.stderr.write(result.stderr)
+    if result.returncode == 4:
+        print("browser smoke blocked: page.listenerCount is unavailable in the installed Playwright",
+              file=sys.stderr)
+        return 1
     if result.returncode == 3:
         print("browser smoke not run: the browser is unavailable (see above)", file=sys.stderr)
         return 2
@@ -429,11 +535,14 @@ def browser_smoke(output):
     print("\nKnown-defect page, which must be rejected:")
     for line in problems + triage:
         print(f"  {line}")
-    caught = all(any(text in line for line in problems) for text in ("horizontal page overflow", "broken image")) \
-        and any("control outside the viewport" in line for line in triage)
+    rejected = ("page error", "accessibility serious", "horizontal page overflow", "broken image",
+                "readiness not observed within maxWait")
+    triaged = ("control outside the viewport", "images without width or height")
+    uncaught = [text for text in rejected if not any(text in line for line in problems)] + \
+        [text for text in triaged if not any(text in line for line in triage)]
+    caught = not uncaught
     if not caught:
-        print("browser smoke failed: the defect page was not rejected for overflow, image and control",
-              file=sys.stderr)
+        print(f"browser smoke failed: the defect page did not report {', '.join(uncaught)}", file=sys.stderr)
     print("Open these captures to review them:")
     for state in ("loading", "error"):
         for width, _ in VIEWPORTS:
