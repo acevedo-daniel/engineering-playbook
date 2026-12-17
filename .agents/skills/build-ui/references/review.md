@@ -126,12 +126,13 @@ Compare each capture with the closest supplied reference and record the most spe
 - Heading widows, unbalanced wrapping, or prose exceeding 75ch weaken reading.
 - Image crops cut useful product content or distort the image's proportions.
 
-## Four review tests
+## Review tests
 
 - Neutral: mentally remove accent color. Can type, position, and spacing still identify reading order and the primary action?
 - Card: mentally remove card borders. Do objects and sections remain grouped without nested decorative boxes?
 - Zoom: view the 390px capture at reduced scale. Can you identify page purpose, major regions, and the primary CTA before reading details?
 - Realism: check that data, actions, roles, statuses, dates, and charts agree with the same credible product scenario across views.
+- Specificity: if the product name were swapped for another product, would the headline, primary visual, and signature move still feel interchangeable? Apply this to E1-E3 product and marketing surfaces; E0 operational screens prioritize clarity over brand expression.
 
 ## Fix and capture again
 
