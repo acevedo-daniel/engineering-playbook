@@ -17,6 +17,7 @@ Use this skill for any change a user can see. It runs four stages in order, Mate
 - Keep three layers: primitives, product components that compose them, and pages that compose only those two. Only the primitive layer styles native interactive controls; when a page or product component needs a control the primitives lack, add the missing primitive instead. A framework stack reference names the primitive location and the lint guard that enforces this; where no guard applies, enforce it in review.
 - Extend a primitive with a variant instead of restyling it at the call site.
 - Use real or coherent demo content. Never ship lorem ipsum, invented metrics, testimonials, customer logos, or features the product does not have.
+- When polishing an existing UI and the user did not request a restyle or redesign, keep changes proportional to review findings: fix those findings while preserving a coherent existing brand, palette, and layout, and when the screen already passes review, report that with at most a few concrete optional refinements instead of redesigning it.
 - The work is done when the Verify evidence passes review, not when the code compiles.
 
 ## Precedence

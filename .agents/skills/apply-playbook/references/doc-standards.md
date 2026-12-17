@@ -106,3 +106,8 @@ flowchart LR
 - Add a glossary when a domain term means different things across code, docs, or users.
 - Add troubleshooting entries only for failures actually observed in this project, each as symptom, cause, and fix.
 - Do not write a manual table of contents; GitHub renders a document outline from the headings.
+- Define each shared concept once in its canonical owner document and link to it from other pages instead of re-explaining it with drifting wording.
+- Describe the system in its current state and keep the history of replaced or removed behavior in Git and `CHANGELOG.md`, except in documents whose purpose is history or transition, such as ADRs, migration or upgrade guides, and deprecation notices.
+- In reference entries and capability descriptions, document behavior a reader cannot infer from the name or signature alone (failure modes, limits, units, or caveats) instead of restating the signature in prose.
+- Reserve admonition callouts for the few warnings a reader must not miss, not routine steps.
+- Include project statistics, planned work, or competitor comparisons only when they are real and sourced; link planned work to its tracking issue or `docs/DEVELOPMENT-ROADMAP.md`.

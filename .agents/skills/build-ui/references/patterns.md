@@ -141,4 +141,4 @@ Every chart must identify:
 7. The no-data state.
 8. Mobile behavior.
 
-Prefer a number or table if it answers the question more directly. Use one chart per Compact row and provide keyboard/touch-accessible exact values rather than hover alone.
+Prefer a number or table if it answers the question more directly. Keep one primary chart as the visual anchor and pair it with lighter complementary views (such as a ranked list or table) unless comparing equal-weight charts answers the user's question directly; omit decorative sparklines or mini-bars inside KPI stat cards unless they pass the eight-point test. Use one chart per Compact row and provide keyboard/touch-accessible exact values rather than hover alone.

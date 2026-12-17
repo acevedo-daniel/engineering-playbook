@@ -102,9 +102,11 @@ If authoritative product rules conflict materially, surface the conflict rather 
 - Choose the simplest solution that preserves clarity, maintainability, and approved requirements, not merely the fewest lines: reuse existing repository helpers, components, or patterns first, then standard library or native platform capabilities unless the project has its own convention or component, then already-installed dependencies, and write new code only when those do not cleanly fit.
 - Justify abstractions, wrappers, options, and configuration by concrete current requirements, approved architecture, or expected load rather than speculative future use.
 - Preserve validation and error handling when moving or merging code, and among equally clear options prefer the one that handles edge cases correctly.
-- Validate inputs at real boundaries, preserve type safety and established error handling, and never cut trust-boundary validation, data-loss protection, security, accessibility, or requested behavior to make a change smaller.
+- Validate inputs at real boundaries, preserve type safety and established error handling, and never cut trust-boundary validation, data-loss protection, security, accessibility, or requested behavior to make a change smaller. In new internal code where callers, prior validation, or the type system already guarantee an invariant, do not add redundant null, emptiness, or type guards.
 - Add dependencies only when the implementation genuinely needs them, not for behavior a few clear lines or the platform can own.
 - Do not edit generated files manually; use the repository's generator when applicable.
+- Write comments and docstrings only for durable information the code cannot show (non-obvious reasons, invariants, or units); omit comments that narrate the current edit or restate a signature in prose.
+- Name modules and identifiers for their specific responsibility and match established codebase verbs for sibling operations; avoid introducing catch-all modules (`utils`, `helpers`, `common`, `misc`) or revision suffixes (`V2`, `Final`, `New`, `Enhanced`) unless an existing project convention or public versioned contract requires them.
 - Keep user-facing copy in the product's intended language while keeping engineering artifacts in English.
 
 ## Fixes
@@ -144,9 +146,9 @@ Apply the repeated-failure rule in the project's `AGENTS.md`.
 Before completion or commit, read all pending state with `git status --short --untracked-files=all`, `git diff`, and `git diff --cached`, so files inside new untracked directories are not missed. Then inspect the resulting change for:
 
 - scope creep, checked per hunk: split mixed hunks into their logical changes and keep each only when the stated outcome, an acceptance check, or a required security or validation constraint needs it; revert your own unrelated edits, and report unrelated changes you did not make instead of discarding them;
-- duplicated or speculative abstractions, and unused options or configuration;
+- duplicated or speculative abstractions, redundant internal guards, catch-all modules or revision-suffixed names, and unused options or configuration;
 - accidental generated or temporary files;
-- stale comments or docs;
+- stale or edit-narrating comments and docs;
 - secrets or personal data;
 - unrelated formatting churn;
 - inconsistent product copy or engineering language;
@@ -158,7 +160,7 @@ Update current-state documentation only for facts that became true because of th
 
 Do not rewrite target-state specifications merely to mirror implementation details.
 
-Do not create a new document when an existing source of truth already owns the information.
+Do not create a new document when an existing source of truth already owns the information, and do not create unrequested session-summary files at the repository root (such as `SUMMARY.md`, `IMPLEMENTATION_NOTES.md`, or `CHANGES_MADE.md`).
 
 When a change alters a view listed in UI-SPEC's README screenshot column, regenerate that screenshot with the Screenshots command in the same change.
 

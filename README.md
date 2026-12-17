@@ -100,7 +100,7 @@ This personal playbook is public for reference. Issues and pull requests are clo
 
 ## Acknowledgments
 
-The playbook draws on Context7, Ponytail, Superpowers, GitHub Awesome Copilot, and Contributor Covenant. Its documentation guidance draws on Keep a Changelog, Diataxis, Google Technical Writing, the C4 Model, MADR, GitHub Docs, and awesome-readme. Its frontend design and verification guidance draws on Google Stitch, W3C Design Tokens, Vercel Agent Skills, axe-core, Playwright, Chrome DevTools MCP, Storybook, Lighthouse CI, and Figma MCP. [Sources and attribution](SOURCES.md)
+The playbook draws on Context7, Ponytail, Superpowers, GitHub Awesome Copilot, Contributor Covenant, and nattergabriel/unslop. Its documentation guidance draws on Keep a Changelog, Diataxis, Google Technical Writing, the C4 Model, MADR, GitHub Docs, and awesome-readme. Its frontend design and verification guidance draws on Google Stitch, W3C Design Tokens, Vercel Agent Skills, heydamir/unslop, axe-core, Playwright, Chrome DevTools MCP, Storybook, Lighthouse CI, and Figma MCP. [Sources and attribution](SOURCES.md)
 
 ## License
 

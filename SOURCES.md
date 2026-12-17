@@ -23,6 +23,8 @@
 | [Storybook @storybook/addon-mcp](#storybook-storybookaddon-mcp)             | MIT                                  | External tool integration                          | `v11.0.7`                                             |
 | [Lighthouse CI](#lighthouse-ci)                                             | Apache-2.0                           | External tool integration                          | `v0.17.0`                                             |
 | [Figma MCP](#figma-mcp)                                                     | Figma Developer Terms                | External tool integration                          | Unrecorded (server)                                   |
+| [nattergabriel/unslop](#nattergabrielunslop)                                | MIT                                  | Conceptual inspiration                             | `d3af98136e7d48dbaf0e14b69bd966f06c8f07c1`            |
+| [heydamir/unslop](#heydamirunslop)                                          | CC BY 4.0                            | Conceptual inspiration + Optional references       | `896748a3220f50b16070b065941d9abba9e9b4f3`            |
 
 ## Context7
 
@@ -201,6 +203,29 @@ External tool integration for reading user-provided Figma designs when the sessi
 
 - [Frontend adapter triggers](.agents/skills/define-design/references/adapters.md)
 - [UI build adapter guidance](.agents/skills/build-ui/SKILL.md#adapter-ports)
+
+## nattergabriel/unslop
+
+Gabriel Natter's anti-slop skill informed the playbook's guidance on durable comments, not adding redundant internal guards while preserving trust-boundary checks, naming quality criteria, avoiding unrequested root session summaries, spec-derived test expectations, canonical single-definition documentation, current-state prose, behavior-beyond-signature reference docs, sourced stats and plans, objective UI microcopy, and overlays that escape clipping ancestors, rewritten in the playbook's own words. [Upstream repository](https://github.com/nattergabriel/unslop) [MIT license at the recorded revision](https://github.com/nattergabriel/unslop/blob/d3af98136e7d48dbaf0e14b69bd966f06c8f07c1/LICENSE)
+
+- [Implementation skill](.agents/skills/implement-task/SKILL.md#implementation-rules), [diff review](.agents/skills/implement-task/SKILL.md#diff-review), and [documentation sync](.agents/skills/implement-task/SKILL.md#documentation-sync)
+- [Test writing skill](.agents/skills/write-tests/SKILL.md#core-contract)
+- [Documentation standards](.agents/skills/apply-playbook/references/doc-standards.md#5-writing-quality)
+- [UI copy defaults](.agents/skills/build-ui/references/craft.md#ui-copy) and [Web and CSS stack reference](.agents/skills/build-ui/references/stacks/web-css.md#mappings)
+
+## heydamir/unslop
+
+Damir Sokolovsky's (`@heydamir`) UI unslop skill informed the playbook's guidance on proportional polish restraint, objective UI copy defaults, nested-radius and small-text tracking defaults, decorative looping-motion and hover-scale restraint, chart and KPI hierarchy defaults, additional generic-output tells, and the specificity review test, rewritten entirely in the playbook's own words without copying upstream text, images, or scripts. It also serves as an optional external reference for RTL and CJK interface typography and layout. [Upstream repository](https://github.com/heydamir/unslop) [CC BY 4.0 license at the recorded revision](https://github.com/heydamir/unslop/blob/896748a3220f50b16070b065941d9abba9e9b4f3/LICENSE)
+
+- [UI build skill](.agents/skills/build-ui/SKILL.md#core-contract)
+- UI craft defaults: [typography](.agents/skills/build-ui/references/craft.md#typography), [geometry and depth](.agents/skills/build-ui/references/craft.md#geometry-and-depth), [motion](.agents/skills/build-ui/references/craft.md#motion), [UI copy](.agents/skills/build-ui/references/craft.md#ui-copy), and [generic-output tells](.agents/skills/build-ui/references/craft.md#generic-output-tells)
+- [UI patterns](.agents/skills/build-ui/references/patterns.md#eight-point-chart-test)
+- [UI visual review](.agents/skills/build-ui/references/review.md#review-tests)
+
+Optional external references:
+
+- [`rtl.md`](https://github.com/heydamir/unslop/blob/896748a3220f50b16070b065941d9abba9e9b4f3/skills/unslop/references/rtl.md) (Arabic, Persian, Urdu, and Hebrew UI rules)
+- [`cjk.md`](https://github.com/heydamir/unslop/blob/896748a3220f50b16070b065941d9abba9e9b4f3/skills/unslop/references/cjk.md) (Korean, Japanese, and Chinese UI rules)
 
 ## Third-party notices
 

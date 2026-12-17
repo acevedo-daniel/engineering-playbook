@@ -51,6 +51,7 @@ Use these defaults unless approved product decisions specify other values; acces
 - Body line height is 1.5-1.6 and prose measure is 60-75 characters; keep prose within its layout container.
 - Use tabular (fixed-width) numerals for comparable numbers, sentence case for UI labels, and balanced line breaks on multi-line headings.
 - Use at most two font families and assign each a distinct named role in `DESIGN.md`.
+- Avoid negative letter spacing on text below 16px, and reserve italics for explicit editorial or `DESIGN.md` roles rather than generic UI emphasis.
 
 ## Spacing and layout
 
@@ -71,6 +72,7 @@ Use these defaults unless approved product decisions specify other values; acces
 
 - Radius defaults: tables 0-4px, controls 6-10px, cards 8-14px, dialogs 12-18px, marketing surfaces 16-28px.
 - Enforce `controls <= cards < dialogs` within the product's registered radius scale.
+- Give a rounded container nested inside another the registered radius token closest to the outer radius minus the padding between them, unless the approved token scale defines an intentional pair.
 - Pills are reserved for status, filters, and chips; standard buttons and every container must not become pills.
 - Static surfaces use a border and no shadow; controls use a border plus one subtle control-shadow token (1px vertical offset, 2px blur, about 5% black).
 - Reserve floating elevation for real menus, popovers, sheets, tooltips, and dialogs; reject stacked shadows on static nested surfaces.
@@ -80,8 +82,9 @@ Use these defaults unless approved product decisions specify other values; acces
 - Durations: 120-180ms micro feedback, 180-240ms overlays, 240-320ms panels; app UI never exceeds 350ms.
 - Enter easing is a strong ease-out: fast start, long settle; use no bounce or overshooting spring.
 - Press feedback shrinks the control to 98% and leaves the hit target fixed.
-- Hover lift moves a clickable card 1px up, only in D0-D2; dense rows and static cards never lift.
+- Hover lift moves a clickable card 1px up, only in D0-D2; dense rows, static cards, and non-interactive images never lift or scale on hover.
 - Reduced-motion mode keeps the same state information with opacity or immediate feedback.
+- Avoid continuous looping animations (such as pulse, ping, shimmer, or floating loops) except where they represent an active live or loading state.
 
 ## Responsive
 
@@ -93,6 +96,16 @@ Use these defaults unless approved product decisions specify other values; acces
 - Hide only truly secondary content; never hide required actions, error text, or the only access to record detail.
 - At 390px there is no horizontal scroll or clipped content; let row and grid children shrink below their content size and wrap long text instead of overflowing.
 - Keep forms/settings in one column on Compact, use correct input keyboards, and retain 44-48px touch targets.
+
+## UI copy
+
+These defaults apply unless `DESIGN.md` › Voice or `UI-SPEC` specifies another tone, punctuation, or script convention; factual accuracy and clear recovery guidance always apply.
+
+- Label buttons and links with the specific action or destination they trigger rather than generic verbs reused across unrelated controls.
+- Write error and empty-state copy as what happened and the concrete next step in plain language, without blaming the user, exposing raw technical codes, or padding with empty apologies or forced jokes.
+- Name views by their page, subject, or time period rather than generic greetings; keep placeholders concise, omit exclamation marks in routine UI chrome, and omit trailing periods on short labels, headings, and buttons unless the language or approved voice requires them.
+- State the comparison baseline on every delta or change metric (for example, `+12% vs last month`) and keep one consistent numeric format per view.
+- Replace hype adjectives and generic positioning taglines with concrete product capabilities, and omit promotional badges (`New`, `Beta`, `PRO`) unless they mark a real product state.
 
 ## Generic-output tells
 
@@ -111,3 +124,5 @@ Each tell is a Major finding; remove it or demonstrate the concrete product deci
 - Decorative blobs or stock filler with no product purpose.
 - Dark mode by default without an approved product reason.
 - One weight and size for all text roles.
+- Thick colored accent borders on one edge of a card without semantic meaning.
+- Glowing pills or decorative badges for counts, plans, or keyboard shortcuts.

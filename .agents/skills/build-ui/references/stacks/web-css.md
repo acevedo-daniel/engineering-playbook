@@ -26,6 +26,7 @@ Read this adapter for any browser UI. It maps [craft](../craft.md) and [patterns
 | Intrinsic media         | `width` and `height` attributes on every `<img>`, or `aspect-ratio` on its box, so the layout reserves space before the image loads |
 | Explicit transitions    | List animated properties explicitly (prefer `transform` and `opacity`); never `transition: all`                                     |
 | Contained overlays      | `overscroll-behavior: contain` on dialogs, drawers, sheets, and inner scroll containers                                             |
+| Unclipped overlays      | Keep `overflow: hidden` or `clip` off menu and tooltip ancestors; if the layout needs it, use the `popover` top layer or a portal   |
 | Zoom preservation       | Never `user-scalable=no` or `maximum-scale=1` in the viewport meta tag                                                              |
 | Locale formatting       | `Intl.DateTimeFormat` and `Intl.NumberFormat` with the BCP 47 locale in `DESIGN.md` › Voice; no hardcoded formats                   |
 
