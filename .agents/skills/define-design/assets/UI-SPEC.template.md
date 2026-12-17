@@ -4,7 +4,8 @@ status: template
 
 <!--
 TEMPLATE — UI-SPEC.md
-Written by define-design when multiple views need explicit content order or states.
+Place: /design/UI-SPEC.md
+When: multiple views need explicit content order, states, or responsive behavior.
 Remove this comment when materializing the document.
 -->
 
@@ -35,9 +36,9 @@ This document owns view structure and behavior. Inherit visual decisions and Voi
 
 ## Route inventory
 
-| Route         | View         | Access         | Primary purpose | README screenshot                          |
-| ------------- | ------------ | -------------- | --------------- | ------------------------------------------ |
-| <FILL: route> | <FILL: view> | <FILL: access> | <FILL: purpose> | <FILL: docs/screenshots/name.png, or None> |
+| Route         | View         | Access         | Primary purpose | README screenshot                           |
+| ------------- | ------------ | -------------- | --------------- | ------------------------------------------- |
+| <FILL: route> | <FILL: view> | <FILL: access> | <FILL: purpose> | <FILL: docs/screenshots/name.webp, or None> |
 
 The README screenshot column lists only views shown in README. When a listed view changes, regenerate its screenshot with the project's Screenshots command in the same change.
 
@@ -67,13 +68,13 @@ Repeat this block per view, or link its detail file after splitting.
 
 #### Responsive exceptions
 
-<FILL: only where this view departs from craft › Responsive, or None>
+<FILL: only where this view departs from PROJECT-DESIGN.md › Breakpoints and layout modes, or None>
 
 #### States
 
 <FILL: one row per state this view can reach. Keep the rows below that apply: validation only when the view takes input. Add product-specific states such as no results, permission denied, or success when reachable. Delete rows the view cannot reach; never invent a business scenario to fill one.>
 
-Each row must be reproducible: build-ui captures every row at every review width and color scheme as `<view>/<state>/<width>-<scheme>.png`. Trigger a state with deterministic demo data and the project's existing test setup, and give an observable Ready when signal, never a fixed delay.
+Each row must be reproducible at every review width and color scheme as `<view>/<state>/<width>-<scheme>.png`. Trigger a state with deterministic demo data and the project's existing test setup, and give an observable Ready when signal, never a fixed delay.
 
 | State ID   | Setup or fixture                                                  | Ready when                                     | Expected behavior                                  | Recovery                           |
 | ---------- | ----------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------- | ---------------------------------- |

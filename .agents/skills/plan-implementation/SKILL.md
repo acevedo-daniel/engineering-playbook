@@ -24,17 +24,19 @@ Use this skill to turn approved roadmap or product intent into an implementation
 Always inspect:
 
 1. root `AGENTS.md`;
-2. the requested roadmap item or target statement;
+2. the requested item in `docs/DEVELOPMENT-ROADMAP.md` or the target statement;
 3. current source, tests, manifests, and configuration for the affected boundaries.
 
 Read when relevant:
 
-- `PROJECT.md` for product boundaries;
-- `ARCHITECTURE.md` for system boundaries and invariants;
+- `docs/PROJECT.md` for product boundaries;
+- `docs/ARCHITECTURE.md` for system boundaries and invariants;
 - `design/PROJECT-DESIGN.md` and `design/UI-SPEC.md` for UI work;
-- `TESTING.md` and CI for verification work;
-- `DEVELOPMENT.md` for current development conventions;
+- `docs/TESTING.md` and CI for verification work;
+- `docs/DEVELOPMENT.md` for current development conventions;
 - deployment or integration documentation when the outcome touches those boundaries.
+
+Use the project's existing locations for equivalent documents.
 
 Do not load broad research or unrelated docs when narrower approved specifications are available; when a plan depends on version-sensitive external APIs, upgrades, or new integrations, verify them against the installed or target version per [external documentation](../implement-task/references/external-docs.md).
 
@@ -100,7 +102,7 @@ Each task should:
 - be independently verifiable;
 - form a coherent implementation/delivery unit;
 - avoid unrelated cleanup;
-- favor the simplest maintainable design that meets approved requirements, justifying new layers, abstractions, or flexibility by concrete requirements, `ARCHITECTURE.md`, or expected load rather than speculation;
+- favor the simplest maintainable design that meets approved requirements, justifying new layers, abstractions, or flexibility by concrete requirements, `docs/ARCHITECTURE.md`, or expected load rather than speculation;
 - at high-consequence boundaries (auth, permissions, money, destructive deletes, state transitions, migrations), make invalid states and parameter mix-ups unrepresentable (typed shapes, exhaustive handling, atomic transactions, idempotency) rather than relying on comments or caller discipline, and keep low-risk paths free of such structure.
 
 Do not split work merely by file count.
