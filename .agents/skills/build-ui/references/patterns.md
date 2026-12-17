@@ -8,6 +8,7 @@ Use only the recipe that fits the view; every interactive element is a primitive
 - Keep the topbar to global workspace, search, create, notifications, or account; do not duplicate page actions there.
 - Give the active destination one readable selected surface and expose it as the current page to assistive technology; icon-only navigation needs names.
 - Replace deep navigation with a menu/sheet on Compact; a bottom bar fits only 3-5 frequent destinations.
+- Use real links (`<a>` or the router's link component) for navigation, so modifier-click and middle-click work; reserve buttons for in-page actions.
 
 ## Page header
 

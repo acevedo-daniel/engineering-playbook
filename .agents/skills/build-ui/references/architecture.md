@@ -11,6 +11,10 @@ Give every piece of state one owner and derive everything else from it.
 - **Local UI state:** transient presentation such as an open menu, a hover, or an unsent draft. Keep it in the smallest component that needs it.
 - Never copy one owner's value into another to keep them in sync; compute the derived value where it is used.
 
+## Component composition
+
+- Avoid multiplying boolean mode props (such as `isCompact`, `showHeader`, `withFooter`) on shared components; compose structure through `children` and compound subcomponents, or add an explicit variant or wrapper component for each distinct role.
+
 ## Data loading without waterfalls
 
 - Start independent requests together; a child must not wait for a parent's response before starting a request that does not depend on it.
@@ -24,6 +28,8 @@ Give every piece of state one owner and derive everything else from it.
 - Make each submission idempotent: disable or ignore repeat submits while one is pending, and send an idempotency key or a natural unique key when a retry could create a duplicate.
 - Keep entered values after a failure and say what to change.
 - Update the interface optimistically only when the write is reversible and the rollback is visible; otherwise show the pending state until the server confirms.
+- Give inputs a meaningful `name`, the correct `type`, `autocomplete`, and `inputmode`; never block pasting; when submission fails validation, move focus to the first invalid field.
+- Warn before navigating away from unsaved edits, and give destructive actions an undo window when a confirmation step would interrupt a frequent workflow.
 
 ## Loading, empty, and error boundaries
 
