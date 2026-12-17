@@ -61,6 +61,7 @@ Create only documents with a distinct responsibility; use an existing document w
 ## Bootstrap a new project
 
 1. Identify the repository archetype from observable signals and select only the documents its row in [documentation standards](references/doc-standards.md) requires or whose triggers the project shows, from this skill's `assets/` folder. Route DESIGN and UI-SPEC to `define-design` and DEVELOPMENT-ROADMAP and PLAN to `plan-implementation`. Those skills own their creation. When changes go through GitHub pull requests, install `../git-delivery/assets/PULL_REQUEST_TEMPLATE.md` as `.github/pull_request_template.md`. Only when `AGENTS.md` defines `Delegation`, install `../delegate-task/assets/task.yml` as `.github/ISSUE_TEMPLATE/task.yml`.
+   For a UI project, offer optional adapters from define-design's [adapter table](../define-design/references/adapters.md) under Ask before. Never install them during bootstrap.
 2. Inspect the target project's requirements, source, manifests, tests, CI, and deployment configuration for facts needed by the selected documents.
 3. Copy each selected template to its destination and adapt its content in place.
 4. Follow the Evidence and decisions contract above for each selected document.

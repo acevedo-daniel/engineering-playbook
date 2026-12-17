@@ -60,8 +60,8 @@ Add this entry to the existing ESLint flat config, preserving its parser and exi
 
 ```javascript
 {
-  files: ["**/*.{jsx,tsx}"],
-  ignores: ["**/components/ui/**"],
+  files: ["src/**/*.{jsx,tsx}"],
+  ignores: ["**/components/ui/**", "**/*.{test,spec}.*"],
   rules: {
     "no-restricted-syntax": [
       "error",

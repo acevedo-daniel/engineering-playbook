@@ -5,6 +5,13 @@ The examples use illustrative paths and budgets; adapt them once in configuratio
 
 ## Application readiness
 
+**Shared with build-ui.** Use the `webServer` and configured budgets in
+`playwright.config.ts` for browser tests and UI captures. Reuse the
+`tests/e2e/fixtures.ts` readiness fixture and semantic role and label locators.
+The capture helper's `maxWait` bounds readiness per cell and leaves Playwright's
+configured timeouts in force. Size the capture project's test budget for the
+required cells as described in build-ui [review](../../build-ui/references/review.md#automated-evidence).
+
 Use a marker set by the application after the relevant client handlers are attached.
 An SSR-rendered element, `DOMContentLoaded`, or `networkidle` does not prove hydration.
 Reuse the project's signal; do not add a test-side marker that declares its own readiness.
@@ -135,10 +142,21 @@ Run changed E2E tests with `--repeat-each=5 --retries=0`; repaired flakes need a
 least 10 repetitions. Use the project's runner command and include the containing
 suite when workers, order, or shared state contributed to the failure.
 
+## Optional screenshot assertions
+
+Use `toHaveScreenshot` as a supplemental adapter only when baseline generation
+and comparison share the same OS or container. Set `animations: "disabled"`
+and mask dynamic content with locators. Keep the captures required by build-ui
+verification. See [Playwright visual comparisons](https://playwright.dev/docs/test-snapshots).
+
 ## Lint guards without new plugins
 
-Merge these entries into the existing ESLint flat configuration. Adjust the file
-globs and fixture path to the project. Keep the fixture outside the import guard:
+Merge these entries into the existing ESLint flat configuration. Scope the
+Playwright guard to `tests/e2e/**`, with the readiness fixture excluded. Scope the
+UI guard to `src/**` and exclude `**/*.{test,spec}.*` from it. Scope the
+[Testing Library guard](testing-library.md#lint-guards-without-new-plugins) to
+`**/*.{test,spec}.*` and exclude `tests/e2e/**` from it. Adapt the roots and
+extensions together so the three guards apply to separate files:
 
 ```js
 {

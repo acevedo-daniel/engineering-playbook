@@ -135,7 +135,7 @@ For each task, state the smallest useful verification boundary first, then broad
 
 Do not claim that checks passed during planning.
 
-For meaningful UI work, plan a verification task that runs the build-ui visual review loop on the changed views.
+For UI work, choose the verification level (`spot`, `view`, or `full`) from build-ui [review](../build-ui/references/review.md) › Verification levels and plan the matching evidence in the task's Verification. Plan `full` work without an approved `design/DESIGN.md` with `define-design` as a prerequisite or the first task. When a new view or module joins an app that has `design/UI-SPEC.md`, add a task that updates its view section (or `design/ui-spec/<view>.md`) with the user's approval instead of re-running `define-design`. Suggest optional adapters only from [the adapter table](../define-design/references/adapters.md), under Ask before.
 
 ## Documentation sync
 
