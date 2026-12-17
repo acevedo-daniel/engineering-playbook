@@ -1,3 +1,12 @@
+<!--
+TEMPLATE — CODE_OF_CONDUCT.md
+Place: /CODE_OF_CONDUCT.md or /.github/CODE_OF_CONDUCT.md
+When: the repository is public and welcomes external community participation.
+Rules:
+- Fill the reporting contact and remove this comment before use.
+- Preserve the Attribution section under CC BY-SA 4.0.
+-->
+
 # Contributor Covenant 3.0 Code of Conduct
 
 ## Our Pledge

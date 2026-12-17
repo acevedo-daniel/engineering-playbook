@@ -1,5 +1,4 @@
 ---
-mode: decision
 status: template
 ---
 
@@ -56,7 +55,7 @@ Rules:
 
 - <FILL: automated check that must pass>
 - <FILL: observable runtime behavior>
-- <FILL: documentation or configuration that reflects the new state, including README capabilities and screenshots for user-facing changes>
+- <FILL: documentation or configuration that reflects the new state, including README capabilities and screenshots when documented UI views change>
 
 <!-- Repeat the phase section for each row in the Phases table. -->
 

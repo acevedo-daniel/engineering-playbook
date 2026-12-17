@@ -52,15 +52,11 @@ Run the Test and E2E commands in [AGENTS.md › Commands](../AGENTS.md#commands)
 <!-- <OPTIONAL: include when the project has E2E or timing-sensitive tests> -->
 ## Reliability
 
-Test authoring and flaky-test repair follow the `write-tests` skill.
-
 - **Application readiness:** <FILL: explicit readiness signal and fixture path; delete this item when there are no browser tests>
 - **Configured budgets:** <FILL: test, action, assertion, and async-utility budgets for each runner, and their configuration paths; no per-test or per-wait timeout overrides>
 - **CI retry policy:** <FILL: E2E retry configuration (at most once); unit and integration suites never retry>
 - **Flaky reporting:** <FILL: warning annotations and job-summary reporting for every flaky E2E result, plus retained diagnostic artifacts; delete this item when there are no E2E tests>
 - **Lint guards:** <FILL: rules and configuration paths preventing fixed sleeps, timeout overrides, focused tests, and browser tests bypassing the readiness fixture, as applicable>
-
-Test budgets, readiness, and flaky-test handling follow the `write-tests` skill; CI gates follow the `setup-ci` skill.
 
 <!-- <OPTIONAL: include when CI has meaningful pipeline job stages> -->
 ## CI and quality gates

@@ -24,7 +24,7 @@ Use this skill to review code changes read-only or to evaluate and address incom
 ### 1. Establish scope and expected load
 
 - Resolve what the user asked to review: uncommitted changes, staged changes, a commit range, a branch diff against its base, or a pull request. If unnamed, review uncommitted changes, or the latest commit when the working tree is clean.
-- Read the relevant requirements, execution plan, or approved decision documents (`PROJECT.md`, `ARCHITECTURE.md`, `DEVELOPMENT-ROADMAP.md`, or task packet) before judging the diff.
+- Read the relevant requirements, execution plan, or approved decision documents before judging the diff. Use `docs/PROJECT.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT-ROADMAP.md`, their equivalents in the project, or the task packet as applicable.
 - Determine the expected runtime load from repository docs or deployment config (for example, single-user CLI vs. concurrent multi-user service) and state the assumed load when judging scale.
 
 ### 2. Choose execution mode
