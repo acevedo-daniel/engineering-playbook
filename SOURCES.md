@@ -27,6 +27,7 @@
 | [heydamir/unslop](#heydamirunslop)                                          | CC BY 4.0                            | Conceptual inspiration + Optional references       | `896748a3220f50b16070b065941d9abba9e9b4f3`            |
 | [GitLab migration guidance](#gitlab-migration-guidance)                     | CC BY-SA 4.0 (documentation)         | Conceptual inspiration                             | `v18.0.0`                                             |
 | [Google AIP-180](#google-aip-180)                                           | CC BY 4.0 (prose)                    | Conceptual inspiration                             | `b78e92a9bfdaa03013e32325ba84068ebc570cd8`            |
+| [NIST SP 800-218](#nist-sp-800-218)                                         | Not subject to copyright in the U.S. | Conceptual inspiration                             | SSDF Version 1.1 (February 2022)                      |
 
 ## Context7
 
@@ -241,6 +242,13 @@ Google's API improvement proposal on backwards compatibility informed the guidan
 
 - [CI setup skill](.agents/skills/setup-ci/SKILL.md#steps)
 - [Test writing skill](.agents/skills/write-tests/SKILL.md#core-contract)
+
+## NIST SP 800-218
+
+Task PW.4.4 of NIST's Secure Software Development Framework informed the guidance on automated detection of known vulnerabilities in software components, rewritten in the playbook's own words. [SP 800-218, SSDF Version 1.1, PW.4.4](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=22) [U.S. copyright notice](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=3)
+
+- [CI setup skill](.agents/skills/setup-ci/SKILL.md#steps)
+- [Security review checklist](.agents/skills/code-review/references/security-checklist.md#a03-software-supply-chain-failures)
 
 ## Third-party notices
 
