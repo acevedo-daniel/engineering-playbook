@@ -13,7 +13,7 @@ Use this skill for test authoring and flake repair across stacks.
 - Reuse established fixtures, readiness signals, data factories, and cleanup boundaries.
 - Choose the lowest reliable boundary that observes the behavior under test.
 - Keep one behavior per test; include the assertions needed to establish that behavior.
-- Derive expected values and edge cases from the intended contract rather than from what the implementation currently returns, except in characterization tests that pin existing behavior before a refactor and say so in their name or description; assert exact user-observable outcomes or public contracts instead of internal call sequences or weak non-null or did-not-crash checks.
+- Derive expected values and edge cases from the intended contract rather than from what the implementation currently returns, except in characterization tests that pin existing behavior before a refactor and say so in their name or description; assert exact user-observable outcomes or public contracts instead of internal call sequences or weak non-null or did-not-crash checks. When schema comparison cannot prove compatibility, exercise the changed behavior with a supported older client or representative request and response fixtures from that version.
 - Preserve project authorization and scope; this skill does not authorize data or dependency changes.
 - Do not invent a passing verification result or report a retried pass as stable.
 - For bug fixes and regression tests, confirm the test fails for the reported reason before the fix (or against unfixed code) and passes after, proving it guards the defect.

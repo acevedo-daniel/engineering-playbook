@@ -69,7 +69,7 @@ When a required check fails, triage it with [references/ci-triage.md](references
 ## Steps
 
 1. Inspect the stack, manifests, lockfiles, test boundaries, services, current workflow, and repository settings.
-2. Pick meaningful gates and stable scopes from the tables above.
+2. Pick meaningful gates and stable scopes from the tables above. For APIs with independently deployed consumers and a compatibility commitment, use Contract to compare changes against the published versions still supported. Reject incompatible changes unless the project's approved versioning or migration policy allows the break.
 3. Fill [assets/ci.template.yml](assets/ci.template.yml) as `.github/workflows/ci.yml`; remove unused gates, template headers, and placeholders. Keep every configured gate in `CI Gate`'s `needs`. Adapt [assets/dependabot.yml](assets/dependabot.yml) to the actual ecosystems and manifest locations. Apply [references/hardening.md](references/hardening.md) to every workflow you add or change.
 4. Add or align the `AGENTS.md` Verify command so it runs every check aggregated by `CI Gate` locally, with matching isolated services.
 5. Run Verify and fix the failing boundaries before delivery.

@@ -26,6 +26,7 @@
 | [nattergabriel/unslop](#nattergabrielunslop)                                | MIT                                  | Conceptual inspiration                             | `d3af98136e7d48dbaf0e14b69bd966f06c8f07c1`            |
 | [heydamir/unslop](#heydamirunslop)                                          | CC BY 4.0                            | Conceptual inspiration + Optional references       | `896748a3220f50b16070b065941d9abba9e9b4f3`            |
 | [GitLab migration guidance](#gitlab-migration-guidance)                     | CC BY-SA 4.0 (documentation)         | Conceptual inspiration                             | `v18.0.0`                                             |
+| [Google AIP-180](#google-aip-180)                                           | CC BY 4.0 (prose)                    | Conceptual inspiration                             | `b78e92a9bfdaa03013e32325ba84068ebc570cd8`            |
 
 ## Context7
 
@@ -233,6 +234,13 @@ Optional external references:
 GitLab's guidance on avoiding downtime informed the staged removal of old schema paths while application versions coexist, rewritten in the playbook's own words. The recorded release `v18.0.0` is commit `c481e1bd1b8aefcdc640be356befd5d40f1ca348`. [Migration guidance at v18.0.0](https://github.com/gitlabhq/gitlabhq/blob/v18.0.0/doc/development/database/avoiding_downtime_in_migrations.md) [Documentation license, CC BY-SA 4.0](https://github.com/gitlabhq/gitlabhq/blob/v18.0.0/LICENSE)
 
 - [Planning skill](.agents/skills/plan-implementation/SKILL.md#task-sizing)
+
+## Google AIP-180
+
+Google's API improvement proposal on backwards compatibility informed the guidance on protecting existing API consumers, including behavior that a schema does not express, rewritten in the playbook's own words. [AIP-180 at the recorded revision](https://github.com/aip-dev/google.aip.dev/blob/b78e92a9bfdaa03013e32325ba84068ebc570cd8/aip/general/0180.md) [CC BY 4.0 license for prose at the recorded revision](https://github.com/aip-dev/google.aip.dev/blob/b78e92a9bfdaa03013e32325ba84068ebc570cd8/LICENSE.md)
+
+- [CI setup skill](.agents/skills/setup-ci/SKILL.md#steps)
+- [Test writing skill](.agents/skills/write-tests/SKILL.md#core-contract)
 
 ## Third-party notices
 
