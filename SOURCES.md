@@ -25,6 +25,7 @@
 | [Figma MCP](#figma-mcp)                                                     | Figma Developer Terms                | External tool integration                          | Unrecorded (server)                                   |
 | [nattergabriel/unslop](#nattergabrielunslop)                                | MIT                                  | Conceptual inspiration                             | `d3af98136e7d48dbaf0e14b69bd966f06c8f07c1`            |
 | [heydamir/unslop](#heydamirunslop)                                          | CC BY 4.0                            | Conceptual inspiration + Optional references       | `896748a3220f50b16070b065941d9abba9e9b4f3`            |
+| [GitLab migration guidance](#gitlab-migration-guidance)                     | CC BY-SA 4.0 (documentation)         | Conceptual inspiration                             | `v18.0.0`                                             |
 
 ## Context7
 
@@ -226,6 +227,12 @@ Optional external references:
 
 - [`rtl.md`](https://github.com/heydamir/unslop/blob/896748a3220f50b16070b065941d9abba9e9b4f3/skills/unslop/references/rtl.md) (Arabic, Persian, Urdu, and Hebrew UI rules)
 - [`cjk.md`](https://github.com/heydamir/unslop/blob/896748a3220f50b16070b065941d9abba9e9b4f3/skills/unslop/references/cjk.md) (Korean, Japanese, and Chinese UI rules)
+
+## GitLab migration guidance
+
+GitLab's guidance on avoiding downtime informed the staged removal of old schema paths while application versions coexist, rewritten in the playbook's own words. The recorded release `v18.0.0` is commit `c481e1bd1b8aefcdc640be356befd5d40f1ca348`. [Migration guidance at v18.0.0](https://github.com/gitlabhq/gitlabhq/blob/v18.0.0/doc/development/database/avoiding_downtime_in_migrations.md) [Documentation license, CC BY-SA 4.0](https://github.com/gitlabhq/gitlabhq/blob/v18.0.0/LICENSE)
+
+- [Planning skill](.agents/skills/plan-implementation/SKILL.md#task-sizing)
 
 ## Third-party notices
 

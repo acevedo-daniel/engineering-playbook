@@ -32,7 +32,7 @@ Before writing a test:
 
 Use unit tests for pure domain decisions and transformations.
 Use component tests for local rendering and user interaction.
-Use integration tests for real database, authorization, or service boundaries.
+Use integration tests for real database, authorization, or service boundaries. For migrations affecting existing data, seed the previous supported schema with representative records in an isolated database, run the real migration and assert the expected transformations, preserved values and invariants.
 Use E2E tests for critical workflows that need an actual browser or full system.
 
 Do not move a test higher merely to avoid understanding a lower-level failure.
