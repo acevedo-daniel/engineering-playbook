@@ -107,7 +107,7 @@ Each task should:
 
 Do not split work merely by file count.
 
-Sequence a multi-file refactor so each task leaves the tree working: contracts and types first, then implementations, then callers, then tests, then removal of the old path. Give each risky step a rollback or recovery note.
+Sequence a multi-file refactor so each task leaves the tree working: contracts and types first, then implementations, then callers, then tests, then removal of the old path. Give each risky step a rollback or recovery note. For destructive migrations, specify how to recover data or roll forward before removing the old path. When versions coexist, keep the schema compatible until all readers and writers have switched.
 
 When `AGENTS.md` has a Delegation section, mark `Delegable: yes` on tasks a teammate can finish without the owner and that no other task depends on: manual checks of finished user-facing work, docs that became true, research or data gathering, and small bounded fixes. Delegable tasks are `mechanical` or `standard` Effort. When a task bundles such work with core work, split it out. When the plan changes user-facing behavior, end it with a delegable manual check task. Without a Delegation section, do not mark tasks.
 

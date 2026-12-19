@@ -29,7 +29,7 @@ Pattern matching finds candidates; tracing proves findings.
 
 ### A03 Software Supply Chain Failures
 
-- New dependencies are needed, maintained, and pinned through the lockfile; lockfile changes match manifest changes.
+- New dependencies are needed, maintained, and pinned through the lockfile; lockfile changes match manifest changes. Check applicable advisories for added or changed resolved versions, including transitive dependencies. Cite the package, version and advisory for confirmed matches. Report unavailable evidence under Cannot verify from diff / Not checked.
 - Install-time lifecycle scripts from new or changed packages are expected.
 - Workflow changes follow [GitHub Actions hardening](../../setup-ci/references/hardening.md): actions locked by lockfile or full commit SHA, least-privileged triggers and tokens.
 

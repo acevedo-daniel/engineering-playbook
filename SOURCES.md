@@ -25,6 +25,9 @@
 | [Figma MCP](#figma-mcp)                                                     | Figma Developer Terms                | External tool integration                          | Unrecorded (server)                                   |
 | [nattergabriel/unslop](#nattergabrielunslop)                                | MIT                                  | Conceptual inspiration                             | `d3af98136e7d48dbaf0e14b69bd966f06c8f07c1`            |
 | [heydamir/unslop](#heydamirunslop)                                          | CC BY 4.0                            | Conceptual inspiration + Optional references       | `896748a3220f50b16070b065941d9abba9e9b4f3`            |
+| [GitLab migration guidance](#gitlab-migration-guidance)                     | CC BY-SA 4.0 (documentation)         | Conceptual inspiration                             | `v18.0.0`                                             |
+| [Google AIP-180](#google-aip-180)                                           | CC BY 4.0 (prose)                    | Conceptual inspiration                             | `b78e92a9bfdaa03013e32325ba84068ebc570cd8`            |
+| [NIST SP 800-218](#nist-sp-800-218)                                         | Not subject to copyright in the U.S. | Conceptual inspiration                             | SSDF Version 1.1 (February 2022)                      |
 
 ## Context7
 
@@ -226,6 +229,26 @@ Optional external references:
 
 - [`rtl.md`](https://github.com/heydamir/unslop/blob/896748a3220f50b16070b065941d9abba9e9b4f3/skills/unslop/references/rtl.md) (Arabic, Persian, Urdu, and Hebrew UI rules)
 - [`cjk.md`](https://github.com/heydamir/unslop/blob/896748a3220f50b16070b065941d9abba9e9b4f3/skills/unslop/references/cjk.md) (Korean, Japanese, and Chinese UI rules)
+
+## GitLab migration guidance
+
+GitLab's guidance on avoiding downtime informed the staged removal of old schema paths while application versions coexist, rewritten in the playbook's own words. The recorded release `v18.0.0` is commit `c481e1bd1b8aefcdc640be356befd5d40f1ca348`. [Migration guidance at v18.0.0](https://github.com/gitlabhq/gitlabhq/blob/v18.0.0/doc/development/database/avoiding_downtime_in_migrations.md) [Documentation license, CC BY-SA 4.0](https://github.com/gitlabhq/gitlabhq/blob/v18.0.0/LICENSE)
+
+- [Planning skill](.agents/skills/plan-implementation/SKILL.md#task-sizing)
+
+## Google AIP-180
+
+Google's API improvement proposal on backwards compatibility informed the guidance on protecting existing API consumers, including behavior that a schema does not express, rewritten in the playbook's own words. [AIP-180 at the recorded revision](https://github.com/aip-dev/google.aip.dev/blob/b78e92a9bfdaa03013e32325ba84068ebc570cd8/aip/general/0180.md) [CC BY 4.0 license for prose at the recorded revision](https://github.com/aip-dev/google.aip.dev/blob/b78e92a9bfdaa03013e32325ba84068ebc570cd8/LICENSE.md)
+
+- [CI setup skill](.agents/skills/setup-ci/SKILL.md#steps)
+- [Test writing skill](.agents/skills/write-tests/SKILL.md#core-contract)
+
+## NIST SP 800-218
+
+Task PW.4.4 of NIST's Secure Software Development Framework informed the guidance on automated detection of known vulnerabilities in software components, rewritten in the playbook's own words. [SP 800-218, SSDF Version 1.1, PW.4.4](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=22) [U.S. copyright notice](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=3)
+
+- [CI setup skill](.agents/skills/setup-ci/SKILL.md#steps)
+- [Security review checklist](.agents/skills/code-review/references/security-checklist.md#a03-software-supply-chain-failures)
 
 ## Third-party notices
 
