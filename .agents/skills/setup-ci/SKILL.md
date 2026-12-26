@@ -14,7 +14,7 @@ Build reproducible verification for the project's actual stack and protect its d
 - CI runs on pull requests to `main` and manual dispatch only. The ruleset requires up-to-date branches so the PR verifies the tree that will merge.
 - Use locked dependency installs, such as `npm ci`, `pnpm install --frozen-lockfile`, or `uv sync --locked`.
 - Set `timeout-minutes` on every job, use least-privilege `permissions`, and require no production credentials.
-- Harden every workflow per [references/hardening.md](references/hardening.md): least-privileged triggers, no `${{ }}` of untrusted input inside `run:`, actions locked by lockfile or full commit SHA, and safe secret and output handling.
+- Harden every workflow per [references/hardening.md](references/hardening.md): least-privileged triggers, no `${{ }}` of untrusted input inside `run:`, third-party actions locked by lockfile or full commit SHA, and safe secret and output handling.
 - Use isolated test data and services; test budgets, readiness, and flaky-test handling follow [write-tests](../write-tests/SKILL.md).
 - Cancel obsolete PR runs; do not cancel manual runs on `main`.
 
