@@ -75,7 +75,11 @@ The CI workflow validates conventions and YAML, then runs unit tests, skill scen
 python scripts/validate_playbook.py
 python -m unittest discover -s scripts/tests -v
 python scripts/evaluate_skills.py --self-test
+bash scripts/tests/test_local_docs_cli.sh
+bash scripts/tests/test_sync_skills.sh
 ```
+
+The last two commands need Bash (Git Bash on Windows) and Python on the path as `python`. The installer test also needs PowerShell 7 (`pwsh`) because it checks both installers.
 
 The optional UI review smoke test exercises a real browser against loading, error, and populated states. It also checks that a page with known defects fails review. Run `python scripts/tests/test_ui_review.py --browser-smoke` with Node.js and Playwright's Chromium installed. Set `PLAYWRIGHT_MODULE` to the Playwright package directory if Node.js cannot resolve it. CI runs it as `UI Review Smoke` on Linux when a pull request changes the build-ui review scripts, the smoke test, or `ci.yml`, and on every manual run. [UI review instructions](.agents/skills/build-ui/references/review.md)
 
