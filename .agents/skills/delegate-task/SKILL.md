@@ -1,6 +1,6 @@
 ---
 name: delegate-task
-description: Use when the user asks to delegate a plan task to a teammate ("Delegate Task N", "delegar la Task N"), to create an issue for a teammate ("crear issue", "create an issue for"), or to hand off ad-hoc work such as a manual check, research, data gathering, documentation, or a small fix. Write one self-contained issue that follows the project's Task issue form.
+description: Use when the user asks to delegate a plan task to a teammate ("Delegate Task N", "delegar la Task N"), to create an issue for a teammate ("crear issue", "create an issue for"), or to hand off ad-hoc work such as a manual check, research, data gathering, documentation, or a small fix.
 ---
 
 # Delegate Task
