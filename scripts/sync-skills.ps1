@@ -312,11 +312,6 @@ try {
         $licenseEntry = Get-Entry $licenseDestination
         if ($licenseEntry -and ((Test-Link $licenseEntry) -or $licenseEntry.PSIsContainer)) {
             $problems.Add("${licenseDestination}: is not a regular file")
-        } elseif ($licenseEntry) {
-            $existingLicenseHash = Get-Hex ($sha256.ComputeHash([IO.File]::ReadAllBytes($licenseDestination)))
-            if ($existingLicenseHash -cne $licenseHash) {
-                $problems.Add("${licenseDestination}: differs from the playbook LICENSE")
-            }
         }
 
         $manifest = Join-Path $target $manifestFile
@@ -341,12 +336,24 @@ try {
             }
         }
 
+        if ($licenseEntry -and -not (Test-Link $licenseEntry) -and -not $licenseEntry.PSIsContainer) {
+            $existingLicenseHash = Get-Hex ($sha256.ComputeHash([IO.File]::ReadAllBytes($licenseDestination)))
+            if ($existingLicenseHash -cne $licenseHash) {
+                if (-not $recorded.ContainsKey('PLAYBOOK_LICENSE')) {
+                    $problems.Add("${licenseDestination}: differs from the playbook LICENSE and was not installed by sync")
+                } elseif ($existingLicenseHash -cne $recorded['PLAYBOOK_LICENSE']) {
+                    $problems.Add("${licenseDestination}: has local changes since the last sync")
+                }
+            }
+        }
+
         $plan = [pscustomobject]@{
             Target  = $target
             Replace = [Collections.Generic.List[string]]::new()
             Retire  = [Collections.Generic.List[string]]::new()
             Records = [Collections.Generic.List[string]]::new()
         }
+        $plan.Records.Add("PLAYBOOK_LICENSE`t$licenseHash")
         foreach ($skill in $skills) {
             $name = $skill.Name
             $destination = Join-Path $target $name
@@ -389,7 +396,7 @@ try {
 
         # Keep records of names this playbook neither ships nor retires.
         foreach ($name in $recorded.Keys) {
-            if ($skills.Name -cnotcontains $name -and $RETIRED_SKILLS -cnotcontains $name) {
+            if ($name -cne 'PLAYBOOK_LICENSE' -and $skills.Name -cnotcontains $name -and $RETIRED_SKILLS -cnotcontains $name) {
                 $plan.Records.Add("$name`t$($recorded[$name])")
             }
         }
