@@ -266,6 +266,11 @@ recorded_digest() {
   done
 }
 
+file_digest() {
+  "${hash_command[@]}" < "$1" | cut -c1-64
+}
+license_digest=$(file_digest "$license_source")
+
 # Plan every target before changing any: replace only absent or unchanged recorded copies.
 problems=()
 warnings=()
@@ -277,8 +282,6 @@ for index in "${!targets[@]}"; do
   license_dest=$target/PLAYBOOK_LICENSE
   if [[ -L $license_dest || ( -e $license_dest && ! -f $license_dest ) ]]; then
     problems+=("$license_dest: is not a regular file")
-  elif [[ -f $license_dest ]] && ! cmp -s -- "$license_source" "$license_dest"; then
-    problems+=("$license_dest: differs from the playbook LICENSE")
   fi
   manifest=$target/$manifest_file
   recorded_names=()
@@ -300,7 +303,16 @@ for index in "${!targets[@]}"; do
     done < "$manifest"
   fi
 
-  records=()
+  if [[ -f $license_dest && ! -L $license_dest ]] && ! cmp -s -- "$license_source" "$license_dest"; then
+    recorded=$(recorded_digest PLAYBOOK_LICENSE)
+    if [[ -z $recorded ]]; then
+      problems+=("$license_dest: differs from the playbook LICENSE and was not installed by sync")
+    elif [[ $(file_digest "$license_dest") != "$recorded" ]]; then
+      problems+=("$license_dest: has local changes since the last sync")
+    fi
+  fi
+
+  records=("PLAYBOOK_LICENSE"$'\t'"$license_digest")
   for i in "${!skills[@]}"; do
     name=${skills[$i]}
     destination=$target/$name
@@ -342,7 +354,7 @@ for index in "${!targets[@]}"; do
   # Keep records of names this playbook neither ships nor retires.
   for i in ${recorded_names[@]+"${!recorded_names[@]}"}; do
     name=${recorded_names[$i]}
-    if ! contains "$name" "${skills[@]}" ${RETIRED_SKILLS[@]+"${RETIRED_SKILLS[@]}"}; then
+    if ! contains "$name" PLAYBOOK_LICENSE "${skills[@]}" ${RETIRED_SKILLS[@]+"${RETIRED_SKILLS[@]}"}; then
       records+=("$name"$'\t'"${recorded_digests[$i]}")
     fi
   done

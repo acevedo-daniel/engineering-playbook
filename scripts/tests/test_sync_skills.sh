@@ -122,11 +122,14 @@ shipped() {
   git -C "$playbook" ls-tree -d --name-only HEAD:.agents/skills
 }
 expected_manifest() {
+  {
+    printf 'PLAYBOOK_LICENSE\t%s\n' "$(sha256sum < "$expected/LICENSE" | cut -c1-64)"
   for skill in $(shipped); do
     digest=$(cd "$expected/.agents/skills/$skill" && find . -type f -print0 | LC_ALL=C sort -z |
       xargs -0 sha256sum | sed 's/^\([0-9a-f]\{64\}\) [ *]/\1  /' | sha256sum | cut -c1-64)
     printf '%s\t%s\n' "$skill" "$digest"
-  done | LC_ALL=C sort
+  done
+  } | LC_ALL=C sort
 }
 installed() {
   expected_tree
@@ -234,7 +237,7 @@ for pair in ${pairs[@]+"${pairs[@]}"}; do
   rm -rf "$claude/write-tests"
   sync "$first" "$home" project "$project"
   matches_source "$project"
-  test "$(grep -c . "$agents/.playbook-sync-manifest")" = "$(shipped | grep -c .)"
+  test "$(grep -c . "$agents/.playbook-sync-manifest")" = "$(( $(shipped | grep -c .) + 1 ))"
 
   # Ignored-looking content added to an installation is still a local change.
   printf 'SECRET=local\n' > "$claude/write-tests/.env"
@@ -255,6 +258,12 @@ for pair in ${pairs[@]+"${pairs[@]}"}; do
   sync "$first" "$home" project "$project"
   matches_source "$project"
   test ! -e "$claude/write-tests/added.md"
+
+  # A changed playbook LICENSE replaces the unchanged recorded copies.
+  printf 'license update\n' >> "$playbook/LICENSE"
+  commit license-update
+  sync "$second" "$home" project "$project"
+  matches_source "$project"
 
   # A local edit in the second destination stops sync before the first changes.
   printf 'mine\n' >> "$claude/write-tests/SKILL.md"
@@ -295,9 +304,15 @@ for pair in ${pairs[@]+"${pairs[@]}"}; do
   before=$(snapshot "$project")
   expect_fail sync "$first" "$home" project "$project"
   cat "$fixture/output.txt"
-  grep -E '\.claude[\\/]skills[\\/]PLAYBOOK_LICENSE: differs from the playbook LICENSE' "$fixture/output.txt"
+  grep -E '\.claude[\\/]skills[\\/]PLAYBOOK_LICENSE: has local changes since the last sync' "$fixture/output.txt"
   test "$(snapshot "$project")" = "$before"
   test "$(cat "$claude/PLAYBOOK_LICENSE")" = 'custom license'
+  # Without a record, the same file is not known to be sync's own copy.
+  cp "$claude/.playbook-sync-manifest" "$fixture/manifest-backup"
+  sed -i '/^PLAYBOOK_LICENSE\t/d' "$claude/.playbook-sync-manifest"
+  expect_fail sync "$second" "$home" project "$project"
+  grep -E '\.claude[\\/]skills[\\/]PLAYBOOK_LICENSE: differs from the playbook LICENSE and was not installed by sync' "$fixture/output.txt"
+  cp "$fixture/manifest-backup" "$claude/.playbook-sync-manifest"
   test "$(cat "$agents/PLAYBOOK_VERSION")" = sentinel
   test "$(cat "$agents/local-skill/SKILL.md")" = local
   cmp "$playbook/LICENSE" "$agents/PLAYBOOK_LICENSE"
