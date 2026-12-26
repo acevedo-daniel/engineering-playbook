@@ -73,6 +73,24 @@ jobs:
         shell: bash
         run: bash scripts/tests/test_local_docs_cli.sh
 
+  installer:
+    name: Installer / ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Linux
+            os: ubuntu-latest
+          - platform: Windows
+            os: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
       - name: Test sync scripts
         shell: bash
         run: bash scripts/tests/test_sync_skills.sh
@@ -142,6 +160,7 @@ jobs:
     needs:
       - quality
       - tests
+      - installer
       - changes
       - ui-review-smoke
     runs-on: ubuntu-latest
@@ -152,12 +171,13 @@ jobs:
         env:
           QUALITY: ${{ needs.quality.result }}
           TESTS: ${{ needs.tests.result }}
+          INSTALLER: ${{ needs.installer.result }}
           CHANGES: ${{ needs.changes.result }}
           SMOKE: ${{ needs.ui-review-smoke.result }}
           UI_REVIEW: ${{ needs.changes.outputs.ui_review }}
         run: |
           set -euo pipefail
-          for result in "$QUALITY" "$TESTS" "$CHANGES"; do
+          for result in "$QUALITY" "$TESTS" "$INSTALLER" "$CHANGES"; do
             if [ "$result" != "success" ]; then echo "::error::A required job finished with: $result"; exit 1; fi
           done
           if [ "$UI_REVIEW" = "true" ] && [ "$SMOKE" != "success" ]; then echo "::error::UI Review Smoke finished with: $SMOKE"; exit 1; fi
