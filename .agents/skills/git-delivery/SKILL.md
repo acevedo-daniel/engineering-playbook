@@ -1,6 +1,6 @@
 ---
 name: git-delivery
-description: Use whenever the user asks to create, name, draft, or prepare Git delivery artifacts such as branches, commits, pull requests, or squash merge messages, or to push, merge, close a full delivery, or clean up merged branches. Enforce per-task commit choices, the last authorized action, English delivery language, outcome-oriented naming, exact PR structure, and the roadmap-metadata boundary. Also use for "commit the changes", "push", "open the PR", "commit all pending", "merge it", "close the full delivery", "clean merged branches", "haz commit", "crea la rama", "pusheá", "abrí el PR", "commiteá todo lo pendiente", "mergeá", "cerrá la entrega completa", "limpiá las ramas ya integradas", or "mensaje de squash".
+description: Use whenever the user asks to create, name, draft, or prepare Git delivery artifacts such as branches, commits, pull requests, or squash merge messages, or to push, merge, close a full delivery, or clean up merged branches. Also use for "commit the changes", "push", "open the PR", "commit all pending", "merge it", "close the full delivery", "clean merged branches", "haz commit", "crea la rama", "pusheá", "abrí el PR", "commiteá todo lo pendiente", "mergeá", "cerrá la entrega completa", "limpiá las ramas ya integradas", or "mensaje de squash".
 ---
 
 # Git Delivery

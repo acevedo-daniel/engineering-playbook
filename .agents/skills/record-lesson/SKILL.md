@@ -1,6 +1,6 @@
 ---
 name: record-lesson
-description: Use when the user says an agent keeps making the same mistake, asks to "add this to the playbook", "remember this for every project", or "agregalo al playbook", or when a fix reveals a rule every project should follow. Also use when evaluating, adopting, or retiring practices from an external repository, skill catalog, or tool. Records the lesson in the playbook skill that owns that work, as a check when it can be mechanical, and prepares a pull request to the playbook.
+description: Use when the user says an agent keeps making the same mistake, asks to "add this to the playbook", "remember this for every project", or "agregalo al playbook", or when a fix reveals a rule every project should follow. Also use when evaluating, adopting, or retiring practices from an external repository, skill catalog, or tool.
 ---
 
 # Record Lesson
