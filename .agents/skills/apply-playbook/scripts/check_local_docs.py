@@ -12,9 +12,12 @@ with --fix. --draft-digest PATH prints the body digest an issue receipt records.
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
+import stat
 import subprocess
+import sys
 import time
 from pathlib import Path, PurePosixPath
 
@@ -27,8 +30,28 @@ def run(root, args):
     executable = shutil.which(args[0])
     if executable is None:
         raise FileNotFoundError(f"{args[0]} is not available on PATH")
+    # Decode here, not in subprocess: invalid UTF-8 must raise ValueError on every platform.
     return subprocess.run([executable, *args[1:]], cwd=root, capture_output=True,
-                          text=True, check=True)
+                          check=True).stdout.decode("utf-8")
+
+
+def retry_writable(function, path, _error):
+    """Clear the Windows read-only attribute once; never through a link."""
+    if os.name != "nt" or function not in (os.unlink, os.rmdir) or linked(Path(path)):
+        raise
+    os.chmod(path, stat.S_IWRITE)
+    function(path)
+
+
+def remove(path):
+    if path.is_dir():
+        handler = "onexc" if sys.version_info >= (3, 12) else "onerror"
+        shutil.rmtree(path, **{handler: retry_writable})
+        return
+    try:
+        os.unlink(path)
+    except PermissionError as error:
+        retry_writable(os.unlink, path, error)
 
 
 IDENTITY = (r"(?P<repo>[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)#(?P<number>[1-9][0-9]*)"
@@ -148,15 +171,16 @@ class Check:
             if linked(path):
                 self.report("FINDING", path, "linked entries are never deleted")
                 return
-            if path.is_dir():
-                shutil.rmtree(path)
-            else:
-                path.unlink()
+            try:
+                remove(path)
+            except OSError as error:
+                self.report("FINDING", path, f"could not delete: {error}")
+                return
         self.report("DELETE", path, reason)
 
     def github(self, path, args):
         try:
-            result = json.loads(run(self.root, ["gh", *args]).stdout)
+            result = json.loads(run(self.root, ["gh", *args]))
             if not isinstance(result, dict):
                 raise ValueError("expected a JSON object")
             return result
@@ -169,7 +193,7 @@ class Check:
         if git is None:
             raise FileNotFoundError("git is not available on PATH")
         return subprocess.run([git, "check-ref-format", "--branch", branch], cwd=self.root,
-                              capture_output=True, text=True).returncode == 0
+                              capture_output=True).returncode == 0
 
     def plan(self, path):
         text = path.read_text(encoding="utf-8")
@@ -320,21 +344,23 @@ def check_plan_path(root, raw_path):
     target = root / plan_rel
     if target.exists() and linked(target):
         raise ValueError(f"{plan_rel} must not be a linked file")
-    if run(root, ["git", "ls-files", "--", plan_rel]).stdout.strip():
+    if run(root, ["git", "ls-files", "--", plan_rel]).strip():
         raise ValueError(f"{plan_rel} is tracked by Git; untrack it and ignore local-docs/ before saving a plan")
     git = shutil.which("git")
     if git is None:
         raise FileNotFoundError("git is not available on PATH")
     result = subprocess.run([git, "check-ignore", "--quiet", "--", plan_rel],
-                            cwd=root, capture_output=True, text=True)
+                            cwd=root, capture_output=True)
     if result.returncode == 1:
         raise ValueError(f"{plan_rel} is not ignored by Git; add local-docs/ to .gitignore before saving a plan")
     if result.returncode != 0:
-        detail = result.stderr.strip() or f"exit {result.returncode}"
+        detail = result.stderr.decode("utf-8", "replace").strip() or f"exit {result.returncode}"
         raise ValueError(f"could not check Git ignore rules for {plan_rel}: {detail}")
 
 
 def main():
+    # A file name outside the console code page must not stop the report.
+    sys.stdout.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project_root", nargs="?", default=".", type=Path)
     parser.add_argument("--fix", action="store_true")
@@ -356,7 +382,7 @@ def main():
     check = Check(root, args.fix)
     code = 2
     try:
-        if run(root, ["git", "rev-parse", "--is-inside-work-tree"]).stdout.strip() != "true":
+        if run(root, ["git", "rev-parse", "--is-inside-work-tree"]).strip() != "true":
             raise ValueError("project root must be a Git work tree")
         local = root / "local-docs"
         if linked(local):
