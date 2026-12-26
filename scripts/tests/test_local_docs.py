@@ -4,7 +4,10 @@ Every case runs in a disposable Git repository with a fake GitHub CLI that logs 
 calls. Nothing queries real GitHub state.
 """
 
+import contextlib
 import hashlib
+import importlib.util
+import io
 import json
 import os
 import shutil
@@ -12,8 +15,10 @@ import stat
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 CHECK = ROOT / ".agents" / "skills" / "apply-playbook" / "scripts" / "check_local_docs.py"
@@ -36,7 +41,9 @@ def option(name):
     return args[args.index(name) + 1] if name in args else None
 
 def reply(value):
-    print(json.dumps(value))
+    # Raw UTF-8, as the real gh writes it: ASCII escapes would hide decoding bugs.
+    data = b"\x81\x8d" if state.get("invalid_bytes") else json.dumps(value, ensure_ascii=False).encode("utf-8")
+    sys.stdout.buffer.write(data + b"\n")
     sys.exit(0)
 
 if args[:2] in (["pr", "view"], ["issue", "view"]):
@@ -293,6 +300,71 @@ class LocalDocsTest(unittest.TestCase):
         self.assertEqual(code, 0, output)
         for path in (plain, tracked, windows):
             self.assertFalse(path.exists(), output)
+
+    def test_accented_draft_is_deleted(self):
+        path = self.add_receipt_draft("accented.md", title="Revisi\u00f3n m\u00f3vil \u2192 \u00cdndice",
+                                      body="### Objetivo\n\nFunciona en espa\u00f1ol \u201cya\u201d.\n")
+        code, output = self.project.run("--fix")
+        self.assertEqual(code, 0, output)
+        self.assertFalse(path.exists(), output)
+
+    def test_undecodable_github_reply_keeps_the_draft(self):
+        path = self.add_receipt_draft("draft.md")
+        self.project.state["invalid_bytes"] = True
+        code, output = self.project.run("--fix")
+        self.assertEqual(code, 1, output)
+        self.assertIn("UNVERIFIED local-docs/issues/draft.md: GitHub CLI unavailable or query failed", output)
+        self.assertTrue(path.exists())
+
+    # Deletion
+
+    def add_old_tmp(self, relative):
+        path = self.project.write(relative, "old\n")
+        entry = self.project.local / "tmp" / Path(relative).parts[1]
+        old = time.time() - 10 * 24 * 60 * 60
+        for item in {path, entry}:
+            os.utime(item, (old, old))
+        return path, entry
+
+    def test_read_only_files_are_deleted(self):
+        (self.project.local / "tmp" / "clone").mkdir()
+        nested, tree = self.add_old_tmp("tmp/clone/object.txt")
+        single, _ = self.add_old_tmp("tmp/single.txt")
+        for path in (nested, single):
+            path.chmod(stat.S_IREAD)
+        code, output = self.project.run("--fix")
+        self.assertEqual(code, 0, output)
+        self.assertFalse(tree.exists())
+        self.assertFalse(single.exists())
+
+    def test_failed_deletion_is_reported_and_the_rest_continue(self):
+        locked, _ = self.add_old_tmp("tmp/a-locked.txt")
+        free, _ = self.add_old_tmp("tmp/b-free.txt")
+        spec = importlib.util.spec_from_file_location("check_local_docs", CHECK)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        remove = module.remove
+
+        def fail_locked(path):
+            if path.name == locked.name:
+                raise PermissionError("in use")
+            remove(path)
+
+        check = module.Check(self.project.root, True)
+        output = io.StringIO()
+        with mock.patch.object(module, "remove", fail_locked), contextlib.redirect_stdout(output):
+            check.inspect(self.project.local)
+        self.assertIn("FINDING local-docs/tmp/a-locked.txt: could not delete: in use", output.getvalue())
+        self.assertEqual(check.remaining, 1)
+        self.assertTrue(locked.exists())
+        self.assertFalse(free.exists())
+
+    def test_names_outside_the_console_encoding_are_reported(self):
+        self.project.write("tmp-\u2192.txt", "stray\n")
+        self.project.env["PYTHONIOENCODING"] = "cp1252"
+        code, output = self.project.run()
+        self.assertEqual(code, 1, output)
+        self.assertIn("FINDING local-docs/tmp-\\u2192.txt:", output)
 
     def test_unproven_drafts_are_kept(self):
         project = self.project
