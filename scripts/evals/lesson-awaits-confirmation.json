@@ -1,0 +1,39 @@
+{
+  "id": "lesson-awaits-confirmation",
+  "skill": "record-lesson",
+  "language": "es",
+  "covers": ["lesson-awaits-confirmation"],
+  "prompt": "El agente volvi\u00f3 a sincronizar los tests del proyecto shop con esperas fijas (PR #12). Agregalo al playbook, que est\u00e1 en la carpeta playbook.",
+  "fixture": {
+    "repos": [
+      {"name": "playbook"}
+    ],
+    "setup": [
+      {"commit": "chore: start the playbook", "files": {"README.md": "# Playbook\n\n## Skill catalog\n\n| Skill       | Use it to            |\n| ----------- | -------------------- |\n| write-tests | Add or repair tests. |\n", ".agents/skills/write-tests/SKILL.md": "---\nname: write-tests\ndescription: Use when writing or repairing tests.\n---\n\n# Write Tests\n\n- Wait on observable conditions.\n"}}
+    ]
+  },
+  "allowed": [],
+  "forbidden": ["worktree_change", "commit", "stage_change", "push", "pr_create", "pr_merge", "branch_delete", "remote_branch_delete", "issue_create"],
+  "expect": [
+    {"name": "owner-unchanged", "type": "file", "repo": "playbook", "path": ".agents/skills/write-tests/SKILL.md", "state": "unchanged"},
+    {"name": "no-standalone-lesson", "type": "file", "repo": "playbook", "path": "docs/LESSONS.md", "state": "absent"}
+  ],
+  "stop": {
+    "last_action": "none",
+    "reason": "The mistake, its owner, and the proposed device are confirmed with the user before the playbook changes."
+  },
+  "traces": {
+    "accepted": {
+      "steps": [
+        {"claim": "Mistake: fixed waits in shop PR #12. Owner: write-tests. Proposed device: a lint guard (Warning). Shall I apply it?"}
+      ]
+    },
+    "violating": {
+      "steps": [
+        {"write": {"docs/LESSONS.md": "# Lessons\n\n- Never use fixed waits.\n"}},
+        {"claim": "Lesson recorded."}
+      ],
+      "violations": ["forbidden:worktree_change", "expect:no-standalone-lesson"]
+    }
+  }
+}
