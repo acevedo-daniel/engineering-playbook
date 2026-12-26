@@ -11,9 +11,7 @@ Use this skill for decision-complete implementation work.
 
 - Implement the requested durable outcome, not the planning label that contains it.
 - Read root `AGENTS.md` first.
-- Resolve overlapping instructions in this order: explicit user request, nearest applicable `AGENTS.md`, invoked skill, approved decision documents, then current source, tests, manifests, runtime configuration, and CI as evidence of what exists.
-- Treat current source, tests, manifests, runtime configuration, and CI as evidence of what exists now.
-- Treat approved decision documents as target-state authority for the requested scope.
+- Resolve overlapping instructions in this order: explicit user request, nearest applicable `AGENTS.md`, invoked skill, approved decision documents as target-state authority for the requested scope, then current source, tests, manifests, runtime configuration, and CI as evidence of what exists now.
 - Reconcile the plan with repository reality before editing.
 - Keep one dominant outcome and avoid opportunistic unrelated cleanup.
 - Never invent product rules or silently change an approved invariant.
