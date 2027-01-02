@@ -34,12 +34,14 @@ The agent reports its findings and saves a proposed plan in `local-docs/executio
 
 ## Install and update
 
-Run the appropriate command from the playbook clone to install the skills for your user account.
+Install or update skills without a clone using `uvx` (requires `uv`), or run the shell installers from a playbook clone. Both update the same installation and share `.playbook-sync-manifest`.
 
-| Shell      | Command                       |
-| ---------- | ----------------------------- |
-| Bash       | `bash scripts/sync-skills.sh` |
-| PowerShell | `.\scripts\sync-skills.ps1`   |
+| Target  | `uvx` (no clone)                                                                                             | Bash (clone)                                   | PowerShell (clone)                          |
+| ------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ------------------------------------------- |
+| User    | `uvx --from git+https://github.com/acevedo-daniel/engineering-playbook@main playbook sync --user`            | `bash scripts/sync-skills.sh`                  | `.\scripts\sync-skills.ps1`                 |
+| Project | `uvx --from git+https://github.com/acevedo-daniel/engineering-playbook@main playbook sync --project <path>`  | `bash scripts/sync-skills.sh --project <path>` | `.\scripts\sync-skills.ps1 -Project <path>` |
+
+Add `--check` to `playbook sync` to report missing, outdated, or locally changed skills without writing.
 
 A user install writes to `~/.agents/skills/` for Codex and `~/.claude/skills/` for Claude Code. A project install writes the same directories inside the target project and records the source commit in `.agents/skills/PLAYBOOK_VERSION`.
 
