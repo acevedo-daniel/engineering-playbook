@@ -69,17 +69,20 @@ Git delivery follows the user's request at each step. Each task keeps its own co
 
 ## Verify the playbook
 
-The CI workflow validates conventions and YAML, then runs unit tests, skill scenarios, local-docs checks, and installer tests. Its test jobs run on Linux and Windows. A separate monthly workflow checks for outdated major versions of GitHub Actions and for a newer Playwright minor version than CI installs. [CI workflow](.github/workflows/ci.yml) [Action drift workflow](.github/workflows/action-drift.yml)
+The CI workflow checks the lockfile, validates conventions and YAML, lints and formats Python with Ruff, and runs pytest, skill scenarios, local-docs checks, and installer tests. Its test jobs run on Linux and Windows. A separate monthly workflow checks for outdated major versions of GitHub Actions and for a newer Playwright minor version than CI installs. [CI workflow](.github/workflows/ci.yml) [Action drift workflow](.github/workflows/action-drift.yml)
 
 ```bash
-python scripts/validate_playbook.py
-python -m unittest discover -s scripts/tests -v
-python scripts/evaluate_skills.py --self-test
+uv lock --check
+uv run --frozen python scripts/validate_playbook.py
+uv run --frozen pytest
+uv run --frozen ruff check src tests
+uv run --frozen ruff format --check src tests
+uv run --frozen python scripts/evaluate_skills.py --self-test
 bash scripts/tests/test_local_docs_cli.sh
 bash scripts/tests/test_sync_skills.sh
 ```
 
-The last two commands need Bash (Git Bash on Windows) and Python on the path as `python`. The installer test also needs PowerShell 7 (`pwsh`) because it checks both installers.
+Verification requires `uv`. The last two commands need Bash (Git Bash on Windows) and Python on the path as `python`. The installer test also needs PowerShell 7 (`pwsh`) because it checks both installers.
 
 The optional UI review smoke test exercises a real browser against loading, error, and populated states. It also checks that a page with known defects fails review. Run `python scripts/tests/test_ui_review.py --browser-smoke` with Node.js and Playwright's Chromium installed. Set `PLAYWRIGHT_MODULE` to the Playwright package directory if Node.js cannot resolve it. CI runs it as `UI Review Smoke` on Linux when a pull request changes the build-ui review scripts, the smoke test, or `ci.yml`, and on every manual run. [UI review instructions](.agents/skills/build-ui/references/review.md)
 

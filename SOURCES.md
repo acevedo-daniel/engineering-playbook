@@ -33,6 +33,7 @@
 | [pytest-xdist](#pytest-xdist)                                               | MIT                                  | External tool integration                          | `v3.9.0`                                              |
 | [PyYAML](#pyyaml)                                                           | MIT                                  | External tool integration                          | `6.0.5`                                               |
 | [Ruff](#ruff)                                                               | MIT                                  | External tool integration                          | `0.17.8`                                              |
+| [astral-sh/setup-uv](#astral-shsetup-uv)                                    | MIT                                  | External tool integration                          | `v10.4.2`                                             |
 
 ## Context7
 
@@ -284,6 +285,12 @@ External tool integration for YAML syntax and frontmatter parsing in repository 
 External tool integration for linting and formatting Python code in `src/` and `tests/`. The verified release is `0.17.8` (`9c57bfb5156c57d704518ceee4fbbc39545a5ace`) under MIT. [Ruff at 0.17.8](https://github.com/astral-sh/ruff/tree/0.17.8)
 
 - [Package configuration](pyproject.toml)
+
+## astral-sh/setup-uv
+
+External tool integration for installing a pinned `uv` binary in GitHub Actions workflows. The verified release is `v10.4.2` (`36300bab3f61b84e19f32b6bd26b7897f3c7e951`) under MIT. [setup-uv at v10.4.2](https://github.com/astral-sh/setup-uv/tree/v10.4.2)
+
+- [CI workflow](.github/workflows/ci.yml)
 
 ## Third-party notices
 
