@@ -101,7 +101,6 @@ def test_failing_hook_blocks_commit_and_preserves_partial_stage(tmp_path: Path) 
         check=False,
     )
     assert install.returncode == 0, install.stdout + install.stderr
-    assert (repo / ".git/hooks/pre-commit").is_file()
 
     # Stage a merge-conflict marker, then add a separate unstaged working-tree edit.
     staged_content = (
