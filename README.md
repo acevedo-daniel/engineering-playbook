@@ -69,7 +69,7 @@ Git delivery follows the user's request at each step. Each task keeps its own co
 
 ## Verify the playbook
 
-The CI workflow validates conventions and YAML, then runs unit tests, skill scenarios, local-docs checks, and installer tests. Its test jobs run on Linux and Windows. A separate monthly workflow checks for outdated major versions of GitHub Actions. [CI workflow](.github/workflows/ci.yml) [Action drift workflow](.github/workflows/action-drift.yml)
+The CI workflow validates conventions and YAML, then runs unit tests, skill scenarios, local-docs checks, and installer tests. Its test jobs run on Linux and Windows. A separate monthly workflow checks for outdated major versions of GitHub Actions and for a newer Playwright minor version than CI installs. [CI workflow](.github/workflows/ci.yml) [Action drift workflow](.github/workflows/action-drift.yml)
 
 ```bash
 python scripts/validate_playbook.py
