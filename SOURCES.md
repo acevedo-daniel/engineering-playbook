@@ -28,6 +28,11 @@
 | [GitLab migration guidance](#gitlab-migration-guidance)                     | CC BY-SA 4.0 (documentation)         | Conceptual inspiration                             | `v18.0.0`                                             |
 | [Google AIP-180](#google-aip-180)                                           | CC BY 4.0 (prose)                    | Conceptual inspiration                             | `b78e92a9bfdaa03013e32325ba84068ebc570cd8`            |
 | [NIST SP 800-218](#nist-sp-800-218)                                         | Not subject to copyright in the U.S. | Conceptual inspiration                             | SSDF Version 1.1 (February 2022)                      |
+| [uv and uv_build](#uv-and-uv_build)                                         | Apache-2.0 OR MIT                    | External tool integration                          | `0.12.5` (uv) / `0.14.0` (uv_build)                   |
+| [pytest](#pytest)                                                           | MIT                                  | External tool integration                          | `9.2.0`                                               |
+| [pytest-xdist](#pytest-xdist)                                               | MIT                                  | External tool integration                          | `v3.9.0`                                              |
+| [PyYAML](#pyyaml)                                                           | MIT                                  | External tool integration                          | `6.0.5`                                               |
+| [Ruff](#ruff)                                                               | MIT                                  | External tool integration                          | `0.17.8`                                              |
 
 ## Context7
 
@@ -249,6 +254,36 @@ Task PW.4.4 of NIST's Secure Software Development Framework informed the guidanc
 
 - [CI setup skill](.agents/skills/setup-ci/SKILL.md#steps)
 - [Security review checklist](.agents/skills/code-review/references/security-checklist.md#a03-software-supply-chain-failures)
+
+## uv and uv_build
+
+External tool integration for Python packaging, locked development environments, and clone-free CLI execution. Both are dual-licensed under Apache-2.0 OR MIT. The verified releases are `0.12.5` (`210d1f6785e95a8c8c0d53e284408c9be1134700`) for `uv` and `0.14.0` (`5fa93ac02c84eea0a6dd6eb672562b94d79a75a6`) for `uv_build`. [uv at 0.12.5](https://github.com/astral-sh/uv/tree/0.12.5) [uv_build at 0.14.0](https://github.com/astral-sh/uv/tree/0.14.0)
+
+- [Package configuration](pyproject.toml)
+
+## pytest
+
+External tool integration for running the repository's Python test suite. The verified release is `9.2.0` (`ae1d0ff57b8bd4252da9ade7353523ac0ac73281`) under MIT. [pytest at 9.2.0](https://github.com/pytest-dev/pytest/tree/9.2.0)
+
+- [Package configuration](pyproject.toml)
+
+## pytest-xdist
+
+External tool integration for parallel pytest execution. The verified release is `v3.9.0` (`eae98fc024afc71960898c68f69fd5f39d6662e1`) under MIT. [pytest-xdist at v3.9.0](https://github.com/pytest-dev/pytest-xdist/tree/v3.9.0)
+
+- [Package configuration](pyproject.toml)
+
+## PyYAML
+
+External tool integration for YAML syntax and frontmatter parsing in repository validation. The verified release is `6.0.5` (`49e3d3a50246d84656b8670c10a5256119be9de8`) under MIT. [PyYAML at 6.0.5](https://github.com/yaml/pyyaml/tree/6.0.5)
+
+- [Package configuration](pyproject.toml)
+
+## Ruff
+
+External tool integration for linting and formatting Python code in `src/` and `tests/`. The verified release is `0.17.8` (`9c57bfb5156c57d704518ceee4fbbc39545a5ace`) under MIT. [Ruff at 0.17.8](https://github.com/astral-sh/ruff/tree/0.17.8)
+
+- [Package configuration](pyproject.toml)
 
 ## Third-party notices
 
