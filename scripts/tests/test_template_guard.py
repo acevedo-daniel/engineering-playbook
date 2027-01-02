@@ -1,5 +1,6 @@
 """Exercise the shipped workflow step and the repository's template checks."""
 
+import functools
 import os
 import shutil
 import subprocess
@@ -40,9 +41,34 @@ class GitFixture(unittest.TestCase):
             self.run_command("git", "add", "--", path).check_returncode()
 
 
+@functools.cache
+def find_bash():
+    if os.name == "nt":
+        try:
+            result = subprocess.run(
+                ["git", "--exec-path"],
+                capture_output=True,
+                encoding="utf-8",
+                check=False,
+            )
+        except OSError:
+            result = None
+        if result is not None and result.returncode == 0 and result.stdout.strip():
+            exec_path = Path(result.stdout.strip())
+            for parent in (exec_path, *exec_path.parents):
+                candidate = parent / "bin" / "bash.exe"
+                if candidate.is_file():
+                    return str(candidate)
+        raise AssertionError("Git Bash (bin/bash.exe) was not found; install Git for Windows")
+    bash = shutil.which("bash")
+    if not bash:
+        raise AssertionError("bash was not found in PATH (install Git for Windows on Windows)")
+    return bash
+
+
 class WorkflowGuardTests(GitFixture):
     def run_guard(self, env=None):
-        return self.run_command(shutil.which("bash"), "-e", "-c", GUARD, env=env)
+        return self.run_command(find_bash(), "-e", "-c", GUARD, env=env)
 
     def test_historical_design_documents_with_filled_fields(self):
         references = (
