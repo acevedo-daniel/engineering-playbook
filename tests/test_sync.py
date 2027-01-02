@@ -407,3 +407,185 @@ def test_editable_install_exits_one_with_uvx_command(
     captured = capsys.readouterr()
     assert UVX_COMMAND in captured.err
     assert not (tmp_path / "demo").exists()
+
+
+def test_user_install_and_idempotent_rerun(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    home = tmp_path / "home"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("USERPROFILE", str(home))
+    source = make_source(
+        tmp_path / "src",
+        {"alpha": {"SKILL.md": "alpha\n", ".tracked-dotfile": "tracked\n"}},
+    )
+
+    first = run_sync(user=True, source=source)
+    assert first.exit_code == 0, first.stderr
+    assert (home / ".claude/skills/alpha/.tracked-dotfile").is_file()
+    assert (home / ".agents/skills/alpha/.tracked-dotfile").is_file()
+    assert not (home / ".agents/skills" / VERSION_FILE).exists()
+
+    before = snapshot_tree(home)
+    second = run_sync(user=True, source=source)
+    assert second.exit_code == 0, second.stderr
+    assert snapshot_tree(home) == before
+
+
+def test_adopts_identical_unrecorded_copies(tmp_path: Path) -> None:
+    source = make_source(
+        tmp_path / "src",
+        {"alpha": {"SKILL.md": "alpha\n"}},
+    )
+    project = tmp_path / "project"
+    preexisting = project / ".agents/skills/alpha"
+    preexisting.mkdir(parents=True)
+    (preexisting / "SKILL.md").write_text("alpha\n", encoding="utf-8", newline="\n")
+
+    result = run_sync(project=project, source=source)
+    assert result.exit_code == 0, result.stderr
+    manifest = (project / ".agents/skills" / MANIFEST_FILE).read_text(encoding="utf-8")
+    assert "alpha\t" in manifest
+    assert f"{LICENSE_FILE}\t" in manifest
+
+
+def test_ignored_looking_file_in_installation_is_local_change(tmp_path: Path) -> None:
+    source_v1 = make_source(tmp_path / "src1", {"alpha": {"SKILL.md": "v1\n"}})
+    source_v2 = make_source(
+        tmp_path / "src2", {"alpha": {"SKILL.md": "v2\n"}}, commit_id=COMMIT_V2
+    )
+    project = tmp_path / "project"
+    assert run_sync(project=project, source=source_v1).exit_code == 0
+
+    (project / ".claude/skills/alpha/.env").write_text(
+        "SECRET=local\n", encoding="utf-8"
+    )
+    before = snapshot_tree(project)
+    result = run_sync(project=project, source=source_v2)
+    assert result.exit_code == 1
+    assert any("has local changes" in line for line in result.stderr)
+    assert snapshot_tree(project) == before
+
+
+def test_update_adds_and_deletes_skill_files_and_updates_license(
+    tmp_path: Path,
+) -> None:
+    source_v1 = make_source(
+        tmp_path / "src1",
+        {"alpha": {"SKILL.md": "v1\n"}},
+        license_text="MIT v1\n",
+        commit_id=COMMIT_V1,
+    )
+    source_v2 = make_source(
+        tmp_path / "src2",
+        {"alpha": {"SKILL.md": "v2\n", "added.md": "added\n"}},
+        license_text="MIT v2\n",
+        commit_id=COMMIT_V2,
+    )
+    source_v3 = make_source(
+        tmp_path / "src3",
+        {"alpha": {"SKILL.md": "v3\n"}},
+        license_text="MIT v2\n",
+        commit_id="3" * 40,
+    )
+    project = tmp_path / "project"
+    assert run_sync(project=project, source=source_v1).exit_code == 0
+    assert run_sync(project=project, source=source_v2).exit_code == 0
+    assert (project / ".claude/skills/alpha/added.md").is_file()
+    assert (project / ".claude/skills" / LICENSE_FILE).read_text(
+        encoding="utf-8"
+    ) == "MIT v2\n"
+
+    assert run_sync(project=project, source=source_v3).exit_code == 0
+    assert not (project / ".claude/skills/alpha/added.md").exists()
+
+
+def test_local_edit_in_second_target_stops_before_first_changes(tmp_path: Path) -> None:
+    source_v1 = make_source(tmp_path / "src1", {"alpha": {"SKILL.md": "v1\n"}})
+    source_v2 = make_source(
+        tmp_path / "src2", {"alpha": {"SKILL.md": "v2\n"}}, commit_id=COMMIT_V2
+    )
+    project = tmp_path / "project"
+    assert run_sync(project=project, source=source_v1).exit_code == 0
+
+    (project / ".claude/skills/alpha/SKILL.md").write_text("mine\n", encoding="utf-8")
+    before = snapshot_tree(project)
+    result = run_sync(project=project, source=source_v2)
+    assert result.exit_code == 1
+    assert any("has local changes" in line for line in result.stderr)
+    assert snapshot_tree(project) == before
+
+
+def test_conflicting_and_non_file_license_rejected(tmp_path: Path) -> None:
+    source = make_source(tmp_path / "src", {"alpha": {"SKILL.md": "v1\n"}})
+    project = tmp_path / "project"
+    assert run_sync(project=project, source=source).exit_code == 0
+
+    claude_lic = project / ".claude/skills" / LICENSE_FILE
+    claude_manifest = project / ".claude/skills" / MANIFEST_FILE
+    claude_lic.write_text("custom license\n", encoding="utf-8")
+    before = snapshot_tree(project)
+    res_edited = run_sync(project=project, source=source)
+    assert res_edited.exit_code == 1
+    assert any(
+        "has local changes since the last sync" in line for line in res_edited.stderr
+    )
+    assert snapshot_tree(project) == before
+
+    # Without a PLAYBOOK_LICENSE record, a differing file is reported as not installed by sync.
+    manifest_lines = [
+        line
+        for line in claude_manifest.read_text(encoding="utf-8").splitlines()
+        if not line.startswith(f"{LICENSE_FILE}\t")
+    ]
+    claude_manifest.write_text("\n".join(manifest_lines) + "\n", encoding="utf-8")
+    res_unrecorded = run_sync(project=project, source=source)
+    assert res_unrecorded.exit_code == 1
+    assert any("was not installed by sync" in line for line in res_unrecorded.stderr)
+
+    # A directory in place of PLAYBOOK_LICENSE is rejected as not a regular file.
+    claude_lic.unlink()
+    claude_lic.mkdir()
+    res_dir = run_sync(project=project, source=source)
+    assert res_dir.exit_code == 1
+    assert any("is not a regular file" in line for line in res_dir.stderr)
+
+
+def test_bundled_skill_scripts_run_without_eng_playbook(tmp_path: Path) -> None:
+    repo_root = Path(__file__).resolve().parents[1]
+    skills_root = repo_root / ".agents" / "skills"
+    skill_map: dict[str, dict[str, Path]] = {}
+    for skill_dir in sorted(skills_root.iterdir()):
+        if not skill_dir.is_dir():
+            continue
+        skill_map[skill_dir.name] = {
+            path.relative_to(skill_dir).as_posix(): path
+            for path in sorted(skill_dir.rglob("*"))
+            if path.is_file() and "__pycache__" not in path.parts
+        }
+    source = SkillSource(
+        commit_id=COMMIT_V1,
+        skills=skill_map,
+        license_path=repo_root / "LICENSE",
+        source_roots=(skills_root.resolve(),),
+    )
+    project = tmp_path / "synced-project"
+    assert run_sync(project=project, source=source).exit_code == 0
+
+    import sys
+
+    for rel_script in (
+        ".agents/skills/apply-playbook/scripts/check_local_docs.py",
+        ".agents/skills/git-delivery/scripts/check_branch_cleanup.py",
+        ".agents/skills/build-ui/scripts/check_ui_review.py",
+    ):
+        script_path = project / rel_script
+        assert script_path.is_file()
+        result = subprocess.run(
+            [sys.executable, "-I", str(script_path), "--help"],
+            capture_output=True,
+            encoding="utf-8",
+            check=False,
+        )
+        assert result.returncode == 0, (rel_script, result.stdout, result.stderr)
