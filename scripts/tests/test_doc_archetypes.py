@@ -10,12 +10,16 @@ the shipped templates.
 import os
 import posixpath
 import re
-import shutil
 import subprocess
 import tempfile
 import textwrap
 import unittest
 from pathlib import Path
+
+try:
+    from .test_template_guard import find_bash
+except ImportError:
+    from test_template_guard import find_bash
 
 ROOT = Path(__file__).resolve().parents[2]
 SKILLS = ROOT / ".agents" / "skills"
@@ -846,7 +850,7 @@ class ProjectRepo:
         return subprocess.run(args, cwd=self.path, env=self.env, capture_output=True, encoding="utf-8")
 
     def guard(self):
-        return self.run(shutil.which("bash"), "-e", "-c", GUARD)
+        return self.run(find_bash(), "-e", "-c", GUARD)
 
 
 class ArchetypeTests(unittest.TestCase):
