@@ -69,10 +69,25 @@ uv run --frozen python scripts/validate_playbook.py
 uv run --frozen pytest
 uv run --frozen ruff check src tests
 uv run --frozen ruff format --check src tests
+uv run --frozen ty check src
 uv run --frozen python scripts/evaluate_skills.py --self-test
 ```
 
 Verification requires `uv`.
+
+### Optional local hooks
+
+In a clone of this repository, you can opt into read-only `pre-commit` and `pre-push` hooks powered by `prek`. Nothing installs hooks automatically, and the hooks never modify files.
+
+```bash
+uv run --frozen prek install
+```
+
+To remove the installed hooks:
+
+```bash
+uv run --frozen prek uninstall
+```
 
 The optional UI review smoke test exercises a real browser against loading, error, and populated states. It also checks that a page with known defects fails review. Run `python scripts/tests/test_ui_review.py --browser-smoke` with Node.js and Playwright's Chromium installed. Set `PLAYWRIGHT_MODULE` to the Playwright package directory if Node.js cannot resolve it. CI runs it as `UI Review Smoke` on Linux when a pull request changes the build-ui review scripts, the smoke test, or `ci.yml`, and on every manual run. [UI review instructions](.agents/skills/build-ui/references/review.md)
 

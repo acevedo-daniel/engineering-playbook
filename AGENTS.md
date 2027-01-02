@@ -46,6 +46,7 @@ uv run --frozen python scripts/validate_playbook.py
 uv run --frozen pytest
 uv run --frozen ruff check src tests
 uv run --frozen ruff format --check src tests
+uv run --frozen ty check src
 uv run --frozen python scripts/evaluate_skills.py --self-test
 ```
 

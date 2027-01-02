@@ -34,6 +34,8 @@
 | [PyYAML](#pyyaml)                                                           | MIT                                  | External tool integration                          | `6.0.5`                                               |
 | [Ruff](#ruff)                                                               | MIT                                  | External tool integration                          | `0.17.8`                                              |
 | [astral-sh/setup-uv](#astral-shsetup-uv)                                    | MIT                                  | External tool integration                          | `v10.4.2`                                             |
+| [prek](#prek)                                                               | MIT                                  | External tool integration                          | `v0.6.2`                                              |
+| [ty](#ty)                                                                   | MIT                                  | External tool integration                          | `1.5.0`                                               |
 
 ## Context7
 
@@ -290,6 +292,19 @@ External tool integration for linting and formatting Python code in `src/` and `
 
 External tool integration for installing a pinned `uv` binary in GitHub Actions workflows. The verified release is `v10.4.2` (`36300bab3f61b84e19f32b6bd26b7897f3c7e951`) under MIT. [setup-uv at v10.4.2](https://github.com/astral-sh/setup-uv/tree/v10.4.2)
 
+- [CI workflow](.github/workflows/ci.yml)
+
+## prek
+
+External tool integration for optional, read-only local Git hooks configured in `pyproject.toml`. The verified release is `v0.6.2` (`8b60ba11d50f6c73a33886d70a78876893a6b925`) under MIT. [prek at v0.6.2](https://github.com/j178/prek/tree/v0.6.2)
+
+- [Package configuration](pyproject.toml)
+
+## ty
+
+External tool integration for static type checking `src/` in CI and optional local pre-push hooks. The verified release is `1.5.0` (`0942e1bcb2317ba81e6d109671fc8c5b3927ecea`) under MIT. [ty at 1.5.0](https://github.com/astral-sh/ty/tree/1.5.0)
+
+- [Package configuration](pyproject.toml)
 - [CI workflow](.github/workflows/ci.yml)
 
 ## Third-party notices
