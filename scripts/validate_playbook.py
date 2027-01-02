@@ -6,6 +6,8 @@ from functools import cache
 from pathlib import Path
 from urllib.parse import unquote
 
+import yaml
+
 root = Path.cwd()
 errors = []
 
@@ -160,50 +162,61 @@ root_gitignore = root / ".gitignore"
 if not root_gitignore.is_file() or root_gitignore.read_bytes() != expected_gitignore:
     errors.append(".gitignore: differs from its apply-playbook asset")
 
-def frontmatter_value(lines, field):
-    field_pattern = re.compile(rf"^{re.escape(field)}:\s*(.*)$")
-    for index, line in enumerate(lines):
-        match = field_pattern.match(line)
-        if not match:
-            continue
-        value = match.group(1).strip()
-        if value in {"|", "|-", "|+", ">", ">-", ">+"}:
-            continuation = []
-            for next_line in lines[index + 1:]:
-                if next_line and not next_line[0].isspace():
-                    break
-                continuation.append(next_line.strip())
-            value = " ".join(part for part in continuation if part)
-        return value.strip().strip("\"'").strip()
-    return ""
+allowed_frontmatter_keys = {
+    "name",
+    "description",
+    "license",
+    "compatibility",
+    "metadata",
+    "allowed-tools",
+}
 
 for skill_path in sorted((root / ".agents" / "skills").glob("*/SKILL.md")):
     relative = skill_path.relative_to(root).as_posix()
     lines = skill_path.read_text(encoding="utf-8").splitlines()
+    frontmatter_text = None
     if not lines or lines[0] != "---":
         errors.append(f"{relative}: frontmatter must start with ---")
-        frontmatter = []
     else:
         closing = next((index for index in range(1, len(lines)) if lines[index] == "---"), None)
         if closing is None:
             errors.append(f"{relative}: frontmatter is missing closing ---")
-            frontmatter = lines[1:]
         else:
-            frontmatter = lines[1:closing]
+            frontmatter_text = "\n".join(lines[1:closing])
 
-    name = frontmatter_value(frontmatter, "name")
-    expected_name = skill_path.parent.name
-    if name != expected_name:
-        errors.append(f"{relative}: name must match skill directory {expected_name!r} (found {name!r})")
-    if not frontmatter_value(frontmatter, "description"):
-        errors.append(f"{relative}: description must be non-empty")
+    parsed = None
+    if frontmatter_text is not None:
+        try:
+            parsed = yaml.safe_load(frontmatter_text)
+        except yaml.YAMLError as exc:
+            errors.append(f"{relative}: invalid YAML frontmatter: {exc}")
+        else:
+            if not isinstance(parsed, dict):
+                errors.append(f"{relative}: frontmatter must be a YAML mapping")
+                parsed = None
+
+    if parsed is not None:
+        unknown_keys = sorted(str(key) for key in parsed if key not in allowed_frontmatter_keys)
+        if unknown_keys:
+            errors.append(f"{relative}: disallowed frontmatter key(s): {', '.join(unknown_keys)}")
+
+        raw_name = parsed.get("name")
+        name = raw_name.strip() if isinstance(raw_name, str) else ""
+        expected_name = skill_path.parent.name
+        if name != expected_name:
+            errors.append(f"{relative}: name must match skill directory {expected_name!r} (found {name!r})")
+        if len(name) > 64 or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
+            errors.append(f"{relative}: name must be at most 64 characters of a-z, 0-9, and single hyphens")
+
+        raw_description = parsed.get("description")
+        description = " ".join(raw_description.split()) if isinstance(raw_description, str) else ""
+        if not description:
+            errors.append(f"{relative}: description must be non-empty")
+        elif len(description) > 1024:
+            errors.append(f"{relative}: description has {len(description)} characters; the limit is 1024")
+
     if len(lines) > 220:
         errors.append(f"{relative}: {len(lines)} lines exceeds the 220-line limit")
-    if len(name) > 64 or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
-        errors.append(f"{relative}: name must be at most 64 characters of a-z, 0-9, and single hyphens")
-    description = frontmatter_value(frontmatter, "description")
-    if len(description) > 1024:
-        errors.append(f"{relative}: description has {len(description)} characters; the limit is 1024")
 
 # Match escapes and complete code spans before looking for table delimiters.
 table_tokens = re.compile(r"\\.|(?P<ticks>`+)(?!`).*?(?<!`)(?P=ticks)(?!`)|`+|\|")
@@ -253,8 +266,96 @@ def check_markdown_structure(relative_text, text):
                 )
             previous_level = level
 
-ascii_suffixes = {".py", ".sh", ".ps1", ".yml", ".yaml", ".json", ".mjs", ".js"}
+ascii_suffixes = {".py", ".sh", ".ps1", ".yml", ".yaml", ".json", ".mjs", ".js", ".toml"}
 ascii_names = {".editorconfig", ".gitattributes", ".gitignore"}
+
+deleted_paths = {
+    Path(os.fsdecode(raw)).as_posix()
+    for raw in subprocess.run(
+        ["git", "ls-files", "-z", "--deleted"], check=True, capture_output=True
+    ).stdout.split(b"\0")
+    if raw
+}
+
+safe_path_re = re.compile(r"^[A-Za-z0-9 ._+@=,~#&()/-]+$")
+skill_name_re = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+
+
+def is_safe_source_path(path_text):
+    if not path_text or path_text.startswith("/") or path_text.endswith("/") or "//" in path_text:
+        return False
+    if not safe_path_re.fullmatch(path_text):
+        return False
+    for part in path_text.split("/"):
+        if part in {".", ".."} or part.endswith((".", " ")) or part.lower() == ".git":
+            return False
+    return True
+
+
+stage_entries = subprocess.run(
+    ["git", "ls-files", "-s", "-z", "--", ".agents/skills", "LICENSE"],
+    check=True,
+    capture_output=True,
+).stdout.split(b"\0")
+source_skills = set()
+source_skill_paths = set()
+has_regular_license = False
+for raw_entry in stage_entries:
+    if not raw_entry:
+        continue
+    entry = os.fsdecode(raw_entry)
+    meta, sep, path_text = entry.partition("\t")
+    if not sep or not is_safe_source_path(path_text):
+        errors.append(f"{path_text or entry}: unsafe skill source path")
+        continue
+    mode = meta.split(" ", 1)[0]
+    if mode == "120000":
+        errors.append(f"{path_text}: skill source has a link")
+        continue
+    if mode == "160000":
+        errors.append(f"{path_text}: skill source has a submodule")
+        continue
+    if mode not in {"100644", "100755"}:
+        errors.append(f"{path_text}: skill source has a special entry (mode {mode})")
+        continue
+    if path_text == "LICENSE":
+        if path_text not in deleted_paths:
+            has_regular_license = True
+        continue
+    relative_skill = path_text.removeprefix(".agents/skills/")
+    if "/" not in relative_skill:
+        continue
+    skill_name = relative_skill.split("/", 1)[0]
+    if not skill_name_re.fullmatch(skill_name):
+        errors.append(f"{path_text}: skill has an invalid name: {skill_name}")
+        continue
+    source_skills.add(skill_name)
+    source_skill_paths.add(relative_skill)
+
+case_seen = {}
+case_reported = set()
+all_skill_nodes = set()
+for relative_skill in sorted(source_skill_paths):
+    node = relative_skill
+    while True:
+        all_skill_nodes.add(node)
+        if "/" not in node:
+            break
+        node = node.rsplit("/", 1)[0]
+for node in sorted(all_skill_nodes):
+    lowered = node.lower()
+    if lowered in case_seen and case_seen[lowered] != node and lowered not in case_reported:
+        errors.append(f".agents/skills/{node}: paths differ only by case with .agents/skills/{case_seen[lowered]}")
+        case_reported.add(lowered)
+    else:
+        case_seen[lowered] = node
+
+if (root / "pyproject.toml").is_file():
+    if not has_regular_license or not (root / "LICENSE").is_file():
+        errors.append("LICENSE: missing regular LICENSE file")
+    for skill_name in sorted(source_skills):
+        if f"{skill_name}/SKILL.md" not in source_skill_paths:
+            errors.append(f".agents/skills/{skill_name}: skill is missing SKILL.md")
 
 tracked_paths = subprocess.run(
     ["git", "ls-files", "-z"], check=True, capture_output=True
@@ -265,9 +366,18 @@ for raw_path in tracked_paths:
         continue
     relative = Path(os.fsdecode(raw_path))
     relative_text = relative.as_posix()
+    if relative_text in deleted_paths:
+        continue
 
     path = root / relative
+    if not path.is_file():
+        continue
     data = path.read_bytes()
+    if relative.suffix in {".yml", ".yaml"}:
+        try:
+            yaml.safe_load(data.decode("utf-8"))
+        except (UnicodeDecodeError, yaml.YAMLError) as exc:
+            errors.append(f"{relative_text}: invalid YAML: {exc}")
     if relative.suffix == ".md" and not relative_text.startswith("local-docs/"):
         lines = lines_outside_fenced_code(data.decode("utf-8", errors="replace"))
         title_count = sum(line.startswith("# ") for line in lines)
@@ -406,7 +516,7 @@ def scan_shell_fences(relative_text, text):
         index = end + 1
 
 
-unicode_roots = (".agents/skills/", "scripts/")
+unicode_roots = (".agents/skills/", "scripts/", "src/", "tests/")
 unicode_files = {"AGENTS.md", "README.md", "SOURCES.md"}
 fence_pattern = re.compile(r"^\.agents/skills/[^/]+/(?:SKILL\.md|references/.+\.md)$")
 script_pattern = re.compile(r"^\.agents/skills/[^/]+/scripts/")
@@ -414,10 +524,15 @@ for raw_path in tracked_paths:
     if not raw_path:
         continue
     relative_text = Path(os.fsdecode(raw_path)).as_posix()
+    if relative_text in deleted_paths:
+        continue
+    target_path = root / relative_text
+    if not target_path.is_file():
+        continue
     if not (relative_text.startswith(unicode_roots) or relative_text in unicode_files):
         continue
     try:
-        text = (root / relative_text).read_bytes().decode("utf-8")
+        text = target_path.read_bytes().decode("utf-8")
     except UnicodeDecodeError:
         continue
     for line_number, line in enumerate(text.splitlines(), 1):
