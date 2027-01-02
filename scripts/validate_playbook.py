@@ -547,5 +547,7 @@ for raw_path in tracked_paths:
         scan_shell_fences(relative_text, text)
 
 if errors:
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     print("\n".join(errors), file=sys.stderr)
     raise SystemExit(1)
