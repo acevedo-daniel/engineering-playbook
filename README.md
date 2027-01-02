@@ -4,26 +4,12 @@ Reusable skills for planning, building, testing, and shipping software with codi
 
 ## Quick start
 
-Use Git and either Bash or PowerShell to install the skills in a disposable project. The bundled checks require Python 3.
-
-### Bash
+Use Git and `uv` to install the skills in a disposable project on Linux or Windows without cloning this repository. The bundled checks require Python 3.
 
 ```bash
-git clone https://github.com/acevedo-daniel/engineering-playbook.git
-cd engineering-playbook
-git init -b main ../playbook-demo
-printf 'local-docs/\n' > ../playbook-demo/.gitignore
-bash scripts/sync-skills.sh --project ../playbook-demo
-```
-
-### PowerShell
-
-```powershell
-git clone https://github.com/acevedo-daniel/engineering-playbook.git
-Set-Location engineering-playbook
-git init -b main ../playbook-demo
-Set-Content -Path ../playbook-demo/.gitignore -Value 'local-docs/' -Encoding ascii
-.\scripts\sync-skills.ps1 -Project (Resolve-Path ../playbook-demo).Path
+git init -b main playbook-demo
+printf 'local-docs/\n' > playbook-demo/.gitignore
+uvx --from git+https://github.com/acevedo-daniel/engineering-playbook@main playbook sync --project playbook-demo
 ```
 
 Open `playbook-demo` in Codex or Claude Code and ask the agent to audit it.
@@ -34,20 +20,24 @@ The agent reports its findings and saves a proposed plan in `local-docs/executio
 
 ## Install and update
 
-Install or update skills without a clone using `uvx` (requires `uv`), or run the shell installers from a playbook clone. Both update the same installation and share `.playbook-sync-manifest`.
+Install or update skills without a clone using `uvx` (requires `uv`).
 
-| Target  | `uvx` (no clone)                                                                                             | Bash (clone)                                   | PowerShell (clone)                          |
-| ------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ------------------------------------------- |
-| User    | `uvx --from git+https://github.com/acevedo-daniel/engineering-playbook@main playbook sync --user`            | `bash scripts/sync-skills.sh`                  | `.\scripts\sync-skills.ps1`                 |
-| Project | `uvx --from git+https://github.com/acevedo-daniel/engineering-playbook@main playbook sync --project <path>`  | `bash scripts/sync-skills.sh --project <path>` | `.\scripts\sync-skills.ps1 -Project <path>` |
+| Target  | Command                                                                                                   |
+| ------- | --------------------------------------------------------------------------------------------------------- |
+| User    | `uvx --from git+https://github.com/acevedo-daniel/engineering-playbook@main playbook sync --user`         |
+| Project | `uvx --from git+https://github.com/acevedo-daniel/engineering-playbook@main playbook sync --project PATH` |
 
-Add `--check` to `playbook sync` to report missing, outdated, or locally changed skills without writing.
+Add `--check` to report missing, outdated, or locally changed skills without writing.
 
-A user install writes to `~/.agents/skills/` for Codex and `~/.claude/skills/` for Claude Code. A project install writes the same directories inside the target project and records the source commit in `.agents/skills/PLAYBOOK_VERSION`.
+A user install writes to `~/.agents/skills/` for Codex and `~/.claude/skills/` for Claude Code. A project install writes the same directories inside the target project and records the full source commit in `.agents/skills/PLAYBOOK_VERSION`.
 
-Pull `main` and rerun the same command to update an installation. For a user install from another branch, pass `--allow-branch` in Bash or `-AllowBranch` in PowerShell. Project installs require `main`.
+Rerun the same command to update an installation. To test a branch from a local clone, point `uvx` at that clone:
 
-Both scripts install the tracked skills and license from one Git commit. They stop if the source skills or license have uncommitted changes, the snapshot contains unsupported entries, or an installed copy conflicts with the update. Read the reported path before retrying.
+```bash
+uvx --from git+file:///path/to/engineering-playbook@<branch> playbook sync --project PATH
+```
+
+`playbook sync` plans both targets before writing anything and replaces only absent or unchanged recorded copies. If a skill or `PLAYBOOK_LICENSE` has local edits or conflicts with an unrecorded copy, `playbook sync` exits 1 without changing either target. Move the conflicting path aside, reconcile its changes, or repair `.playbook-sync-manifest`, then rerun the command.
 
 ## Skill catalog
 
@@ -71,7 +61,7 @@ Git delivery follows the user's request at each step. Each task keeps its own co
 
 ## Verify the playbook
 
-The CI workflow checks the lockfile, validates conventions and YAML, lints and formats Python with Ruff, and runs pytest, skill scenarios, local-docs checks, and installer tests. Its test jobs run on Linux and Windows. A separate monthly workflow checks for outdated major versions of GitHub Actions and for a newer Playwright minor version than CI installs. [CI workflow](.github/workflows/ci.yml) [Action drift workflow](.github/workflows/action-drift.yml)
+The CI workflow checks the lockfile, validates conventions and YAML, lints and formats Python with Ruff, and runs pytest and skill scenarios. Its test job runs on Linux and Windows. A separate monthly workflow checks for outdated major versions of GitHub Actions and for a newer Playwright minor version than CI installs. [CI workflow](.github/workflows/ci.yml) [Action drift workflow](.github/workflows/action-drift.yml)
 
 ```bash
 uv lock --check
@@ -80,11 +70,9 @@ uv run --frozen pytest
 uv run --frozen ruff check src tests
 uv run --frozen ruff format --check src tests
 uv run --frozen python scripts/evaluate_skills.py --self-test
-bash scripts/tests/test_local_docs_cli.sh
-bash scripts/tests/test_sync_skills.sh
 ```
 
-Verification requires `uv`. The last two commands need Bash (Git Bash on Windows) and Python on the path as `python`. The installer test also needs PowerShell 7 (`pwsh`) because it checks both installers.
+Verification requires `uv`.
 
 The optional UI review smoke test exercises a real browser against loading, error, and populated states. It also checks that a page with known defects fails review. Run `python scripts/tests/test_ui_review.py --browser-smoke` with Node.js and Playwright's Chromium installed. Set `PLAYWRIGHT_MODULE` to the Playwright package directory if Node.js cannot resolve it. CI runs it as `UI Review Smoke` on Linux when a pull request changes the build-ui review scripts, the smoke test, or `ci.yml`, and on every manual run. [UI review instructions](.agents/skills/build-ui/references/review.md)
 
@@ -113,6 +101,6 @@ The playbook draws on Context7, Ponytail, Superpowers, GitHub Awesome Copilot, C
 
 ## License
 
-The playbook uses the MIT license. Both installers include a copy as `PLAYBOOK_LICENSE`. [MIT license](LICENSE)
+The playbook uses the MIT license. `playbook sync` includes a copy as `PLAYBOOK_LICENSE`. [MIT license](LICENSE)
 
 The code of conduct template adapts Contributor Covenant 3.0 under CC BY-SA 4.0. [Template attribution](.agents/skills/apply-playbook/assets/github/CODE_OF_CONDUCT.md#attribution)

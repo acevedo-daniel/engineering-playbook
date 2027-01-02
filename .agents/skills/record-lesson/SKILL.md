@@ -26,4 +26,4 @@ Use this skill to turn an observed, recurring mistake into a durable playbook ch
 4. Search the owner for a line that already covers the case. Tighten that line instead of adding a second one.
 5. Make the change. For a check, edit the owning skill's asset or reference. For a rule, add a line under `## Gotchas` at the end of the owning SKILL.md, creating that section if it is missing. When the failure is behaviorally verifiable in the offline evaluator, add or update a case in `scripts/evals/` and run `python scripts/evaluate_skills.py --self-test`.
 6. Follow the `git-delivery` skill for the branch, commit, and PR when the user asks for them.
-7. Remind the user to run the playbook sync script after the merge so machines and projects receive the change.
+7. Remind the user to run `playbook sync` after the merge so machines and projects receive the change.

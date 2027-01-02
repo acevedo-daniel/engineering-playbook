@@ -1,6 +1,6 @@
 # Engineering Playbook rules
 
-This repository owns reusable agent skills in `.agents/skills/`, and their sync scripts and repository checks in `scripts/`.
+This repository owns reusable agent skills in `.agents/skills/`, their installer in `src/`, and repository checks in `scripts/`.
 
 ## Vocabulary
 
@@ -47,8 +47,6 @@ uv run --frozen pytest
 uv run --frozen ruff check src tests
 uv run --frozen ruff format --check src tests
 uv run --frozen python scripts/evaluate_skills.py --self-test
-bash scripts/tests/test_local_docs_cli.sh
-bash scripts/tests/test_sync_skills.sh
 ```
 
-On Windows, run the Bash tests from Git Bash. The Bash tests call `python`, and the sync test also needs `pwsh`. When a change touches the build-ui review scripts or their smoke test, also run `uv run --frozen python scripts/tests/test_ui_review.py --browser-smoke` with Playwright's Chromium installed. Install any validation tooling under `local-docs/tmp/`.
+When a change touches the build-ui review scripts or their smoke test, also run `uv run --frozen python scripts/tests/test_ui_review.py --browser-smoke` with Playwright's Chromium installed. Install any validation tooling under `local-docs/tmp/`.
