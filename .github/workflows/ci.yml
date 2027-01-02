@@ -24,20 +24,22 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Validate playbook conventions
-        run: python3 scripts/validate_playbook.py
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.12.5"
 
-      - name: Validate YAML
-        shell: bash
-        run: |
-          set -euo pipefail
-          ruby -e 'require "yaml"; ARGV.each { |path| YAML.load_file(path); puts "valid: #{path}" }' \
-            .github/workflows/ci.yml \
-            .github/workflows/action-drift.yml \
-            .agents/skills/setup-ci/assets/dependabot.yml \
-            .agents/skills/apply-playbook/assets/github/ISSUE_TEMPLATE/*.yml \
-            .agents/skills/delegate-task/assets/task.yml \
-            .agents/skills/setup-ci/assets/ci.template.yml
+      - name: Check lockfile
+        run: uv lock --check
+
+      - name: Validate playbook conventions
+        run: uv run --frozen python scripts/validate_playbook.py
+
+      - name: Lint Python
+        run: uv run --frozen ruff check src tests
+
+      - name: Check Python formatting
+        run: uv run --frozen ruff format --check src tests
 
   tests:
     name: Tests / ${{ matrix.platform }}
@@ -57,17 +59,22 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.12.5"
+
       - name: Run unit tests
         shell: bash
         run: |
           set -euo pipefail
-          python -m unittest discover -s scripts/tests -v
+          uv run --frozen pytest
 
       - name: Evaluate skill scenarios
         shell: bash
         run: |
           set -euo pipefail
-          python scripts/evaluate_skills.py --self-test
+          uv run --frozen python scripts/evaluate_skills.py --self-test
 
       - name: Test local-docs check
         shell: bash

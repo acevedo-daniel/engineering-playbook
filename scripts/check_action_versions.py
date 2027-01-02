@@ -1,6 +1,7 @@
 """Verify that pinned CI versions are not behind the latest releases.
 
-Covers actions/<name>@v<N> majors in tracked files and the major.minor of the
+Covers uses: <owner>/<repo>@v<N> references (including full tags), bare
+actions/<name>@v<N> majors in tracked files, and the major.minor of the
 playwright@X.Y.Z package pinned in workflows. Patch releases are not reported.
 """
 
@@ -10,7 +11,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-ACTION_REF_RE = re.compile(r"actions/([A-Za-z0-9._-]+)@v(\d+)\b")
+USES_ACTION_REF_RE = re.compile(r"\buses:\s*([A-Za-z0-9._-]+/[A-Za-z0-9._-]+)@(v(\d+)(?:\.\d+)*)\b")
+BARE_ACTION_REF_RE = re.compile(r"\b(actions/[A-Za-z0-9._-]+)@(v(\d+)(?:\.\d+)*)\b")
 TAG_MAJOR_RE = re.compile(r"^v?(\d+)(?:\.|$)")
 PLAYWRIGHT_PIN_RE = re.compile(r"(?<![\w/-])playwright@(\d+)\.(\d+)\.\d+\b")
 TAG_MINOR_RE = re.compile(r"^v?(\d+)\.(\d+)(?:\.|$)")
@@ -64,7 +66,7 @@ def fetch_latest_version(repository: str, pattern: re.Pattern[str]) -> tuple[tup
 
 
 def main() -> int:
-    references: list[tuple[str, int, str, int]] = []
+    references: list[tuple[str, int, str, str, int]] = []
     distinct_actions: set[str] = set()
     playwright_pins: list[tuple[str, int, tuple[int, int]]] = []
 
@@ -74,11 +76,23 @@ def main() -> int:
         relative_text = relative.as_posix()
         text = relative.read_text(encoding="utf-8", errors="replace")
         for line_number, line in enumerate(text.splitlines(), 1):
-            for match in ACTION_REF_RE.finditer(line):
-                name = match.group(1)
-                major = int(match.group(2))
-                references.append((relative_text, line_number, name, major))
-                distinct_actions.add(name)
+            seen_spans: list[tuple[int, int]] = []
+            for match in USES_ACTION_REF_RE.finditer(line):
+                repo = match.group(1)
+                tag = match.group(2)
+                major = int(match.group(3))
+                references.append((relative_text, line_number, repo, tag, major))
+                distinct_actions.add(repo)
+                seen_spans.append((match.start(1), match.end(2)))
+            for match in BARE_ACTION_REF_RE.finditer(line):
+                span = (match.start(1), match.end(2))
+                if any(start <= span[0] and span[1] <= end for start, end in seen_spans):
+                    continue
+                repo = match.group(1)
+                tag = match.group(2)
+                major = int(match.group(3))
+                references.append((relative_text, line_number, repo, tag, major))
+                distinct_actions.add(repo)
             if relative_text.startswith(".github/workflows/"):
                 for match in PLAYWRIGHT_PIN_RE.finditer(line):
                     pin = (int(match.group(1)), int(match.group(2)))
@@ -86,18 +100,18 @@ def main() -> int:
 
     latest_majors: dict[str, int] = {}
     unverified: list[tuple[str, str]] = []
-    for name in sorted(distinct_actions):
-        latest, reason = fetch_latest_version(f"actions/{name}", TAG_MAJOR_RE)
+    for repo in sorted(distinct_actions):
+        latest, reason = fetch_latest_version(repo, TAG_MAJOR_RE)
         if latest is None:
-            unverified.append((f"actions/{name}", reason or "unknown error"))
+            unverified.append((repo, reason or "unknown error"))
         else:
-            latest_majors[name] = latest[0]
+            latest_majors[repo] = latest[0]
 
     outdated_count = 0
-    for relative_text, line_number, name, major in references:
-        latest = latest_majors.get(name)
+    for relative_text, line_number, repo, tag, major in references:
+        latest = latest_majors.get(repo)
         if latest is not None and major < latest:
-            print(f"OUTDATED {relative_text}:{line_number} actions/{name}@v{major} (latest v{latest})")
+            print(f"OUTDATED {relative_text}:{line_number} {repo}@{tag} (latest v{latest})")
             outdated_count += 1
 
     if playwright_pins:

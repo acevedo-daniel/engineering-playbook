@@ -1,0 +1,34 @@
+[project]
+name = "eng-playbook"
+version = "2.0.0.dev0"
+description = "Install and update the engineering playbook skills."
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+playbook = "eng_playbook.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-xdist==3.9.0",
+    "pyyaml==6.0.5",
+    "ruff==0.17.8",
+]
+
+[build-system]
+requires = ["uv_build==0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend.data]
+data = ".agents"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "scripts/tests"]
+python_functions = ["test_*"]
+addopts = "-q --tb=short -n auto"
+
+[tool.ruff]
+output-format = "concise"

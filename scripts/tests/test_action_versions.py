@@ -47,6 +47,21 @@ class PinnedVersionTest(unittest.TestCase):
         self.assertEqual(code, 2, output)
         self.assertIn("UNVERIFIED playwright: HTTP 502", output)
 
+    def test_third_party_full_tag_uses_reference(self):
+        workflow = "- uses: astral-sh/setup-uv@v10.4.2\n"
+        code, output = self.check({"astral-sh/setup-uv": ("v10.5.0", None)}, workflow=workflow)
+        self.assertEqual((code, output), (0, "ok: 1 actions and 0 Playwright pins current\n"))
+
+        code, output = self.check({"astral-sh/setup-uv": ("v11.0.0", None)}, workflow=workflow)
+        self.assertEqual(code, 1, output)
+        self.assertIn("OUTDATED .github/workflows/ci.yml:1 astral-sh/setup-uv@v10.4.2 (latest v11)", output)
+
+    def test_bare_actions_reference_outside_uses_line(self):
+        workflow = "Pin actions/checkout@v7 in workflow templates.\n"
+        code, output = self.check({"actions/checkout": ("v8.0.0", None)}, workflow=workflow)
+        self.assertEqual(code, 1, output)
+        self.assertIn("OUTDATED .github/workflows/ci.yml:1 actions/checkout@v7 (latest v8)", output)
+
 
 if __name__ == "__main__":
     unittest.main()

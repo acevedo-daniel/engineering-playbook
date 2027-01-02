@@ -38,14 +38,17 @@ Use `write-tests` for test authoring and repair. Run the task's verification; af
 
 ## Verify
 
-Before delivering a change, run the checks that `CI Gate` aggregates, from the repository root. They are independent and can run at the same time:
+Before delivering a change, run the checks that `CI Gate` aggregates, from the repository root (requires `uv`). They are independent and can run at the same time:
 
 ```bash
-python3 scripts/validate_playbook.py
-python3 -m unittest discover -s scripts/tests
-python3 scripts/evaluate_skills.py --self-test
+uv lock --check
+uv run --frozen python scripts/validate_playbook.py
+uv run --frozen pytest
+uv run --frozen ruff check src tests
+uv run --frozen ruff format --check src tests
+uv run --frozen python scripts/evaluate_skills.py --self-test
 bash scripts/tests/test_local_docs_cli.sh
 bash scripts/tests/test_sync_skills.sh
 ```
 
-On Windows, use the installed `python` command if `python3` is unavailable, and run the Bash tests from Git Bash. The Bash tests call `python`, and the sync test also needs `pwsh`. When a change touches the build-ui review scripts or their smoke test, also run `python3 scripts/tests/test_ui_review.py --browser-smoke` with Playwright's Chromium installed. Validate YAML using the paths and command in `.github/workflows/ci.yml`. Install any validation tooling under `local-docs/tmp/`.
+On Windows, run the Bash tests from Git Bash. The Bash tests call `python`, and the sync test also needs `pwsh`. When a change touches the build-ui review scripts or their smoke test, also run `uv run --frozen python scripts/tests/test_ui_review.py --browser-smoke` with Playwright's Chromium installed. Install any validation tooling under `local-docs/tmp/`.
