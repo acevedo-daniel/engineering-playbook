@@ -1,4 +1,4 @@
-"""End-to-end CLI tests for check_local_docs.py ported from test_local_docs_cli.sh."""
+"""End-to-end CLI tests for check_local_docs.py."""
 
 from __future__ import annotations
 
