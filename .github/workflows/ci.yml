@@ -41,6 +41,9 @@ jobs:
       - name: Check Python formatting
         run: uv run --frozen ruff format --check src tests
 
+      - name: Type-check Python
+        run: uv run --frozen ty check src
+
   tests:
     name: Tests / ${{ matrix.platform }}
     runs-on: ${{ matrix.os }}
